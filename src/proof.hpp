@@ -1,93 +1,250 @@
 #pragma once
-#include "antichess.hpp"
+#include "board.hpp"
 #include <algorithm>
 #include <chrono>
 #include <iostream>
+#include <sstream>
 #include <vector>
-
+#ifdef ENABLE_CUDA
+void gpu_expand(const anti::Board *, anti::Expansion *, int, bool);
+#endif
 namespace anti {
-enum Outcome { Unknown, Win, Loss };
+constexpr unsigned infinity = 1000000000;
 struct Node {
-    Position position;
-    Move incoming{};
-    size_t first = 0;
-    int children = 0;
-    Outcome outcome = Unknown;
-    bool expanded = false;
+  unsigned first = 0, proof = 1, disproof = 1;
+  Move move{};
+  unsigned short count = 0;
+  bool solved() const { return !proof || !disproof; }
 };
-using Generator = std::vector<Moves>(*)(const std::vector<Position>&);
-
-inline void certificate(const std::vector<Node>& nodes, size_t index, std::ostream& out) {
-    const auto& node = nodes[index];
-    out << "{\"outcome\":\"" << (node.outcome == Win ? "win" : "loss") << "\",\"children\":[";
-    bool first = true;
-    for (int i = 0; i < node.children; ++i) {
-        size_t child = node.first + i;
-        const auto& next = nodes[child];
-        if (node.outcome == Win && next.outcome != Loss) continue;
-        if (!first) out << ",";
-        first = false;
-        auto move = next.incoming;
-        out << "{\"move\":\"" << char('a'+move.from%8) << char('1'+move.from/8)
-            << char('a'+move.to%8) << char('1'+move.to/8);
-        if (move.promotion) out << " pnbrqk"[move.promotion];
-        out << "\",\"proof\":";
-        certificate(nodes, child, out);
-        out << "}";
-        if (node.outcome == Win) break;
+struct Search {
+  std::vector<Node> tree;
+  std::vector<unsigned> leaves, parents;
+  std::vector<Board> boards;
+  std::vector<Expansion> results;
+  size_t expanded = 0;
+  bool exhausted = false;
+  // Divide a batch among the most proving children. Single-leaf mode
+  // follows the exact minimum at OR nodes and the dual at AND nodes.
+  void select(unsigned id, Board board, int quota, int depth) {
+    const Node &node = tree[id];
+    if (depth >= 256) {
+      exhausted = true;
+      return;
     }
+    if (!node.count) {
+      leaves.push_back(id);
+      boards.push_back(board);
+      return;
+    }
+    parents.push_back(id);
+    unsigned best = infinity;
+    int choices = 0;
+    for (unsigned i = node.first; i < node.first + node.count; i++) {
+      const auto &child = tree[i];
+      if (child.solved())
+        continue;
+      unsigned score = depth % 2 ? child.proof : child.disproof;
+      if (score < best) {
+        best = score;
+        choices = 0;
+      }
+      choices += score == best;
+    }
+    for (unsigned i = node.first; i < node.first + node.count && quota; i++) {
+      const auto &child = tree[i];
+      if (child.solved() || (depth % 2 ? child.proof : child.disproof) != best)
+        continue;
+      int share = (quota + choices - 1) / choices;
+      select(i, board.after(child.move), share, depth + 1);
+      quota -= share;
+      --choices;
+    }
+  }
+  void update(unsigned id) {
+    auto &n = tree[id];
+    n.proof = infinity;
+    n.disproof = 0;
+    for (unsigned i = n.first; i < n.first + n.count; i++) {
+      auto &child = tree[i];
+      n.proof = std::min(n.proof, child.disproof);
+      n.disproof = std::min(infinity, n.disproof + child.proof);
+    }
+  }
+  void solve(Board root, unsigned budget, int batch, bool cuda) {
+    tree.reserve(budget);
+    tree.emplace_back();
+    results.resize(batch);
+    while (!tree[0].solved() && !exhausted) {
+      leaves.clear();
+      boards.clear();
+      parents.clear();
+      select(0, root, batch, 0);
+      int size = leaves.size();
+      if (!size)
+        break;
+#ifdef ENABLE_CUDA
+      if (cuda)
+        gpu_expand(boards.data(), results.data(), size, true);
+      else
+#endif
+      {
+#ifdef _OPENMP
+        if (size >= 256) {
+#pragma omp parallel for schedule(static)
+          for (int i = 0; i < size; i++)
+            frontier(boards[i], tables, results[i], true);
+        } else
+#endif
+          for (int i = 0; i < size; i++)
+            frontier(boards[i], tables, results[i], true);
+      }
+      expanded += size;
+      for (int i = 0; i < size; i++) {
+        unsigned id = leaves[i];
+        auto &r = results[i];
+        if (tree.size() + r.length > budget) {
+          exhausted = true;
+          break;
+        }
+        for (int j = 0; j < r.length; j++) {
+          parents.push_back(id);
+          tree[id].first = tree.size();
+          tree[id].count = 1;
+          id = tree.size();
+          tree.push_back(Node{.move = r.forced[j]});
+        }
+        expanded += r.length;
+        auto &n = tree[id];
+        if (r.count <= 0) {
+          n.proof = r.count ? infinity : 0;
+          n.disproof = r.count ? 0 : infinity;
+          continue;
+        }
+        if (tree.size() + r.count > budget) {
+          exhausted = true;
+          break;
+        }
+        n.first = tree.size();
+        n.count = r.count;
+        n.disproof = r.count;
+        if (r.count > 64) {
+          for (int j = 0; j < r.length; j++)
+            boards[i] = boards[i].after(r.forced[j]);
+          Position p{};
+          p.side = boards[i].turn;
+          p.ep = boards[i].ep;
+          for (int k = 1; k <= 6; k++)
+            for (Bits mask = boards[i].pieces[k]; mask; mask &= mask - 1)
+              p.squares[low(mask)] =
+                  k | ((boards[i].side[1] & bit(low(mask))) ? 8 : 0);
+          auto full = legal(p);
+          if (full.count != r.count)
+            throw std::runtime_error("move count mismatch");
+          for (int j = 0; j < full.count; j++)
+            tree.push_back(Node{.move = full.items[j]});
+        } else
+          for (int j = 0; j < r.count; j++)
+            tree.push_back(Node{.move = r.moves[j]});
+      }
+      for (auto it = parents.rbegin(); it != parents.rend(); ++it)
+        update(*it);
+    }
+  }
+};
+inline bool same(Move a, Move b) {
+  return a.from == b.from && a.to == b.to && a.promotion == b.promotion;
+}
+struct DrawRisk {};
+struct Verifier {
+  const std::vector<Node> &tree;
+  std::vector<Position> path;
+  size_t checked = 0;
+  // Replay with the independent square-array implementation.
+  void check(unsigned id, Position p, int clock, std::ostream &out) {
+    const auto &n = tree[id];
+    bool win = !n.proof;
+    auto list = legal(p);
+    bool enemy = false;
+    for (auto pc : p.squares)
+      if (pc && color(pc) != p.side)
+        enemy = true;
+    bool terminal = !enemy || !list.count;
+    if (!n.solved() || (terminal && win != enemy))
+      throw std::runtime_error("invalid terminal outcome");
+    if (!terminal) {
+      // At 99 a player may claim by announcing a non-zeroing move.
+      if (clock >= 99)
+        throw DrawRisk{};
+      for (auto &prev : path)
+        if (prev.side == p.side &&
+            std::equal(p.squares, p.squares + 64, prev.squares))
+          throw DrawRisk{};
+    }
+    ++checked;
+    path.push_back(p);
+    out << "{\"outcome\":\"" << (win ? "win" : "loss") << "\",\"children\":[";
+    int seen = 0;
+    for (unsigned i = n.first; i < n.first + n.count; i++) {
+      auto &child = tree[i];
+      if (win && child.disproof)
+        continue;
+      Move m = child.move;
+      int j = 0;
+      while (j < list.count && !same(m, list.items[j]))
+        ++j;
+      if (terminal || j == list.count || (!win && child.proof))
+        throw std::runtime_error("invalid proof edge");
+      list.items[j] = list.items[--list.count];
+      if (seen++)
+        out << ',';
+      out << "{\"move\":\"" << char('a' + m.from % 8) << char('1' + m.from / 8)
+          << char('a' + m.to % 8) << char('1' + m.to / 8);
+      if (m.promotion)
+        out << " pnbrqk"[m.promotion];
+      out << "\",\"proof\":";
+      check(i, play(p, m),
+            kind(p.squares[m.from]) == Pawn || p.squares[m.to] ? 0 : clock + 1,
+            out);
+      out << '}';
+      if (win)
+        break;
+    }
+    if (!terminal && (win ? seen != 1 : list.count != 0))
+      throw std::runtime_error("missing reply");
     out << "]}";
-}
-inline void propagate(std::vector<Node>& nodes) {
-    for (size_t index = nodes.size(); index-- > 0;) {
-        auto& node = nodes[index];
-        if (!node.expanded || node.outcome != Unknown) continue;
-        bool all_win = true;
-        for (int i = 0; i < node.children; ++i) {
-            auto outcome = nodes[node.first+i].outcome;
-            if (outcome == Loss) { node.outcome = Win; break; }
-            if (outcome != Win) all_win = false;
-        }
-        if (node.outcome == Unknown && all_win) node.outcome = Loss;
+    path.pop_back();
+  }
+};
+inline void prove(Position root, unsigned budget, int batch, bool cuda,
+                  int clock) {
+  using Clock = std::chrono::steady_clock;
+  auto start = Clock::now();
+  static Search search;
+  search.tree.clear();
+  search.exhausted = false;
+  search.expanded = 0;
+  search.solve(Board(root), budget, batch, cuda);
+  auto solved = Clock::now();
+  Verifier verifier{search.tree};
+  std::ostringstream certificate;
+  if (search.tree[0].solved()) {
+    try {
+      verifier.check(0, root, clock, certificate);
+    } catch (DrawRisk &) {
+      verifier.checked = 0;
+      certificate.str("");
     }
+  }
+  if (!verifier.checked)
+    certificate << "{\"outcome\":\"unknown\"}";
+  auto end = Clock::now();
+  std::cerr << "expanded=" << search.expanded
+            << " stored=" << search.tree.size()
+            << " verified=" << verifier.checked << " search_us="
+            << std::chrono::duration<double, std::micro>(solved - start).count()
+            << " total_us="
+            << std::chrono::duration<double, std::micro>(end - start).count()
+            << "\n";
+  std::cout << certificate.view() << '\n' << std::flush;
 }
-inline void prove(Position root, size_t budget, Generator generate) {
-    auto start = std::chrono::steady_clock::now();
-    std::vector<Node> nodes{{root}};
-    size_t expanded = 0, cursor = 0;
-    constexpr size_t batch_size = 4096;
-    while (cursor < nodes.size() && nodes[0].outcome == Unknown && nodes.size() < budget) {
-        size_t end = std::min(cursor + batch_size, nodes.size());
-        std::vector<Position> positions;
-        for (size_t i = cursor; i < end; ++i) positions.push_back(nodes[i].position);
-        auto moves = generate(positions);
-        for (size_t i = cursor; i < end; ++i) {
-            auto& list = moves[i-cursor];
-            auto p = nodes[i].position;
-            bool own = false, opponent = false;
-            for (auto piece : p.squares) {
-                if (!piece) continue;
-                if (color(piece) == p.side) own = true;
-                else opponent = true;
-            }
-            if (!own || !list.count || !opponent) {
-                nodes[i].outcome = (!own || !list.count) ? Win : Loss;
-                nodes[i].expanded = true;
-            } else if (nodes.size() + list.count <= budget) {
-                nodes[i].first = nodes.size();
-                nodes[i].children = list.count;
-                nodes[i].expanded = true;
-                for (int j = 0; j < list.count; ++j)
-                    nodes.push_back({play(p, list.items[j]), list.items[j]});
-            }
-            ++expanded;
-        }
-        cursor = end;
-        propagate(nodes);
-    }
-    std::cerr << "expanded=" << expanded << " stored=" << nodes.size()
-              << " seconds=" << std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count() << "\n";
-    if (nodes[0].outcome == Unknown) std::cout << "{\"outcome\":\"unknown\"}\n";
-    else { certificate(nodes, 0, std::cout); std::cout << "\n"; }
-}
-}
+} // namespace anti

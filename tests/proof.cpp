@@ -1,0 +1,51 @@
+#include "proof.hpp"
+
+using namespace anti;
+
+int main() {
+  // White must capture the last black pawn. The king is an ordinary target.
+  Position p;
+  p.squares[0] = King;
+  p.squares[8] = Pawn | 8;
+  Search search;
+  search.solve(Board(p), 100, 8, false);
+  std::ostringstream certificate;
+  Verifier verifier{search.tree};
+  verifier.check(0, p, 0, certificate);
+  if (search.tree[0].disproof || verifier.checked != 2)
+    return 1;
+
+  // A fabricated loss that omits a second mandatory capture must fail.
+  p.squares[1] = King | 8;
+  try {
+    Verifier incomplete{search.tree};
+    incomplete.check(0, p, 0, certificate);
+    return 1;
+  } catch (const std::runtime_error &) {
+  }
+
+  Position promotion;
+  promotion.squares[48] = Pawn;
+  promotion.squares[63] = King | 8;
+  Expansion moves;
+  expand(Board(promotion), tables, moves);
+  if (moves.count != 5 || moves.moves[4].promotion != King)
+    return 1;
+
+  Position ep;
+  ep.squares[36] = Pawn;
+  ep.squares[35] = Pawn | 8;
+  ep.ep = 43;
+  expand(Board(ep), tables, moves);
+  if (moves.count != 1 || moves.moves[0].to != ep.ep ||
+      Board(ep).after(moves.moves[0]).side[1])
+    return 1;
+
+  Position blocked;
+  blocked.squares[48] = Pawn;
+  blocked.squares[56] = Pawn | 8;
+  Search stalemate;
+  stalemate.solve(Board(blocked), 2, 1, false);
+  if (stalemate.tree[0].proof)
+    return 1;
+}

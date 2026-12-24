@@ -1,33 +1,43 @@
 #include "antichess.hpp"
+#include <algorithm>
 #include <cuda_runtime.h>
-#include <vector>
 #include <stdexcept>
+#include <vector>
 using namespace anti;
 void check(cudaError_t status) {
-    if (status != cudaSuccess) throw std::runtime_error(cudaGetErrorString(status));
+  if (status != cudaSuccess)
+    throw std::runtime_error(cudaGetErrorString(status));
 }
-__global__ void generate(const Position* positions, Moves* result, size_t count) {
-    size_t index = size_t(blockIdx.x) * blockDim.x + threadIdx.x;
-    if (index < count) result[index] = legal(positions[index]);
+#include "board.hpp"
+__global__ void search_moves(const Board *input, Expansion *output,
+                             const Tables *lookup, int n, bool follow) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i < n)
+    frontier(input[i], *lookup, output[i], follow);
 }
-std::vector<Moves> gpu_moves(const std::vector<Position>& positions) {
-    std::vector<Moves> results(positions.size());
-    if (positions.empty()) return results;
-    Position* input = nullptr;
-    Moves* output = nullptr;
-    try {
-        check(cudaMalloc(&input, positions.size()*sizeof(Position)));
-        check(cudaMalloc(&output, results.size()*sizeof(Moves)));
-        check(cudaMemcpy(input, positions.data(), positions.size()*sizeof(Position), cudaMemcpyHostToDevice));
-        generate<<<(positions.size()+127)/128, 128>>>(input, output, positions.size());
-        check(cudaGetLastError());
-        check(cudaMemcpy(results.data(), output, results.size()*sizeof(Moves), cudaMemcpyDeviceToHost));
-    } catch (...) {
-        cudaFree(input);
-        cudaFree(output);
-        throw;
+void gpu_expand(const Board *boards, Expansion *result, int n, bool follow) {
+  struct Workspace {
+    Board *input = nullptr;
+    Expansion *output = nullptr;
+    Tables *lookup = nullptr;
+    Workspace() {
+      check(cudaMallocHost(&input, 65536 * sizeof(Board)));
+      check(cudaMallocHost(&output, 65536 * sizeof(Expansion)));
+      check(cudaMalloc(&lookup, sizeof(Tables)));
+      check(
+          cudaMemcpy(lookup, &tables, sizeof(Tables), cudaMemcpyHostToDevice));
     }
-    cudaFree(input);
-    cudaFree(output);
-    return results;
+    ~Workspace() {
+      cudaFreeHost(input);
+      cudaFreeHost(output);
+      cudaFree(lookup);
+    }
+  };
+  static Workspace ws;
+  std::copy_n(boards, n, ws.input);
+  search_moves<<<(n + 127) / 128, 128>>>(ws.input, ws.output, ws.lookup, n,
+                                         follow);
+  check(cudaGetLastError());
+  check(cudaDeviceSynchronize());
+  std::copy_n(ws.output, n, result);
 }
