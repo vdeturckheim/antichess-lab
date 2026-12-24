@@ -3,19 +3,14 @@
 #include <algorithm>
 #include <chrono>
 #include <iostream>
+#include <span>
 #include <sstream>
 #include <vector>
 #ifdef ENABLE_CUDA
 void gpu_expand(const anti::Board *, anti::Expansion *, int, bool);
 #endif
+#include "dfpn.hpp"
 namespace anti {
-constexpr unsigned infinity = 1000000000;
-struct Node {
-  unsigned first = 0, proof = 1, disproof = 1;
-  Move move{};
-  unsigned short count = 0;
-  bool solved() const { return !proof || !disproof; }
-};
 struct Search {
   std::vector<Node> tree;
   std::vector<unsigned> leaves, parents;
@@ -58,16 +53,6 @@ struct Search {
       select(i, board.after(child.move), share, depth + 1);
       quota -= share;
       --choices;
-    }
-  }
-  void update(unsigned id) {
-    auto &n = tree[id];
-    n.proof = infinity;
-    n.disproof = 0;
-    for (unsigned i = n.first; i < n.first + n.count; i++) {
-      auto &child = tree[i];
-      n.proof = std::min(n.proof, child.disproof);
-      n.disproof = std::min(infinity, n.disproof + child.proof);
     }
   }
   void solve(Board root, unsigned budget, int batch, bool cuda) {
@@ -147,7 +132,7 @@ struct Search {
             tree.push_back(Node{.move = r.moves[j]});
       }
       for (auto it = parents.rbegin(); it != parents.rend(); ++it)
-        update(*it);
+        propagate(tree.data(), *it);
     }
   }
 };
@@ -156,12 +141,16 @@ inline bool same(Move a, Move b) {
 }
 struct DrawRisk {};
 struct Verifier {
-  const std::vector<Node> &tree;
+  std::span<const Node> tree;
   std::vector<Position> path;
   size_t checked = 0;
   // Replay with the independent square-array implementation.
   void check(unsigned id, Position p, int clock, std::ostream &out) {
+    if (id >= tree.size())
+      throw std::runtime_error("missing proof node");
     const auto &n = tree[id];
+    if (n.count && (n.first > tree.size() || n.count > tree.size() - n.first))
+      throw std::runtime_error("invalid proof range");
     bool win = !n.proof;
     auto list = legal(p);
     bool enemy = false;
@@ -215,19 +204,37 @@ struct Verifier {
     path.pop_back();
   }
 };
-inline void prove(Position root, unsigned budget, int batch, bool cuda,
-                  int clock) {
+inline void prove(Position root, unsigned budget, int batch,
+                  const std::string &mode, int clock) {
   using Clock = std::chrono::steady_clock;
   auto start = Clock::now();
-  static Search search;
-  search.tree.clear();
-  search.exhausted = false;
-  search.expanded = 0;
-  search.solve(Board(root), budget, batch, cuda);
+  Result result{};
+  if (mode == "dfpn") {
+    static Dfpn engine;
+    engine.solve(Board(root), budget, batch);
+    result = {engine.storage.get(), 1, std::min(budget, engine.used.load()), 0};
+    for (auto &worker : engine.workers) {
+      result.expanded += worker.expanded;
+      result.hits += worker.hits;
+    }
+  }
+#ifdef ENABLE_CUDA
+  else if (mode == "native" || mode == "hybrid" || mode == "wave")
+    result = device_solve(Board(root), budget, mode == "hybrid", mode == "wave",
+                          batch);
+#endif
+  else {
+    static Search search;
+    search.tree.clear();
+    search.exhausted = false;
+    search.expanded = 0;
+    search.solve(Board(root), budget, batch, mode == "gpu");
+    result = {search.tree.data(), search.expanded, search.tree.size(), 0};
+  }
   auto solved = Clock::now();
-  Verifier verifier{search.tree};
+  Verifier verifier{{result.tree, result.stored}};
   std::ostringstream certificate;
-  if (search.tree[0].solved()) {
+  if (result.tree[0].solved()) {
     try {
       verifier.check(0, root, clock, certificate);
     } catch (DrawRisk &) {
@@ -238,13 +245,12 @@ inline void prove(Position root, unsigned budget, int batch, bool cuda,
   if (!verifier.checked)
     certificate << "{\"outcome\":\"unknown\"}";
   auto end = Clock::now();
-  std::cerr << "expanded=" << search.expanded
-            << " stored=" << search.tree.size()
+  std::cerr << "expanded=" << result.expanded << " stored=" << result.stored
             << " verified=" << verifier.checked << " search_us="
             << std::chrono::duration<double, std::micro>(solved - start).count()
             << " total_us="
             << std::chrono::duration<double, std::micro>(end - start).count()
-            << "\n";
+            << " hits=" << result.hits << "\n";
   std::cout << certificate.view() << '\n' << std::flush;
 }
 } // namespace anti

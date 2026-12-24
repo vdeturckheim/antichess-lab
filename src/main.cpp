@@ -103,21 +103,29 @@ int main(int argc, char **argv) {
           throw std::runtime_error("invalid halfmove clock");
         clocks.push_back(clock);
       }
-    if (mode != "cpu"
+    if (mode != "cpu" && mode != "dfpn"
 #ifdef ENABLE_CUDA
-        && mode != "gpu"
+        && mode != "gpu" && mode != "native" && mode != "hybrid" &&
+        mode != "wave"
 #endif
     )
       throw std::runtime_error("unsupported backend");
     if (argc > 2 && std::string(argv[2]) == "prove") {
       auto budget = argc > 3 ? std::stoull(argv[3]) : 10000000;
-      int batch = argc > 4 ? std::stoi(argv[4]) : (mode == "cpu" ? 32 : 256);
+      int batch = argc > 4 ? std::stoi(argv[4])
+                           : (mode == "dfpn"   ? 2
+                              : mode == "gpu"  ? 256
+                              : mode == "wave" ? 512
+                              : mode == "cpu"  ? 32
+                                               : 64);
       if (!budget || budget > 1000000000 || batch < 1 || batch > 65536)
         throw std::runtime_error("invalid budget or batch");
       for (size_t i = 0; i < positions.size(); i++)
-        prove(positions[i], budget, batch, mode == "gpu", clocks[i]);
+        prove(positions[i], budget, batch, mode, clocks[i]);
       return 0;
     }
+    if (mode != "cpu" && mode != "gpu")
+      throw std::runtime_error("expected prove");
     auto start = std::chrono::steady_clock::now();
     auto results = generate(positions, mode == "gpu");
     double seconds =

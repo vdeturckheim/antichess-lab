@@ -24,6 +24,28 @@ int main() {
   } catch (const std::runtime_error &) {
   }
 
+  // A wide antichess position can exceed the 64-move fast path.
+  Position wide;
+  for (int square : {2, 16, 33, 50, 57, 58})
+    wide.squares[square] = Queen;
+  wide.squares[27] = King | 8;
+  MoveBuffer<MaxMoves> full;
+  expand(Board(wide), tables, full);
+  if (full.count <= 64 || full.count != legal(wide).count)
+    return 1;
+
+  // A horizon child can leave its parent with infinite proof and finite
+  // disproof. Retrying such a parent cannot select a child.
+  Dfpn dfpn;
+  dfpn.solve(Board(wide), 2, 1);
+  Worker worker;
+  worker.reset();
+  dfpn.storage[0] = Node{.first = 1, .proof = infinity, .count = 1};
+  dfpn.storage[1] = Node{.disproof = infinity};
+  dfpn.visit(worker, 0, Board(wide), infinity, 2, 1);
+  if (dfpn.storage[0].disproof != infinity || dfpn.storage[0].solved())
+    return 1;
+
   Position promotion;
   promotion.squares[48] = Pawn;
   promotion.squares[63] = King | 8;

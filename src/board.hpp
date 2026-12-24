@@ -64,19 +64,22 @@ struct Board {
     return b;
   }
 };
-struct Expansion {
-  Move moves[64];
+template <int Capacity> struct MoveBuffer {
+  Move moves[Capacity];
   Move forced[12];
   int length;
   int count;
   // A long list is regenerated on the host with the full capacity.
   HD void add(int s, int t, int promo) {
-    if (count < 64)
+    if (count < Capacity)
       moves[count] = {uint8_t(s), uint8_t(t), uint8_t(promo)};
     count++;
   }
 };
-HD inline void expand(const Board &b, const Tables &tab, Expansion &out) {
+using Expansion = MoveBuffer<64>;
+template <int Capacity>
+HD inline void expand(const Board &b, const Tables &tab,
+                      MoveBuffer<Capacity> &out) {
   Bits own = b.side[b.turn], enemy = b.side[1 - b.turn], occupied = own | enemy;
   out.count = 0;
   if (!enemy) {
