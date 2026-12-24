@@ -42,3 +42,50 @@ These are starting references for the literature review. Novelty and performance
 ## Status
 
 Project initialization. Implementation and benchmark results are pending.
+
+## Prototype
+
+Build a CPU-only executable on any C++23 toolchain:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+On a GB10 with CUDA 13, configure with:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=121
+cmake --build build -j
+```
+
+The executable reads one FEN per line and emits the sorted legal UCI moves. Choose `cpu` or `gpu`. Validate against an independent implementation:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install python-chess==1.999
+.venv/bin/python tests/compare.py build/antichess --mode cpu
+.venv/bin/python tests/compare.py build/antichess --mode gpu
+```
+
+The bounded breadth-first AND/OR prototype supports one position and a maximum stored-node budget. It emits a JSON certificate or an unknown outcome. Verify any certificate independently before accepting it.
+
+```sh
+fen='8/8/8/8/8/8/p7/R7 w - - 0 1'
+printf '%s\n' "$fen" | build/antichess gpu prove 10000 > proof.json
+.venv/bin/python tests/verify.py "$fen" proof.json
+```
+
+This initial implementation uses a square array and one CUDA thread per position, with CPU-side tree expansion and proof propagation. Draw history is checked by the verifier, and the search itself does not yet track repetition or move-count draws. Proof-number scheduling, bitboards, compact GPU output and transposition deduplication remain planned.
+
+### Initial GB10 measurements
+
+ASUS GX10, CUDA 13.0.88, single process per run, release build. Move generation includes GPU startup, allocations and copying results to the host. All 100,000 generated positions matched python-chess in each mode.
+
+| Experiment | CPU | GPU |
+|---|---:|---:|
+| Legal moves, 100,000 positions | 16.0 ms | 332.9 ms |
+| Two-node loss certificate, search only | 0.015 ms | 259.6 ms |
+| After 1.e4, 1 million stored nodes | 82.1 ms | 360.4 ms |
+
+Both modes produced an independently verified two-node loss certificate. The 1.e4 experiment expanded 61,886 positions in both modes and returned unknown. These are single-run baseline measurements; meaningful time-to-proof comparisons require harder solved positions and repeated trials.
