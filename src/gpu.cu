@@ -509,102 +509,174 @@ __global__ void wavefront(Board root, Node *tree, State *state,
   if (work)
     atomicAdd(&state->expanded, (unsigned long long)work);
 }
+// Squares currently attacked by the opponent. A move onto one offers a
+// capture but may leave other captures available. This hint only orders
+// moves. The search still expands and verifies from the actual child board.
+__device__ void offers(Node *tree, unsigned id, const Board &b,
+                       const Tables &tab) {
+  const Node n = tree[id];
+  if (n.count < 2)
+    return;
+  Bits occupied = b.side[0] | b.side[1], opp = b.side[1 - b.turn];
+  Bits pawns = opp & b.pieces[Pawn];
+  Bits targets = b.turn ? ((pawns & 0xfefefefefefefefeULL) << 7) |
+                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) << 9)
+                        : ((pawns & 0xfefefefefefefefeULL) >> 9) |
+                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) >> 7);
+  for (Bits x = opp & b.pieces[Knight]; x; x &= x - 1)
+    targets |= tab.attacks[Knight][low(x)];
+  for (Bits x = opp & b.pieces[King]; x; x &= x - 1)
+    targets |= tab.attacks[King][low(x)];
+  for (int d = 0; d < 8; ++d) {
+    Bits sliders = opp & (b.pieces[Queen] | b.pieces[d % 2 ? Bishop : Rook]);
+    for (; sliders; sliders &= sliders - 1) {
+      Bits ray = tab.ray[d][low(sliders)], blockers = ray & occupied;
+      if (blockers)
+        ray ^= tab.ray[d][d < 4 ? low(blockers) : 63 - __clzll(blockers)];
+      targets |= ray;
+    }
+  }
+  for (unsigned i = n.first; i < n.first + n.count; ++i)
+    tree[i].offer = bool(bit(tree[i].move.to) & targets);
+}
+__host__ __device__ constexpr bool hinted(Backend b) {
+  return b == Backend::offers || b == Backend::counter;
+}
+template <Backend Policy>
+__device__ __forceinline__ unsigned priority(const Node &n, unsigned ply) {
+  unsigned cost = Policy == Backend::counter || Policy == Backend::negamax ||
+                          Policy == Backend::adaptive || ply % 2 == 0
+                      ? n.disproof
+                      : n.proof;
+  if constexpr (!hinted(Policy))
+    return cost;
+  return cost == infinity ? 2 * infinity : 2 * cost + unsigned(!n.offer);
+}
 // Consecutive lanes start at the same node. Split their interval among
 // equally promising moves. A single lane expands each distinct leaf.
 // A countdown per fork lets the last completed child update its parent.
 // The grid synchronizes by batch, never by tree depth.
+template <Backend Policy = Backend::tickets, class Group>
+__device__ __forceinline__ void ticketRound(Group grid, Board root, Node *tree,
+                                            State *state, const Tables *lookup,
+                                            unsigned *pending, unsigned width,
+                                            unsigned anchor, unsigned parity,
+                                            unsigned &work, unsigned &leaves) {
+  unsigned lane = grid.thread_rank();
+  unsigned path[128];
+  unsigned rank = lane, quota = width, id = anchor, depth = 0;
+  Board board = root;
+  bool active = lane < width;
+  bool horizon = false;
+  while (active && tree[id].count) {
+    const Node &n = tree[id];
+    if (depth + parity == 127) {
+      horizon = true;
+      break;
+    }
+    constexpr unsigned cap = !hinted(Policy) ? infinity : 2 * infinity;
+    unsigned best = cap, choices = 0;
+    for (unsigned j = n.first; j < n.first + n.count; ++j) {
+      const Node &c = tree[j];
+      if (c.solved())
+        continue;
+      unsigned cost = priority<Policy>(c, depth + parity);
+      if (cost < best) {
+        best = cost;
+        choices = 0;
+      }
+      choices += cost == best;
+    }
+    if (best == cap) {
+      horizon = true;
+      break;
+    }
+    unsigned take = smaller(choices, quota);
+    if (!rank)
+      pending[id] = take;
+    // Partition exactly as wavefront does: the last children get the
+    // remainder.
+    unsigned share = quota / take, split = (take - quota % take) * share;
+    unsigned target;
+    if (rank < split) {
+      target = rank / share;
+      rank %= share;
+    } else {
+      target = split / share + (rank - split) / (share + 1);
+      rank = (rank - split) % (share + 1);
+      ++share;
+    }
+    quota = share;
+    unsigned next = n.first;
+    for (; next < n.first + n.count; ++next) {
+      const Node &c = tree[next];
+      if (!c.solved() && priority<Policy>(c, depth + parity) == best &&
+          !target--)
+        break;
+    }
+    path[depth++] = id;
+    id = next;
+    board = board.after(tree[id].move);
+  }
+  active = active && !rank;
+  leaves += active;
+  // Nobody may publish a changed estimate while another lane is selecting.
+  grid.sync();
+  if (active) {
+    if (horizon)
+      tree[id].proof = tree[id].disproof = infinity;
+    else {
+      unsigned forced[12], length = 0;
+      while (true) {
+        ++work;
+        if (!grow(tree, state, id, board, *lookup) || tree[id].count != 1 ||
+            length == 12)
+          break;
+        forced[length++] = id;
+        id = tree[id].first;
+        board = board.after(tree[id].move);
+      }
+      if constexpr (hinted(Policy))
+        offers(tree, id, board, *lookup);
+      while (length)
+        propagate(tree, forced[--length]);
+    }
+    while (depth) {
+      unsigned parent = path[--depth];
+      cuda::atomic_ref<unsigned, cuda::thread_scope_device> count(
+          pending[parent]);
+      if (count.fetch_sub(1, cuda::memory_order_acq_rel) != 1)
+        break;
+      propagate(tree, parent);
+    }
+  }
+  grid.sync();
+}
+template <Backend Policy>
 __global__ void tickets(Board root, Node *tree, State *state,
                         const Tables *lookup, unsigned *pending,
                         unsigned width) {
   auto grid = cooperative_groups::this_grid();
   unsigned lane = blockIdx.x * blockDim.x + threadIdx.x;
   unsigned work = 0, leaves = 0;
-  unsigned path[128];
+  if constexpr (hinted(Policy)) {
+    if (!lane)
+      offers(tree, 0, root, *lookup);
+    grid.sync();
+  }
   do {
-    unsigned rank = lane, quota = width, id = 0, depth = 0;
-    Board board = root;
-    bool active = lane < width && !state->stop && !tree[0].solved();
-    bool horizon = false;
-    while (active && tree[id].count) {
-      const Node &n = tree[id];
-      if (depth == 127) {
-        horizon = true;
-        break;
-      }
-      unsigned best = infinity, choices = 0;
-      for (unsigned j = n.first; j < n.first + n.count; ++j) {
-        const Node &c = tree[j];
-        if (c.solved())
-          continue;
-        unsigned cost = depth % 2 ? c.proof : c.disproof;
-        if (cost < best) {
-          best = cost;
-          choices = 0;
-        }
-        choices += cost == best;
-      }
-      if (best == infinity) {
-        horizon = true;
-        break;
-      }
-      unsigned take = smaller(choices, quota);
-      if (!rank)
-        pending[id] = take;
-      // Partition exactly as wavefront does: the last children get the
-      // remainder.
-      unsigned share = quota / take, split = (take - quota % take) * share;
-      unsigned target;
-      if (rank < split) {
-        target = rank / share;
-        rank %= share;
-      } else {
-        target = split / share + (rank - split) / (share + 1);
-        rank = (rank - split) % (share + 1);
-        ++share;
-      }
-      quota = share;
-      unsigned next = n.first;
-      for (; next < n.first + n.count; ++next) {
-        const Node &c = tree[next];
-        if (!c.solved() && (depth % 2 ? c.proof : c.disproof) == best &&
-            !target--)
-          break;
-      }
-      path[depth++] = id;
-      id = next;
-      board = board.after(tree[id].move);
+    unsigned quota = state->stop || tree[0].solved() ? 0 : width;
+    if constexpr (Policy == Backend::adaptive) {
+      // Grow after the cheap early probes. Taper speculation as the arena
+      // fills.
+      unsigned used = smaller(state->used, state->limit);
+      quota = smaller(quota,
+                      64 + smaller(used / 128, (state->limit - used) / 1024));
+      if (!lane)
+        state->levels += quota;
     }
-    active = active && !rank;
-    leaves += active;
-    // Nobody may publish a changed estimate while another lane is selecting.
-    grid.sync();
-    if (active) {
-      if (horizon)
-        tree[id].proof = tree[id].disproof = infinity;
-      else {
-        unsigned forced[12], length = 0;
-        while (true) {
-          ++work;
-          if (!grow(tree, state, id, board, *lookup) || tree[id].count != 1 ||
-              length == 12)
-            break;
-          forced[length++] = id;
-          id = tree[id].first;
-          board = board.after(tree[id].move);
-        }
-        while (length)
-          propagate(tree, forced[--length]);
-      }
-      while (depth) {
-        unsigned parent = path[--depth];
-        cuda::atomic_ref<unsigned, cuda::thread_scope_device> count(
-            pending[parent]);
-        if (count.fetch_sub(1, cuda::memory_order_acq_rel) != 1)
-          break;
-        propagate(tree, parent);
-      }
-    }
-    grid.sync();
+    ticketRound<Policy>(grid, root, tree, state, lookup, pending, quota, 0, 0,
+                        work, leaves);
     if (!lane) {
       ++state->batches;
       state->done = tree[0].solved() || state->stop ||
@@ -616,6 +688,76 @@ __global__ void tickets(Board root, Node *tree, State *state,
     atomicAdd(&state->tasks, (unsigned long long)leaves);
   if (work)
     atomicAdd(&state->expanded, (unsigned long long)work);
+}
+// One resident block per root move. Only the estimated cost of each
+// branch crosses block boundaries. No tree node has two owners.
+__global__ void branches(Board root, Node *tree, State *state,
+                         const Tables *lookup, unsigned *pending,
+                         unsigned width) {
+  const unsigned lane = threadIdx.x, group = blockIdx.x, id = group + 1;
+  const unsigned moves = tree[0].count;
+  unsigned work = 0, leaves = 0, batches = 0, slots = 0;
+  __shared__ unsigned quota;
+  // The cooperative launch keeps every branch resident while its peers poll.
+  if (group < moves && moves <= gridDim.x) {
+    Board start = root.after(tree[id].move);
+    using Score = cuda::atomic_ref<unsigned, cuda::thread_scope_device>;
+    unsigned previous = 0;
+    for (;;) {
+      if (lane < 32) {
+        unsigned best = infinity;
+        for (unsigned j = lane; j < moves; j += 32)
+          best = smaller(
+              best, Score(state->sizes[j]).load(cuda::memory_order_relaxed));
+        for (unsigned offset = 16; offset; offset /= 2)
+          best = smaller(best, __shfl_down_sync(~0u, best, offset));
+        if (!lane) {
+          const Node &n = tree[id];
+          const unsigned cost = n.solved() ? infinity : n.disproof;
+          if (cost != previous) {
+            Score(state->sizes[group]).store(cost, cuda::memory_order_relaxed);
+            previous = cost;
+          }
+          if (!n.disproof)
+            atomicExch(&state->stop, 1u);
+          if (cost == infinity ||
+              Score(state->stop).load(cuda::memory_order_relaxed))
+            quota = ~0u;
+          else
+            quota = cost <= best              ? width
+                    : cost <= best + best / 4 ? (width + 3) / 4
+                                              : 0;
+        }
+      }
+      __syncthreads();
+      const unsigned allocated = quota;
+      __syncthreads();
+      if (allocated == ~0u)
+        break;
+      if (!allocated) {
+#if __CUDA_ARCH__ >= 700
+        __nanosleep(256);
+#endif
+        continue;
+      }
+      ++batches;
+      slots += allocated;
+      ticketRound(cooperative_groups::this_thread_block(), start, tree, state,
+                  lookup, pending, allocated, id, 1, work, leaves);
+    }
+  }
+  if (!lane) {
+    atomicAdd(&state->batches, batches);
+    atomicAdd(&state->levels, (unsigned long long)slots);
+  }
+  if (leaves)
+    atomicAdd(&state->tasks, (unsigned long long)leaves);
+  if (work)
+    atomicAdd(&state->expanded, (unsigned long long)work);
+}
+__global__ void finishBranches(Node *tree) {
+  if (tree[0].count && tree[0].count <= 64)
+    propagate(tree, 0);
 }
 // Copy only the selected strategy. At a win take the first losing child,
 // at a loss take every reply. Never hand a truncated proof to the checker.
@@ -744,9 +886,11 @@ struct DeviceArena {
   }
 };
 } // namespace
-Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
-                    unsigned steps, bool graph, unsigned burst, bool ticket) {
-  wave |= graph || burst;
+Result device_solve(Board root, unsigned budget, Backend mode, unsigned steps,
+                    unsigned burst) {
+  bool hybrid = mode == Backend::hybrid, graph = mode == Backend::graph;
+  bool wave = mode == Backend::wave || graph || mode == Backend::burst;
+  bool ticket = ticketMode(mode), async = mode == Backend::branches;
   static DeviceArena arena;
   arena.prepare(budget);
   if (graph)
@@ -768,17 +912,28 @@ Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
       arena.resizePending(budget);
       void *ticketArgs[] = {&root,         &tree,          &state,
                             &arena.lookup, &arena.pending, &steps};
-      unsigned blocks = (steps + 127) / 128;
+      unsigned threads = async ? ((steps + 31) / 32) * 32 : 128;
+      unsigned blocks = async ? 64 : (steps + 127) / 128;
+      auto kernel = async                       ? branches
+                    : mode == Backend::offers   ? tickets<Backend::offers>
+                    : mode == Backend::counter  ? tickets<Backend::counter>
+                    : mode == Backend::negamax  ? tickets<Backend::negamax>
+                    : mode == Backend::adaptive ? tickets<Backend::adaptive>
+                                                : tickets<Backend::tickets>;
       int resident = 0, device = 0, sm = 0;
       check(cudaGetDevice(&device));
       check(
           cudaDeviceGetAttribute(&sm, cudaDevAttrMultiProcessorCount, device));
-      check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&resident, tickets,
-                                                          128, 0));
+      check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&resident, kernel,
+                                                          threads, 0));
       if (blocks > unsigned(resident * sm))
         throw std::runtime_error("ticket width exceeds resident grid");
-      check(cudaLaunchCooperativeKernel((void *)tickets, blocks, 128,
+      check(cudaLaunchCooperativeKernel((void *)kernel, blocks, threads,
                                         ticketArgs));
+      if (async) {
+        finishBranches<<<1, 1>>>(tree);
+        check(cudaGetLastError());
+      }
     } else if (wave) {
       void *waveArgs[] = {&root,         &tree,        &state,
                           &arena.lookup, &arena.queue, &arena.history,

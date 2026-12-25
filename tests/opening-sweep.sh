@@ -23,18 +23,26 @@ run() {
         print suite,mode,w,b,cap,int((FNR-2)/n)+1,key[(FNR-2)%n],$1,$2,$3,$4,$5,$6,$7,$8,$9,$10}
         END{if(FNR!=1+n*reps)exit 1}' "$input" -
 }
-for spec in 'dfpn 1 0' 'tickets 4096 0' 'wave 4096 0' 'tickets 256 0' 'graph 4096 0' 'burst 4096 4'; do
+screen=("dfpn 1 0" "tickets 4096 0" "wave 4096 0" "tickets 256 0" "graph 4096 0" "burst 4096 4")
+repeat=("tickets 256" "wave 4096" "dfpn 1" "tickets 4096" "graph 4096")
+ladder=("dfpn 1" "tickets 4096" "wave 4096" "graph 4096")
+if [[ ${2:-} == priority ]]; then
+    screen=("dfpn 1 0" "negamax 4096 0" "tickets 4096 0" "adaptive 4096 0" "counter 4096 0" "offers 4096 0" "branches 128 0" "negamax 256 0" "tickets 256 0")
+    repeat=("tickets 256" "negamax 256" "adaptive 4096" "tickets 4096" "negamax 4096" "dfpn 1" "counter 4096" "branches 128")
+    ladder=("dfpn 1" "adaptive 4096" "tickets 4096" "negamax 4096" "counter 4096" "offers 4096" "branches 128")
+fi
+for spec in "${screen[@]}"; do
     read -r mode width burst <<< "$spec"
     run census "$out/all" 1000000 "$mode" "$width" "$burst" 1 |tee -a "$out/screen"
 done
 # Follow up on the union of successes rather than selecting one engine's wins.
 awk -F, '$8!="unknown"{print $7}' "$out/screen" |sort -u > "$out/keys"
 awk 'NR==FNR{ok[$1]=1;next} $1 in ok' "$out/keys" "$out/all" > "$out/subset"
-for spec in 'tickets 256' 'wave 4096' 'dfpn 1' 'tickets 4096' 'graph 4096'; do
+for spec in "${repeat[@]}"; do
     read -r mode width <<< "$spec"
     run followup "$out/subset" 1000000 "$mode" "$width" 0 3
 done
-for spec in 'dfpn 1' 'tickets 4096' 'wave 4096' 'graph 4096'; do
+for spec in "${ladder[@]}"; do
     read -r mode width <<< "$spec"
     run ladder "$out/ladder" 20000000 "$mode" "$width" 0 3
 done

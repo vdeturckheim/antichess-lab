@@ -1,5 +1,8 @@
 # Single-position proof latency on the GX10
 
+The [subsequent scheduling study](PRIORITY.md) raises GPU coverage to
+69 positions. This page records the initial comparison.
+
 The CPU solved 79 of the 400 legal positions after one move by each side.
 The best GPU coverage was 55. **321 positions remain unresolved at this
 budget.** Results here are about search from one root at a time, with no

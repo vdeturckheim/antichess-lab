@@ -119,6 +119,11 @@ done
 | `graph` | CUDA wavefront with shared positions and reverse updates to incoming edges | Frontier width, default 512 |
 | `tickets` | Parallel CUDA selection and last-child propagation with device certificate extraction | Frontier width, default 4096 |
 | `burst` | CUDA wavefront with bounded local DFPN | Frontier width, default 4096 |
+| `branches` | Independently scheduled blocks share root priorities | Lanes per move, default 128, maximum 256 |
+| `offers` | Ticket ties favor moves onto attacked squares | Frontier width, default 4096 |
+| `negamax` | Tickets choose minimum child disproof at every ply | Frontier width, default 4096 |
+| `counter` | Negamax selection with the sacrifice tie-break | Frontier width, default 4096 |
+| `adaptive` | Negamax selection with a variable lane budget | Maximum width, default 4096 |
 
 DFPN shares a node arena and gives each worker a 65,536-entry transposition
 table. Entries require full board equality, including side and en passant.
@@ -143,11 +148,11 @@ solved tree or extracted strategy to the CPU for verification.
 
 ### All 400 positions after one move per side
 
-The [opening benchmark](bench/OPENINGS.md) compares five CUDA configurations
-with single-thread CPU DFPN. The CPU solved 79 positions and the best GPU
-coverage was 55 at one million stored nodes. On 34 shared repeat successes
-the tickets scheduler cut latency by 3.21× relative to wave at width 4096.
-CPU still finished first on each one.
+The [priority experiment](bench/PRIORITY.md) improved GPU coverage from
+55 to 69 verified proofs at one million slots per position. Single-thread
+CPU DFPN proved 79 and still finished first in every paired median
+comparison. The [initial benchmark](bench/OPENINGS.md) also covers the
+wavefront and graph implementations.
 
 ### Sharing positions on the GPU
 

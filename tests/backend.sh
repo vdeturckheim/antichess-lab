@@ -27,10 +27,12 @@ if [[ $backend == graph ]]; then
     [[ $(cat "$stats.out") == $'win\nwin' ]]
     [[ $(grep -c 'hits=[1-9]' "$stats") == 2 ]]
 fi
-if [[ $backend == tickets || $backend == burst ]]; then
+if [[ $backend =~ ^(tickets|burst|negamax|adaptive|offers|counter|branches)$ ]]; then
     # Non-power-of-two widths exercise uneven partitioning. The e4 proof
     # also exercises GPU certificate packing and reuse of the work arena.
     fen=$(head -1 "$(dirname "$0")/ladder.fen")
-    outcomes=$(printf '%s\n' "$fen" "$fen" | "$engine" "$backend" prove 5000000 513 4 | cut -d '"' -f4)
+    width=513
+    if [[ $backend == branches ]]; then width=97; fi
+    outcomes=$(printf '%s\n' "$fen" "$fen" | "$engine" "$backend" prove 5000000 "$width" 4 | cut -d '"' -f4)
     [[ $outcomes == $'win\nwin' ]]
 fi

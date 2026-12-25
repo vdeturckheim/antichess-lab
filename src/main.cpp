@@ -122,24 +122,33 @@ int main(int argc, char **argv) {
     }
     if (mode != "cpu" && mode != "dfpn"
 #ifdef ENABLE_CUDA
-        && mode != "gpu" && mode != "native" && mode != "hybrid" &&
-        mode != "wave" && mode != "graph" && mode != "burst" &&
-        mode != "tickets"
+        && mode != "gpu" && backend(mode) == Backend::host
 #endif
     )
       throw std::runtime_error("unsupported backend");
     if (argc > 2 && std::string(argv[2]) == "prove") {
       auto budget = argc > 3 ? std::stoull(argv[3]) : 10000000;
-      int batch = argc > 4 ? std::stoi(argv[4])
-                           : (mode == "dfpn"                           ? 2
-                              : mode == "gpu"                          ? 256
-                              : (mode == "burst" || mode == "tickets") ? 4096
-                              : (mode == "wave" || mode == "graph")    ? 512
-                              : mode == "cpu"                          ? 32
-                                                                       : 64);
+      const auto device = backend(mode);
+      int batch = 64;
+      if (argc > 4)
+        batch = std::stoi(argv[4]);
+      else if (mode == "dfpn")
+        batch = 2;
+      else if (mode == "gpu")
+        batch = 256;
+      else if (mode == "cpu")
+        batch = 32;
+      else if (device == Backend::branches)
+        batch = 128;
+      else if (device == Backend::burst || ticketMode(device))
+        batch = 4096;
+      else if (device == Backend::wave || device == Backend::graph)
+        batch = 512;
       int burst = mode == "burst" ? (argc > 5 ? std::stoi(argv[5]) : 8) : 0;
       if (mode == "burst" && (burst < 1 || burst > 1024))
         throw std::runtime_error("invalid local budget");
+      if (mode == "branches" && batch > 256)
+        throw std::runtime_error("maximum branch width is 256");
       if (!budget || budget > 1000000000 || batch < 1 || batch > 65536)
         throw std::runtime_error("invalid budget or batch");
       for (size_t i = 0; i < positions.size(); i++)

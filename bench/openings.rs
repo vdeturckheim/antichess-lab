@@ -57,7 +57,12 @@ fn main() {
         .collect();
     for (suite, groups) in &suites {
         let cpu = &groups["dfpn/1"];
-        let wave = &groups["wave/4096"];
+        let base = if groups.contains_key("wave/4096") {
+            "wave/4096"
+        } else {
+            "tickets/4096"
+        };
+        let reference = &groups[base];
         let reps = if *suite == "census" { 1 } else { 3 };
         assert_eq!(
             cpu.len(),
@@ -71,8 +76,10 @@ fn main() {
         println!("{suite} ({} positions x {reps})", cpu.len());
         for (name, by_pos) in groups {
             let mut solved = 0;
+            let (mut added, mut lost) = (0, 0);
+            let mut work_vs_base = vec![];
             let mut throughput = vec![];
-            let (mut vs_cpu, mut vs_wave, mut work) = (vec![], vec![], vec![]);
+            let (mut vs_cpu, mut vs_base, mut work) = (vec![], vec![], vec![]);
             let (mut tasks, mut batches, mut levels) = (0., 0., 0.);
             let time = |v: &[Run]| median(v.iter().map(|r| r.us).collect());
             let success = |v: &[Run]| v.iter().all(|r| r.solved);
@@ -87,10 +94,15 @@ fn main() {
                     batches += r.batches;
                     levels += r.levels;
                 }
+                added += usize::from(success(trials) && !success(&reference[pos]));
+                lost += usize::from(!success(trials) && success(&reference[pos]));
                 if !success(trials) {
                     continue;
                 }
                 solved += 1;
+                if *suite == "ladder" {
+                    println!("  {pos} {:.2} ms", time(trials) / 1000.);
+                }
                 if success(&cpu[pos]) {
                     vs_cpu.push(time(trials) / time(&cpu[pos]));
                     let expanded = |v: &[Run]| median(v.iter().map(|r| r.expanded).collect());
@@ -99,15 +111,29 @@ fn main() {
                         expanded(trials) * time(&cpu[pos]) / (expanded(&cpu[pos]) * time(trials)),
                     );
                 }
-                if success(&wave[pos]) {
-                    vs_wave.push(time(&wave[pos]) / time(trials));
+                if success(&reference[pos]) {
+                    vs_base.push(time(&reference[pos]) / time(trials));
+                    let expanded = |v: &[Run]| median(v.iter().map(|r| r.expanded).collect());
+                    work_vs_base.push(expanded(trials) / expanded(&reference[pos]));
                 }
             }
             let width = name.split('/').nth(1).unwrap().parse::<f64>().unwrap();
             let slots = if levels > 0. { levels } else { batches };
             let wins = vs_cpu.iter().filter(|&&x| x < 1.).count();
-            println!("{name} solved {solved}, shared {} faster {wins}, median time / CPU {:.2}, expansions / CPU {:.2}, throughput / CPU {:.2}, wave / time {:.2}",vs_cpu.len(),median(vs_cpu),median(work),median(throughput),median(vs_wave));
-            if slots > 0. {
+            println!("{name} solved {solved}, shared {} faster {wins}, median time / CPU {:.2}, expansions / CPU {:.2}, throughput / CPU {:.2}",vs_cpu.len(),median(vs_cpu),median(work),median(throughput));
+            println!(
+                "  vs {base}: +{added} -{lost}, {} common, speedup {:.2}, relative work {:.2}",
+                vs_base.len(),
+                median(vs_base),
+                median(work_vs_base)
+            );
+            if name.starts_with("adaptive/") || name.starts_with("branches/") {
+                println!(
+                    "  mean assigned {:.2}, leaf assignments {:.2} per batch",
+                    levels / batches,
+                    tasks / batches
+                );
+            } else if slots > 0. {
                 println!(
                     "  tasks per step {:.2}, slot use {:.2}%",
                     tasks / slots,

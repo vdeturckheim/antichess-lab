@@ -1,10 +1,12 @@
 #pragma once
 #include "board.hpp"
+#include <string_view>
 namespace anti {
 constexpr unsigned infinity = 1000000000;
 struct Node {
   unsigned first = 0, proof = 1, disproof = 1;
   Move move{};
+  unsigned char offer = 0;
   unsigned short count = 0;
   HD bool solved() const { return !proof || !disproof; }
 };
@@ -30,9 +32,46 @@ struct Result {
   unsigned long long levels = 0, tasks = 0;
   size_t entries = 0;
 };
+enum class Backend {
+  host,
+  native,
+  hybrid,
+  wave,
+  graph,
+  burst,
+  tickets,
+  branches,
+  offers,
+  counter,
+  negamax,
+  adaptive
+};
+inline Backend backend(std::string_view name) {
 #ifdef ENABLE_CUDA
-Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
-                    unsigned steps, bool graph = false, unsigned burst = 0,
-                    bool ticket = false);
+  constexpr struct {
+    std::string_view name;
+    Backend value;
+  } gpu[] = {{"native", Backend::native},     {"hybrid", Backend::hybrid},
+             {"wave", Backend::wave},         {"graph", Backend::graph},
+             {"burst", Backend::burst},       {"tickets", Backend::tickets},
+             {"branches", Backend::branches}, {"offers", Backend::offers},
+             {"counter", Backend::counter},   {"negamax", Backend::negamax},
+             {"adaptive", Backend::adaptive}};
+  for (auto entry : gpu)
+    if (entry.name == name)
+      return entry.value;
+#else
+  (void)name;
+#endif
+  return Backend::host;
+}
+constexpr bool ticketMode(Backend b) {
+  return b == Backend::tickets || b == Backend::branches ||
+         b == Backend::offers || b == Backend::counter ||
+         b == Backend::negamax || b == Backend::adaptive;
+}
+#ifdef ENABLE_CUDA
+Result device_solve(Board root, unsigned budget, Backend mode, unsigned steps,
+                    unsigned burst);
 #endif
 } // namespace anti

@@ -220,10 +220,8 @@ inline void prove(Position root, unsigned budget, int batch,
     }
   }
 #ifdef ENABLE_CUDA
-  else if (mode == "native" || mode == "hybrid" || mode == "wave" ||
-           mode == "graph" || mode == "burst" || mode == "tickets")
-    result = device_solve(Board(root), budget, mode == "hybrid", mode == "wave",
-                          batch, mode == "graph", burst, mode == "tickets");
+  else if (auto device = backend(mode); device != Backend::host)
+    result = device_solve(Board(root), budget, device, batch, burst);
 #endif
   else {
     static Search search;
