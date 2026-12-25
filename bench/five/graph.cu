@@ -135,6 +135,25 @@ int main(int argc, char **argv) try {
   check(cudaMemcpy(&edges, g.end + size, sizeof edges, cudaMemcpyDeviceToHost));
   size_t free, total;
   check(cudaMemGetInfo(&free, &total));
+  // On unified-memory Linux cudaMemGetInfo can exclude reclaimable
+  // file cache. Check MemAvailable for integrated devices.
+  cudaDeviceProp dev{};
+  int device;
+  check(cudaGetDevice(&device));
+  check(cudaGetDeviceProperties(&dev, device));
+  if (dev.integrated) {
+    std::ifstream mem("/proc/meminfo");
+    std::string label;
+    while (mem >> label) {
+      if (label == "MemAvailable:") {
+        size_t kib;
+        if (mem >> kib)
+          free = kib * 1024;
+        break;
+      }
+      std::getline(mem, label);
+    }
+  }
   if (edges * 4 + size_t(size) * 2 + (size_t(12) << 30) > free)
     throw std::runtime_error("insufficient memory headroom");
   g.edges = alloc<int>(edges);

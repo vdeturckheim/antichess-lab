@@ -105,3 +105,49 @@ The summary validates the complete material set and totals.
 rustc --edition 2021 -O bench/five/summary.rs -o build/summary5
 build/summary5 build/report5
 ```
+
+## Matched CPU and GPU measurements
+
+Each class ran three times per solver on one ASUS GX10. Both build a
+reverse graph, propagate exact ranks and call the same independent
+20-thread CPU checker. The [multicore baseline](cpu.cpp) uses OpenMP,
+thread-local lists and atomic remaining-edge counts. The GPU processes
+bitmaps in index order. Both include building the graph in solving time.
+Columns are medians in seconds. The last two columns also include startup,
+verification, raw file output and process teardown.
+
+| Class | CPU solve | CUDA solve | CPU through exit | CUDA through exit |
+|---|---:|---:|---:|---:|
+| NBKKvK | 4.92 | 2.49 | 7.45 | 5.36 |
+| NBKvNK | 10.23 | 4.17 | 14.85 | 9.25 |
+| NBRQvK | 11.52 | 6.34 | 16.26 | 11.55 |
+| NNNvBB | 2.72 | 1.15 | 3.78 | 2.63 |
+
+Median end-to-end speedup spans **1.39–1.61×** for these four classes.
+Only one solver ran at a time, with the other campaigns on this host
+paused during the matched block. CPU ran first in rounds one and three.
+All 24 runs reproduced the exact rank bytes of the CUDA sweep.
+Outside this block a single GPU comparison (trial zero) measured sweep,
+queue and bitmap times. For NBKvNK they took 42.88, 37.89 and 4.25 s.
+Concurrent opening work was possible during that comparison.
+
+[Measurements](timing.csv) include host process peak RSS in KiB where
+available. RSS misses device allocations. The bitmap implementation
+allocates about 16 bytes per indexed state for offsets, rank and counts,
+half a byte for bitmaps, four bytes per edge, two bytes per packed rank
+and another two for host output. At 3,597,641,682 edges that is about
+20.9 GiB, excluding allocator overhead and temporary scan storage.
+The CPU peak for NBRQvK was about 19 GiB. Graph storage grows with the
+number of legal moves even when many of them share a destination.
+
+To reproduce on an otherwise idle host, build the two binaries above,
+then run these commands in a clean build directory. They require
+GNU time, g++, OpenMP and a CUDA toolkit. Measurement excludes SHA-256,
+compression and the later Rust line audit.
+
+~~~sh
+classes='NBKKvK NBKvNK NNNvBB NBRQvK'
+bash bench/five/compare.sh $classes
+bash bench/five/matched.sh $classes
+bash bench/five/timing.sh
+~~~

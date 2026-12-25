@@ -4,7 +4,9 @@
 #include "../../src/board.hpp"
 #include <algorithm>
 #include <chrono>
+#ifdef __CUDACC__
 #include <cuda_runtime.h>
+#endif
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -13,10 +15,12 @@
 using namespace anti;
 using Rank = short;
 using Clock = std::chrono::steady_clock;
+#ifdef __CUDACC__
 void check(cudaError_t e) {
   if (e != cudaSuccess)
     throw std::runtime_error(cudaGetErrorString(e));
 }
+#endif
 struct Five {
   int count = 0;
   int men[5]{}, sq[5]{};
@@ -87,6 +91,7 @@ struct Five {
     return 2 * idx + 1 - turn;
   }
 };
+#ifdef __CUDACC__
 __global__ void step(Five f, const Tables *tab, int size, const Rank *prev,
                      Rank *next, int round, int *dirty) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -124,6 +129,7 @@ __global__ void step(Five f, const Tables *tab, int size, const Rank *prev,
   if (value)
     atomicExch(dirty, 1);
 }
+#endif
 // Reference map built independently by enumerating all eight orientations
 // and choosing the first one with the anchor in the triangle.
 unsigned char maps[65][65];
@@ -332,6 +338,7 @@ Five material(const std::string &name) {
   std::sort(f.men + 1, f.men + f.count);
   return f;
 }
+#ifdef __CUDACC__
 int main(int argc, char **argv) try {
   if (argc != 2 && argc != 3)
     throw std::runtime_error("usage: five MATERIAL [binary]");
@@ -383,3 +390,4 @@ int main(int argc, char **argv) try {
   std::cerr << e.what() << '\n';
   return 1;
 }
+#endif
