@@ -112,3 +112,5 @@ for one of those pairs is automatically sheltered. An exhaustive absence
 result in either domain would settle that pair in the other. This argument
 uses a binary win versus non-win classification. It cannot distinguish
 a forced loss from a draw.
+
+The [complete six-White sweep](pawn/captures/wdl/SIX.md) now supplies that test. Two of those three pairs occur, both with independently verified witnesses. The NBR/RK pair is absent from the enumeration. Thus exactly 1,022 ordered winning subsets occur at six even when immediate captures are excluded, subject to the enumeration limits in that report.
