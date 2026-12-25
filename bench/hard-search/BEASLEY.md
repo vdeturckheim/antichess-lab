@@ -117,3 +117,46 @@ group 42 in reverse order in parallel to shorten the queue. The input
 audit regenerated all 43 task lists and compared them to the actual
 trials. Worker times will vary. For an x86 build change `-mcpu=native`
 to `-march=native`. The verifier needs neither flag.
+
+## Follow-up on 2.c3
+
+**2.c3 remains incomplete.** After 3.Qa4 we continued from the 8.Rxh4
+position above. One candidate now has two distinct unresolved positions.
+The [62 additional certified siblings](proofs/h3-c3/verified.csv) replay
+individually, with 12,107 decisions and 86,902 expanded nodes in total.
+This continues the earlier archive and includes no claim that either
+remaining position actually wins for Black.
+
+Follow 8...Ng4 9.Rxh7 Rxh7 10.fxg4 e5 11.Nh3 Rxh3 12.gxh3 e4
+13.Kf2 e3 14.dxe3 f5 15.gxf5 g6 16.fxg6 d6. All White deviations
+through move 16 have certificates. We closed 14 of 17 White choices
+on move 17. The three others lead to the following two conditional tasks.
+
+* 17.Kg2 or 17.Kg3 Bxh3 18.Kxh3 reaches
+  `r3kb2/p7/1p1p2P1/8/8/2P1P2K/PP2P3/RNB2B2 b - - 0 18`.
+* 17.g7 Bxg7 18.Kg2 or 18.Kg3 Bxh3 19.Kxh3 Bxc3 20.bxc3 reaches
+  `r3k3/p7/1p1p4/8/8/2P1P2K/P3P3/RNB2B2 b - - 0 20`.
+
+The king captures transpose after each bishop sacrifice. The archive
+includes White's alternative bishop captures on h3 and the alternative
+knight capture on c3 once each for identical roots. Solving these two
+tasks would still require assembling and replaying the entire strategy.
+A refutation would require a different earlier Black choice.
+
+The [39 new trial groups](proofs/h3-c3/trials.csv.gz) recorded 6,435
+attempts on 6,379 UCI paths, 32,046,171,889 expansions, 3,306 verified
+Black wins and 3,129 inconclusive attempts. Worker times summed to
+10,691.20 seconds. Peak individual solver RSS was 10,872,448 KiB.
+We tried deeper forced splits and a fresh exact-position index from
+1,468 checked 2.c3 fragments. Trials reused earlier proof files.
+Some large queues were processed from both ends.
+
+Replay directly, then optionally rerun the follow-up from completed
+`beasley.sh` checkpoints. Input regeneration matched all trial lists.
+
+```sh
+bench/hard-search/beasley-replay.sh h3-c3
+CORES="0 1 2 3" bench/hard-search/beasley-c3.sh
+AUDIT=1 bench/hard-search/beasley-c3.sh
+diff bench/hard-search/proofs/h3-c3/verified.csv build/beasley-c3/verified.csv
+```

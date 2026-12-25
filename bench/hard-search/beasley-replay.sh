@@ -2,12 +2,13 @@
 # Only the archive, native move tool, independent verifier and roots required.
 set -euo pipefail
 s=bench/hard-search
+archive=$s/proofs/${1:-h3}
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 c++ -std=c++23 -O3 "$s/paths.cpp" -o "$d/paths"
 c++ -std=c++23 -O3 "$s/check-dag.cpp" -o "$d/check"
 fen=$(sed -n 6p tests/harder.fen)
-gzip -dc "$s/proofs/h3/choices.uci.gz" >"$d/choices"
+gzip -dc "$archive/choices.uci.gz" >"$d/choices"
 start=1
 while IFS=, read -r prefix expected;do
   [[ $prefix == prefix ]] && continue
@@ -20,6 +21,6 @@ while IFS=, read -r prefix expected;do
   result=$("$d/check" "$p" "$d/proof")
   echo "$prefix,$result"
   [[ $result == "$expected" ]]
-done <"$s/proofs/h3/verified.csv"
+done <"$archive/verified.csv"
 
 [[ $(wc -l <"$d/choices") == $((start-1)) ]]
