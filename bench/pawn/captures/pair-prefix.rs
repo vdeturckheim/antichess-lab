@@ -11,6 +11,10 @@ use std::{
     sync::Arc,
 };
 type Tb = Tablebase<Antichess>;
+fn decisive() -> bool {
+    static MODE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *MODE.get_or_init(|| std::env::var_os("DECISIVE").is_some())
+}
 struct Strategy<'a> {
     tb: &'a Tb,
     win: bool,
@@ -39,7 +43,7 @@ impl Strategy<'_> {
             return true;
         }
         if self.stack.contains(p) {
-            return !self.win;
+            return !decisive() && !self.win;
         }
         self.calls += 1;
         if d == 0 || self.calls > 300_000 {
@@ -68,7 +72,11 @@ impl Strategy<'_> {
             for m in moves {
                 let q = play(p, m);
                 if m.is_capture() {
-                    if black(self.tb, &q) != self.win {
+                    if black(self.tb, &q) != self.win
+                        || (decisive()
+                            && !self.win
+                            && self.tb.probe_wdl_after_zeroing(&q).unwrap() == Wdl::Draw)
+                    {
                         return None;
                     }
                 } else if !self.solve(&q, d - 1) {
@@ -83,7 +91,11 @@ impl Strategy<'_> {
             if self.done.contains_key(&q) {
                 return Some(Some(m));
             }
-            if black(self.tb, &q) != self.win {
+            if black(self.tb, &q) != self.win
+                || (decisive()
+                    && !self.win
+                    && self.tb.probe_wdl_after_zeroing(&q).unwrap() == Wdl::Draw)
+            {
                 continue;
             }
             if m.is_capture() {
@@ -104,7 +116,7 @@ impl Strategy<'_> {
             }
             // Fix White's policy deterministically. On failure discard the entire
             // attempt, including any safety cycles depending on this choice.
-            if !self.win || self.calls > 300_000 {
+            if (!self.win && !decisive()) || self.calls > 300_000 {
                 break;
             }
         }
@@ -133,7 +145,7 @@ impl Strategy<'_> {
 }
 fn proof(tb: &Tb, p: &Antichess, win: bool, line: &mut String) -> bool {
     assert_eq!(black(tb, p), win);
-    for d in if win {
+    for d in if win || decisive() {
         vec![4, 6, 8, 12, 16, 24, 36, 64]
     } else {
         vec![400]
@@ -181,6 +193,9 @@ fn main() {
     let mut tb = Tb::with_filesystem(Arc::new(cache::Cache));
     for (dir, n) in [("tables", 1260), ("tables6", 25), ("mixed", 130)] {
         assert_eq!(tb.add_directory(Path::new(&arg).join(dir)).unwrap(), n);
+    }
+    if let Some(path) = std::env::var_os("PAIR_EXTRA") {
+        assert_eq!(tb.add_directory(path).unwrap(), 155);
     }
     let mut seen = HashSet::new();
     for line in io::stdin().lock().lines() {

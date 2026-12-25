@@ -6,6 +6,10 @@ use shakmaty::{CastlingMode, Color, FromSetup, Role, Setup, Square, fen::Fen, va
 use shakmaty_syzygy::{Tablebase, Wdl};
 use std::{env, sync::Arc};
 type Tb = Tablebase<Antichess>;
+fn decisive() -> bool {
+    static MODE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *MODE.get_or_init(|| std::env::var_os("DECISIVE").is_some())
+}
 const TYPES: [Role; 5] = [
     Role::Knight,
     Role::Bishop,
@@ -82,10 +86,12 @@ impl Solver<'_> {
             p.board.set_piece_at(t, TYPES[i].of(Color::Black));
             let q = Antichess::from_setup(p.clone(), CastlingMode::Standard).unwrap();
             self.probes += 1;
-            if matches!(
-                self.tb.probe_wdl_after_zeroing(&q).unwrap(),
-                Wdl::Loss | Wdl::BlessedLoss
-            ) {
+            let outcome = self.tb.probe_wdl_after_zeroing(&q).unwrap();
+            if decisive() && outcome == Wdl::Draw {
+                allowed = 0;
+                break;
+            }
+            if matches!(outcome, Wdl::Loss | Wdl::BlessedLoss) {
                 m |= 1 << i;
                 allowed &= bits;
             } else {
@@ -200,6 +206,9 @@ fn main() {
             n
         )
     }
+    if let Some(path) = env::var_os("PAIR_EXTRA") {
+        assert_eq!(tb.add_directory(path).unwrap(), 155);
+    }
     let targeted = if args.len() == 5 {
         Some(args[4].as_str())
     } else {
@@ -213,12 +222,30 @@ fn main() {
         partners: [0; 32],
         probes: 0,
     };
-    for line in include_str!("gaps.csv").lines().skip(1) {
+    let pairs = if decisive() {
+        (0..31)
+            .flat_map(|a| (a..31).map(move |b| format!("{},{},no", name(a), name(b))))
+            .collect::<Vec<_>>()
+            .join("\n")
+    } else {
+        include_str!("gaps.csv")
+            .lines()
+            .skip(1)
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let subset = env::var_os("PAIR_SUBSET").map(|path| std::fs::read_to_string(path).unwrap());
+    for line in pairs.lines() {
         let g: Vec<_> = line.split(',').collect();
+        if let Some(list) = &subset
+            && !list.lines().any(|s| s == format!("{},{}", g[0], g[1]))
+        {
+            continue;
+        }
         if g[2] != "no" {
             continue;
         }
-        if let Some(required) = targeted
+        if let Some(required) = targeted.filter(|v| *v != "*")
             && required != format!("{},{}", g[0], g[1])
         {
             continue;

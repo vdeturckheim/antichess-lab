@@ -54,7 +54,7 @@ fn triple([a, b, c]: [usize; 3]) -> usize {
     a + b * (b - 1) / 2 + c * (c - 1) * (c - 2) / 6
 }
 type Block = [u8; 10];
-fn fill(blocks: &mut [Block], dir: &Path, m: [usize; 4]) {
+fn fill<const WDL: bool>(blocks: &mut [Block], dir: &Path, m: [usize; 4]) {
     let name: String = m.map(|i| TYPES[i] as char).into_iter().collect();
     let tb = TYPES.map(|p| bucket(&dir.join(format!("{name}v{}.i16.zst", p as char))));
     for j in 0..4 {
@@ -106,7 +106,7 @@ fn fill(blocks: &mut [Block], dir: &Path, m: [usize; 4]) {
                                 }
                             }
                             let index = sq.into_iter().rev().fold(anchor, |k, x| 65 * k + x);
-                            let mut mask = 0;
+                            let mut mask = 0u8;
                             let mut immediate = 0;
                             for (k, data) in tb.iter().enumerate() {
                                 // Little-endian signed i16. White is to move.
@@ -114,13 +114,15 @@ fn fill(blocks: &mut [Block], dir: &Path, m: [usize; 4]) {
                                 if r == -2 {
                                     immediate += 1;
                                 }
-                                if r < 0 {
+                                if WDL {
+                                    mask += 3u8.pow(k as u32) * (1 - r.signum()) as u8;
+                                } else if r < 0 {
                                     mask |= 1 << k;
                                 }
                             }
                             assert_eq!(blocks[key][pos], 255);
                             assert!(immediate == 0 || immediate == 5);
-                            blocks[key][pos] = if immediate == 5 { 63 } else { mask };
+                            blocks[key][pos] = if !WDL && immediate == 5 { 63 } else { mask };
                         }
                     }
                 }
@@ -128,7 +130,7 @@ fn fill(blocks: &mut [Block], dir: &Path, m: [usize; 4]) {
         }
     }
 }
-fn example(fen: &str, blocks: &[Block]) -> [usize; 2] {
+fn example<const WDL: bool>(fen: &str, blocks: &[Block]) -> [usize; 2] {
     let board = fen.strip_suffix(" b - - 0 1").unwrap();
     let rows: Vec<_> = board.split('/').rev().collect();
     assert_eq!(rows.len(), 8);
@@ -166,8 +168,8 @@ fn example(fen: &str, blocks: &[Block]) -> [usize; 2] {
     digit.sort_unstable();
     let b = blocks[3 * triple(digit.try_into().unwrap()) + f - 1];
     [
-        usize::from(b[targets[1].unwrap()] & 31),
-        usize::from(b[5 + targets[0].unwrap()] & 31),
+        usize::from(b[targets[1].unwrap()] & if WDL { 255 } else { 31 }),
+        usize::from(b[5 + targets[0].unwrap()] & if WDL { 255 } else { 31 }),
     ]
 }
 fn main() {
@@ -178,7 +180,7 @@ fn main() {
         for b in a..5 {
             for c in b..5 {
                 for d in c..5 {
-                    fill(&mut blocks, Path::new(&args[1]), [a, b, c, d]);
+                    fill::<false>(&mut blocks, Path::new(&args[1]), [a, b, c, d]);
                 }
             }
         }
@@ -213,7 +215,7 @@ fn main() {
         let n = col[2].parse::<u64>().unwrap();
         assert!(n > 0);
         assert_eq!(std::mem::take(&mut counts[x][y]), n, "{row}");
-        let [l, r] = example(col[5], &blocks);
+        let [l, r] = example::<false>(col[5], &blocks);
         assert_eq!([l, r], [bits(col[3]), bits(col[4])]);
         assert_eq!([l.min(r), l.max(r)], [x, y]);
         pairs += 1;

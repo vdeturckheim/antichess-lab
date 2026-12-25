@@ -2,7 +2,7 @@
 name = "capture-masks"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.97"
 publish = false
 default-run = "capture-masks"
 [dependencies]
@@ -32,3 +32,11 @@ path = "mixed.rs"
 [[bin]]
 name = "pair-prefix"
 path = "pair-prefix.rs"
+
+[[bin]]
+name = "pair-wdl"
+path = "wdl/count.rs"
+
+[[bin]]
+name = "pair-witness"
+path = "wdl/witness.rs"

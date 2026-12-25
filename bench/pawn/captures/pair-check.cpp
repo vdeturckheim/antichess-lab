@@ -10,6 +10,11 @@
 #include <set>
 using namespace std;
 using namespace anti;
+#ifdef DECISIVE
+constexpr bool decisive = true;
+#else
+constexpr bool decisive = false;
+#endif
 
 void check(bool ok, const string &why) {
   if (!ok) throw runtime_error(why);
@@ -90,7 +95,7 @@ struct Replay {
     auto [it, fresh] = seen.emplace(key, false);
     if (!fresh) {
       if (!it->second) {
-        check(!win, "circular win");
+        check(!win && !decisive, "circular win");
         repeats++;
       }
       return;
@@ -135,7 +140,7 @@ int main(int argc, char **argv) try {
       char bytes[2];
       check(bool(raw.read(bytes, 2)), "truncated leaf");
       int rank = (unsigned char)bytes[0] + 256 * int((signed char)bytes[1]);
-      check(abs(rank) < 32000 && (rank < 0) == win, "wrong Atlas outcome");
+      check(abs(rank) < 32000 && (!decisive || rank != 0) && (rank < 0) == win, "wrong Atlas outcome");
       ++seen;
     }
     check(seen && cin.eof(), "invalid leaf list");
