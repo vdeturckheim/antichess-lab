@@ -111,3 +111,23 @@ directory on one host. Compile with
 Run that binary without arguments for all pairs, or with `partial` to
 write just the completed rows and compare against the three- and four-piece
 tables. This regenerates the tracked results directory.
+
+## Completed census
+
+All **25** ordered pairs at six against one passed the exhaustive
+rank check. Counting each placement and turn, these 217,425,667,200
+states split into 116,384,120,456 wins, 4,752,806,112 draws and
+96,288,740,632 losses for the mover. The maximum is **118 plies**
+with six kings against one. Try
+`7K/K7/2K5/6K1/3k4/K7/8/5K2 w - - 0 1`. This is an unclocked
+distance. It makes no claim that either player can reach that diagram
+from the starting array.
+
+The [snapshot check](results/samples.tsv) compares all 32 six- and
+seven-piece queries in [public.tsv](public.tsv). All 28 known outcomes
+agree. The remaining four are the independently replayable wins above.
+Run `bash bench/seven/sample.sh` with the completed pair names on each
+worker, collect its .samples files with its other summaries, and run
+`bash bench/seven/compare.sh partial` after collecting any available
+[eight-man results](EIGHT.md). Omit partial once all eight-piece samples
+are available. See also [the separate color reduction](bishops/README.md).

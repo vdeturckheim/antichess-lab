@@ -15,5 +15,19 @@ NNNNNNvB	6b1/8/8/8/8/8/8/NNNNNN2 w - - 0 1	win	NNNNNNvB unclocked=win plies=14 l
 NNNNNNvK	6k1/8/8/8/8/8/8/NNNNNN2 w - - 0 1	unknown	NNNNNNvK unclocked=win plies=36 longest_quiet_run=17 a1c2 g8f7 b1c3 f7f6 c1b3 f6g5 b3c5 g5h5 c2a3 h5g5 a3c4 g5g6 c3e2 g6h5 f1g3 h5h6 g3h5 h6h5 c4d6 h5h6 d1e3 h6h7 e2g3 h7h8 d6f7 h8g7 f7h6 g7h6 g3h5 h6h5 e3g4 h5g4 e1f3 g4f3 c5e4 f3e4
 NNNNNNvN	6n1/8/8/8/8/8/8/NNNNNN2 w - - 0 1	unknown	NNNNNNvN unclocked=win plies=20 longest_quiet_run=7 a1c2 g8f6 b1a3 f6d7 d1c3 d7c5 c1b3 c5b3 c2d4 b3d4 e1f3 d4f3 f1h2 f3h2 a3c2 h2f1 c2e3 f1e3 c3d1 e3d1
 NNNNNNvN	8/8/8/8/8/8/8/NNNNNN1n w - - 0 1	win	NNNNNNvN unclocked=win plies=22 longest_quiet_run=9 f1g3 h1g3 c1b3 g3f1 d1e3 f1e3 e1g2 e3g2 b1d2 g2f4 a1c2 f4g6 c2e3 g6f4 e3g4 f4e2 b3d4 e2d4 d2f3 d4f3 g4h2 f3h2
+NNNNNNvQ	6q1/8/8/8/8/8/8/NNNNNN2 w - - 0 1	win	NNNNNNvQ unclocked=win plies=12 longest_quiet_run=1 c1a2 g8a2 a1b3 a2b1 b3a1 b1a1 d1b2 a1e1 b2d1 e1d1 f1d2 d1d2
+NNNNNNvR	6r1/8/8/8/8/8/8/NNNNNN2 w - - 0 1	win	NNNNNNvR unclocked=win plies=12 longest_quiet_run=1 e1g2 g8g2 a1c2 g2c2 b1a3 c2c1 a3b1 c1b1 d1b2 b1f1 b2d1 f1d1
 NNNNNvN	6n1/8/8/8/8/8/8/NNNNN3 w - - 0 1	win	NNNNNvN unclocked=win plies=24 longest_quiet_run=5 a1c2 g8f6 c1b3 f6d7 b3c5 d7c5 e1f3 c5b7 b1d2 b7d6 d2c4 d6c4 c2a3 c4a3 f3h4 a3b1 d1c3 b1c3 h4f5 c3b1 f5e3 b1d2 e3f1 d2f1
 NNNNNvN	8/8/8/8/8/8/8/NNNNN2n w - - 0 1	win	NNNNNvN unclocked=win plies=30 longest_quiet_run=17 d1e3 h1g3 e3f5 g3f5 b1a3 f5h6 a1b3 h6g4 b3c5 g4h6 c1e2 h6f5 e2f4 f5h6 a3b1 h6g4 b1d2 g4h6 d2e4 h6g4 e4f2 g4f2 f4h3 f2h3 c5b3 h3g1 e1f3 g1f3 b3d2 f3d2
+QQQQQQvB	6b1/8/8/8/8/8/8/QQQQQQ2 w - - 0 1	win	QQQQQQvB unclocked=win plies=12 longest_quiet_run=1 b1h7 g8h7 e1e4 h7e4 a1a8 e4a8 c1c6 a8c6 d1a4 c6a4 f1d1 a4d1
+QQQQQQvK	6k1/8/8/8/8/8/8/QQQQQQ2 w - - 0 1	win	QQQQQQvK unclocked=win plies=12 longest_quiet_run=1 a1g7 g8g7 b1g6 g7g6 c1g5 g6g5 d1g4 g5g4 e1g3 g4g3 f1f2 g3f2
+QQQQQQvN	6n1/8/8/8/8/8/8/QQQQQQ2 w - - 0 1	win	QQQQQQvN unclocked=win plies=12 longest_quiet_run=1 c1h6 g8h6 d1g4 h6g4 e1e3 g4e3 f1c4 e3c4 a1a3 c4a3 b1b5 a3b5
+QQQQQQvQ	6q1/8/8/8/8/8/8/QQQQQQ2 w - - 0 1	win	QQQQQQvQ unclocked=win plies=12 longest_quiet_run=1 a1a8 g8a8 b1a2 a8a2 c1b2 a2b2 d1c2 b2c2 e1d2 c2d2 f1e1 d2e1
+QQQQQQvR	6r1/8/8/8/8/8/8/QQQQQQ2 w - - 0 1	win	QQQQQQvR unclocked=win plies=12 longest_quiet_run=1 a1a8 g8a8 b1a2 a8a2 c1b2 a2b2 d1c2 b2c2 e1d2 c2d2 f1d1 d2d1
+QQQQQvQ	6q1/8/8/8/8/8/8/QQQQQ3 w - - 0 1	win	QQQQQvQ unclocked=win plies=10 longest_quiet_run=1 a1a8 g8a8 b1a2 a8a2 c1b2 a2b2 d1c2 b2c2 e1d1 c2d1
+RRRRRRvB	6b1/8/8/8/8/8/8/RRRRRR2 w - - 0 1	win	RRRRRRvB unclocked=win plies=12 longest_quiet_run=1 a1a2 g8a2 b1b3 a2b3 c1c2 b3c2 d1d3 c2d3 e1e2 d3e2 f1d1 e2d1
+RRRRRRvK	6k1/8/8/8/8/8/8/RRRRRR2 w - - 0 1	win	RRRRRRvK unclocked=win plies=12 longest_quiet_run=1 f1f7 g8f7 e1e6 f7e6 d1d5 e6d5 c1c4 d5c4 b1b3 c4b3 a1a2 b3a2
+RRRRRRvN	6n1/8/8/8/8/8/8/RRRRRR2 w - - 0 1	win	RRRRRRvN unclocked=win plies=12 longest_quiet_run=1 e1e7 g8e7 c1c6 e7c6 a1a5 c6a5 b1b3 a5b3 d1d2 b3d2 f1b1 d2b1
+RRRRRRvQ	6q1/8/8/8/8/8/8/RRRRRR2 w - - 0 1	win	RRRRRRvQ unclocked=win plies=12 longest_quiet_run=1 a1a2 g8a2 b1b2 a2b2 c1c2 b2c2 d1d2 c2d2 e1e2 d2e2 f1e1 e2e1
+RRRRRRvR	6r1/8/8/8/8/8/8/RRRRRR2 w - - 0 1	win	RRRRRRvR unclocked=win plies=12 longest_quiet_run=1 a1a8 g8a8 b1b8 a8b8 c1c8 b8c8 d1d8 c8d8 e1e8 d8e8 f1e1 e8e1
+RRRRRvR	6r1/8/8/8/8/8/8/RRRRR3 w - - 0 1	win	RRRRRvR unclocked=win plies=10 longest_quiet_run=1 a1a8 g8a8 b1b8 a8b8 c1c8 b8c8 d1d8 c8d8 e1d1 d8d1
