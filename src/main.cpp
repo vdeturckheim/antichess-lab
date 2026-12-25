@@ -1,4 +1,5 @@
 #include "antichess.hpp"
+#include "probe.hpp"
 #include "proof.hpp"
 #include <algorithm>
 #include <chrono>
@@ -95,14 +96,30 @@ int main(int argc, char **argv) {
         positions.push_back(parse(line));
         std::istringstream fen(line);
         std::string field;
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++) {
           fen >> field;
+          if (mode == "probe" && i == 2 && field != "-")
+            throw std::runtime_error("probe does not support castling rights");
+        }
         int clock = 0;
-        fen >> clock;
+        if (!(fen >> clock) && mode == "probe")
+          throw std::runtime_error("probe requires a halfmove clock");
         if (clock < 0)
           throw std::runtime_error("invalid halfmove clock");
         clocks.push_back(clock);
       }
+    if (mode == "probe") {
+      if (argc != 3)
+        throw std::runtime_error("expected probe TABLE_DIRECTORY");
+      for (size_t i = 0; i < positions.size(); ++i) {
+        if (clocks[i] || positions[i].ep >= 0)
+          throw std::runtime_error(
+              "probe requires a fresh clock and no en passant");
+        std::cout << Probe(argv[2], positions[i]).line(positions[i], uci)
+                  << "\n";
+      }
+      return 0;
+    }
     if (mode != "cpu" && mode != "dfpn"
 #ifdef ENABLE_CUDA
         && mode != "gpu" && mode != "native" && mode != "hybrid" &&

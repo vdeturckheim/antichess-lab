@@ -5,6 +5,15 @@ All backends emit the same JSON proof format and run a separate square-array
 verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
+## Endgame atlas
+
+[Download the verified tables](https://github.com/vdeturckheim/antichess-lab/releases/tag/atlas-v1)
+or [explore the census and probe a FEN](data/README.md). The atlas covers
+every pawnless two-against-one material class and six four-piece matchups.
+In two bishops against a king, the longest decisive result rises from
+6 plies with same-colored bishops to 47 with opposite-colored bishops.
+The C++ probe runs without CUDA.
+
 ## Where CUDA pays off
 
 On the ASUS GX10, CPU DFPN is the best of the tested options for opening
@@ -72,9 +81,8 @@ standalone experiments from the repository root.
 
 ```sh
 mkdir -p build
-for test in retrograde independent; do
-  nvcc -std=c++20 -O3 -arch=sm_121 -Xcompiler=-fopenmp tests/$test.cu -o build/$test
-done
+nvcc -std=c++20 -O3 -arch=sm_121 -Xcompiler=-fopenmp src/retrograde.cu -o build/retrograde
+nvcc -std=c++20 -O3 -arch=sm_121 -Xcompiler=-fopenmp tests/independent.cu -o build/independent
 export OMP_NUM_THREADS=20
 for pieces in 3 4; do
   build/retrograde "$pieces"

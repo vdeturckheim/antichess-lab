@@ -14,6 +14,13 @@ if(OpenMP_CXX_FOUND)
     target_link_libraries(antichess PRIVATE OpenMP::OpenMP_CXX)
 endif()
 
+if(ENABLE_CUDA AND OpenMP_CXX_FOUND)
+    add_executable(retrograde src/retrograde.cu)
+    set_target_properties(retrograde PROPERTIES CUDA_STANDARD 20 CUDA_STANDARD_REQUIRED YES)
+    target_compile_options(retrograde PRIVATE -Xcompiler=-fopenmp)
+    target_link_libraries(retrograde PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(proof_test tests/proof.cpp)

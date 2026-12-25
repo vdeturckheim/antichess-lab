@@ -1,0 +1,5 @@
+bishop_colors,turn,wins,draws,losses,max_plies,at_max
+same,w,23484,20988,17032,6,552
+same,b,43856,12556,5092,6,76
+opposite,w,40808,4760,17920,46,208
+opposite,b,40328,6768,16392,47,64
