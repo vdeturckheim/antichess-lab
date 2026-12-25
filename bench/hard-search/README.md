@@ -1,6 +1,9 @@
 # Implicit siblings in antichess DFPN
 
-A fresh search now proves losses after **1.Nf3**, **1.f4** and **1.h4** as well as
+A [separate staged search](STRATEGY.md) also establishes a Black win
+after **1.b4**, with a [complete 2.96 MB strategy](proofs/b4-whole.dag.gz).
+
+A fresh search proves losses after **1.Nf3**, **1.f4** and **1.h4** as well as
 1.Nc3. These are independent reproductions. All three first moves were already
 classified as losses in [Antichess Solution Explorer](https://antichess.onrender.com/).
 The new experiments below use our own implementation and replayable strategies.

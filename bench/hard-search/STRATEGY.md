@@ -1,4 +1,23 @@
-# Replaying a ten-billion-node strategy in 39 KB
+# Verifying a complete 1.b4 solution
+
+The [whole-opening certificate](proofs/b4-whole.dag.gz) proves a
+**Black win after 1.b4** in antichess, starting with **1...c5**.
+Its 2,957,507 Black decisions cover all White replies. The verifier
+counted **6,580,883 distinct states** and 107,429,241,586,431 nodes
+when repeated subtrees count separately. Its longest line has 156
+plies after 1.b4. Its maximum quiet count is 79. The file contains
+14,829,856 bytes of moves, compressed to 2,962,443 bytes by gzip.
+
+This reproduces a [known result](https://antichess.onrender.com/#pgn=b4).
+We assembled the solution with split searches, individual public move
+hints and some public tablebase guidance, then replayed the final
+certificate without outside data. Our counts need not follow the
+public explorer's indexing conventions. We make no minimality claim.
+The [4.Ba3 subtree](proofs/b4-c1a3.dag.gz) can also be checked on its
+own after **1.b4 c5 2.bxc5 a5 3.c6 Nxc6 4.Ba3**. Its 981,109 Black
+choices cover 2,001,142 states. See [replay](#replay) below.
+
+## A ten-billion-node strategy in 39 KB
 
 Two positions late in a **1.b4** variation produced large forced wins
 for Black. The smaller position has five pieces. Its selected strategy
