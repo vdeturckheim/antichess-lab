@@ -1,5 +1,8 @@
 # Strategies one move beyond the opening index
 
+**Update** — A [larger second sweep](LAYERS.md#how-far-does-a-larger-budget-get-us)
+adds 58 wins to the baseline below. The combined screen covers 588 of 1,212 child positions.
+
 The [survey](../OPEN-QUESTIONS.md) identified 131 named lines marked
 unresolved, representing 102 distinct full FENs. We searched their
 immediate continuations. From 1,377 legal moves, deduplication gave

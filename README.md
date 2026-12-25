@@ -12,7 +12,7 @@ without books, tablebases or saved answers.
 [Campaign log](bench/INTERIM.md) · [Seven pieces](bench/seven/README.md) · [Eight pieces](bench/seven/EIGHT.md) · [Matched opening benchmarks](bench/frontier/MATCH.md)
 
 
-[Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [530 continuation certificates](bench/frontier/README.md)
+[Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [588 child wins](bench/frontier/README.md)
 
 The compact search reproduces the losses after 1.Nf3, 1.f4 and 1.h4.
 The continuation archive rules out moves below named unresolved lines.

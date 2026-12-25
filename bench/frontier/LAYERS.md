@@ -119,3 +119,47 @@ the same position. Counts are per suite.
 The split strategy is speculative. It is possible to prove a large
 number of favorable descendants along a losing plan. Only the lifted,
 fully verified roots count as answers to the earlier questions.
+
+## How far does a larger budget get us?
+
+The [second sweep](results/residual2/) found **58 additional winning
+children** among the 682 unresolved first-pass positions. This takes
+that specific screen to 588 of 1,212. Counting full FENs prevents us
+from adding a position twice. There are 4,755,306 expanded nodes in the
+58 minimized certificates. The largest takes 523,871 nodes. The
+[raw rows](results/residual2/raw.csv) distinguish 621 searches without
+a candidate from three rejected candidates. Across the sweep the engine
+reported 113,273,379,567 expansions and 48,754 aggregate process-seconds
+of elapsed search and checking time. Competing work shared the machines.
+These totals are neither unique state counts nor batch wall time.
+
+Eight very expensive direct attempts on [these roots](resolve.tsv)
+yielded no accepted strategies. [Raw rows](results/giant.csv) record
+11,242,122,321 expansions. The third candidate failed the path check.
+The c5 result earlier in this report shows why cut selection and reuse
+can be more productive than increasing the root budget.
+
+~~~sh
+d=build/frontier
+f=bench/frontier
+mkdir -p "$d"
+c++ -std=c++23 -O3 bench/hard-search/compact.cpp -o "$d/compact2"
+export COMPACT="$d/compact2" TARGET_COLOR=mover
+BLACK_DEPTH=112 REPACK=5 bash "$f/deep.sh" residual 150000000 11 6 0 "$f/residual.tsv"
+BLACK_DEPTH=128 REPACK=8 bash "$f/deep.sh" giant 1050000000 2 6 0 "$f/resolve.tsv"
+bash "$f/replay.sh" residual2
+~~~
+
+## The rook sacrifice leads to promotion
+
+Under 6...Be4 7.Nxe4 h5 we followed 8.Qxh5 Rxh5 9.Bxg8 Rxh2
+10.b4 Rxf2 11.Kxf2. A deeper [split](results/endnet/) produced
+537 checked Black wins across 714 input paths near move 20. In 141
+unresolved positions the last Black pawn was about to promote.
+Testing a different objective on those [seeds](../fortress/seeds.tsv)
+produced [183 certified draws](../fortress/README.md), including four
+of the seeds themselves. A strategy relying on a win from any of these
+drawn positions cannot work. The earlier opening question remains open
+in our search. To repeat an individual screen use, for example,
+`bash bench/frontier/redo.sh lastblack`. The wide build increases the
+proof-number ceiling from one billion to 2^60.

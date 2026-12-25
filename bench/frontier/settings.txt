@@ -37,3 +37,12 @@ minor r3white 165000000 4 6 0 64 white 0
 minor singleblack 50000000 5 6 0 56 black 0
 minor singlewhite 50000000 5 6 0 56 white 0
 minor stronger 325000000 4 6 0 67 white 0
+endnet finishblack 260000000 4 6 0 80 black 0
+endnet finishwhite 260000000 4 6 0 80 white 0
+endnet wide1 150000000 3 6 1 72 white 0
+endnet followblack 36000000 6 6 0 58 black 0
+endnet followwhite 36000000 6 6 0 58 white 0
+endnet lastblack 170000000 4 6 0 68 black 0
+endnet lastwhite 170000000 4 6 0 68 white 0
+endnet endblack 4500000 4 6 0 60 black 0
+endnet endwhite 4500000 4 6 0 60 white 0
