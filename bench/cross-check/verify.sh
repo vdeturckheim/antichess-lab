@@ -10,9 +10,10 @@ unset CHECK_SUBSET
 case "${1:-}" in
   --roots) set --; name=roots ;;
   --promotions) set --; name=promotions; input=bench/pawn/results/promotions.csv ;;
+  --large) set --; name=large; input=bench/pawn/large/promotions.csv ;;
   --population) set --; name=population ;;
   "") set -- "$data/lines.tsv"; name=results ;;
-  *) echo 'usage: bash bench/cross-check/verify.sh [--roots|--promotions|--population]' >&2; exit 1 ;;
+  *) echo 'usage: bash bench/cross-check/verify.sh [--roots|--promotions|--population|--large]' >&2; exit 1 ;;
 esac
 [[ -s "$out/validated.txt" ]] || {
   echo 'Run bash bench/cross-check/fetch.sh to populate the local cache.' >&2
@@ -24,7 +25,7 @@ test "$(wc -l < "$out/rechecked.txt")" -eq 1260
 if [[ $(ulimit -n) != unlimited ]] && (( $(ulimit -n) < 1536 )); then ulimit -n 1536; fi
 cargo test --release --locked --manifest-path "$src/Cargo.toml"
 cargo build --release --locked --manifest-path "$src/Cargo.toml"
-if [[ "$name" == promotions || "$name" == population ]]; then
+if [[ "$name" == promotions || "$name" == large || "$name" == population ]]; then
   [[ -s "$out/validated6.txt" ]] || {
     echo 'Run bash bench/cross-check/fetch.sh --promotions to cache 25 more files.' >&2
     exit 1
@@ -49,13 +50,15 @@ if [[ "$name" == promotions || "$name" == population ]]; then
   tar -C "$work" -xzf "$src/$name.tar.gz"
   "$CARGO_TARGET_DIR/release/check-promotions" "$out/tables" "$out/tables6" \
     "$input" "$work" "$out/$name.tsv" >"$out/$name.tmp"
-  # Require exactly one prefix per requested move and no open masks.
+  # Require exactly one prefix per requested move. Fail on every open
+  # mask except the larger study's explicitly untested pushes.
   cut -f2 "$out/$name.tsv" | LC_ALL=C sort >"$out/expected.txt"
   (cd "$work"; printf '%s\n' *.uci) | LC_ALL=C sort | cmp - "$out/expected.txt"
-  awk -F, 'NR>1 {
-    if ($4!="-" || length($1)>8) exit 1
+  awk -F, -v size="$name" 'NR>1 {
+    if ($4!="-" && !(size=="large" && $2=="push")) exit 1
+    if ((size=="large") != (length($1)==9)) exit 1
     if(!seen[$1]++) n++
-  } END {if (n!=30) exit 1}' "$out/$name.tmp"
+  } END {if (n!=(size=="large" ? 5 : 30)) exit 1}' "$out/$name.tmp"
   mv "$out/$name.tmp" "$out/$name.csv"
   if [[ -s "$src/$name.csv" ]]; then cmp "$src/$name.csv" "$out/$name.csv"; fi
   exit 0

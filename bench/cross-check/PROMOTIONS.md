@@ -178,3 +178,26 @@ c++ -O3 -std=c++23 bench/cross-check/prefix.cpp -o build/cross-check/prefix
 build/cross-check/prefix build/seven/data/NK \
   '2NNNNNN/8/8/8/8/8/8/3k4 w - - 0 2' > build/cross-check/sample.uci
 ~~~
+
+## Eight-man extension
+
+For [seven identical White men against the pawn](../pawn/large/promotions.csv),
+the [independent audit](large.csv) confirms all **148 capture witnesses**.
+The two diagrams offering two destinations are included. The 750 legal
+capture promotions lead to seven-man states. Bounded search settles 708
+moves. The remaining 42 use [strategy prefixes](large.tar.gz) with
+1,094,209 states counted separately per proof. Seven prefixes prove a
+Black win and 35 prove White safety. Every nonterminal capture boundary
+is checked against the public six-piece tables.
+
+The 148 push witnesses still have eight men after promotion. Five have
+an immediate compulsory White capture for every promotion type.
+All other 143 push masks (715 moves) remain **untested** by this audit.
+An Unknown entry carries no outcome. This checks specific examples
+and aggregate population totals, without recounting each bin.
+
+Using the same cached public files as above, run the following.
+
+~~~sh
+bash bench/cross-check/verify.sh --large
+~~~
