@@ -46,6 +46,9 @@ struct Arc {
   Move move;
 };
 using Clock = std::chrono::steady_clock;
+#ifdef FORTRESS_SEARCH
+bool fortress(const Board &);
+#endif
 struct Dag {
   // Equal progress with equal quiet length is acyclic. A capture reduces
   // total material. At fixed material, promotions reduce the pawn count.
@@ -107,6 +110,14 @@ struct Dag {
     U us = shedCost(b.side[b.turn], scale),
       them = shedCost(b.side[1 - b.turn], scale);
     if (!n.head && !n.pending) {
+#ifdef FORTRESS_SEARCH
+      // This build has its own non-loss exporter. Never enable this
+      // shortcut in ordinary proof search.
+      if (fortress(b)) {
+        n = b.turn ? Vertex{ceilingPN, 0, 0, 0} : Vertex{0, ceilingPN, 0, 0};
+        return;
+      }
+#endif
       expand(b, tables, moves);
       ready = true;
       expanded++;
