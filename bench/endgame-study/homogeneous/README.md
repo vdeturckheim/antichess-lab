@@ -25,7 +25,7 @@ additional class requiring a dedicated clock search. This study is
 limited to the stated material families. Compare the quite different
 [unrestricted five-piece results](../THRESHOLDS.md).
 
-## Two sharp limits for using a distance table
+## Three sharp limits for using a distance table
 
 Let L consecutive quiet plies cause a draw. A capture **on** ply L
 is in time and restarts the count. We assume a fresh game history.
@@ -38,10 +38,11 @@ choose a move minimizing unclocked DTM at *every* winning turn.
   break ties.
 * At **L = 88** at least one such policy wins against every defense
   from each unclocked win. With 87 plies, 64 positions have none.
-* At **L = 87** all unclocked outcomes and distances still hold with
-  unrestricted play. This is a sufficient bound. A winner can spend
-  time gained on faster-than-necessary defensive replies to play a
-  slower but clock-safe continuation.
+* At **L = 76** all unclocked outcomes and distances still hold with
+  unrestricted play. With 75 plies, 56 wins in three kings against one
+  become draws. [The separate sharp-limit study](SHARP.md) covers the
+  extra deadlines. A winner can spend time gained on faster defensive
+  replies to play a slower but clock-safe continuation.
 
 The [summary](summary.csv) and [per-class rows](policies.csv) vary
 only the deadline to the *first* capture. They apply directly to
@@ -134,7 +135,7 @@ rustc --edition=2021 -O "$src/audit.rs" -o build/clock-kings/audit
 build/clock-kings/audit "$src" | diff - "$src/summary.csv"
 ```
 
-For a complete clock rerun, generate KK and NK with
+For a rerun of the 87–100 policy study, generate KK and NK with
 [the seven-piece driver](../../seven/run.sh) and
 [the eight-piece driver](../../seven/large.sh) first.
 Use C++20 on a 64-bit little-endian host, zstd, SHA-256 utilities and

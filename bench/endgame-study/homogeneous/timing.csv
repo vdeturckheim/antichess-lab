@@ -1,0 +1,2 @@
+edges,prepare_s,gpu_readback_s,verify_s,elapsed_s,last_loss,last_delay
+616738282,4.58547,2.16169,15.0894,22.1411,58,64

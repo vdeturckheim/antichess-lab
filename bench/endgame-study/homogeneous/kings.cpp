@@ -18,7 +18,7 @@
 using U = uint64_t;
 using namespace anti;
 U c[65][8], span;
-int n;
+int n, whiteType = King;
 const int16_t *table;
 void init() {
   for (int i = 0; i <= 64; i++) {
@@ -41,7 +41,7 @@ Position decode(U u) {
       --sq;
     if (sq == k)
       throw std::runtime_error("overlap");
-    p.squares[sq] = King;
+    p.squares[sq] = whiteType;
     left -= c[sq][i];
     --sq;
   }
@@ -60,7 +60,7 @@ U encode(const Position &p) {
   U u = (k % 8 + 4 * (k / 8)) * span;
   int j = 0;
   for (int i = 0; i < 64; i++)
-    if (p.squares[i ^ flip] == King)
+    if (p.squares[i ^ flip] == whiteType)
       u += c[i][++j];
   if (j != n)
     throw std::runtime_error("miscount");
@@ -211,7 +211,7 @@ std::string fen(const Position &p) {
       if (gaps)
         s += std::to_string(gaps);
       gaps = 0;
-      s += p.squares[i] == King ? 'K' : 'k';
+      s += p.squares[i] == King ? 'K' : (p.squares[i] == Knight ? 'N' : 'k');
     }
     if (gaps)
       s += std::to_string(gaps);
@@ -220,7 +220,9 @@ std::string fen(const Position &p) {
   }
   return s + (p.side ? " b" : " w") + " - - 0 1";
 }
-std::string material() { return std::string(n, 'K') + "vK"; }
+std::string material() {
+  return std::string(n, whiteType == Knight ? 'N' : 'K') + "vK";
+}
 std::ofstream bins, policies, lines;
 void line(U root, int d, bool worst) {
   auto p = decode(root);
