@@ -150,6 +150,10 @@ solved tree or extracted strategy to the CPU for verification.
 
 ### All 400 positions after one move per side
 
+The [dynamic queue experiment](bench/QUEUE.md) reproduced all 82 CPU proofs
+in 527 ms on shuffled two-ply openings. On a new three-ply sample it missed
+three CPU proofs and a smaller CPU budget matched its coverage count.
+
 The [batch experiment](bench/BATCH.md) measures throughput with up to
 400 simultaneous trees. The following results measure individual searches.
 

@@ -1,6 +1,7 @@
 // Enumerate the entire two-ply antichess opening population.
 #include "../src/antichess.hpp"
 #include <iostream>
+#include <random>
 #include <string>
 using namespace anti;
 std::string square(int s) { return {char('a' + s % 8), char('1' + s / 8)}; }
@@ -24,10 +25,11 @@ std::string fen(const Position &p, int clock) {
     if (y)
       out += '/';
   }
-  return out + " w - " + (p.ep < 0 ? "-" : square(p.ep)) + " " +
-         std::to_string(clock) + " 2";
+  return out + (p.side ? " b - " : " w - ") + (p.ep < 0 ? "-" : square(p.ep)) +
+         " " + std::to_string(clock) + " 2";
 }
-int main() {
+int main(int argc, char **argv) {
+  std::mt19937 rng(argc > 1 ? std::stoul(argv[1]) : 0);
   Position start{};
   int back[] = {Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook};
   for (int i = 0; i < 8; ++i) {
@@ -47,8 +49,20 @@ int main() {
       int clock = p.squares[b.from] != (Pawn | 8)
                       ? 1 + (start.squares[a.from] == Knight)
                       : 0;
+      auto q = play(p, b);
+      std::string extra;
+      if (argc > 1) {
+        auto choices = legal(q);
+        if (!choices.count)
+          return 1;
+        Move c = choices.items[rng() % choices.count];
+        clock =
+            kind(q.squares[c.from]) == Pawn || q.squares[c.to] ? 0 : clock + 1;
+        q = play(q, c);
+        extra = square(c.from) + square(c.to);
+      }
       std::cout << square(a.from) << square(a.to) << square(b.from)
-                << square(b.to) << "\t" << fen(play(p, b), clock) << "\n";
+                << square(b.to) << extra << "\t" << fen(q, clock) << "\n";
       ++count;
     }
   }

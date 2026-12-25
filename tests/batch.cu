@@ -2,6 +2,8 @@
 #include "../src/fen.hpp"
 #include "../src/gpu.cu"
 #include "../src/proof.hpp"
+#include <numeric>
+#include <random>
 namespace anti {
 constexpr unsigned slots = 1 << 21, cap = 32768;
 struct Entry {
@@ -52,10 +54,11 @@ struct Cache {
   }
 };
 template <Backend P, bool share>
-__global__ void batch(const Board *input, State *states, Node *tree,
-                      unsigned *pending, const Tables *lookup, unsigned budget,
-                      Entry *table, unsigned step, unsigned offset) {
-  unsigned i = blockIdx.x, base = i * budget;
+__device__ void searchRoot(unsigned i, const Board *input, State *states,
+                           Node *tree, unsigned *pending, const Tables *lookup,
+                           unsigned budget, Entry *table, unsigned step,
+                           unsigned offset) {
+  unsigned base = i * budget;
   Board root = input[i * step + offset];
   State *s = states + i;
   if (!threadIdx.x) {
@@ -81,12 +84,49 @@ __global__ void batch(const Board *input, State *states, Node *tree,
   if (work)
     atomicAdd(&s->expanded, (unsigned long long)work);
 }
+
+template <Backend P, bool share>
+__global__ void batch(const Board *input, State *states, Node *tree,
+                      unsigned *pending, const Tables *lookup, unsigned budget,
+                      Entry *table, unsigned step, unsigned offset) {
+  searchRoot<P, share>(blockIdx.x, input, states, tree, pending, lookup, budget,
+                       table, step, offset);
+}
+// One indivisible claim returns both previous counts. CPU takes the low
+// end, GPU the high end. Neither owner can pass the other.
+__global__ void consume(const Board *input, State *states, Node *tree,
+                        unsigned *pending, const Tables *lookup,
+                        unsigned budget, unsigned *claims, unsigned n,
+                        unsigned maxGpu) {
+  __shared__ unsigned ticket;
+  while (true) {
+    if (!threadIdx.x) {
+      unsigned t = atomicAdd_system(claims, 0u);
+      while ((t >> 16) < maxGpu && (t & 65535) + (t >> 16) < n) {
+        unsigned prior = atomicCAS_system(claims, t, t + 65536u);
+        if (prior == t)
+          break;
+        t = prior;
+      }
+      ticket = t;
+    }
+    __syncthreads();
+    unsigned t = ticket;
+    if ((t & 65535) + (t >> 16) >= n || (t >> 16) >= maxGpu)
+      return;
+    unsigned i = t >> 16;
+    searchRoot<Backend::negamax, false>(i, input, states, tree, pending, lookup,
+                                        budget, nullptr, 1, 0);
+    __syncthreads();
+  }
+}
 } // namespace anti
 int main(int argc, char **argv) {
   if (argc < 4)
     throw std::runtime_error(
-        "budget repeats cpu|counter|shared|negamax|even|odd ... "
-        "(GPU modes append width)");
+        "budget repeats "
+        "cpu|counter|shared|negamax|even|odd|queue|queuePush|queueReserve ... "
+        "(append block count for queues or thread count for other GPU modes)");
   unsigned budget = std::stoul(argv[1]);
   int repeats = std::stoi(argv[2]);
   std::vector<Position> pos;
@@ -106,6 +146,20 @@ int main(int argc, char **argv) {
   size_t total = size_t(n) * budget;
   if (!n || !budget || total > 4000000000ULL)
     return 1;
+  unsigned *claims = nullptr;
+  std::vector<int> order(n);
+  std::vector<Board> ordered(n);
+  for (int a = 3; a < argc; ++a)
+    if (std::string(argv[a]).starts_with("queue")) {
+      int concurrent = 0;
+      check(cudaDeviceGetAttribute(&concurrent,
+                                   cudaDevAttrConcurrentManagedAccess, 0));
+      if (!concurrent || n > 60000 || omp_get_max_threads() > 1024)
+        throw std::runtime_error(
+            "queue requires concurrent managed access and bounded counters");
+      check(cudaMallocManaged(&claims, sizeof(unsigned)));
+      break;
+    }
   Board *input;
   Tables *lookup;
   State *states;
@@ -145,11 +199,12 @@ int main(int argc, char **argv) {
   std::vector<std::vector<Node>> proofs(n);
   omp_set_max_active_levels(1);
   using Clock = std::chrono::steady_clock;
-  std::cout
-      << "budget,threads,trial,mode,verified,ms,expanded,cross_hits,outcomes\n";
+  std::cout << "budget,threads,trial,mode,verified,ms,expanded,cross_hits,"
+               "outcomes,gpu_roots\n";
   for (int trial = 0; trial <= repeats; trial++)
     for (int j = 0; j < argc - 3; j++) {
       std::string mode = argv[3 + (j + trial) % (argc - 3)];
+      int gpuRoots = 0;
       std::vector<int> results(n);
       unsigned long long work = 0, hits = 0;
       auto replay = [&](int i, const Node *nodes, unsigned count,
@@ -165,16 +220,19 @@ int main(int argc, char **argv) {
         }
       };
       auto start = Clock::now();
+      auto solveOne = [&](int i) {
+        auto &w = workers[omp_get_thread_num()];
+        w.solve(boards[i], budget, 1);
+        replay(i, w.storage.get(), std::min(budget, w.used.load()));
+        unsigned long long expanded = 1;
+        for (auto &a : w.workers)
+          expanded += a.expanded;
+        return expanded;
+      };
       auto cpu = [&](int first, int step) {
 #pragma omp parallel for schedule(dynamic, 1) reduction(+ : work)
-        for (int i = first; i < n; i += step) {
-          auto &w = workers[omp_get_thread_num()];
-          w.solve(boards[i], budget, 1);
-          replay(i, w.storage.get(), std::min(budget, w.used.load()));
-          work++;
-          for (auto &a : w.workers)
-            work += a.expanded;
-        }
+        for (int i = first; i < n; i += step)
+          work += solveOne(i);
       };
       if (mode == "cpu")
         cpu(0, 1);
@@ -192,25 +250,68 @@ int main(int argc, char **argv) {
             roots = (n + step - 1 - offset) / step;
         if (!roots)
           throw std::runtime_error("empty split");
-        check(cudaMemcpy(input, boards.data(), n * sizeof(Board),
-                         cudaMemcpyHostToDevice));
-        check(cudaMemset(states, 0, n * sizeof(State)));
-        if (name == "shared")
-          check(cudaMemset(table, 0, slots * sizeof(Entry)));
-        auto kernel = batch<Backend::counter, false>;
-        if (name == "shared")
-          kernel = batch<Backend::counter, true>;
-        else if (name == "negamax" || split)
-          kernel = batch<Backend::negamax, false>;
-        else if (name != "counter")
-          throw std::runtime_error("unknown policy");
-        kernel<<<roots, width>>>(input, states,
-                                 unified  ? managed
-                                 : direct ? deviceView
-                                          : tree,
-                                 pending, lookup, budget, table, step, offset);
-        check(cudaGetLastError());
-        if (direct) {
+        bool queue = mode.starts_with("queue");
+        if (queue) {
+          if (!width || width > 1024)
+            throw std::runtime_error("invalid block count");
+          std::iota(order.begin(), order.end(), 0);
+          std::mt19937 rng(42 + trial);
+          std::shuffle(order.begin(), order.end(), rng);
+          unsigned maxGpu = n;
+          if (name == "queueReserve")
+            maxGpu = std::count_if(pos.begin(), pos.end(),
+                                   [](const auto &p) { return p.ep < 0; });
+          else if (name != "queuePush" && name != "queue")
+            throw std::runtime_error("unknown queue");
+          if (name != "queue")
+            std::stable_partition(order.begin(), order.end(),
+                                  [&](int i) { return pos[i].ep >= 0; });
+          for (int i = 0; i < n; i++)
+            ordered[i] = boards[order[n - 1 - i]];
+          *claims = 0;
+          check(cudaMemcpy(input, ordered.data(), n * sizeof(Board),
+                           cudaMemcpyHostToDevice));
+          check(cudaMemset(states, 0, n * sizeof(State)));
+          consume<<<width, 128>>>(input, states, tree, pending, lookup, budget,
+                                  claims, n, maxGpu);
+          check(cudaGetLastError());
+          int done = 0;
+#pragma omp parallel reduction(+ : work, done)
+          {
+            while (true) {
+              auto t = std::atomic_ref<unsigned>(*claims).fetch_add(
+                  1, std::memory_order_relaxed);
+              if ((t & 65535) + (t >> 16) >= unsigned(n))
+                break;
+              work += solveOne(order[t & 65535]);
+              done++;
+            }
+          }
+          check(cudaDeviceSynchronize());
+          roots = n - done;
+        } else {
+          check(cudaMemcpy(input, boards.data(), n * sizeof(Board),
+                           cudaMemcpyHostToDevice));
+          check(cudaMemset(states, 0, n * sizeof(State)));
+          if (name == "shared")
+            check(cudaMemset(table, 0, slots * sizeof(Entry)));
+          auto kernel = batch<Backend::counter, false>;
+          if (name == "shared")
+            kernel = batch<Backend::counter, true>;
+          else if (name == "negamax" || split)
+            kernel = batch<Backend::negamax, false>;
+          else if (name != "counter")
+            throw std::runtime_error("unknown policy");
+          kernel<<<roots, width>>>(input, states,
+                                   unified  ? managed
+                                   : direct ? deviceView
+                                            : tree,
+                                   pending, lookup, budget, table, step,
+                                   offset);
+          check(cudaGetLastError());
+        }
+        gpuRoots = roots;
+        if (roots && direct) {
           if (split)
             cpu(1 - offset, 2);
           check(cudaDeviceSynchronize());
@@ -218,7 +319,7 @@ int main(int argc, char **argv) {
           for (int i = 0; i < roots; i++)
             replay(i * step + offset, unified ? managed : mapped,
                    roots * budget, i * budget);
-        } else {
+        } else if (roots) {
           packStrategy<<<roots, 128>>>(tree, zeroCopy ? compactDevice : packed,
                                        cap, sizes, budget);
           check(cudaGetLastError());
@@ -239,7 +340,7 @@ int main(int argc, char **argv) {
             }
 #pragma omp parallel for schedule(dynamic, 1)
           for (int i = 0; i < roots; i++)
-            replay(i * step + offset,
+            replay(queue ? order[n - 1 - i] : i * step + offset,
                    zeroCopy ? compact + size_t(i) * cap : proofs[i].data(),
                    counts[i]);
         }
@@ -250,6 +351,13 @@ int main(int argc, char **argv) {
       if (mode != "cpu") {
         check(cudaMemcpy(stats.data(), states, n * sizeof(State),
                          cudaMemcpyDeviceToHost));
+        if (mode.starts_with("queue")) {
+          int actual = 0;
+          for (auto &s : stats)
+            actual += s.expanded != 0;
+          if (actual != gpuRoots)
+            throw std::runtime_error("lost or duplicate claim");
+        }
         for (auto &s : stats) {
           work += s.expanded;
           hits += s.hits;
@@ -267,7 +375,7 @@ int main(int argc, char **argv) {
       std::cout << budget << "," << omp_get_max_threads() << "," << trial << ","
                 << mode << ","
                 << n - std::count(results.begin(), results.end(), 0) << ","
-                << ms << "," << work << "," << hits << "," << outcomes
-                << std::endl;
+                << ms << "," << work << "," << hits << "," << outcomes << ","
+                << gpuRoots << std::endl;
     }
 }
