@@ -169,3 +169,20 @@ wins on those 141 pre-promotion seeds at 150 million slots. Neither
 shallow cutoffs nor a failed White search count as a Black win.
 For a separate experiment with split selection and cross-branch reuse
 see [adaptive search](ADAPTIVE.md).
+
+## Third sweep
+
+[Layered DFPN](results/third/) on the remaining 624 children found **six**
+more mover wins after 49,710,791,670 expansions across the batch.
+The largest input proof shrank from 14,743,940 to 342,112 nodes by
+reusing strategies across transpositions. We replayed all six shorter
+trees. There are now 594 verified child results and 618 unanswered.
+Joining by FEN back to all 1,377 legal edges leaves at least one
+unanswered edge at every named parent, including 36 parents with exactly
+one such edge. Those include forced moves. None is a root solution.
+
+Run `bash bench/frontier/redo.sh layer624` to search again or
+`bash bench/frontier/replay.sh third` to check the published trees.
+The GPU was occupied with retrograde work. Summed search and proof time
+was about 15,605 CPU worker seconds across eight workers. This includes
+contention with the table builder.
