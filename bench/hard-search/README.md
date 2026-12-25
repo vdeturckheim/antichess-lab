@@ -372,3 +372,6 @@ bash bench/hard-search/compare9.sh
 
 [The fourth-ply experiment](FOURTH.md) asks how often off-strategy
 Black moves still win after 1.b4 c5, 1.h3 Nh6 or 1.c3 e5.
+
+[Layered search and the complete 4.g4 certificate](LAYERED.md) extend
+coverage after 1.b4 c5 2.bxc5 a5 3.c6 Nxc6.
