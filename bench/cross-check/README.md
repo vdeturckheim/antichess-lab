@@ -6,6 +6,9 @@ engine, using independently generated public tables, agrees on the
 winner. It also replays the example lines, including every legal move
 at each decision point.
 
+The [separate promotion audit](PROMOTIONS.md) uses the same cache to check
+winning promotion sets from positions with a Black pawn.
+
 ## Results
 
 All **1,750** [starting positions](../five/results/results.csv) and all

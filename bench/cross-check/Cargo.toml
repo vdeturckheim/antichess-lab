@@ -14,6 +14,14 @@ path = "probe.rs"
 name = "check-clock"
 path = "../endgame-study/syzygy.rs"
 
+[[bin]]
+name = "check-promotions"
+path = "promotions.rs"
+
+[[bin]]
+name = "count-promotions"
+path = "count.rs"
+
 [dependencies]
 shakmaty = { version = "=0.30.3", features = ["variant"] }
 shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
