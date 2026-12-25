@@ -245,6 +245,7 @@ int main(int argc, char **argv) try {
             << d.hits << "," << std::chrono::duration<double>(end - t).count()
             << "," << std::chrono::duration<double>(done - t).count() << ","
             << n.pn << "," << n.dn << "," << d.cut << "," << d.visits << "\n";
+  return 0;
 } catch (const std::exception &e) {
   std::cerr << e.what() << "\n";
   return 1;

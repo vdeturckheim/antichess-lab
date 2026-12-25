@@ -14,18 +14,20 @@ turns and all reflections. There is no check or castling. Captures are
 compulsory, losing every piece or having no legal move wins, and endless
 play draws.
 
-## Two public probe gaps with portable proofs
+## Four public probe gaps with portable proofs
 
 The [dated public probes](public.tsv) returned unknown for these diagrams.
-Both have six White knights on a1 through f1 and Black on g8, with White
+Each has six White pieces on a1 through f1 and Black on g8, with White
 to move. The Rust probe gives the distances using the complete tables.
-The small JSON trees separately prove the winner under the strict path
+The trees and shared strategies separately prove the winner under the strict path
 and move-clock checks. They do not establish a lower bound on distance.
 
-| Black piece | Result | Strategy size |
+| White vs Black | Result | Strategy size |
 |---|---|---:|
-| Knight | White wins in 20 plies | [493 nodes](proofs/NN.json.gz) |
-| King | White wins in 36 plies | [602,259 nodes](proofs/NK.json.gz) |
+| N vs N | White wins in 20 plies | [493 nodes](proofs/NN.json.gz) |
+| N vs K | White wins in 36 plies | [602,259 nodes](proofs/NK.json.gz) |
+| K vs N | White wins in 26 plies | [3,992 nodes](proofs/KN.json.gz) |
+| K vs K | White wins in 58 plies | [452,092 nonterminal positions](proofs/KK.dag.gz) |
 
 Run **`bash bench/seven/certs/replay.sh`** to verify the shipped
 strategies without a GPU or any tablebase downloads. See

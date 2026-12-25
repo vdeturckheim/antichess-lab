@@ -6,6 +6,8 @@ verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
 ## Research campaign
+[Campaign log](bench/INTERIM.md) · [Seven pieces](bench/seven/README.md) · [Eight pieces](bench/seven/EIGHT.md) · [Matched opening benchmarks](bench/frontier/MATCH.md)
+
 
 [Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [530 continuation certificates](bench/frontier/README.md)
 

@@ -25,7 +25,9 @@ for file in "${files[@]}"; do
   mat=$a$a$a$a$a$a
   if [[ $n == 7 ]]; then mat=$mat$a; fi
   mat=${mat}v${pair:1}
-  fen=$(awk -F '\t' -v m="$mat" '$1==m && $3=="unknown" {print $2}' "$s/public.tsv")
+  samples=$s/public.tsv
+  if [[ $n == 7 ]];then samples=$s/eight.tsv;fi
+  fen=$(awk -F '\t' -v m="$mat" '$1==m && $3=="unknown" {print $2}' "$samples")
   [[ -n "$fen" && $fen != *$'\n'* ]]
   gzip -dc "$file" > "$tmp/proof"
   printf '%s ' "$name"
