@@ -163,3 +163,9 @@ drawn positions cannot work. The earlier opening question remains open
 in our search. To repeat an individual screen use, for example,
 `bash bench/frontier/redo.sh lastblack`. The wide build increases the
 proof-number ceiling from one billion to 2^60.
+
+A [second pass](results/highpromotion/) gave two more checked Black
+wins on those 141 pre-promotion seeds at 150 million slots. Neither
+shallow cutoffs nor a failed White search count as a Black win.
+For a separate experiment with split selection and cross-branch reuse
+see [adaptive search](ADAPTIVE.md).

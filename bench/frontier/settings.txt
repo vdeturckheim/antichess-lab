@@ -46,3 +46,11 @@ endnet lastblack 170000000 4 6 0 68 black 0
 endnet lastwhite 170000000 4 6 0 68 white 0
 endnet endblack 4500000 4 6 0 60 black 0
 endnet endwhite 4500000 4 6 0 60 white 0
+highpromotion hardblack 150000000 4 6 0 64 black 0
+highpromotion hardwhite 150000000 4 6 0 64 white 0
+highpromotion promo6 3500000 4 6 0 6 black 0
+highpromotion promo8 3500000 4 6 0 8 black 0
+highpromotion promo10 3500000 4 6 0 10 black 0
+highpromotion promo12 3500000 4 6 0 12 black 0
+highpromotion promo14 3500000 4 6 0 14 black 0
+highpromotion promo16 3500000 4 6 0 16 black 0

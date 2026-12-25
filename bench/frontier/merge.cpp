@@ -97,6 +97,10 @@ void minimize(bool partial = false) {
       if (pc && color(pc) != n.pos.side)
         enemy = true;
     if (!enemy || !l.count) {
+      if (n.win != enemy) {
+        require(partial);
+        continue;
+      }
       n.cost = 1;
       q.emplace(1, i);
       continue;

@@ -22,14 +22,16 @@ int main(int argc, char **argv) try {
   size_t used = 0;
   while (std::getline(std::cin, name, '\t') &&
          std::getline(std::cin, fen, '\t') && std::getline(std::cin, file)) {
-    if (!name.starts_with(root) || file == "-")
+    if (!name.starts_with(root))
       continue;
     auto end = parse(fen);
-    std::ifstream in(file);
     std::string json;
-    require(bool(std::getline(in, json)) && in.peek() == EOF);
-    if (json.starts_with(R"({"outcome":"win")") != (end.side == target))
-      continue;
+    if (file != "-") {
+      std::ifstream in(file);
+      require(bool(std::getline(in, json)) && in.peek() == EOF);
+      if (json.starts_with(R"({"outcome":"win")") != (end.side == target))
+        continue;
+    }
     auto p = start;
     size_t offset = root.size();
     while (offset < name.size()) {
@@ -49,6 +51,8 @@ int main(int argc, char **argv) try {
       require(found);
     }
     require(key(p) == key(end));
+    if (file == "-")
+      continue;
     Reader r{json};
     r.visit(end);
     require(r.s.empty());

@@ -54,6 +54,9 @@ struct Dag {
   // total material. At fixed material, promotions reduce the pawn count.
   // Other pawn moves decrease total distance to promotion. Only quiet
   // non-pawn moves preserve all three and those advance the layer.
+#ifdef BAN_CYCLE
+  Board trail[256]{};
+#endif
   bool reset = std::getenv("RESET_LAYER");
   U next(const Board &b, Move m, U layer) const {
     if (reset &&
@@ -75,9 +78,23 @@ struct Dag {
   }
   U find(const Board &b, U depth, U pn, U dn) {
     Bits k = b.side[0] ^ (b.side[1] * 0x9e3779b97f4a7c15ULL) ^ depth;
+#ifdef TRANSFER
+    k ^= depth;
+    k ^= Bits(b.turn) << 7;
+#endif
     for (int i = 1; i <= 6; i++)
       k = (k ^ b.pieces[i]) * 0x517cc1b727220a95ULL;
     auto &e = tt[k >> (64 - bits)];
+#ifdef TRANSFER
+    // Completed strategies no longer depend on remaining search budget.
+    // An exclusion or a defender success is never reusable across layers.
+    if (e.id && e.generation != depth &&
+        (b.turn == int(target) ? !nodes[e.id].pn : !nodes[e.id].dn) &&
+        std::memcmp(&e.board, &b, sizeof b) == 0) {
+      ++hits;
+      return e.id;
+    }
+#endif
     if (e.generation == depth && std::memcmp(&e.board, &b, sizeof b) == 0) {
       hits++;
       return e.id;
@@ -98,6 +115,25 @@ struct Dag {
     Vertex &n = nodes[id];
     if (!n.pn || !n.dn)
       return;
+#ifdef BAN_CYCLE
+    // An exclusion can deprive another path of a useful transposition.
+    // It can never supply an attacker win. Replay decides acceptance.
+    trail[depth] = b;
+    for (int j = int(depth) - 4; j >= 0; j -= 2) {
+      if (b.side[0] != trail[j].side[0] || b.side[1] != trail[j].side[1]) {
+        if (__builtin_popcountll(b.side[0] | b.side[1]) !=
+            __builtin_popcountll(trail[j].side[0] | trail[j].side[1]))
+          break;
+        continue;
+      }
+      if (!std::memcmp(&b, &trail[j], sizeof b)) {
+        n = U(b.turn) == target ? Vertex{ceilingPN, 0, 0, 0}
+                                : Vertex{0, ceilingPN, 0, 0};
+        cut++;
+        return;
+      }
+    }
+#endif
     if (layer >= limit) {
       // Unavailable to the attacker. This cannot prove a defender win.
       n = U(b.turn) == target ? Vertex{ceilingPN, 0, 0, 0}
