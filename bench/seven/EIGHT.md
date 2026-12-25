@@ -20,7 +20,7 @@ claim. Place White on a1 through g1 and Black on g8 with White to move.
 | Seven knights | Knight | Win in 18 | [116-node tree](proofs/8-NN.json.gz) |
 | Seven knights | King | Win in 38 | [28,318 nonterminal positions](proofs/8-NK.dag.gz) |
 | Seven bishops | Bishop | Draw | Color argument below |
-| Seven kings | King | Win in 60 | [Table trace](large/samples.tsv) |
+| Seven kings | King | Win in 60 | [1,632,434 nonterminal positions](proofs/8-KK.dag.gz) |
 
 On the bishop board, White cannot discard the four bishops on the color
 opposite Black's bishop. To avoid losing, White can play b1a2, d1b3 and

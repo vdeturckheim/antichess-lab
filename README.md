@@ -6,6 +6,9 @@ verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
 ## Research campaign
+
+[183 certified draws and a stalemate classification](bench/fortress/README.md) · [Bishop endings](bench/seven/bishops/README.md)
+
 [Campaign log](bench/INTERIM.md) · [Seven pieces](bench/seven/README.md) · [Eight pieces](bench/seven/EIGHT.md) · [Matched opening benchmarks](bench/frontier/MATCH.md)
 
 
