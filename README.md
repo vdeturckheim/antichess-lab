@@ -5,6 +5,87 @@ All backends emit the same JSON proof format and run a separate square-array
 verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
+## Where CUDA pays off
+
+On the ASUS GX10, CPU DFPN is the best of the tested options for opening
+proofs. CUDA has a clearer advantage for building reusable endgame tables.
+Both experiments below use a white rook and knight against a black bishop,
+adding a black non-royal king for the four-piece case. The material was
+chosen to keep captures inside the indexed set without pawn promotions.
+
+### Complete retrograde sweeps
+
+| Material | Valid states including captured subsets | CPU, 20 threads | CUDA | Speedup |
+|---|---:|---:|---:|---:|
+| RN vs B | 524,544 | 17.04 ms | 3.14 ms | 5.4× |
+| RN vs BK | 32,546,816 | 1,232 ms | 474 ms | 2.6× |
+
+Both implementations use the same synchronous fixed-point algorithm.
+Each slot stores a win or loss with distance to a terminal. Unresolved
+cycles draw at convergence. These are fresh positions without a prior
+repetition or halfmove clock. Each piece has 65 possible locations including
+absence. The valid counts exclude overlaps and the empty board. CPU and GPU
+arrays matched exactly on each trial. An independent square-array pass
+verified each state's outcome and distance against its legal successors.
+The four-piece table contained 20,212,852 wins, 10,462,524 losses and
+1,871,440 draws. These counts include both turns and terminal states.
+
+Times are medians of three warm runs including initialization of the ranks,
+convergence checks and GPU output transfer. The common exhaustive validation
+pass runs separately. Each build is an in-memory experiment. A saved table
+could be reused by either solver. The observed saving of about 0.76 seconds
+per four-piece build applies to this algorithm and material class.
+
+### Independent proof batches
+
+Each batch contains 16,384 distinct random placements with all pieces
+present, generated using seed 341. CPU runs independent single-thread DFPN
+searches across 20 threads. CUDA gives each root a private subtree worker.
+Both use the native C++ checker to replay and serialize each completed proof.
+Times below include all attempts, including those returning unknown. CUDA
+keeps trees in device memory and extracts only certificate branches for
+the host checker. Medians use five warm trials, alternating execution order.
+
+| Pieces | Node limit per root | CPU verified | CPU ms | CUDA verified | CUDA ms |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 512 | 13,735 | 6.77 | 13,656 | 6.79 |
+| 4 | 512 | 13,163 | 9.16 | 11,960 | 8.12 |
+| 3 | 4,096 | 14,728 | 17.89 | 14,129 | 23.94 |
+| 4 | 4,096 | 13,541 | 23.58 | 13,432 | 28.52 |
+| 3 | 16,384 | 15,793 | 34.56 | 14,751 | 77.92 |
+| 4 | 16,384 | 13,755 | 62.88 | 13,632 | 98.31 |
+
+At the shallow four-piece limit CUDA verified about 2.5% more proofs per
+second but left 1,203 additional positions unresolved. CPU won on verified
+throughput in the other five cases. Every position solved by both methods
+had matching outcomes. These tests measure bounded searches on two fixed
+material classes, with a single sample per class.
+
+Memory placement changed CUDA performance substantially. For four pieces
+at 4,096 nodes, using mapped host memory for every tree took 465 ms.
+Device trees with a full copy took 50.76 ms including about 23 ms for
+the copy. Certificate extraction reduced total time to 28.52 ms.
+
+[Raw throughput trials](tests/gb10-throughput.csv) include warm-up trial
+zero and 10-thread controls. To reproduce with CUDA 13 on SM 121, run these
+standalone experiments from the repository root.
+
+```sh
+mkdir -p build
+for test in retrograde independent; do
+  nvcc -std=c++20 -O3 -arch=sm_121 -Xcompiler=-fopenmp tests/$test.cu -o build/$test
+done
+export OMP_NUM_THREADS=20
+for pieces in 3 4; do
+  build/retrograde "$pieces"
+  build/independent "$pieces" mapped
+  build/independent "$pieces" copy
+  for limit in 512 4096 16384; do
+    build/independent "$pieces" compact "$limit"
+  done
+done
+```
+
 ## Search architectures
 
 | CLI backend | Who selects work and updates proof numbers? | Fourth argument |
