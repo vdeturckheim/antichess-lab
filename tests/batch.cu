@@ -1,0 +1,273 @@
+// Standalone benchmark, sharing the production search and certificate code.
+#include "../src/fen.hpp"
+#include "../src/gpu.cu"
+#include "../src/proof.hpp"
+namespace anti {
+constexpr unsigned slots = 1 << 21, cap = 32768;
+struct Entry {
+  unsigned ready, owner;
+  Board key;
+  Node node;
+};
+struct Cache {
+  Entry *table;
+  unsigned owner;
+  State *state;
+  __device__ Entry &slot(const Board &b) {
+    Bits x = b.side[0] * 0x9e3779b97f4a7c15ULL + b.side[1];
+    for (int j = 1; j <= 6; j++)
+      x = (x ^ b.pieces[j]) * 0xbf58476d1ce4e5b9ULL;
+    return table[(x >> 43) ^ unsigned(b.turn) ^ unsigned(b.ep + 1) * 2];
+  }
+  // A slot is written once. All referenced descendants stay live until replay.
+  __device__ void publish(const Board &b, Node n) {
+    Entry &e = slot(b);
+    cuda::atomic_ref<unsigned, cuda::thread_scope_device> flag(e.ready);
+    unsigned expected = 0;
+    if (!flag.compare_exchange_strong(expected, 1, cuda::memory_order_relaxed))
+      return;
+    e.owner = owner;
+    e.key = b;
+    e.node = n;
+    flag.store(2, cuda::memory_order_release);
+  }
+  __device__ bool find(const Board &b, Node &n) {
+    Entry &e = slot(b);
+    cuda::atomic_ref<unsigned, cuda::thread_scope_device> flag(e.ready);
+    if (flag.load(cuda::memory_order_acquire) != 2 || e.owner == owner)
+      return false;
+    const Board &a = e.key;
+    if (a.turn != b.turn || a.ep != b.ep || a.side[0] != b.side[0] ||
+        a.side[1] != b.side[1])
+      return false;
+    for (int j = 1; j <= 6; j++)
+      if (a.pieces[j] != b.pieces[j])
+        return false;
+    n.first = e.node.first;
+    n.count = e.node.count;
+    n.proof = e.node.proof;
+    n.disproof = e.node.disproof;
+    atomicAdd(&state->hits, 1ULL);
+    return true;
+  }
+};
+template <Backend P, bool share>
+__global__ void batch(const Board *input, State *states, Node *tree,
+                      unsigned *pending, const Tables *lookup, unsigned budget,
+                      Entry *table, unsigned step, unsigned offset) {
+  unsigned i = blockIdx.x, base = i * budget;
+  Board root = input[i * step + offset];
+  State *s = states + i;
+  if (!threadIdx.x) {
+    s->used = base + 1;
+    s->limit = base + budget;
+    s->expanded = 1;
+    tree[base] = Node{};
+    grow(tree, s, base, root, *lookup);
+    if constexpr (hinted(P))
+      offers(tree, base, root, *lookup);
+  }
+  __syncthreads();
+  unsigned work = 0, leaves = 0;
+  auto block = cooperative_groups::this_thread_block();
+  while (!s->stop && !tree[base].solved() && tree[base].proof != infinity) {
+    if constexpr (share)
+      ticketRound<P>(block, root, tree, s, lookup, pending, blockDim.x, base, 0,
+                     work, leaves, Cache{table, i, s});
+    else
+      ticketRound<P>(block, root, tree, s, lookup, pending, blockDim.x, base, 0,
+                     work, leaves);
+  }
+  if (work)
+    atomicAdd(&s->expanded, (unsigned long long)work);
+}
+} // namespace anti
+int main(int argc, char **argv) {
+  if (argc < 4)
+    throw std::runtime_error(
+        "budget repeats cpu|counter|shared|negamax|even|odd ... "
+        "(GPU modes append width)");
+  unsigned budget = std::stoul(argv[1]);
+  int repeats = std::stoi(argv[2]);
+  std::vector<Position> pos;
+  std::vector<Board> boards;
+  std::vector<int> clocks;
+  std::string key, fen;
+  while (std::cin >> key && std::getline(std::cin, fen)) {
+    pos.push_back(parse(fen));
+    boards.emplace_back(pos.back());
+    std::istringstream fields(fen);
+    int h;
+    if (!(fields >> key >> key >> key >> key >> h))
+      throw std::runtime_error("missing clock");
+    clocks.push_back(h);
+  }
+  int n = pos.size();
+  size_t total = size_t(n) * budget;
+  if (!n || !budget || total > 4000000000ULL)
+    return 1;
+  Board *input;
+  Tables *lookup;
+  State *states;
+  Node *tree, *packed;
+  unsigned *pending, *sizes;
+  Entry *table;
+  check(cudaMalloc(&input, n * sizeof(Board)));
+  check(cudaMalloc(&lookup, sizeof(Tables)));
+  check(cudaMemcpy(lookup, &tables, sizeof(Tables), cudaMemcpyHostToDevice));
+  check(cudaMalloc(&states, n * sizeof(State)));
+  check(cudaMalloc(&tree, total * sizeof(Node)));
+  check(cudaMalloc(&pending, total * sizeof(unsigned)));
+  check(cudaMalloc(&table, slots * sizeof(Entry)));
+  check(cudaMalloc(&sizes, n * sizeof(unsigned)));
+  check(cudaMalloc(&packed, size_t(n) * cap * sizeof(Node)));
+  // Only allocate the optional large arenas requested on the command line.
+  Node *mapped = nullptr, *deviceView = nullptr, *managed = nullptr;
+  Node *compact = nullptr, *compactDevice = nullptr;
+  for (int a = 3; a < argc; ++a) {
+    std::string mode = argv[a];
+    if (!mapped && mode.starts_with("direct")) {
+      check(cudaHostAlloc(&mapped, total * sizeof(Node), cudaHostAllocMapped));
+      check(cudaHostGetDevicePointer(&deviceView, mapped, 0));
+    }
+    if (!managed && mode.starts_with("managed"))
+      check(cudaMallocManaged(&managed, total * sizeof(Node)));
+    if (!compact && mode.starts_with("compact")) {
+      check(cudaHostAlloc(&compact, size_t(n) * cap * sizeof(Node),
+                          cudaHostAllocMapped));
+      check(cudaHostGetDevicePointer(&compactDevice, compact, 0));
+    }
+  }
+  std::vector<unsigned> counts(n);
+  std::vector<State> stats(n);
+  std::vector<Dfpn> workers(omp_get_max_threads());
+  std::vector<int> known(n);
+  std::vector<std::vector<Node>> proofs(n);
+  omp_set_max_active_levels(1);
+  using Clock = std::chrono::steady_clock;
+  std::cout
+      << "budget,threads,trial,mode,verified,ms,expanded,cross_hits,outcomes\n";
+  for (int trial = 0; trial <= repeats; trial++)
+    for (int j = 0; j < argc - 3; j++) {
+      std::string mode = argv[3 + (j + trial) % (argc - 3)];
+      std::vector<int> results(n);
+      unsigned long long work = 0, hits = 0;
+      auto replay = [&](int i, const Node *nodes, unsigned count,
+                        unsigned root = 0) {
+        if (!count || !nodes[root].solved())
+          return;
+        Verifier v{{nodes, count}};
+        std::ostringstream json;
+        try {
+          v.check(root, pos[i], clocks[i], json);
+          results[i] = nodes[root].proof ? -1 : 1;
+        } catch (const DrawRisk &) {
+        }
+      };
+      auto start = Clock::now();
+      auto cpu = [&](int first, int step) {
+#pragma omp parallel for schedule(dynamic, 1) reduction(+ : work)
+        for (int i = first; i < n; i += step) {
+          auto &w = workers[omp_get_thread_num()];
+          w.solve(boards[i], budget, 1);
+          replay(i, w.storage.get(), std::min(budget, w.used.load()));
+          work++;
+          for (auto &a : w.workers)
+            work += a.expanded;
+        }
+      };
+      if (mode == "cpu")
+        cpu(0, 1);
+      else {
+        auto k = mode.find_first_of("0123456789");
+        unsigned width = std::stoul(mode.substr(k));
+        auto name = mode.substr(0, k);
+        bool unified = name.starts_with("managed");
+        bool zeroCopy = name.starts_with("compact");
+        bool direct = name.starts_with("direct") || unified;
+        if (direct || zeroCopy)
+          name.erase(0, unified || zeroCopy ? 7 : 6);
+        bool split = name == "even" || name == "odd";
+        int step = split ? 2 : 1, offset = name == "odd",
+            roots = (n + step - 1 - offset) / step;
+        if (!roots)
+          throw std::runtime_error("empty split");
+        check(cudaMemcpy(input, boards.data(), n * sizeof(Board),
+                         cudaMemcpyHostToDevice));
+        check(cudaMemset(states, 0, n * sizeof(State)));
+        if (name == "shared")
+          check(cudaMemset(table, 0, slots * sizeof(Entry)));
+        auto kernel = batch<Backend::counter, false>;
+        if (name == "shared")
+          kernel = batch<Backend::counter, true>;
+        else if (name == "negamax" || split)
+          kernel = batch<Backend::negamax, false>;
+        else if (name != "counter")
+          throw std::runtime_error("unknown policy");
+        kernel<<<roots, width>>>(input, states,
+                                 unified  ? managed
+                                 : direct ? deviceView
+                                          : tree,
+                                 pending, lookup, budget, table, step, offset);
+        check(cudaGetLastError());
+        if (direct) {
+          if (split)
+            cpu(1 - offset, 2);
+          check(cudaDeviceSynchronize());
+#pragma omp parallel for schedule(dynamic, 1)
+          for (int i = 0; i < roots; i++)
+            replay(i * step + offset, unified ? managed : mapped,
+                   roots * budget, i * budget);
+        } else {
+          packStrategy<<<roots, 128>>>(tree, zeroCopy ? compactDevice : packed,
+                                       cap, sizes, budget);
+          check(cudaGetLastError());
+          if (split)
+            cpu(1 - offset, 2);
+          check(cudaMemcpy(counts.data(), sizes, roots * sizeof(unsigned),
+                           cudaMemcpyDeviceToHost));
+          for (int i = 0; i < roots; i++)
+            if (counts[i]) {
+              if (counts[i] > cap)
+                throw std::runtime_error("certificate overflow");
+              if (zeroCopy)
+                continue;
+              proofs[i].resize(counts[i]);
+              check(cudaMemcpy(proofs[i].data(), packed + size_t(i) * cap,
+                               counts[i] * sizeof(Node),
+                               cudaMemcpyDeviceToHost));
+            }
+#pragma omp parallel for schedule(dynamic, 1)
+          for (int i = 0; i < roots; i++)
+            replay(i * step + offset,
+                   zeroCopy ? compact + size_t(i) * cap : proofs[i].data(),
+                   counts[i]);
+        }
+      }
+      double ms =
+          std::chrono::duration<double, std::milli>(Clock::now() - start)
+              .count();
+      if (mode != "cpu") {
+        check(cudaMemcpy(stats.data(), states, n * sizeof(State),
+                         cudaMemcpyDeviceToHost));
+        for (auto &s : stats) {
+          work += s.expanded;
+          hits += s.hits;
+        }
+      }
+      std::string outcomes;
+      for (int i = 0; i < n; i++) {
+        if (results[i]) {
+          if (known[i] && known[i] != results[i])
+            throw std::runtime_error("contradiction");
+          known[i] = results[i];
+        }
+        outcomes += results[i] ? (results[i] > 0 ? 'W' : 'L') : '?';
+      }
+      std::cout << budget << "," << omp_get_max_threads() << "," << trial << ","
+                << mode << ","
+                << n - std::count(results.begin(), results.end(), 0) << ","
+                << ms << "," << work << "," << hits << "," << outcomes
+                << std::endl;
+    }
+}

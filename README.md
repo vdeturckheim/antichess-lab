@@ -19,8 +19,10 @@ In two bishops against a king, the longest decisive result rises from
 
 ## Where CUDA pays off
 
-On the ASUS GX10, CPU DFPN is the best of the tested options for opening
-proofs. CUDA has a clearer advantage for building reusable endgame tables.
+On the ASUS GX10, CPU DFPN leads for individual opening proofs. For
+[400 openings at once](bench/BATCH.md), one CPU/GPU split matched the
+CPU’s 82 verified results in 549 ms versus 1,066 ms. Reversing the split
+reduced coverage to 76. CUDA has a clearer advantage for building reusable endgame tables.
 
 ### Full four-piece generation benchmark
 
@@ -147,6 +149,9 @@ solved tree or extracted strategy to the CPU for verification.
 ## Architecture benchmark on ASUS GX10
 
 ### All 400 positions after one move per side
+
+The [batch experiment](bench/BATCH.md) measures throughput with up to
+400 simultaneous trees. The following results measure individual searches.
 
 The [priority experiment](bench/PRIORITY.md) improved GPU coverage from
 55 to 69 verified proofs at one million slots per position. Single-thread

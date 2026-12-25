@@ -556,12 +556,13 @@ __device__ __forceinline__ unsigned priority(const Node &n, unsigned ply) {
 // equally promising moves. A single lane expands each distinct leaf.
 // A countdown per fork lets the last completed child update its parent.
 // The grid synchronizes by batch, never by tree depth.
-template <Backend Policy = Backend::tickets, class Group>
-__device__ __forceinline__ void ticketRound(Group grid, Board root, Node *tree,
-                                            State *state, const Tables *lookup,
-                                            unsigned *pending, unsigned width,
-                                            unsigned anchor, unsigned parity,
-                                            unsigned &work, unsigned &leaves) {
+template <Backend Policy = Backend::tickets, class Group,
+          class Cache = std::nullptr_t>
+__device__ __forceinline__ void
+ticketRound(Group grid, Board root, Node *tree, State *state,
+            const Tables *lookup, unsigned *pending, unsigned width,
+            unsigned anchor, unsigned parity, unsigned &work, unsigned &leaves,
+            Cache cache = nullptr) {
   unsigned lane = grid.thread_rank();
   unsigned path[128];
   unsigned rank = lane, quota = width, id = anchor, depth = 0;
@@ -628,6 +629,9 @@ __device__ __forceinline__ void ticketRound(Group grid, Board root, Node *tree,
     else {
       unsigned forced[12], length = 0;
       while (true) {
+        if constexpr (!std::is_same_v<Cache, std::nullptr_t>)
+          if (cache.find(board, tree[id]))
+            break;
         ++work;
         if (!grow(tree, state, id, board, *lookup) || tree[id].count != 1 ||
             length == 12)
@@ -637,7 +641,8 @@ __device__ __forceinline__ void ticketRound(Group grid, Board root, Node *tree,
         board = board.after(tree[id].move);
       }
       if constexpr (hinted(Policy))
-        offers(tree, id, board, *lookup);
+        if (!tree[id].solved())
+          offers(tree, id, board, *lookup);
       while (length)
         propagate(tree, forced[--length]);
     }
@@ -648,6 +653,14 @@ __device__ __forceinline__ void ticketRound(Group grid, Board root, Node *tree,
       if (count.fetch_sub(1, cuda::memory_order_acq_rel) != 1)
         break;
       propagate(tree, parent);
+      if constexpr (!std::is_same_v<Cache, std::nullptr_t>) {
+        if (tree[parent].solved()) {
+          Board b = root;
+          for (unsigned k = 1; k <= depth; ++k)
+            b = b.after(tree[path[k]].move);
+          cache.publish(b, tree[parent]);
+        }
+      }
     }
   }
   grid.sync();
@@ -762,10 +775,18 @@ __global__ void finishBranches(Node *tree) {
 // Copy only the selected strategy. At a win take the first losing child,
 // at a loss take every reply. Never hand a truncated proof to the checker.
 __global__ void packStrategy(const Node *tree, Node *out, unsigned limit,
-                             unsigned *size) {
+                             unsigned *size, unsigned stride = 0) {
+  unsigned root = blockIdx.x * stride;
+  if (stride && !tree[root].solved()) {
+    if (!threadIdx.x)
+      size[blockIdx.x] = 0;
+    return;
+  }
+  out += size_t(blockIdx.x) * limit;
+  size += blockIdx.x;
   __shared__ unsigned first, end, tail;
   if (!threadIdx.x) {
-    out[0] = tree[0];
+    out[0] = tree[root];
     first = 0;
     end = tail = 1;
   }
