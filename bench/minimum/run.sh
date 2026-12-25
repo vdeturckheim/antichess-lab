@@ -24,4 +24,9 @@ run_case(){
 }
 export -f run_case
 seq "$(wc -l <"$d/small.tsv")" |xargs -P "${THREADS:-3}" -n1 bash -ec 'run_case "$1"' _
-{ echo key,original,minimum,strategies,calls; LC_ALL=C cat "$d"/*.csv|sort; } >"$d/results.tmp"
+{
+ echo key,original,minimum,strategies,calls
+ cut -f2 "$d/small.tsv" | LC_ALL=C sort | while read -r key;do
+   cat "$d/$key.csv"
+ done
+} >"$d/results.tmp"

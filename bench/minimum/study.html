@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>The last two pawns · Antichess Lab</title>
+<style>
+:root {
+  --ink:#122f2b; --muted:#52665e; --accent:#116554; --paper:#f7f6f0;
+  --line:#cdd5c9; --light:#e5e7d6; --dark:#729689; --gold:#ffd177;
+  --serif:Georgia,'Times New Roman',serif; --mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;border-radius:6px;touch-action:manipulation}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d47819;outline-offset:3px}
+button:hover:not(:disabled){background:#e6ebe0}
+h1,h2,h3,p{margin:0}
+svg{display:block;flex-shrink:0}
+.frame{max-width:1080px;width:calc(100% - 72px);margin:auto}
+header,footer,.row,.brand,.tools,.head,.meta,.controlbar,.controls,.status{display:flex;align-items:center}
+header,footer,.row,.controlbar,.head,.meta{justify-content:space-between}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.5px;font-size:19px;gap:10px}
+.kicker,footer,.number,.status,.count{font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.kicker,footer{color:var(--muted)}
+.head{align-items:flex-end;gap:25px;margin:26px 0 25px}
+h1,h2,h3{font:normal 56px/1.04 var(--serif);letter-spacing:-.045em}
+h1 em{color:var(--accent);white-space:nowrap}
+.intro{margin-top:10px;color:var(--muted);font-size:16px}
+.seal{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--accent);font-weight:600;font-size:13px;margin-bottom:3px}
+.stage{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(355px,1fr);gap:clamp(24px,4vw,54px);align-items:start}
+.player{width:100%;justify-self:center;min-width:0}
+#board{width:100%;display:grid;grid-template-columns:repeat(8,1fr);border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 1px 2px #0e342419}
+.sq{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--light);isolation:isolate;color:#3d6254}
+.sq.dark{background:var(--dark);color:#fffdeb}
+.glyph{position:absolute;line-height:1;font-family:'Apple Symbols','Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols 2',serif;
+  font-size:min(6vw,58px);font-size:10.75cqi;color:#142f2c;transform:translateY(-.02em);pointer-events:none;z-index:2}
+.glyph.white{color:#fffdf5;-webkit-text-stroke:.027em #243e35;text-shadow:0 .02em .02em #20392d45}
+.sq.from::before,.sq.to::before,.sq.stopper::before,.sq.locked::before{content:'';position:absolute;inset:0;background:#ffcf5b76;z-index:0}
+.sq.to::before{background:#ffcf5bd4}
+.sq.stopper::before{background:#e59056bd}
+.sq.locked::before{background:var(--gold)}
+.sq.hint::after{content:'';position:absolute;width:19%;height:19%;border-radius:50%;background:#11383190;z-index:3}
+.sq.hint.occupied::after{width:85%;height:85%;background:none;border:3px solid #8c4026}
+.rank,.file{position:absolute;font:bold 1.9cqi/1 var(--mono);z-index:4}
+.rank{top:7%;left:5%}.file{bottom:5%;right:7%}
+.controlbar{gap:8px;padding:12px 0 4px}
+.controls{gap:3px}.controls button,.tool{width:38px;height:38px;display:grid;place-items:center}
+.controls svg,.tool svg{width:20px;height:20px}
+.controls #play{border-radius:50%;background:var(--ink);color:white;margin:0 6px;width:43px;height:43px}
+.controls #play:hover{background:var(--accent)}
+.tools button[aria-pressed=true]{background:#d2e4d9}
+.count{color:var(--muted);letter-spacing:.01em;font-size:12px;white-space:nowrap}
+input[type=range]{display:block;width:100%;margin:0;height:24px;accent-color:var(--accent);cursor:pointer}
+.choices{display:flex;gap:4px;padding:4px;background:#e5e9df;border-radius:10px}
+.choices button{flex:1;padding:10px 4px;font-size:14px;font-weight:600}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.choices button[aria-pressed=true]:hover{background:var(--accent)}
+.meta{padding:18px 0 11px;gap:8px}.status{gap:7px;letter-spacing:.025em}
+.dot{width:12px;height:12px;border-radius:50%;background:#fff;border:1.4px solid var(--ink)}
+.dot.black{background:var(--ink)}
+.tag{background:#dfe9de;color:#225840;border-radius:5px;padding:4px 8px;font-size:12px;font-weight:600}
+.tag.must{background:#f9e6c2;color:#78481a}
+.annotation{min-height:117px;padding-bottom:14px}
+h2{font-size:clamp(25px,2.1vw,31px);letter-spacing:-.03em}
+.annotation p{font-size:15px;line-height:1.45;margin-top:8px;color:#374f47}
+.moves{border-top:1px solid var(--line);padding-top:13px}
+.moves .row{margin-bottom:7px}.moves .kicker{font-size:10px}
+#start{font-size:12px;font-weight:600;color:var(--accent);padding:4px 8px}
+#score{display:grid;grid-template-columns:34px 1fr 1fr;gap:3px 6px;align-items:center}
+.move{font:600 15px var(--mono);padding:6px 12px;text-align:left;display:flex;align-items:center;justify-content:space-between;background:#efefe8;min-height:30px}
+.move.reply{background:#e7ece3}
+.move[aria-current=step],.move[aria-current=step]:hover{background:var(--gold);color:#27352d}
+.number{font-size:12px;color:var(--muted);text-align:right;padding-right:4px;text-transform:none}
+.force{font:600 10px var(--mono);text-transform:uppercase;color:#37594a;letter-spacing:.05em}
+.note{display:flex;gap:7px;align-items:flex-start;font-size:13px;color:var(--muted);margin:12px 0 0}
+.note svg{margin-top:2px}
+.evidence{margin-top:32px;padding:28px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.evidence h2{font-size:28px}
+.evidence p,details p{color:#3d554a;font-size:15px;line-height:1.6;margin:10px 0}
+.mini{display:flex;align-items:center;gap:5px;padding:6px 9px;color:var(--accent);background:#e3ebdf;font-size:13px;font-weight:600}
+details{padding:19px 0}summary{font-weight:600}code,pre{font:13px/1.6 var(--mono)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e9eee4;padding:15px;border-radius:6px}
+footer{padding:15px 0 28px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.04em;gap:12px}
+
+@media(min-width:1152px){.stage{grid-template-columns:548px 1fr}.annotation{min-height:113px}}
+@media(max-width:980px){.frame{width:calc(100% - 48px)}.stage{gap:24px}.head{display:block;margin:20px 0}.seal{margin-top:12px}.annotation{min-height:125px}.move{padding:5px 8px;min-height:27px}.choices button{font-size:13px}.count{font-size:11px}.controls button,.tool{width:33px}h1{font-size:47px}}
+@media(max-width:805px){.frame{width:calc(100% - 32px);max-width:580px}header{padding:15px 0}.brand{font-size:16px}.kicker{font-size:10px}.head{margin:17px 0}.intro{font-size:14px}.seal{font-size:12px;margin-top:8px}h1{font-size:clamp(33px,7.3vw,47px)}
+  .stage{display:flex;flex-direction:column;gap:12px}.side{display:contents}.player{order:2}.choices{order:1;width:100%}.comment{order:3;width:100%}.moves{order:4;width:100%}.meta{padding:0 0 10px}.annotation{min-height:0;padding-bottom:2px}
+  .controlbar{padding:6px 0 0}.controls button,.tool{width:36px;height:38px}.controls{gap:1px}#score{gap:4px 6px}.move{min-height:35px}.evidence{grid-template-columns:1fr;gap:24px;margin-top:25px;padding:20px 0}
+}
+@media(max-width:408px){.frame{width:calc(100% - 24px)}.brand svg{width:22px}.brand{gap:6px}.count{font-size:10px}.controls button,.tool{width:30px}.controls #play{width:36px;height:36px;margin:0 2px}.controlbar{gap:3px}.force{font-size:9px}}
+@media print{.frame{width:100%;max-width:none}.controls,.tools,input,.mini,details{display:none}.stage{display:grid;grid-template-columns:1fr 1fr}.side{display:block}.sq,.move,.choices button{print-color-adjust:exact;-webkit-print-color-adjust:exact}.evidence{display:block}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#14493c"/><path fill="#f8f7ec" d="M5 5h8v8H5zm8 8h8v8h-8z"/><circle cx="17" cy="9" r="3.5" fill="#ffcb61"/></svg>Antichess Lab</div>
+  <div class="kicker">Opening study &nbsp;/&nbsp; 01</div>
+</header>
+<main>
+<div class="head">
+  <div><h1>Two pawns left. <em>White wins.</em></h1>
+    <p class="intro">In antichess, captures are compulsory. The player who cannot move wins.</p>
+  </div>
+  <span class="seal"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 3 3 5-6"/></svg>Checked by two solvers</span>
+</div>
+<noscript>Enable JavaScript to replay the two embedded proofs. No network access is needed.</noscript>
+<section class="stage" aria-label="Interactive proof comparison">
+  <div class="player">
+    <div id="board" role="img" aria-label="Chessboard"></div>
+    <div class="controlbar">
+      <span class="count" id="count"></span>
+      <div class="controls" role="group" aria-label="Replay controls">
+        <button id="begin" title="First position (Home)" aria-label="First position"></button>
+        <button id="prev" title="Previous move (Left arrow)" aria-label="Previous move"></button>
+        <button id="play" title="Play (Space)" aria-label="Play"></button>
+        <button id="next" title="Next move (Right arrow)" aria-label="Next move"></button>
+        <button id="end" title="Final position (End)" aria-label="Final position"></button>
+      </div>
+      <div class="tools">
+        <button class="tool" id="hints" title="Show legal destinations" aria-label="Show legal destinations" aria-pressed="false"></button>
+        <button class="tool" id="flip" title="Flip board (F)" aria-label="Flip board" aria-pressed="false"></button>
+      </div>
+    </div>
+    <input type="range" min="0" value="0" step="1" id="scrub" aria-label="Ply in strategy">
+  </div>
+  <div class="side">
+    <div class="choices" role="group" aria-label="Choose proof">
+      <button id="minimum" aria-pressed="true">Minimum · 23 nodes</button>
+      <button id="original" aria-pressed="false">Original · 25 nodes</button>
+    </div>
+    <div class="comment" aria-live="polite" aria-atomic="true">
+      <div class="meta"><span class="status"><span id="dot" class="dot"></span><span id="turn"></span></span><span id="tag" class="tag"></span></div>
+      <div class="annotation"><h2 id="title"></h2><p id="explain"></p></div>
+    </div>
+    <div class="moves">
+      <div class="row"><span class="kicker">White &nbsp; / &nbsp; Black</span><button id="start">After 5…g6 ↺</button></div>
+      <div id="score" role="group" aria-label="Select a move"></div>
+      <div class="note"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 7v5M8 4v1.4" stroke-width="1.5"/></svg><span id="note"></span></div>
+    </div>
+  </div>
+</section>
+<section class="evidence">
+  <div><h2>Where the proofs diverge</h2><p>Both lines draw Black’s g-pawn to h3. On move eight, the original strategy pushes the c-pawn. The smaller proof moves the rook to b1 instead. It eventually leaves White with two blocked pawns, so Black needs one fewer capture.</p>
+  <button class="mini" id="compare">Compare at move eight &nbsp;↗</button></div>
+  <div><h2>What the minimum measures</h2><p>Count the starting position, one selected move at each White turn and every legal Black reply. Repeated positions count each time they occur in the tree. Both solvers ruled out a win in 22 or fewer expanded proof nodes. The minimum is 23.</p><p>A branching strategy could finish in fewer plies yet use more nodes. Minimum worst-case length in plies is a separate question.</p></div>
+</section>
+<details><summary>Position, rules and verification</summary>
+<p>Two Knights Attack &nbsp;·&nbsp; 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Nh3 Bxd2 5.Nxd2 g6. The proofs start here with White to play. They refute 5…g6 and leave Black’s other choices to be evaluated separately.</p>
+<pre id="fen"></pre>
+<p>The king is an ordinary capturable piece. If a capture is available, a player must choose a capture. Running out of pieces or having no legal move on your turn wins. Here both strategies end by stalemate. All Black moves are forced.</p>
+<p>The bitboard search in <code>tree.cpp</code> tests the proof budget for each first move. The independent square-array search in <code>check.cpp</code> enumerates minimum trees. At 23 nodes the latter found 137 strategies. Every minimum strategy starts with 6.Qh5. This page displays one of them.</p>
+<p>Run these commands from the repository root with the compiled tools. The first budget excludes every first move. The next finds <code>d1h5</code> at 23. The verifier replays the exact stored tree.</p>
+<pre>build/minimum/tree 22 &lt; bench/minimum/study.fen
+build/minimum/tree 23 &lt; bench/minimum/study.fen
+build/minimum/check 23 &lt; bench/minimum/study.fen
+build/replay "$(cat bench/minimum/study.fen)" bench/minimum/study.json</pre>
+<p>Both proofs are embedded in this file. The board recalculates legal moves for these positions, verifies that every Black reply is forced and checks the terminal stalemates. The proof-size lower bound comes from the two native searches.</p>
+<button id="download" class="mini">Save selected proof as JSON ↓</button>
+</details>
+</main>
+<footer><span>Antichess Lab · Two Knights Attack</span><span>← → Step &nbsp; · &nbsp; Space Play</span></footer>
+</div>
+<script id="proof23" type="application/json">{"outcome":"win","children":[{"move":"d1h5","proof":{"outcome":"loss","children":[{"move":"g6h5","proof":{"outcome":"win","children":[{"move":"g2g4","proof":{"outcome":"loss","children":[{"move":"h5g4","proof":{"outcome":"win","children":[{"move":"a1b1","proof":{"outcome":"loss","children":[{"move":"g4h3","proof":{"outcome":"win","children":[{"move":"b1b7","proof":{"outcome":"loss","children":[{"move":"c8b7","proof":{"outcome":"win","children":[{"move":"c1a3","proof":{"outcome":"loss","children":[{"move":"b7h1","proof":{"outcome":"win","children":[{"move":"d2e4","proof":{"outcome":"loss","children":[{"move":"h1e4","proof":{"outcome":"win","children":[{"move":"e1f1","proof":{"outcome":"loss","children":[{"move":"e4c2","proof":{"outcome":"win","children":[{"move":"a3b4","proof":{"outcome":"loss","children":[{"move":"a6b4","proof":{"outcome":"win","children":[{"move":"f1e2","proof":{"outcome":"loss","children":[{"move":"b4a2","proof":{"outcome":"win","children":[{"move":"e3e4","proof":{"outcome":"loss","children":[{"move":"c2e4","proof":{"outcome":"win","children":[{"move":"e2f3","proof":{"outcome":"loss","children":[{"move":"e4f3","proof":{"outcome":"win","children":[]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}</script>
+<script id="proof25" type="application/json">{"outcome":"win","children":[{"move":"d1h5","proof":{"outcome":"loss","children":[{"move":"g6h5","proof":{"outcome":"win","children":[{"move":"g2g4","proof":{"outcome":"loss","children":[{"move":"h5g4","proof":{"outcome":"win","children":[{"move":"c2c4","proof":{"outcome":"loss","children":[{"move":"g4h3","proof":{"outcome":"win","children":[{"move":"c4c5","proof":{"outcome":"loss","children":[{"move":"a6c5","proof":{"outcome":"win","children":[{"move":"d2e4","proof":{"outcome":"loss","children":[{"move":"c5e4","proof":{"outcome":"win","children":[{"move":"c1b2","proof":{"outcome":"loss","children":[{"move":"e4f2","proof":{"outcome":"win","children":[{"move":"b2h8","proof":{"outcome":"loss","children":[{"move":"f2h1","proof":{"outcome":"win","children":[{"move":"e1f2","proof":{"outcome":"loss","children":[{"move":"h1f2","proof":{"outcome":"win","children":[{"move":"e3e4","proof":{"outcome":"loss","children":[{"move":"f2e4","proof":{"outcome":"win","children":[{"move":"h8c3","proof":{"outcome":"loss","children":[{"move":"e4c3","proof":{"outcome":"win","children":[{"move":"a1c1","proof":{"outcome":"loss","children":[{"move":"c3a2","proof":{"outcome":"win","children":[{"move":"c1c7","proof":{"outcome":"loss","children":[{"move":"d8c7","proof":{"outcome":"win","children":[]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const startFEN='r1bqk1nr/pppp1p1p/n3p1p1/8/8/4P2N/P1PN1PPP/R1BQK2R w - - 0 6';
+$('fen').textContent=startFEN;
+const pieces={p:'pawn',r:'rook',n:'knight',b:'bishop',q:'queen',k:'king'};
+const glyphs={p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚'};
+const letters='abcdefgh';
+const coord=i=>letters[i%8]+(1+Math.floor(i/8));
+const white=p=>p===p.toUpperCase();
+const color=w=>w?'White':'Black';
+const pretty=m=> (m.p.toUpperCase()==='P'?(m.capture?coord(m.a)[0]:''):m.p.toUpperCase())+(m.capture?'x':'')+coord(m.b);
+function readBoard(fen){
+  const cells=[];
+  for (const rank of fen.split(' ')[0].split('/').reverse()){
+    for(const ch of rank)cells.push(...(/[1-8]/.test(ch)?Array(+ch).fill(''):[ch]));
+  }
+  if(cells.length!==64)throw Error('Invalid FEN');
+  return cells;
+}
+// Local replay for these lines. Neither line reaches promotion or a legal en passant capture.
+function legal(board,side,ep){
+  const quiet=[],forced=[];
+  board.forEach((p,a)=>{
+    if(!p||white(p)!==side)return;
+    const piece=p.toLowerCase(), x=a%8, y=a>>3;
+    function add(dx,dy,repeat=false,pawn=''){
+      for(let u=x+dx,v=y+dy;u>=0&&u<8&&v>=0&&v<8;u+=dx,v+=dy){
+        const b=u+8*v,other=board[b];
+        if(other&&white(other)===side)break;
+        const capture=!!other||(pawn==='diagonal'&&b===ep);
+        if((pawn==='diagonal'&&!capture)||(pawn==='push'&&capture))break;
+        (capture?forced:quiet).push({a,b,p,capture,uci:coord(a)+coord(b)});
+        if(other||!repeat)break;
+      }
+    }
+    if(piece==='p'){
+      const dy=side?1:-1;
+      add(1,dy,false,'diagonal');add(-1,dy,false,'diagonal');add(0,dy,false,'push');
+      if(y===(side?1:6)&&!board[a+8*dy])add(0,dy*2,false,'push');
+    }else if(piece==='n'){
+      for(const i of [-1,1])for(const j of [-2,2]){add(i,j);add(j,i)}
+    }else{
+      for(const i of [-1,0,1])for(const j of [-1,0,1]){
+        if(!i&&!j)continue;
+        if(piece==='r'&&i&&j)continue;
+        if(piece==='b'&&(!i||!j))continue;
+        add(i,j,piece!=='k');
+      }
+    }
+  });
+  return forced.length?forced:quiet;
+}
+function inspect(n){
+  let node=JSON.parse($('proof'+n).textContent),board=readBoard(startFEN), ep=-1, last=null;
+  const frames=[];
+  while(node){
+    const side=frames.length%2===0, moves=legal(board,side,ep);
+    if(node.outcome!==(side?'win':'loss')||node.children.length!==(moves.length?1:0)||(!side&&moves.length!==1))throw Error('Invalid proof coverage');
+    const frame={board,moves,side,last};
+    frames.push(frame);
+    if(!node.children.length)break;
+    const edge=node.children[0],m=moves.find(v=>v.uci===edge.move);
+    if(!m)throw Error('Illegal move '+edge.move);
+    last={...m,label:pretty(m)};
+    board=board.slice();
+    if(m.capture&&!board[m.b])board[m.b+(side?-8:8)]='';
+    board[m.b]=m.p;board[m.a]='';
+    ep=m.p.toLowerCase()==='p'&&Math.abs(m.b-m.a)===16?(m.a+m.b)/2:-1;
+    node=edge.proof;
+  }
+  if(frames.length!==n||!frames.at(-1).side||frames.at(-1).moves.length)throw Error('Invalid finish');
+  return frames;
+}
+const common=[
+  'Black just pushed the g-pawn. White can use it to build a blockade on h3. Start by offering the queen.',
+  'The queen lands on h5, where the g6 pawn must take it. The pawn is now on its way to the square White wants blocked.',
+  'Black’s pawn has reached h5. White can draw it closer by pushing the g-pawn two squares.',
+  'The new pawn on g4 is Black’s only capture. Each sacrifice controls where the attacker lands.',
+  'Both strategies leave the h3 knight in place for the pawn to take. White can use this turn to move the rook or push the c-pawn.'
+];
+const notes={
+  23:[...common,
+    'Instead of pushing the c-pawn, White lines the rook up with b7. Black still has to take the knight on h3.',
+    'The pawn on h3 blocks h2 for the rest of the game. White’s rook now has to take the pawn on b7.',
+    'The rook on b7 lures the c8 bishop onto a long diagonal. Black has exactly one capture.',
+    'The bishop points at White’s rook on h1. White has a free move to position the other bishop for a later sacrifice.',
+    'The bishop on a3 will soon step onto b4. For now, Black has to take the rook on h1.',
+    'The bishop that captured both rooks can now be coaxed back out. White offers the knight on e4.',
+    'Black’s bishop must take the knight. Its next target is already waiting on c2.',
+    'White’s king begins a three-step journey to f3. In antichess the king is just another piece that can be sacrificed.',
+    'The king steps aside while Black’s bishop has to cross the board to capture the c2 pawn.',
+    'The black bishop is on c2. White can now feed the waiting bishop on a3 to the knight on a6.',
+    'White places the bishop on b4. Black’s only legal move is to take it with the a6 knight.',
+    'The knight now attacks a2. White can use this tempo to bring the king a step closer to f3.',
+    'The king reaches e2. The black knight must take the pawn on a2, far from the coming blockade.',
+    'Only four white pieces remain. Offer the e-pawn to draw Black’s bishop back towards the king.',
+    'The bishop must take on e4. From there it can reach the square directly in front of the f2 pawn.',
+    'White needs the bishop on f3. The king itself can be the final sacrifice.',
+    'White puts the king on f3. The only legal Black move is to capture it, completing the second blockade.',
+    'White still has pawns on f2 and h2. The bishop on f3 and pawn on h3 block them, and neither has a diagonal capture. White wins by stalemate.'
+  ],
+  25:[...common,
+    'White pushes the c-pawn, preparing to give it to the knight on a6. The smaller proof plays Rb1 here.',
+    'The h2 pawn is blocked. This strategy will leave it as White’s only piece.',
+    'White offers the pawn on c5. The a6 knight is the only piece that can capture it.',
+    'The knight on c5 will keep taking White’s pieces. Its next target can be placed on e4.',
+    'The white knight lands on e4 and the black knight must take it.',
+    'The black knight attacks f2. White uses the spare tempo to place the bishop on the long diagonal.',
+    'The bishop now looks toward h8. Black has to take the f2 pawn, so this proof cannot use a second pawn blockade.',
+    'White has two compulsory captures to choose from. Taking the rook on h8 leaves the black knight available to capture more pieces.',
+    'Black’s knight has only one capture, the rook on h1. White can offer the king next.',
+    'The knight is tucked in the corner. White’s non-royal king can step onto a square it attacks.',
+    'The knight must capture the king. In antichess that does not end the game.',
+    'White can now lead the knight away from the corner with the e-pawn.',
+    'The knight must capture on e4. White’s bishop will return along the long diagonal.',
+    'White has four pieces left. The h2 pawn is already immobile, so the bishop, rook and a2 pawn must go.',
+    'White’s bishop offers itself on c3, bringing the knight within reach of a2.',
+    'The knight now attacks a2. The rook can line up with Black’s pawn on c7.',
+    'The rook goes to c1. Black must capture the a2 pawn, leaving White a compulsory rook capture.',
+    'The rook has to take the pawn on c7. This puts it on the black queen’s diagonal.',
+    'The black queen has to take the rook. White will be left with the blocked h2 pawn.',
+    'The pawn on h2 cannot advance through the pawn on h3. There is nothing to capture on g3. White has no legal move and wins.'
+  ]
+};
+const games={23:inspect(23),25:inspect(25)};
+const icons={
+  begin:'M5 5v14M18 5l-9 7 9 7z',end:'M19 5v14M6 5l9 7-9 7z',
+  prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',play:'M7 4v16l13-8z',pause:'M8 5v14M16 5v14',
+  hints:'M4 4h6v6H4zM14 14h6v6h-6zM16 7h2m-1-1v2M6 17h2m-1-1v2',
+  flip:'M20 9a8.5 8.5 0 0 0-14-3L3 9m0-5v5h5m-4 6a8.5 8.5 0 0 0 14 3l3-3m0 5v-5h-5'
+};
+function icon(id){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(id==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[id]+'"/></svg>'}
+for(const id of ['begin','prev','play','next','end','hints','flip'])$(id).innerHTML=icon(id);
+let which=23,ply=0,flipped=false,hints=false,timer=null;
+const current=()=>games[which][ply];
+function draw(){
+  const {board,moves,last,side}=current(),done=ply===which-1;
+  const frag=document.createDocumentFragment(),description=[];
+  for(let j=0;j<64;j++){
+    const i=flipped?j^7:j^56, sq=coord(i),p=board[i],cell=document.createElement('div');
+    const kind=['sq'];
+    if((j%8+(j>>3))%2)kind.push('dark');
+    if(last?.a===i)kind.push('from');
+    if(last?.b===i)kind.push('to');
+    if(done&&(sq[0]==='h'||(which===23&&sq[0]==='f'))){
+      if(sq[1]==='2')kind.push('locked');
+      if(sq[1]==='3')kind.push('stopper');
+    }
+    if(p){
+      const name=color(white(p))+' '+pieces[p.toLowerCase()]+' on '+sq;
+      cell.title=name; description.push(name); kind.push('occupied');
+      const glyph=document.createElement('span');
+      glyph.className='glyph '+(white(p)?'white':'black');
+      glyph.textContent=glyphs[p.toLowerCase()]+'\uFE0E';cell.append(glyph);
+    }else cell.title=sq;
+    if(hints&&moves.some(m=>m.b===i))kind.push('hint');
+    if(j%8===0)cell.insertAdjacentHTML('beforeend','<span class="rank">'+sq[1]+'</span>');
+    if(j>=56)cell.insertAdjacentHTML('beforeend','<span class="file">'+sq[0]+'</span>');
+    cell.className=kind.join(' ');cell.dataset.square=sq;cell.setAttribute('aria-hidden','true');frag.append(cell);
+  }
+  $('board').replaceChildren(frag);$('board').setAttribute('aria-label',description.join(', '));
+  $('count').textContent='Ply '+ply+' / '+(which-1);
+  $('scrub').max=which-1;$('scrub').value=ply;
+  $('scrub').setAttribute('aria-valuetext',$('count').textContent);
+  $('turn').textContent=done?'White wins':color(side)+' to move';
+  $('dot').className=side?'dot':'dot black';
+  $('tag').textContent=done?'Stalemate':moves.length===1?'Only legal move':moves[0].capture?moves.length+' capture choices':moves.length+' legal moves';
+  $('tag').className='tag'+(moves[0]?.capture?' must':'');
+  $('title').textContent=done?(which===23?'Two pawns, no moves':'One pawn, no moves'):!ply?'A queen for a blockade':Math.floor((ply-1)/2)+6+(ply%2?'. ':'… ')+last.label;
+  $('explain').textContent=notes[which][ply];
+  $('begin').disabled=$('prev').disabled=!ply;$('next').disabled=$('end').disabled=done;
+  $('hints').setAttribute('aria-pressed',hints);$('flip').setAttribute('aria-pressed',flipped);
+  for(const el of $('score').querySelectorAll('button')){
+    if(+el.dataset.ply===ply)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+  }
+}
+function score(){
+  $('minimum').setAttribute('aria-pressed',which===23);
+  $('original').setAttribute('aria-pressed',which===25);
+  $('note').textContent='Each of Black’s '+((which-1)/2)+' replies is the only legal move. Choose any move to inspect it.';
+  $('score').replaceChildren();
+  for(let i=1;i<which;i++){
+    const m=games[which][i].last,number=6+Math.floor((i-1)/2);
+    if(i%2)$('score').insertAdjacentHTML('beforeend','<span class="number">'+number+'.</span>');
+    const b=document.createElement('button');
+    b.dataset.ply=i;b.className='move'+(i%2?'':' reply');b.textContent=m.label;
+    b.setAttribute('aria-label',number+' '+color(i%2)+' '+m.label);b.title=m.uci;
+    if(!(i%2))b.insertAdjacentHTML('beforeend','<span class="force">Forced</span>');
+    b.onclick=()=>jump(i);$('score').append(b);
+  }
+}
+function stop(){
+  clearInterval(timer);timer=null;
+  $('play').innerHTML=icon('play');$('play').setAttribute('aria-label','Play');$('play').title='Play (Space)';
+}
+function jump(n){stop();ply=Math.max(0,Math.min(which-1,n));draw()}
+function switchLine(n,index=ply===which-1?n-1:ply){
+  which=n;score();jump(index)
+}
+function play(){
+  if(timer!==null){stop();return}
+  if(ply===which-1)jump(0);
+  $('play').innerHTML=icon('pause');$('play').title='Pause (Space)';$('play').setAttribute('aria-label','Pause');
+  timer=setInterval(()=>{ply++;draw();if(ply===which-1)stop()},2200);
+}
+$('play').onclick=play;
+$('minimum').onclick=()=>switchLine(23);
+$('original').onclick=()=>switchLine(25);
+$('start').onclick=$('begin').onclick=()=>jump(0);
+$('end').onclick=()=>jump(which-1);
+$('prev').onclick=()=>jump(ply-1);
+$('next').onclick=()=>jump(ply+1);
+$('flip').onclick=()=>{flipped=!flipped;draw()};
+$('hints').onclick=()=>{hints=!hints;draw()};
+$('scrub').oninput=e=>jump(+e.target.value);
+$('compare').onclick=()=>{
+  switchLine(ply===5?(which===23?25:23):which,5);
+  document.querySelector('.stage').scrollIntoView({block:'start'});
+};
+$('download').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([$('proof'+which).textContent+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');a.download='antichess-'+which+'-nodes.json';a.href=url;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500)
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;
+  const actions={ArrowLeft:'prev',ArrowRight:'next',Home:'begin',End:'end',f:'flip'};
+  if(e.key===' '&&!e.target.closest('button,summary')){e.preventDefault();play()}
+  else if(Object.hasOwn(actions,e.key)){e.preventDefault();$(actions[e.key]).click()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+score();draw();
+</script>
+</body>
+</html>

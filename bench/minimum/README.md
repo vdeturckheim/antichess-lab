@@ -76,3 +76,24 @@ The bitboard output lists first move, cost (zero for infeasible), calls,
 cache hits and cumulative seconds. Only d1h5 fits the 25-node budget.
 The square-array checker reports 0 at 22 and 23 at 23. Replay prints
 `win,23`.
+
+## Across three opening samples
+
+[Open the interactive study](study.html) locally to replay either strategy
+and inspect legal moves. It needs no network connection.
+
+We selected **all 77** wins with at most 33 nodes in the original
+openings, children and ext [samples](../frontier/README.md). The two
+algorithms agree on every minimum and every witness passes strict replay.
+**74 trees shrank**, from a combined 2,390 nodes across the set to 2,150.
+Only 1.c4 e6 2.e3 g6 and 1.d3 e5 had exactly one minimum strategy each
+in the relaxed model. The sample favors short wins by construction.
+
+* [Inputs](input.tsv) give the original size, UCI sequence and FEN.
+* [Results](results.csv) include the relaxed minimum strategy count
+  and recursive calls in the square-array search at the minimum budget.
+* [Certificates](proofs.tar.gz) contain one strategy per sequence.
+
+Run `bash bench/minimum/replay.sh` for a quick check. For both exhaustive
+searches run `bash bench/minimum/run.sh` in a fresh build, then
+`cmp build/minimum/results.tmp bench/minimum/results.csv`.
