@@ -1,0 +1,351 @@
+material,kind,min_depth,boards_at_max,first_id,board,w_plies,w_line,b_plies,b_line
+BvB,LL,1,560,18,8/8/8/8/8/8/1B6/b7,1,b2a1,1,a1b2
+BvB,WW,2,1424,4,8/8/8/8/8/8/8/b1B5,2,c1b2 a1b2,2,a1b2 c1b2
+BBvB,LL,1,11136,80,8/8/8/8/8/8/1B6/b3B3,1,b2a1,3,a1b2 e1c3 b2c3
+BBvB,WW,2,14472,16,8/8/8/8/8/8/8/b1B1B3,4,c1b2 a1b2 e1c3 b2c3,2,a1b2 c1b2
+BBBvB,LL,1,96848,206,8/8/8/8/8/8/1B6/b3B1B1,1,b2a1,5,a1b2 e1c3 b2c3 g1d4 c3d4
+BBBvB,WW,2,98656,56,8/8/8/8/8/8/8/b1B1B1B1,6,c1b2 a1b2 e1c3 b2c3 g1d4 c3d4,2,a1b2 c1b2
+BBBBvB,LL,1,544800,866,8/8/8/8/8/8/1B1B4/b3B1B1,1,b2a1,7,a1b2 d2c1 b2c1 e1d2 c1d2 g1e3 d2e3
+BBBBvB,WW,2,471400,716,8/8/8/8/8/8/3B4/b1B1B1B1,8,c1b2 a1b2 d2c1 b2c1 e1d2 c1d2 g1e3 d2e3,2,a1b2 c1b2
+BBBBBvB,LL,1,2100504,3440,8/8/8/8/8/8/1B1B1B2/b3B1B1,1,b2a1,9,a1b2 d2c1 b2c1 e1d2 c1d2 f2e1 d2e1 g1f2 e1f2
+BBBBBvB,WW,2,1708240,3290,8/8/8/8/8/8/3B1B2/b1B1B1B1,10,c1b2 a1b2 d2c1 b2c1 e1d2 c1d2 f2e1 d2e1 g1f2 e1f2,2,a1b2 c1b2
+BBBBBBvB,LL,1,6027472,13450,8/8/8/8/8/8/1B1B1B1B/b3B1B1,1,b2a1,11,a1b2 d2c1 b2c1 e1d2 c1d2 f2e1 d2e1 g1f2 e1f2 h2g1 f2g1
+BBBBBBvB,WW,2,4664924,13300,8/8/8/8/8/8/3B1B1B/b1B1B1B1,12,c1b2 a1b2 d2c1 b2c1 e1d2 c1d2 f2e1 d2e1 g1f2 e1f2 h2g1 f2g1,2,a1b2 c1b2
+BBBBBBBvB,LL,1,12711496,204240,8/8/8/8/8/B1B1B3/5B1B/b1B3B1,1,c3a1,13,a1c3 a3b4 c3b4 c1a3 b4a3 e3c1 a3c1 h2f4 c1f4 f2g3 f4g3 g1f2 g3f2
+BBBBBBBvB,WW,2,9656416,36180,8/8/8/8/8/B7/3B1B1B/b1B1B1B1,14,h2e5 a1e5 a3d6 e5d6 c1a3 d6a3 d2c1 a3c1 e1d2 c1d2 f2e1 d2e1 g1f2 e1f2,2,a1b2 a3b2
+BvK,LL,1,196,18,8/8/8/8/8/8/1B6/k7,1,b2a1,1,a1b2
+BvK,WW,2,1648,4,8/8/8/8/8/8/8/k1B5,2,c1b2 a1b2,2,a1b2 c1b2
+BBvK,LL,1,7544,74,8/8/8/8/8/8/1B6/kB6,1,b2a1,3,a1b1 b2a1 b1a1
+BBvK,WW,4,20,558,8/8/8/8/B7/8/8/k2B4,6,a4b5 a1a2 d1b3 a2b3 b5a4 b3a4,4,a1a2 a4b3 a2b3 d1b3
+BBBvK,LL,1,227172,176,8/8/8/8/8/8/1B6/kB1B4,1,b2a1,5,a1b1 b2c1 b1c1 d1c2 c1c2
+BBBvK,WW,10,32,229536,2B5/8/8/2B5/8/7B/8/2k5,24,c8b7 c1b2 c5f2 b2c2 b7a8 c2b1 a8f3 b1a1 h3f1 a1b2 f1a6 b2a3 f2e3 a3a2 a6b5 a2a1 f3d1 a1a2 d1b3 a2b3 b5c4 b3c4 e3c5 c4c5,10,c1d2 c5e7 d2d3 e7d6 d3e3 d6a3 e3e4 a3b2 e4d4 b2d4
+BBBBvK,LL,1,4368800,268,8/8/8/8/8/8/1B6/kB1BB3,1,b2a1,7,a1b1 b2c1 b1c1 d1c2 c1c2 e1c3 c2c3
+BBBBvK,WW,14,120,50750,8/8/8/8/5B2/6B1/5B2/k5B1,18,f2e1 a1a2 f4g5 a2a1 g1b6 a1a2 g5e3 a2a1 b6c5 a1a2 c5a3 a2a3 e1b4 a3b4 e3c5 b4c5 g3d6 c5d6,14,a1a2 f2b6 a2b3 g1h2 b3a4 b6a5 a4a5 f4b8 a5a6 b8a7 a6a7 g3b8 a7b8 h2b8
+BBBBBvK,LL,1,55317720,278,8/8/8/8/8/8/1B6/kB1BBB2,1,b2a1,9,a1b1 b2c1 b1c1 d1c2 c1c2 e1c3 c2c3 f1c4 c3c4
+BBBBBvK,WW,18,224,8426850,1B6/8/8/8/1B3B2/7B/7B/k7,24,h2g1 a1a2 b4a3 a2a3 h3f1 a3a2 f4d2 a2a1 b8d6 a1b1 d2c1 b1c1 f1b5 c1b1 d6b4 b1a1 b5a4 a1a2 a4b3 a2b3 b4c3 b3c3 g1d4 c3d4,18,a1b1 f4g3 b1a2 b4a3 a2a3 b8c7 a3b2 c7d8 b2c3 g3h4 c3d4 h2e5 d4e5 h3e6 e5e6 d8a5 e6e7 h4e7
+BBBBBBvK,LL,11,16,1159457784,2B1B3/3B4/3B4/8/8/8/B2k2B1/8,11,d6b8 d2c3 a2c4 c3c4 g2d5 c4d5 b8d6 d5d6 c8a6 d6d7 e8d7,39,d2d1 c8b7 d1d2 g2h3 d2c1 a2b1 c1b1 e8h5 b1b2 d6b8 b2c1 h5d1 c1d1 b8a7 d1c2 a7f2 c2b3 d7a4 b3a4 b7a8 a4a3 h3f1 a3a2 a8c6 a2b2 c6f3 b2a3 f2e3 a3a2 e3d2 a2a1 f3d1 a1a2 d1b3 a2b3 d2b4 b3b4 f1b5 b4b5
+BBBBBBvK,WW,22,312,65025104,B7/8/8/8/B7/8/4B2B/k5BB,26,a8c6 a1b1 a4c2 b1c2 e2d1 c2d1 c6d7 d1c1 d7b5 c1b1 h1f3 b1b2 h2c7 b2a2 c7f4 a2a1 f3d1 a1a2 d1b3 a2b3 b5c4 b3c4 g1c5 c4c5 f4d6 c5d6,22,a1a2 a4d7 a2a3 d7f5 a3a4 e2h5 a4b3 f5c8 b3c3 g1d4 c3d4 h2e5 d4e5 c8e6 e5e6 h5f7 e6f7 a8b7 f7e6 b7a6 e6d5 h1d5
+BBBBBBBvK,LL,11,8,14516050830,1B2B3/2B5/8/8/7B/B2k3B/7B/8,11,a3d6 d3d2 h4e1 d2e1 h3c8 e1f1 h2e5 f1f2 b8a7 f2e3 a7e3,45,d3e2 h4f2 e2f2 h2g1 f2g1 h3f1 g1f1 c7d8 f1f2 b8g3 f2g3 d8a5 g3g4 e8a4 g4f4 a4b3 f4g3 a5c3 g3f3 b3a4 f3g2 a4c2 g2g3 c3a1 g3f2 a1f6 f2g3 f6c3 g3h2 a3c1 h2g2 c1h6 g2g1 c2d1 g1h2 d1e2 h2h1 c3e1 h1g1 e1f2 g1f2 e2f3 f2f3 h6e3 f3e3
+BBBBBBBvK,WW,26,16,497283088,B7/2B5/1B6/7B/8/7B/8/k2B3B,28,a8c6 a1a2 d1e2 a2b1 e2a6 b1a2 a6f1 a2b2 b6f2 b2a2 c7f4 a2a1 c6a4 a1a2 a4b3 a2b3 f1c4 b3c4 f2c5 c4c5 f4d6 c5d6 h1c6 d6c6 h3d7 c6d7 h5e8 d7e8,26,a1a2 d1e2 a2b2 e2b5 b2c2 h5d1 c2d1 b5e8 d1c2 b6c5 c2b2 c5a7 b2c3 a7d4 c3d4 c7e5 d4e5 h3e6 e5e6 e8f7 e6f7 a8b7 f7e6 b7a6 e6d5 h1d5
+BvN,LL,3,8,1526,3B4/8/8/8/8/3n4/8/8,3,d8a5 d3b4 a5b4,5,d3b2 d8a5 b2a4 a5b6 a4b6
+BvN,WW,4,80,374,3B4/8/8/8/8/8/8/2n5,4,d8a5 c1a2 a5b4 a2b4,4,c1d3 d8a5 d3b4 a5b4
+BBvN,LL,3,4,43672,2B5/8/8/8/8/2n4B/8/8,3,c8a6 c3b5 a6b5,9,c3a2 c8a6 a2b4 a6d3 b4d3 h3f1 d3b2 f1c4 b2c4
+BBvN,WW,6,56,3634,4B3/8/7B/8/8/8/8/n7,6,e8b5 a1b3 h6c1 b3c1 b5d3 c1d3,6,a1c2 h6e3 c2e3 e8a4 e3c2 a4c2
+BBBvN,LL,3,8,655144,2B1B3/3B4/8/8/8/8/3n4/8,3,c8a6 d2c4 a6c4,13,d2b1 c8a6 b1a3 a6c4 a3c4 d7a4 c4a3 a4c2 a3c2 e8a4 c2a1 a4b3 a1b3
+BBBvN,WW,6,4144,782,8/8/8/8/8/8/6B1/n5BB,10,g1c5 a1b3 g2b7 b3c5 b7a6 c5a6 h1a8 a6b4 a8c6 b4c6,6,a1b3 g1c5 b3c5 g2a8 c5b7 a8b7
+BBBBvN,LL,7,4,7258260,B1B5/8/8/8/8/7B/1n6/7B,7,a8b7 b2c4 b7a6 c4b6 a6b5 b6c8 h3c8,17,b2a4 a8c6 a4b2 c6a4 b2a4 c8a6 a4b2 a6c4 b2c4 h1c6 c4a3 c6b5 a3b5 h3d7 b5a3 d7b5 a3b5
+BBBBvN,WW,8,9928,1814,8/8/8/8/8/8/3B1B2/n5BB,12,d2b4 a1b3 b4d2 b3d2 h1e4 d2e4 f2g3 e4g3 g1d4 g3e2 d4c3 e2c3,8,a1c2 d2b4 c2b4 h1c6 b4c6 f2a7 c6a7 g1a7
+BBBBBvN,LL,1,54504320,318,8/8/8/8/8/8/1B6/n1B1BBB1,1,b2a1,15,a1b3 b2a1 b3a1 c1a3 a1b3 a3c1 b3c1 f1d3 c1d3 e1b4 d3b4 g1c5 b4a2 c5b4 a2b4
+BBBBBvN,WW,14,16,7722252,B7/8/8/1B6/8/8/6B1/n4B1B,22,b5a6 a1b3 f1c4 b3a1 c4b3 a1b3 a6c4 b3a1 c4b3 a1b3 a8d5 b3a1 d5b3 a1b3 g2d5 b3a1 d5b3 a1b3 h1d5 b3a1 d5b3 a1b3,14,a1c2 g2e4 c2a3 f1g2 a3b5 a8c6 b5d6 e4f5 d6f5 c6a4 f5e7 a4b3 e7c6 g2c6
+BBBBBBvN,LL,11,8,818744878,B7/1B6/3B4/8/8/7B/1n4B1/7B,11,d6a3 b2d1 a3b2 d1b2 b7c8 b2a4 a8b7 a4b6 b7a6 b6c8 a6c8,21,b2a4 d6c5 a4c5 b7a6 c5a6 a8b7 a6b4 b7a6 b4a6 g2b7 a6b4 b7a6 b4a6 h1a8 a6b4 a8c6 b4c6 h3d7 c6a5 d7c6 a5c6
+BBBBBBvN,WW,18,24,66171006,B7/8/8/1B5B/8/8/6B1/n4B1B,26,b5a6 a1b3 f1c4 b3a1 c4b3 a1b3 a6c4 b3a1 c4b3 a1b3 a8d5 b3a1 d5b3 a1b3 g2d5 b3a1 d5b3 a1b3 h1d5 b3a1 d5b3 a1b3 h5d1 b3a1 d1b3 a1b3,18,a1c2 g2e4 c2a3 f1g2 a3b5 h5e8 b5a7 e8b5 a7b5 a8c6 b5d6 e4f5 d6f5 c6a4 f5e7 a4b3 e7c6 g2c6
+BBBBBBBvN,LL,11,32,1468311302,8/B1B5/1B6/8/2B4B/8/5B2/1n4B1,11,a7b8 b1c3 c4a2 c3a2 b6a7 a2b4 a7b6 b4c2 b6a5 c2b4 a5b4,25,b1a3 b6a5 a3c4 c7b8 c4a5 a7b6 a5b3 b6a5 b3a5 b8c7 a5b3 c7a5 b3a5 f2b6 a5b3 b6a5 b3a5 g1a7 a5b3 a7c5 b3c5 h4e7 c5a4 e7c5 a4c5
+BBBBBBBvN,WW,20,704,1714652118,B7/8/B7/3B4/B5B1/8/8/1n3B1B,28,a4c2 b1a3 a6b7 a3c2 d5a2 c2a1 a2b3 a1b3 b7d5 b3a1 d5b3 a1b3 a8d5 b3a1 d5b3 a1b3 f1c4 b3a1 c4b3 a1b3 g4d1 b3a1 d1b3 a1b3 h1d5 b3a1 d5b3 a1b3,20,b1d2 a6b7 d2f1 g4f5 f1h2 f5g4 h2g4 a4d1 g4h2 d1g4 h2g4 h1f3 g4e3 d5c4 e3c4 b7a6 c4d2 a6b5 d2f3 a8f3
+BvQ,LL,1,608,18,8/8/8/8/8/8/1B6/q7,1,b2a1,1,a1b2
+BvQ,WW,2,2576,20,8/8/8/8/8/8/2B5/q7,2,c2a4 a1a4,2,a1a4 c2a4
+BBvQ,LL,1,28672,74,8/8/8/8/8/8/1B6/qB6,1,b2a1,3,a1b1 b2a1 b1a1
+BBvQ,WW,4,480,226,8/8/8/8/8/8/B6B/q7,4,a2b1 a1b1 h2b8 b1b8,4,a1a2 h2b8 a2a7 b8a7
+BBBvQ,LL,1,679824,176,8/8/8/8/8/8/1B6/qB1B4,1,b2a1,5,a1b1 b2a1 b1a1 d1a4 a1a4
+BBBvQ,WW,4,4432,17468,8/8/8/6B1/B7/6B1/8/q7,6,a4d1 a1d1 g3d6 d1d6 g5d2 d6d2,4,a1a4 g3b8 a4a7 b8a7
+BBBBvQ,LL,1,9729712,268,8/8/8/8/8/8/1B6/qB1BB3,1,b2a1,7,a1b1 b2a1 b1a1 d1a4 a1a4 e1a5 a4a5
+BBBBvQ,WW,6,20024,2160,8/8/8/8/8/8/B5B1/q1B4B,8,a2b1 a1b1 g2c6 b1c1 c6a4 c1h1 a4c6 h1c6,6,a1a2 c1b2 a2b2 g2a8 b2b7 a8b7
+BBBBBvQ,LL,1,95388084,278,8/8/8/8/8/8/1B6/qB1BBB2,1,b2a1,9,a1b1 b2a1 b1a1 d1a4 a1a4 e1a5 a4a5 f1a6 a5a6
+BBBBBvQ,WW,8,94944,721958,8/8/8/B2B4/8/8/6B1/q1B4B,10,a5b4 a1c1 b4e1 c1e1 g2f1 e1f1 d5a2 f1h1 a2b1 h1b1,8,a1a5 d5a2 a5a2 c1b2 a2b2 g2a8 b2b7 a8b7
+BBBBBBvQ,LL,1,681993048,206,8/8/8/8/8/8/1B6/qB1BBBB1,1,b2a1,11,a1b1 b2a1 b1a1 d1a4 a1a4 e1a5 a4a5 f1a6 a5a6 g1a7 a6a7
+BBBBBBvQ,WW,10,194216,57983932,8/7B/8/8/8/8/B1B3B1/q1B4B,12,a2c4 a1c1 c2d1 c1c4 d1b3 c4b3 g2h3 b3h3 h1a8 h3h7 a8b7 h7b7,10,a1a2 h7g8 a2g8 c2g6 g8g6 c1g5 g6g5 g2a8 g5d5 a8d5
+BBBBBBBvQ,LL,11,8,7112416534,5B2/B7/7B/2B5/7B/4B3/1q5B/8,11,h6g5 b2h2 h4g3 h2g3 e3d4 g3g5 d4e5 g5e5 a7b6 e5c5 b6c5,13,b2h2 e3d4 h2h4 h6f4 h4f4 d4f6 f4f6 c5e3 f6f8 a7b8 f8b8 e3a7 b8a7
+BBBBBBBvQ,WW,12,390704,45465136,8/8/1B6/8/2B5/5B2/8/qB1B1B1B,14,b6a5 a1a5 d1a4 a5a4 c4b3 a4b3 f3a8 b3b1 a8c6 b1f1 c6a4 f1h1 a4c6 h1c6,12,a1b1 f3a8 b1b6 c4e6 b6e6 d1b3 e6b3 f1b5 b3b5 a8b7 b5b7 h1b7
+BvR,LL,1,256,72,8/8/8/4B3/8/8/8/r7,1,e5a1,3,a1a2 e5a1 a2a1
+BvR,WW,2,2576,20,8/8/8/8/8/8/2B5/r7,2,c2a4 a1a4,2,a1a4 c2a4
+BBvR,LL,1,7288,74,8/8/8/8/8/8/1B6/rB6,1,b2a1,3,a1b1 b2a1 b1a1
+BBvR,WW,4,800,226,8/8/8/8/8/8/B6B/r7,4,a2b1 a1b1 h2b8 b1b8,4,a1a2 h2b8 a2a7 b8a7
+BBBvR,LL,1,303984,172,8/8/8/8/8/8/1B6/rBB5,1,b2a1,5,a1b1 b2a1 b1a1 c1a3 a1a3
+BBBvR,WW,6,1120,35058,8/B7/8/8/8/6B1/8/r1B5,6,a7b6 a1c1 b6c5 c1c5 g3c7 c5c7,6,a1a7 c1a3 a7a3 g3b8 a3a7 b8a7
+BBBBvR,LL,1,6123584,258,8/8/8/8/8/8/1B6/rBBB4,1,b2a1,7,a1b1 b2a1 b1a1 c1a3 a1a3 d1a4 a3a4
+BBBBvR,WW,8,408,219476,8/8/1B6/6B1/8/8/B7/r3B3,8,a2b1 a1b1 b6a7 b1e1 a7g1 e1g1 g5c1 g1c1,8,a1a2 b6a7 a2a7 e1a5 a7a5 g5c1 a5a3 c1a3
+BBBBBvR,LL,1,78594256,260,8/8/8/8/8/8/1B6/rBBBB3,1,b2a1,9,a1b1 b2a1 b1a1 c1a3 a1a3 d1a4 a3a4 e1a5 a4a5
+BBBBBvR,WW,8,211032,4238,8/8/8/8/8/8/B5B1/r1B2B1B,10,a2b1 a1b1 f1a6 b1c1 g2h3 c1h1 a6b5 h1h3 b5d3 h3d3,8,a1a2 c1b2 a2b2 f1e2 b2e2 g2a8 e2e4 a8e4
+BBBBBBvR,LL,7,8,1788710372,7B/8/5B1B/6B1/8/B2r2B1/8/8,7,f6a1 d3g3 g5d2 g3a3 a1b2 a3a1 b2a1,11,d3a3 f6b2 a3g3 h6f8 g3g5 f8c5 g5c5 b2c1 c5c1 h8a1 c1a1
+BBBBBBvR,WW,10,564864,332640,8/8/8/8/B7/4B1B1/4BB1B/r7,12,e2a6 a1a4 e3b6 a4a6 f2e1 a6b6 e1b4 b6b4 g3h4 b4h4 h2f4 h4f4,10,a1a4 e2c4 a4c4 e3c1 c4c1 f2c5 c1c5 g3b8 c5c7 b8c7
+BBBBBBBvR,LL,11,8,3146032968,2B5/7B/2B5/5B2/2B1B3/7B/8/2r5,11,e4f3 c1c4 f3d1 c4c6 c8a6 c6a6 d1a4 a6a4 f5b1 a4a2 b1a2,13,c1c4 e4b1 c4c6 c8a6 c6a6 b1a2 a6a2 h3g2 a2g2 f5g4 g2g4 h7e4 g4e4
+BBBBBBBvR,WW,12,1288424,426596,8/8/8/8/8/4B1B1/3BBB1B/rB6,14,b1a2 a1a2 e3b6 a2d2 b6a5 d2e2 g3b8 e2f2 b8a7 f2h2 a5d2 h2d2 a7d4 d2d4,12,a1b1 d2b4 b1b4 e2c4 b4c4 e3c1 c4c1 f2c5 c1c5 g3b8 c5c7 b8c7
+KvB,LL,1,196,18,8/8/8/8/8/8/1K6/b7,1,b2a1,1,a1b2
+KvB,WW,2,1648,4,8/8/8/8/8/8/8/b1K5,2,c1b2 a1b2,2,a1b2 c1b2
+KKvB,LL,1,7392,78,8/8/8/8/8/8/1K6/b2K4,1,b2a1,3,a1b2 d1c1 b2c1
+KKvB,WW,4,384,708,8/8/8/8/3K4/8/8/b2K4,4,d1c1 a1d4 c1b2 d4b2,4,a1d4 d1c1 d4b2 c1b2
+KKKvB,LL,1,186968,186,8/8/8/8/8/8/1K6/b2KK3,1,b2a1,5,a1b2 d1c1 b2c1 e1d2 c1d2
+KKKvB,WW,14,8,332446,7K/7K/8/3K4/8/8/8/3b4,18,h8g7 d1a4 d5e5 a4b5 h7g6 b5a6 e5d6 a6f1 g6f5 f1a6 f5g4 a6b5 d6d7 b5d7 g4f5 d7f5 g7g6 f5g6,14,d1g4 d5c4 g4f3 c4b3 f3e2 b3a2 e2d1 a2a1 d1b3 a1a2 b3a2 h7g6 a2f7 g6f7
+KKKKvB,LL,1,4061276,290,8/8/8/8/8/8/1K6/b2KKK2,1,b2a1,7,a1b2 d1c1 b2c1 e1d2 c1d2 f1e1 d2e1
+KKKKvB,WW,14,8,5057246,7K/7K/8/3K4/8/8/8/K2b4,20,h8g7 d1a4 d5e5 a4b5 h7g6 b5a6 e5d6 a6f1 g6f5 f1a6 f5g4 a6b5 d6d7 b5d7 g4f5 d7f5 a1b1 f5b1 g7g6 b1g6,14,d1g4 d5c4 g4f3 c4b3 f3e2 b3a2 e2c4 a2b3 c4b3 a1a2 b3a2 h7g6 a2f7 g6f7
+KKKKKvB,LL,1,64019184,320,8/8/8/8/8/8/1K6/b2KKKK1,1,b2a1,9,a1b2 d1c1 b2c1 e1d2 c1d2 f1e1 d2e1 g1f2 e1f2
+KKKKKvB,WW,18,16,38404314,K7/8/K2K4/8/8/8/8/2b3KK,22,d6c5 c1g5 a8b8 g5c1 b8c7 c1h6 c5c4 h6c1 g1f1 c1h6 c4b4 h6c1 b4a3 c1a3 c7d6 a3d6 h1h2 d6h2 f1g1 h2g1 a6a7 g1a7,18,c1d2 a6a5 d2a5 d6e5 a5d2 e5d6 d2c3 d6c7 c3b4 c7b7 b4d6 b7c7 d6c7 a8b8 c7b8 g1f1 b8h2 h1h2
+KKKKKKvB,LL,1,719833148,278,8/8/8/8/8/8/1K6/b2KKKKK,1,b2a1,11,a1b2 d1c1 b2c1 e1d2 c1d2 f1e1 d2e1 g1f2 e1f2 h1g1 f2g1
+KKKKKKvB,WW,18,56,186096272,8/3K4/8/8/KK6/8/6KK/1b4K1,20,b4c5 b1h7 g1f1 h7b1 a4b4 b1h7 b4a3 h7b1 a3a2 b1a2 c5c4 a2c4 f1e2 c4e2 g2f1 e2f1 h2g2 f1g2 d7c6 g2c6,18,b1g6 d7c7 g6c2 b4c3 c2a4 c3b3 a4b3 g2f3 b3c2 f3f2 c2e4 c7b7 e4b7 f2f3 b7f3 g1f1 f3e2 f1e2
+KKKKKKKvB,LL,13,16,2795910146,8/5K2/8/2K5/8/7K/6K1/2b2KKK,13,f7e8 c1b2 c5b6 b2g7 e8d7 g7e5 d7d6 e5d6 b6c5 d6c5 f1e1 c5g1 g2g1,15,c1a3 c5b4 a3b4 f7e7 b4e7 h3h4 e7h4 f1e1 h4e1 g2g3 e1g3 g1f2 g3f2 h1g1 f2g1
+KKKKKKKvB,WW,20,160,1475904724,8/3K4/8/K7/1K6/8/6KK/1b2K1K1,22,a5a4 b1h7 a4b5 h7b1 b5c5 b1h7 b4a3 h7b1 a3a2 b1a2 c5d5 a2d5 g2f3 d5f3 e1e2 f3e2 g1f1 e2f1 h2g2 f1g2 d7c6 g2c6,20,b1g6 d7d6 g6f5 d6e6 f5e6 b4b3 e6b3 e1d1 b3d1 a5a4 d1a4 g2f3 a4c2 f3f2 c2e4 f2f3 e4f3 g1f1 f3e2 f1e2
+KvK,LL,1,420,2,8/8/8/8/8/8/8/kK6,1,b1a1,1,a1b1
+KvK,WW,2,672,4,8/8/8/8/8/8/8/k1K5,2,c1b1 a1b1,2,a1b1 c1b1
+KKvK,LL,1,4028,8,8/8/8/8/8/8/8/kK1K4,1,b1a1,3,a1b1 d1c1 b1c1
+KKvK,WW,2,7584,10,8/8/8/8/8/8/8/k1KK4,4,c1b1 a1b1 d1c1 b1c1,2,a1b1 c1b1
+KKKvK,LL,1,42168,16,8/8/8/8/8/8/8/kK1KK3,1,b1a1,5,a1b1 d1c1 b1c1 e1d1 c1d1
+KKKvK,WW,6,112,253750,8/8/8/8/8/7K/7K/3k3K,64,h1g2 d1c2 h3g4 c2d3 h2h3 d3d4 g2f1 d4c3 f1f2 c3b2 f2f3 b2a2 g4f5 a2b3 h3g3 b3c4 g3g4 c4c3 f5e6 c3b2 e6e5 b2a2 f3e3 a2a3 g4f3 a3b4 f3f4 b4b5 e3d2 b5a5 d2d3 a5a6 d3d4 a6a5 e5d5 a5a4 d5d6 a4a5 f4e5 a5a4 d6c7 a4a3 c7b6 a3a2 b6c5 a2b1 e5e4 b1c1 e4f3 c1b1 f3e2 b1a1 c5b4 a1b1 b4a4 b1a1 e2d1 a1a2 a4b3 a2b3 d1c2 b3c2 d4c3 c2c3,6,d1e1 h3g4 e1f1 g4f3 f1e2 f3e2
+KKKKvK,LL,1,4326084,26,8/8/8/8/8/8/8/kK1KKK2,1,b1a1,7,a1b1 d1c1 b1c1 e1d1 c1d1 f1e1 d1e1
+KKKKvK,WW,10,16,19064120,8/8/8/8/3k4/8/7K/5KKK,56,h1g2 d4c3 f1f2 c3b2 f2f3 b2b1 f3f4 b1b2 g1f2 b2c3 h2h3 c3c4 f2e1 c4b3 e1e2 b3a2 e2e3 a2a1 f4e5 a1a2 g2f3 a2a3 h3g4 a3b4 g4f5 b4b5 e3d2 b5a5 d2d3 a5a6 d3d4 a6a5 e5d6 a5a4 f3e2 a4a5 e2d2 a5a4 f5e5 a4a5 d2c2 a5a6 c2b3 a6a7 b3a4 a7a8 a4a5 a8a7 a5b6 a7b6 d6c6 b6c6 d4c5 c6c5 e5d4 c5d4,10,d4e4 h2h3 e4f4 h3g4 f4g4 f1e1 g4g3 e1d1 g3f2 g1f2
+KKKKKvK,LL,1,75505116,38,8/8/8/8/8/8/8/kK1KKKK1,1,b1a1,9,a1b1 d1c1 b1c1 e1d1 c1d1 f1e1 d1e1 g1f1 e1f1
+KKKKKvK,WW,12,192,15319544,8/8/8/8/8/7K/4K2K/1k3K1K,48,h1g2 b1a1 e2e3 a1a2 g2f3 a2a1 f1e1 a1a2 h2g3 a2a3 e1d2 a3a4 d2d3 a4a3 d3d4 a3a2 e3d2 a2a1 g3f4 a1a2 f4e5 a2a1 h3g2 a1a2 d4c5 a2b1 d2c1 b1c1 e5d4 c1b1 g2f1 b1a2 f1e1 a2a1 c5b4 a1b1 b4c4 b1a1 d4d3 a1a2 c4b3 a2b3 d3c2 b3c2 e1d1 c2d1 f3e2 d1e2,12,b1c1 e2f3 c1d1 f1e1 d1e1 f3e2 e1e2 h3h4 e2f1 h1g1 f1g1 h2g1
+KKKKKKvK,LL,1,1012084396,52,8/8/8/8/8/8/8/kK1KKKKK,1,b1a1,11,a1b1 d1c1 b1c1 e1d1 c1d1 f1e1 d1e1 g1f1 e1f1 h1g1 f1g1
+KKKKKKvK,WW,16,76,306824882,8/8/8/7K/5KKK/8/7K/2k4K,52,h1g1 c1b1 f4e5 b1a1 g1f1 a1a2 g4f3 a2a1 f1e1 a1a2 f3e3 a2a1 h2g1 a1a2 e5d5 a2a1 e3e4 a1a2 g1f2 a2a1 e1d1 a1a2 h4g3 a2a3 g3f4 a3a2 h5g4 a2a3 f4e5 a3a4 e5d6 a4a5 d1c2 a5a6 c2c3 a6a7 c3b4 a7a8 b4a5 a8a7 a5b6 a7b6 d6c7 b6c7 d5d6 c7d6 e4e5 d6e5 g4f4 e5f4 f2e3 f4e3,16,c1d2 f4e5 d2e1 h2h3 e1e2 g4g5 e2f1 h1g1 f1g1 h3g2 g1g2 h4g3 g2g3 e5d4 g3f4 g5f4
+KKKKKKKvK,LL,1,9779585908,70,8/8/8/8/8/8/K7/k1KKKKKK,1,a2a1,13,a1a2 c1b1 a2b1 d1c1 b1c1 e1d1 c1d1 f1e1 d1e1 g1f1 e1f1 h1g1 f1g1
+KKKKKKKvK,WW,20,16,8696699570,5KKK/7K/5K1K/4K3/8/8/2k5/8,48,f8e7 c2b3 h6g5 b3b4 e7d7 b4a3 d7c6 a3a2 c6d5 a2a1 e5d4 a1a2 g5f4 a2a3 f4e4 a3a4 d5d6 a4a3 d6c6 a3a2 c6c5 a2b1 g8f7 b1c1 e4f3 c1b1 f3e2 b1a1 d4d3 a1a2 e2e3 a2a1 c5b4 a1a2 b4b3 a2b3 d3c3 b3c3 e3d4 c3d4 f6e5 d4e5 f7f6 e5f6 h7g6 f6g6 h8g7 g6g7,20,c2d3 e5d6 d3e4 d6d5 e4d5 f6g5 d5e4 g5f4 e4f4 h6g7 f4g4 g7f7 g4h5 h7h6 h5h6 f7g6 h6g6 f8e7 g6f6 e7f6
+KvN,LL,1,84,128,8/8/8/8/8/8/8/Kn6,1,a1b1,3,b1a3 a1b1 a3b1
+KvN,WW,4,120,8,8/8/8/8/8/8/8/n3K3,4,e1e2 a1b3 e2d2 b3d2,4,a1c2 e1d1 c2e1 d1e1
+KKvN,LL,1,3080,106,8/8/8/8/8/8/K1K5/n7,1,a2a1,3,a1c2 a2a1 c2a1
+KKvN,WW,8,48,4256,8/8/8/8/8/8/7K/1n5K,20,h1g1 b1a3 g1f1 a3b1 f1f2 b1a3 f2f3 a3b5 h2g3 b5a7 f3e4 a7c8 g3f3 c8a7 e4e5 a7b5 e5d4 b5d4 f3e2 d4e2,8,b1d2 h2h3 d2e4 h3g3 e4g3 h1g1 g3f1 g1f1
+KKKvN,LL,1,108148,304,8/8/8/8/8/8/K1K5/n3K3,1,a2a1,5,a1c2 a2b1 c2e1 b1c2 e1c2
+KKKvN,WW,12,8,249970,6KK/7K/8/8/8/8/8/2n5,22,g8f7 c1a2 f7e7 a2b4 h7g6 b4a2 e7d6 a2c1 d6d5 c1a2 d5e5 a2c1 g6f5 c1a2 f5e4 a2b4 e4d3 b4d3 h8g7 d3e5 g7f7 e5f7,12,c1e2 g8f8 e2g3 h7g7 g3f5 g7h6 f5h6 f8f7 h6f7 h8g7 f7h6 g7h6
+KKKKvN,LL,5,16,8910856,8/8/8/8/8/6K1/3n3K/5K1K,5,g3f3 d2f1 f3e2 f1h2 h1h2,7,d2f1 h2g1 f1g3 g1f1 g3f1 h1h2 f1h2
+KKKKvN,WW,16,56,1269948,6KK/7K/8/8/8/8/8/n3K3,22,g8f7 a1b3 e1d2 b3d2 h7g6 d2b1 f7e6 b1a3 e6d6 a3b1 g6f5 b1a3 f5e4 a3b1 e4d5 b1a3 d5c4 a3c4 h8g7 c4d6 g7f7 d6f7,16,a1b3 e1f1 b3d4 f1e2 d4e2 g8f8 e2g3 h7g7 g3f5 g7h6 f5h6 f8f7 h6f7 h8g7 f7h6 g7h6
+KKKKKvN,LL,5,8,235234390,8/6K1/8/7K/3n3K/7K/8/6K1,5,g1h1 d4f3 g7f6 f3h4 h3h4,21,d4b3 h3g2 b3c1 g7f6 c1a2 g2f2 a2b4 h4g5 b4a2 f2e2 a2b4 e2d3 b4d3 g5f4 d3f4 f6e5 f4h5 e5f4 h5f4 g1g2 f4g2
+KKKKKvN,WW,18,48,30040862,7K/1K4KK/8/5K2/8/8/8/1n6,18,f5e4 b1a3 g7f6 a3c2 e4d4 c2d4 f6f5 d4f5 h7h6 f5h6 h8g8 h6g8 b7c6 g8h6 c6d6 h6f5 d6e7 f5e7,18,b1c3 f5g4 c3e2 g4h5 e2d4 b7c6 d4c6 g7g6 c6d4 g6f5 d4f5 h5h4 f5h4 h7g6 h4g6 h8g7 g6f8 g7f8
+KKKKKKvN,LL,17,8,980540834,KK6/1K2KK2/K7/8/8/8/2n5/8,17,b7c8 c2e3 f7e8 e3c4 e7d6 c4d6 c8c7 d6e8 c7d6 e8d6 a6b5 d6b5 b8c7 b5c7 a8a7 c7a6 a7a6,25,c2e3 f7g8 e3c2 b8c8 c2e1 e7e6 e1c2 g8g7 c2e1 a6b5 e1g2 b5c4 g2e1 c4d3 e1d3 e6e5 d3e5 b7c6 e5c6 a8a7 c6a7 g7f6 a7c8 f6e7 c8e7
+KKKKKKvN,WW,22,40,247703306,3K4/4KKKK/7K/8/8/8/8/1n6,22,e7d6 b1d2 d8d7 d2f1 d6d5 f1h2 d5e5 h2f1 h6g5 f1d2 e5e4 d2e4 f7e7 e4g5 g7f6 g5h7 e7d6 h7f6 d6c5 f6d7 c5b6 d7b6,22,b1c3 f7g8 c3d1 e7d6 d1f2 h7h8 f2d3 d6d7 d3b4 d7c6 b4c6 g7f6 c6d8 f6e6 d8e6 g8f8 e6f8 h6g6 f8g6 h8g7 g6f8 g7f8
+KKKKKKKvN,LL,15,8,9379157034,KKK5/4K3/K1K5/K7/8/8/3n4/8,15,b8b7 d2e4 e7f6 e4f6 c6d5 f6d5 a5b4 d5b4 b7c6 b4c6 a6a5 c6a5 a8a7 a5b7 a7b7,23,d2f1 a5b4 f1g3 a6b5 g3f1 c6d5 f1h2 b4c3 h2f1 c3d2 f1d2 d5e4 d2e4 e7d6 e4d6 c8c7 d6b5 c7d6 b5d6 b8c8 d6c8 a8a7 c8a7
+KKKKKKKvN,WW,26,8,1103733358,1K3KK1/7K/7K/6KK/8/8/8/n7,26,f8e7 a1b3 e7d7 b3a1 g5f4 a1b3 b8c8 b3c1 d7c6 c1a2 f4e3 a2b4 c6d5 b4d5 c8d7 d5e3 h5g4 e3g4 h7h8 g4h6 g8f7 h6f7 d7e6 f7h8 e6f7 h8f7,28,a1b3 h5h4 b3d2 h6g7 d2c4 g5g4 c4b6 b8a8 b6a8 g4f4 a8b6 g8h8 b6c4 f4g4 c4d2 g4f3 d2f3 g7f6 f3h4 f6f5 h4f5 f8e7 f5e7 h7g6 e7g6 h8g7 g6f8 g7f8
+KvQ,LL,1,420,2,8/8/8/8/8/8/8/qK6,1,b1a1,1,a1b1
+KvQ,WW,2,2056,20,8/8/8/8/8/8/2K5/q7,2,c2b1 a1b1,2,a1b1 c2b1
+KKvQ,LL,5,24,9102,8/8/8/K7/8/7K/8/2q5,11,a5a6 c1d1 h3g4 d1g4 a6a7 g4f5 a7a8 f5e6 a8a7 e6a6 a7a6,5,c1a1 a5a4 a1a4 h3g4 a4g4
+KKvQ,WW,10,16,11788,5K2/8/8/K7/8/8/8/2q5,10,f8e7 c1h1 e7f6 h1d1 a5a6 d1a1 a6a5 a1a5 f6e5 a5e5,12,c1g1 f8g8 g1g8 a5b6 g8g4 b6a7 g4f5 a7a8 f5e6 a8a7 e6a6 a7a6
+KKKvQ,LL,5,16,333176,5K1K/7K/8/8/8/8/8/3q4,5,f8f7 d1b1 f7e6 b1h7 h8h7,7,d1a1 h7g6 a1h8 f8e8 h8e8 g6f7 e8f7
+KKKvQ,WW,8,32,243920,6K1/8/K7/K7/8/8/8/2q5,8,a6a7 c1a1 a5a4 a1a4 a7a8 a4a8 g8f8 a8f8,16,c1e3 a6a7 e3a7 a5a4 a7a4 g8g7 a4a5 g7f7 a5d2 f7g8 d2e3 g8h8 e3f4 h8g7 f4f6 g7f6
+KKKKvQ,LL,7,8,13115012,8/K7/8/7K/8/2q5/8/6KK,7,a7a8 c3g7 h5g4 g7g4 a8a7 g4g1 h1g1,9,c3a1 g1f1 a1a7 f1f2 a7f2 h1g1 f2g1 h5g4 g1g4
+KKKKvQ,WW,8,8464,21360,8/8/8/8/K7/8/8/q3K1KK,8,a4a5 a1a5 e1d2 a5d2 g1f2 d2f2 h1g1 f2g1,14,a1e1 g1f1 e1f1 a4a3 f1h1 a3a4 h1g2 a4b4 g2g6 b4a3 g6f5 a3a2 f5b1 a2b1
+KKKKKvQ,LL,1,102115352,38,8/8/8/8/8/8/8/qK1KKKK1,1,b1a1,9,a1b1 d1c1 b1c1 e1d1 c1d1 f1e1 d1e1 g1f1 e1f1
+KKKKKvQ,WW,10,7368,86542,8/8/8/8/K7/8/5K2/q1K3KK,10,a4a5 a1a5 c1d2 a5d2 f2e1 d2e1 g1f1 e1f1 h1g1 f1g1,16,a1c1 f2e1 c1e1 g1f1 e1f1 a4a3 f1h1 a3a4 h1g2 a4b4 g2g6 b4a3 g6f5 a3a2 f5b1 a2b1
+KKKKKKvQ,LL,7,24,1503391446,8/8/8/4K3/8/2q5/4K1KK/6KK,7,e2e3 c3e3 g1f1 e3e5 f1e1 e5h2 g2h2,11,c3e5 h2h3 e5e2 g2f3 e2f3 g1f1 f3f1 h1g1 f1g1 h3g2 g1g2
+KKKKKKvQ,WW,12,9208,272860,8/8/8/8/K7/8/4KK2/q1K3KK,12,a4a3 a1a3 c1b2 a3b2 e2d2 b2d2 f2e1 d2e1 g1f1 e1f1 h1g1 f1g1,18,a1c1 e2d1 c1d1 f2e1 d1e1 g1f1 e1f1 a4a3 f1h1 a3a4 h1g2 a4b4 g2g6 b4a3 g6f5 a3a2 f5b1 a2b1
+KKKKKKKvQ,LL,11,48,3729331406,8/8/8/8/3K4/6KK/1K3KKK/3q4,11,b2a1 d1a1 f2e2 a1d4 e2d1 d4d1 g2f1 d1f1 g3f2 f1h3 h2h3,13,d1d4 f2e2 d4b2 g3f4 b2e2 g2f2 e2f2 h2g1 f2f4 g1f1 f4f1 h3g2 f1g2
+KKKKKKKvQ,WW,14,13760,91032562,8/8/5K2/8/K7/8/6K1/q1K1K1KK,14,a4a3 a1a3 c1b2 a3b2 g2f3 b2f6 e1d1 f6f3 g1f1 f3d1 f1e1 d1e1 h1g1 e1g1,20,a1f6 c1b2 f6b2 e1e2 b2e2 g2f3 e2f3 g1f1 f3f1 a4a3 f1h1 a3a4 h1g2 a4b4 g2g6 b4a3 g6f5 a3a2 f5b1 a2b1
+KvR,LL,1,224,2,8/8/8/8/8/8/8/rK6,1,b1a1,1,a1b1
+KvR,WW,2,1176,20,8/8/8/8/8/8/2K5/r7,2,c2b1 a1b1,2,a1b1 c2b1
+KKvR,LL,1,8112,8,8/8/8/8/8/8/8/rK1K4,1,b1a1,3,a1b1 d1c1 b1c1
+KKvR,WW,4,8184,244,8/8/8/8/8/K7/8/r1K5,4,a3a2 a1a2 c1b2 a2b2,12,a1a3 c1d1 a3f3 d1c1 f3e3 c1b1 e3d3 b1a1 d3c3 a1a2 c3a3 a2a3
+KKKvR,LL,45,16,937960,8/8/1K6/8/8/3r4/8/1K4K1,51,b6b5 d3e3 b5b6 e3e4 b6b7 e4e5 b7b8 e5e6 g1h1 e6f6 b1a1 f6a6 b8b7 a6a1 b7c6 a1h1 c6d5 h1f1 d5d4 f1f6 d4c3 f6e6 c3c4 e6e1 c4c5 e1e3 c5c6 e3e4 c6b7 e4d4 b7b6 d4d1 b6b5 d1d3 b5b6 d3d4 b6a7 d4c4 a7a6 c4c1 a6a5 c1c3 a5a6 c3c4 a6a7 c4c5 a7a8 c5c6 a8a7 c6a6 a7a6,45,d3d4 g1f1 d4d8 b6a5 d8c8 b1a1 c8c3 f1e1 c3c7 a5a4 c7c6 e1e2 c6c7 e2e3 c7c6 a1a2 c6c7 a4a5 c7c8 e3f4 c8c7 f4e4 c7c8 a5a6 c8h8 a2b3 h8h1 a6b5 h1g1 b3c3 g1g8 b5b6 g8g1 c3d3 g1g8 d3d2 g8h8 e4f4 h8a8 b6a5 a8a5 f4e5 a5e5 d2e1 e5e1
+KKKvR,WW,46,32,937972,8/8/1K6/8/8/3r4/8/1K5K,46,h1g1 d3d4 g1f1 d4d8 b6a5 d8c8 b1a1 c8c3 f1e1 c3c7 a5a4 c7c6 e1e2 c6c7 e2e3 c7c6 a1a2 c6c7 a4a5 c7c8 e3f4 c8c7 f4e4 c7c8 a5a6 c8h8 a2b3 h8h1 a6b5 h1g1 b3c3 g1g8 b5b6 g8g1 c3d3 g1g8 d3d2 g8h8 e4f4 h8a8 b6a5 a8a5 f4e5 a5e5 d2e1 e5e1,50,d3d4 b6b7 d4d5 b7b8 d5d6 h1g1 d6e6 g1h1 e6f6 b1a1 f6a6 b8b7 a6a1 b7c6 a1h1 c6d5 h1f1 d5d4 f1f6 d4c3 f6e6 c3c4 e6e1 c4c5 e1e3 c5c6 e3e4 c6b7 e4d4 b7b6 d4d1 b6b5 d1d3 b5b6 d3d4 b6a7 d4c4 a7a6 c4c1 a6a5 c1c3 a5a6 c3c4 a6a7 c4c5 a7a8 c5c6 a8a7 c6a6 a7a6
+KKKKvR,LL,9,8,14804510,1K6/K7/K7/1K6/8/3r4/8/8,9,a7a8 d3b3 a6a7 b3b5 a7b6 b5b6 a8a7 b6b8 a7b8,29,d3d1 b5b4 d1d2 a6b5 d2d1 b4a3 d1f1 b5c4 f1e1 a3b3 e1f1 c4d4 f1g1 d4e3 g1g5 b8c7 g5g1 a7a6 g1h1 e3f3 h1a1 a6a7 a1a7 b3b2 a7c7 b2c2 c7c2 f3e2 c2e2
+KKKKvR,WW,48,272,2499176,7K/1K6/8/8/8/K7/8/1r1K4,48,b7a7 b1d1 h8g7 d1d5 g7f7 d5h5 f7e8 h5h6 a7a8 h6c6 a3a4 c6c1 a4a5 c1c2 e8e7 c2c1 e7e6 c1c3 a8a7 c3c2 a5a4 c2c1 e6f5 c1c2 f5e5 c2c1 a4a3 c1h1 a3b4 h1h2 a7b6 h2g2 b4c4 g2g1 b6b7 g1g2 c4d4 g2g1 d4d3 g1h1 e5f5 h1a1 b7a6 a1a6 f5e6 a6e6 d3e2 e6e2,56,b1d1 h8g7 d1c1 b7a7 c1c5 a3a2 c5c4 a2a1 c4c3 g7f7 c3d3 f7g7 d3e3 g7h7 e3f3 a1b1 f3a3 b1b2 a3a7 b2c3 a7h7 c3d4 h7f7 d4d5 f7f3 d5c6 f3e3 c6c5 e3e1 c5c4 e1e6 c4c3 e6e5 c3b2 e5d5 b2b3 d5d1 b3b4 d1d6 b4b3 d6d5 b3a2 d5c5 a2a3 c5c1 a3a4 c1c6 a4a3 c6c5 a3a2 c5c4 a2a1 c4c3 a1a2 c3a3 a2a3
+KKKKKvR,LL,11,32,54530838,1K6/K7/K7/8/1K6/1K6/8/3r4,11,a7a8 d1d3 b4a5 d3b3 a5b4 b3b4 a6b5 b4b5 a8a7 b5b8 a7b8,25,d1f1 b4c5 f1e1 a6a5 e1f1 c5d5 f1g1 d5e6 g1h1 a5a4 h1g1 b3c3 g1h1 e6f5 h1a1 a4a3 a1a3 a7b6 a3c3 b8c8 c3c8 b6c5 c8c5 f5e5 c5e5
+KKKKKvR,WW,44,120,39855298,2K5/8/K7/K7/8/2K5/8/2r3K1,44,c8d7 c1c3 d7e6 c3d3 e6f6 d3e3 f6g6 e3c3 g6h6 c3f3 g1f1 f3f1 a5b4 f1f2 a6b7 f2f1 b4c5 f1e1 b7c7 e1e2 c5c4 e2f2 c7d7 f2b2 c4d4 b2f2 h6h5 f2b2 h5g4 b2a2 d7e7 a2a1 d4c4 a1a2 c4c5 a2a1 g4g3 a1a2 g3f2 a2f2 e7f6 f2f6 c5b6 f6b6,46,c1c3 g1f2 c3c8 f2e3 c8c1 e3e4 c1c5 a6a7 c5a5 a7a8 a5a8 e4d4 a8a6 d4e4 a6c6 e4f3 c6c5 f3e3 c5a5 e3d3 a5f5 d3c3 f5e5 c3b2 e5d5 b2b3 d5d1 b3b4 d1d6 b4b3 d6d5 b3a2 d5c5 a2a3 c5c1 a3a4 c1c6 a4a3 c6c5 a3a2 c5c4 a2a1 c4c3 a1a2 c3a3 a2a3
+KKKKKKvR,LL,13,16,599409664,6KK/5K1K/8/6K1/8/5K2/8/3r4,13,h7h6 d1g1 f3g2 g1g2 g5g4 g2g4 h6g5 g4g5 f7g6 g5g6 g8f7 g6e6 f7e6,23,d1a1 f7e6 a1c1 e6e5 c1a1 e5d4 a1b1 d4d5 b1a1 d5c5 a1a2 f3f2 a2f2 g5f4 f2f4 g8f8 f4f8 h7g6 f8h8 g6h5 h8h5 c5b5 h5b5
+KKKKKKvR,WW,44,24,584990066,5KK1/8/3KK3/8/8/3K4/8/K2r4,48,a1b2 d1d3 e6f5 d3d6 f5g4 d6d5 g4g3 d5d4 g3g2 d4d6 g2g1 d6d3 b2a3 d3a3 f8e7 a3b3 g1f1 b3a3 g8f7 a3a5 f1e2 a5b5 e7d7 b5h5 d7c7 h5h4 c7d6 h4a4 f7f6 a4b4 f6g6 b4a4 d6c6 a4a8 e2e3 a8a1 c6d5 a1a8 d5c5 a8a1 g6g7 a1a2 e3d2 a2d2 c5d6 d2d6 g7f6 d6f6,44,d1d3 e6f6 d3d6 a1b2 d6f6 g8h8 f6f8 b2c3 f8h8 c3d4 h8f8 d4d5 f8f3 d5c6 f3e3 c6c5 e3e1 c5c4 e1e6 c4c3 e6e5 c3b2 e5d5 b2b3 d5d1 b3b4 d1d6 b4b3 d6d5 b3a2 d5c5 a2a3 c5c1 a3a4 c1c6 a4a3 c6c5 a3a2 c5c4 a2a1 c4c3 a1a2 c3a3 a2a3
+KKKKKKKvR,LL,13,48,3721871968,6KK/4K2K/8/6K1/7K/7K/8/2r5,13,g5f5 c1g1 h3g2 g1g2 h4g3 g2g3 f5g4 g3g4 h7g6 g4g6 e7d6 g6g8 h8g8,23,c1b1 e7d7 b1a1 d7c7 a1e1 c7b7 e1d1 g8f7 d1a1 b7a6 a1a6 f7e6 a6e6 g5f6 e6f6 h7g6 f6g6 h3g2 g6g2 h4g3 g2g3 h8g7 g3g7
+KKKKKKKvR,WW,42,192,1732214198,K7/K7/K7/1K6/3K4/1K6/8/1r4K1,42,d4e4 b1b3 b5b4 b3b4 e4f4 b4f4 g1f1 f4f1 a8b8 f1d1 a6b5 d1d2 b5b4 d2d1 a7a6 d1d2 a6a5 d2d1 b4b3 d1e1 b3c3 e1f1 a5b5 f1e1 b8c7 e1f1 c3d3 f1g1 d3e3 g1h1 c7d6 h1g1 d6d7 g1h1 e3f3 h1a1 b5a4 a1a4 f3e4 a4e4 d7e6 e4e6,46,b1b3 b5b4 b3b4 g1f2 b4d4 a8b8 d4d8 b8c8 d8c8 a7a8 c8a8 f2e3 a8a6 e3d4 a6f6 d4c3 f6e6 c3c4 e6e1 c4c5 e1e3 c5c6 e3e4 c6b7 e4d4 b7b6 d4d1 b6b5 d1d3 b5b6 d3d4 b6a7 d4c4 a7a6 c4c1 a6a5 c1c3 a5a6 c3c4 a6a7 c4c5 a7a8 c5c6 a8a7 c6a6 a7a6
+NvB,LL,3,8,470,8/8/3N4/8/8/8/8/3b4,5,d6b5 d1a4 b5a3 a4b5 a3b5,3,d1a4 d6b5 a4b5
+NvB,WW,4,80,292,8/8/8/8/8/2N5/8/2b5,4,c3a2 c1a3 a2b4 a3b4,4,c1b2 c3a2 b2c1 a2c1
+NNvB,LL,5,72,10712,8/1N1N4/8/8/8/8/8/2b5,11,b7c5 c1a3 d7f6 a3c5 f6h5 c5a3 h5f4 a3c1 f4d3 c1b2 d3b2,5,c1a3 b7d6 a3d6 d7b8 d6b8
+NNvB,WW,6,1136,9954,8/8/2NN4/8/8/8/8/2b5,6,d6e8 c1a3 c6b4 a3b4 e8d6 b4d6,6,c1a3 c6a5 a3d6 a5b3 d6c5 b3c5
+NNNvB,LL,11,24,196840,8/8/1NN2N2/8/8/8/8/2b5,17,c6a5 c1b2 a5b7 b2f6 b7d6 f6a1 d6c8 a1b2 b6a8 b2f6 c8a7 f6d8 a8b6 d8b6 a7b5 b6a7 b5a7,11,c1h6 f6g8 h6c1 g8h6 c1h6 b6a4 h6c1 a4b2 c1b2 c6d4 b2d4
+NNNvB,WW,12,144,195774,8/8/5N2/8/3N4/2N5/8/2b5,12,d4c6 c1h6 f6g8 h6c1 g8h6 c1h6 c3a4 h6c1 a4b2 c1b2 c6d4 b2d4,12,c1b2 c3a2 b2d4 a2b4 d4f6 b4a6 f6a1 a6b4 a1c3 b4a2 c3b4 a2b4
+NNNNvB,LL,23,8,9022330,8/8/8/4N3/7N/N7/3b1N2/8,23,e5d7 d2f4 d7f6 f4h6 a3b5 h6g5 b5a7 g5f6 f2d1 f6h4 d1c3 h4d8 c3a2 d8a5 a2c3 a5c3 a7c8 c3a1 c8a7 a1d4 a7b5 d4a7 b5a7,29,d2h6 a3b5 h6f8 b5c3 f8h6 c3a4 h6c1 a4c5 c1d2 f2h1 d2c1 e5c6 c1h6 c5b7 h6c1 h1f2 c1h6 c6e5 h6c1 e5d7 c1a3 b7d6 a3d6 d7c5 d6c5 h4f3 c5f2 f3d4 f2d4
+NNNNvB,WW,32,8,3024442,8/2N5/1N6/N7/8/8/5N2/2b5,32,b6d7 c1a3 d7e5 a3e7 c7a8 e7g5 a8b6 g5e7 f2d1 e7a3 d1e3 a3e7 b6a8 e7f8 e5f3 f8a3 a8c7 a3f8 e3g2 f8a3 f3d4 a3b2 c7a8 b2d4 a8b6 d4b6 g2h4 b6a5 h4f5 a5b4 f5d6 b4d6,32,c1g5 b6a4 g5e7 a4b2 e7f8 f2h1 f8c5 h1g3 c5e3 c7e8 e3b6 e8d6 b6a5 d6f5 a5d2 f5d4 d2c1 d4b3 c1b2 b3c5 b2a1 c5a6 a1e5 a6b4 e5g3 b4a2 g3b8 a2b4 b8d6 b4a2 d6b4 a2b4
+NNNNNvB,LL,35,24,34158694,8/N7/2N5/2N5/8/8/7N/N1b5,49,c6d8 c1f4 a7c6 f4h2 c6b4 h2f4 c5a4 f4c1 a4b6 c1h6 b6a4 h6f4 a4c5 f4c1 b4c6 c1d2 c6d4 d2e1 c5d7 e1b4 d7e5 b4a3 e5g4 a3c1 g4e5 c1h6 d4b5 h6e3 b5a3 e3a7 a3b1 a7f2 d8f7 f2e3 b1d2 e3d2 f7d6 d2b4 e5c6 b4d6 c6b8 d6b8 a1b3 b8g3 b3a1 g3d6 a1b3 d6c5 b3c5,35,c1h6 a7b5 h6g5 c6a5 g5h4 b5c3 h4g5 c3a4 g5h6 a4b6 h6g5 c5a6 g5c1 a6b4 c1g5 b6a4 g5h6 b4c6 h6c1 a4c5 c1h6 c6e7 h6c1 c5d7 c1a3 a1c2 a3e7 c2b4 e7b4 d7b6 b4a5 h2f1 a5b6 f1e3 b6e3
+NNNNNvB,WW,38,8,57391590,4N3/2N4N/8/8/8/8/6N1/1N1b4,38,c7a6 d1b3 a6b8 b3c4 b8c6 c4b3 g2h4 b3c4 h4f5 c4b3 c6a7 b3d1 h7f8 d1b3 f8d7 b3g8 f5g3 g8b3 g3f1 b3g8 f1h2 g8b3 h2g4 b3g8 g4f2 g8a2 a7b5 a2b1 f2d3 b1d3 d7b6 d3b5 b6d5 b5e8 d5e3 e8a4 e3c2 a4c2,38,d1g4 c7a6 g4e6 g2e1 e6d5 e1d3 d5c6 b1c3 c6e8 c3e4 e8f7 d3f2 f7e6 f2d3 e6g4 d3b4 g4c8 b4c2 c8a6 e4g5 a6b5 g5e6 b5a4 h7g5 a4c2 g5f3 c2a4 e6f4 a4c6 f4e6 c6f3 e6f8 f3a8 f8d7 a8c6 d7b6 c6a4 b6a4
+NNNNNNvB,LL,33,32,268187612,5N2/7N/2N5/8/4N3/8/N5N1/1b6,33,f8e6 b1e4 g2f4 e4h7 f4e2 h7c2 e2g1 c2d3 g1f3 d3a6 e6g5 a6c4 c6b8 c4a2 g5h7 a2b3 b8a6 b3c2 a6b4 c2h7 b4c6 h7b1 c6a5 b1e4 a5b3 e4f3 b3a1 f3a8 a1b3 a8d5 b3a1 d5b3 a1b3,35,b1a2 f8d7 a2c4 g2h4 c4b3 c6a7 b3c4 a7c8 c4a2 d7b8 a2b3 b8a6 b3a2 c8a7 a2b3 h4f3 b3a2 e4f2 a2f7 f2d1 f7a2 f3h4 a2b1 a6b4 b1h7 h4f5 h7f5 b4c2 f5c2 a7b5 c2d1 b5d6 d1a4 d6b5 a4b5
+NNNNNNvB,WW,42,24,209681718,8/7N/2N5/8/1N3N2/8/6N1/1b4N1,42,b4a2 b1h7 f4e6 h7d3 g1h3 d3e2 c6e7 e2h5 e7c8 h5e2 e6d8 e2d3 d8c6 d3c2 c8a7 c2g6 c6a5 g6c2 a5c4 c2h7 a7b5 h7c2 b5c7 c2d1 c7e6 d1c2 e6d8 c2d1 c4d6 d1a4 d6b5 a4b5 d8c6 b5c6 a2c1 c6g2 c1e2 g2h3 e2g1 h3c8 g1h3 c8h3,42,b1h7 b4c2 h7c2 f4d5 c2f5 g1e2 f5c8 e2c3 c8g4 c3a4 g4f5 c6a5 f5g6 a5c4 g6h5 c4a5 h5e2 a5b7 e2d3 b7d8 d3b5 d5f4 b5a4 d8b7 a4b5 f4e6 b5a6 g2e1 a6b7 e1c2 b7a6 c2a1 a6c4 a1c2 c4e6 c2e1 e6a2 e1c2 a2b1 c2a1 b1c2 a1c2
+NNNNNNNvB,LL,25,8,14822246640,7N/5N2/N3N1N1/5N2/8/3b4/8/6N1,31,g6e5 d3f5 e5d3 f5d3 e6f8 d3a6 g1h3 a6b7 h8g6 b7c8 f7h8 c8h3 f8h7 h3c8 h8f7 c8e6 g6h4 e6f7 h4f3 f7a2 f3e1 a2b1 e1f3 b1h7 f3g1 h7b1 g1e2 b1d3 e2c1 d3e2 c1e2,25,d3a6 g1f3 a6b5 g6h4 b5a4 h4g2 a4b5 h8g6 b5a4 e6f4 a4b3 f3d2 b3f7 f4d3 f7g6 d2f1 g6f5 g2e3 f5d3 e3g4 d3f1 g4h2 f1a6 h2f1 a6f1
+NNNNNNNvB,WW,48,32,2467676616,N4N1N/8/8/8/8/5N2/2N1N3/1b5N,48,a8b6 b1c2 b6a4 c2a4 f8g6 a4d7 h8f7 d7h3 e2c3 h3c8 f3e1 c8d7 c3e2 d7c8 e1c2 c8d7 g6h8 d7c8 e2c3 c8a6 c3a4 a6e2 h8g6 e2g4 c2a3 g4c8 a3b5 c8g4 g6h8 g4c8 a4b2 c8h3 b5a3 h3c8 a3c2 c8a6 b2d3 a6d3 h1f2 d3c2 f2d1 c2d1 f7d6 d1a4 d6e8 a4e8 h8f7 e8f7,52,b1c2 f8h7 c2h7 h8g6 h7g6 a8b6 g6f5 b6a4 f5e6 f3e1 e6h3 e1c2 h3c8 c2e1 c8e6 e1d3 e6h3 e2c3 h3g4 c3e4 g4h5 d3b4 h5e2 b4d5 e2a6 e4g5 a6d3 g5e6 d3b1 d5b6 b1e4 a4b2 e4h1 b6c4 h1a8 b2d3 a8d5 c4a5 d5e6 a5c6 e6a2 c6a7 a2b1 a7c6 b1d3 c6d8 d3b1 d8b7 b1a2 b7a5 a2b3 a5b3
+NvK,LL,1,84,2,8/8/8/8/8/8/8/kN6,3,b1a3 a1b1 a3b1,1,a1b1
+NvK,WW,4,120,8,8/8/8/8/8/8/8/k3N3,4,e1c2 a1a2 c2a1 a2a1,16,a1a2 e1g2 a2b3 g2f4 b3b4 f4h3 b4c4 h3g5 c4c5 g5h3 c5d4 h3g1 d4e5 g1e2 e5d4 e2d4
+NNvK,LL,5,160,758,8/8/8/8/4N3/8/8/kN6,21,e4g5 a1b1 g5f3 b1a2 f3e1 a2a3 e1g2 a3b3 g2f4 b3b4 f4h3 b4c4 h3g5 c4c5 g5h3 c5d4 h3g1 d4e5 g1e2 e5d4 e2d4,5,a1b1 e4d2 b1a1 d2b1 a1b1
+NNvK,WW,12,32,5234,8/8/8/3N4/8/8/8/1k4N1,12,g1f3 b1a2 d5b4 a2a1 b4c2 a1a2 c2a1 a2a1 f3d4 a1a2 d4b3 a2b3,18,b1c2 d5c7 c2c3 c7e8 c3d4 g1h3 d4d5 e8d6 d5d6 h3f2 d6e6 f2h3 e6d5 h3g1 d5e5 g1e2 e5d4 e2d4
+NNNvK,LL,5,108,260014,8/8/8/N7/8/8/3N4/N2k4,19,a1c2 d1c2 d2b1 c2b1 a5b7 b1c2 b7d6 c2d2 d6c8 d2d3 c8e7 d3e3 e7c8 e3d4 c8a7 d4e5 a7b5 e5d4 b5d4,5,d1d2 a1c2 d2c2 a5b3 c2b3
+NNNvK,WW,22,16,105816,8/8/1N6/2N5/8/7N/8/1k6,22,h3f4 b1a1 b6d5 a1b1 f4e6 b1c1 e6g5 c1d1 g5h3 d1c1 h3g1 c1b1 g1f3 b1a1 c5b3 a1a2 d5b4 a2b3 b4c2 b3c2 f3d2 c2d2,24,b1b2 c5b7 b2b3 b6c8 b3c4 b7d8 c4b5 c8b6 b5b6 d8b7 b6b7 h3f2 b7b6 f2d1 b6c5 d1f2 c5d6 f2h3 d6d5 h3g1 d5e5 g1e2 e5d4 e2d4
+NNNNvK,LL,23,16,20101548,1NN1N3/8/7N/8/3k4/8/8/8,23,c8a7 d4d5 e8d6 d5d6 b8d7 d6d7 a7c8 d7c8 h6f5 c8b7 f5e3 b7c7 e3d1 c7c6 d1f2 c6d6 f2h3 d6d5 h3g1 d5e5 g1e2 e5d4 e2d4,65,d4c3 h6f7 c3c4 f7d8 c4d4 c8a7 d4e4 b8a6 e4d3 a6c7 d3e3 a7c8 e3f4 d8b7 f4g4 c7b5 g4f4 e8c7 f4f3 b7d8 f3f4 c7a6 f4g4 a6b4 g4f3 c8e7 f3g3 b4a6 g3f3 d8f7 f3e2 f7d6 e2f2 a6b4 f2e1 b4d5 e1d1 b5a7 d1c1 a7c6 c1d1 c6e5 d1c1 d6b7 c1b1 b7c5 b1c1 e7f5 c1d1 e5g4 d1c1 f5g3 c1b1 g3f1 b1a1 d5e3 a1a2 c5b3 a2b3 e3c2 b3c2 f1d2 c2d2 g4e3 d2e3
+NNNNvK,WW,36,72,1213868,7N/8/1N6/3N4/8/8/6N1/k7,42,b6d7 a1a2 d5f6 a2a3 h8f7 a3b3 g2h4 b3c2 f7d6 c2d2 d7f8 d2c1 d6f5 c1b1 f8d7 b1b2 d7e5 b2a2 f5g3 a2a3 g3e4 a3a4 h4f3 a4a3 f3e1 a3a4 f6d7 a4a3 e4d6 a3a2 d7b6 a2a1 e1c2 a1a2 c2a3 a2a3 b6a4 a3a4 d6b5 a4b5 e5c4 b5c4,36,a1b2 d5c7 b2c3 b6d7 c3b4 c7b5 b4b5 d7f6 b5c4 f6h7 c4d5 g2h4 d5d6 h4g2 d6e6 h8f7 e6f7 h7f8 f7f8 g2f4 f8e8 f4g2 e8d7 g2e3 d7c7 e3d1 c7c6 d1f2 c6d6 f2h3 d6d5 h3g1 d5e5 g1e2 e5d4 e2d4
+NNNNNvK,LL,33,16,243637784,1N5N/7N/7N/7N/3k4/8/8/8,33,h6g8 d4e4 h5f4 e4f4 h7f8 f4e4 b8a6 e4d5 a6c5 d5c5 f8g6 c5c6 g6h4 c6c7 h4g2 c7d6 g8e7 d6e7 h8f7 e7f7 g2e3 f7e7 e3d1 e7d6 d1f2 d6e6 f2h3 e6d5 h3g1 d5e5 g1e2 e5d4 e2d4,57,d4c4 h8g6 c4d4 g6f8 d4d3 b8d7 d3c4 d7c5 c4c5 f8g6 c5c4 h7g5 c4c5 g6h4 c5c4 h6g4 c4c3 g5f7 c3c4 h5g3 c4b4 h4f3 b4b3 f7g5 b3b4 g3h5 b4b3 g4f2 b3b2 h5f4 b2a2 f2e4 a2a3 f3e1 a3a4 g5f3 a4a3 f3e5 a3a4 f4e6 a4a5 e4d2 a5a6 e1c2 a6a7 c2a3 a7a8 a3c4 a8a7 c4b6 a7b6 e5c6 b6c6 e6c5 c6c5 d2c4 c5c4
+NNNNNvK,WW,46,8,7649432,N7/8/8/8/8/4N3/8/k4NNN,50,a8c7 a1b2 e3g2 b2c2 f1h2 c2b3 c7e6 b3b4 e6g7 b4c4 h1g3 c4c3 g1h3 c3c4 h2f1 c4c5 h3f2 c5b4 g7f5 b4b3 f2g4 b3b4 g2f4 b4b3 f4e6 b3a4 f1e3 a4a3 g3e2 a3a4 g4e5 a4a5 e2c1 a5a6 c1a2 a6a7 a2c3 a7a8 c3a4 a8a7 a4b6 a7b6 e5c6 b6c6 e3d5 c6d5 e6c5 d5c5 f5d4 c5d4,46,a1b2 e3g4 b2c3 f1h2 c3c4 g4h6 c4d4 g1h3 d4d5 h2f1 d5e6 h6f7 e6f7 a8b6 f7f6 h3g1 f6f5 b6a4 f5e5 a4b2 e5d5 b2c4 d5c4 f1g3 c4c3 g3h5 c3c2 h5g7 c2d1 g1e2 d1e2 h1f2 e2f2 g7e6 f2e2 e6d8 e2d3 d8f7 d3e3 f7h6 e3d4 h6g8 d4e4 g8e7 e4d5 e7d5
+NNNNNNvK,LL,33,8,2395826472,3N3N/7N/8/8/3k3N/7N/8/6N1,33,h7f8 d4e4 h4f5 e4f5 h3f4 f5f4 g1f3 f4f3 f8d7 f3e3 d7b6 e3d3 b6c4 d3c4 h8f7 c4b4 f7g5 b4c5 d8c6 c5c6 g5f3 c6b5 f3h2 b5c5 h2g4 c5c4 g4h6 c4d4 h6g8 d4e4 g8e7 e4d5 e7d5,41,d4c5 d8c6 c5c6 h8g6 c6c5 h3f2 c5b5 g1f3 b5c6 h7g5 c6b5 g6f4 b5a4 f2d1 a4a3 d1e3 a3a4 f4e2 a4a3 g5e6 a3a4 h4f5 a4a5 e2c1 a5a6 c1a2 a6a7 a2c3 a7a8 c3a4 a8a7 a4b6 a7b6 e6c5 b6c5 e3d5 c5d5 f3e5 d5e5 f5d4 e5d4
+NNNNNNvK,WW,48,16,396151390,3N4/N4N2/8/N7/8/7N/8/2k4N,48,a7c8 c1d2 h3g5 d2d3 a5c4 d3c4 h1g3 c4d3 g3e2 d3e2 g5e6 e2d1 c8d6 d1d2 d8c6 d2c2 c6e7 c2d2 f7g5 d2c2 e7f5 c2b2 e6f4 b2c1 f4d5 c1d1 d6f7 d1c1 f7e5 c1d1 g5h3 d1c1 h3f4 c1b1 e5f3 b1a2 f4e2 a2a1 e2d4 a1a2 d4b3 a2b3 d5c3 b3c3 f3d2 c3d2 f5e3 d2e3,48,c1d2 h3g5 d2d3 a5c4 d3c4 a7c8 c4d3 g5h7 d3d4 f7h6 d4e4 h6g8 e4f5 h7g5 f5g5 g8h6 g5h6 h1f2 h6g6 d8b7 g6f7 c8b6 f7f6 b6a4 f6e5 b7d6 e5d6 a4b2 d6e6 b2d1 e6f6 d1b2 f6g5 f2d1 g5f5 b2a4 f5e4 d1e3 e4e3 a4b6 e3f4 b6c8 f4e4 c8a7 e4e5 a7b5 e5d4 b5d4
+NNNNNNNvK,LL,35,24,14428585468,1N1N4/3N1NN1/8/7N/8/3k3N/8/8,37,d7f8 d3c4 f8h7 c4d4 f7e5 d4e5 g7f5 e5f5 d8e6 f5e6 b8d7 e6d7 h5g3 d7d6 g3e2 d6d5 e2g1 d5d4 h7f8 d4c4 f8g6 c4d3 g1e2 d3e2 h3f2 e2f2 g6f8 f2e3 f8d7 e3d3 d7f8 d3d4 f8h7 d4d5 h7f6 d5e4 f6e4,35,d3e2 h3f2 e2f2 h5f6 f2e1 d7c5 e1d1 b8a6 d1c1 d8e6 c1d1 f6d5 d1c1 d5f4 c1b1 c5e4 b1a2 f7d6 a2b1 a6c5 b1a1 c5b3 a1a2 d6b7 a2b3 e4c3 b3c3 e6d4 c3d4 b7c5 d4c5 f4d5 c5d5 g7e6 d5e6
+NNNNNNNvK,WW,48,64,464135132,N7/8/8/8/N7/4N3/8/kN3NNN,52,a4b2 a1b1 a8c7 b1b2 e3g2 b2c2 f1h2 c2b3 c7e6 b3b4 e6g7 b4c4 h1g3 c4c3 g1h3 c3c4 h2f1 c4c5 h3f2 c5b4 g7f5 b4b3 f2g4 b3b4 g2f4 b4b3 f4e6 b3a4 f1e3 a4a3 g3e2 a3a4 g4e5 a4a5 e2c1 a5a6 c1a2 a6a7 a2c3 a7a8 c3a4 a8a7 a4b6 a7b6 e5c6 b6c6 e3d5 c6d5 e6c5 d5c5 f5d4 c5d4,48,a1b1 a4b2 b1b2 e3g4 b2c3 f1h2 c3c4 g4h6 c4d4 g1h3 d4d5 h2f1 d5e6 h6f7 e6f7 a8b6 f7f6 h3g1 f6f5 b6a4 f5e5 a4b2 e5d5 b2c4 d5c4 f1g3 c4c3 g3h5 c3c2 h5g7 c2d1 g1e2 d1e2 h1f2 e2f2 g7e6 f2e2 e6d8 e2d3 d8f7 d3e3 f7h6 e3d4 h6g8 d4e4 g8e7 e4d5 e7d5
+NvN,LL,11,56,110,8/7N/8/8/8/8/8/n7,13,h7f6 a1b3 f6d5 b3a5 d5c3 a5c4 c3e2 c4e3 e2c1 e3c2 c1a2 c2b4 a2b4,11,a1c2 h7f8 c2a3 f8d7 a3b5 d7c5 b5a3 c5b3 a3b1 b3d2 b1d2
+NvN,WW,8,56,90,8/8/5N2/8/8/8/8/n7,8,f6d5 a1b3 d5c3 b3a1 c3a2 a1b3 a2c1 b3c1,12,a1b3 f6d5 b3a5 d5c3 a5c4 c3e2 c4e3 e2c1 e3c2 c1a2 c2b4 a2b4
+NNvN,LL,15,8,12018,7N/8/8/8/N7/8/8/2n5,17,a4b6 c1d3 b6c8 d3b2 c8e7 b2c4 e7g8 c4e3 h8f7 e3g4 g8f6 g4f6 f7d8 f6d7 d8b7 d7c5 b7c5,15,c1a2 a4c3 a2c3 h8f7 c3d5 f7d6 d5f4 d6e4 f4g2 e4c3 g2e1 c3e2 e1c2 e2d4 c2d4
+NNvN,WW,16,16,12052,7N/8/1N6/8/8/8/8/2n5,16,b6a4 c1a2 a4c3 a2c3 h8f7 c3d5 f7d6 d5f4 d6e4 f4g2 e4c3 g2e1 c3e2 e1c2 e2d4 c2d4,16,c1d3 b6c8 d3b2 c8e7 b2c4 e7g8 c4e3 h8f7 e3g4 g8f6 g4f6 f7d8 f6d7 d8b7 d7c5 b7c5
+NNNvN,LL,21,8,981626,3N4/8/8/8/8/3n4/8/NN6,25,b1c3 d3f4 c3d5 f4d5 d8f7 d5e7 f7g5 e7f5 g5h3 f5g3 a1c2 g3e2 h3g1 e2g1 c2e3 g1e2 e3c4 e2d4 c4b2 d4b3 b2d1 b3d2 d1b2 d2c4 b2c4,21,d3e5 d8b7 e5f7 b7a5 f7d8 a5b3 d8f7 b1c3 f7d8 a1c2 d8f7 b3d4 f7h8 d4f5 h8f7 f5d6 f7d6 c3b5 d6b5 c2a3 b5a3
+NNNvN,WW,24,8,890212,N7/8/8/7N/8/2n5/8/5N2,24,f1h2 c3b5 a8b6 b5d6 b6a4 d6c4 a4c3 c4a3 c3d1 a3b1 d1f2 b1a3 h2f1 a3b5 f1e3 b5a3 e3d1 a3b1 d1c3 b1c3 f2e4 c3e4 h5f6 e4f6,26,c3e2 h5f4 e2f4 f1d2 f4d3 d2f1 d3c5 f1e3 c5e4 e3c2 e4c3 c2e1 c3e2 a8b6 e2f4 b6d5 f4d5 e1f3 d5b4 f3d2 b4d3 d2b1 d3b2 b1a3 b2c4 a3c4
+NNNNvN,LL,23,72,13613138,N1N5/8/N7/7N/8/2n5/8/8,23,h5g7 c3a4 a6c5 a4c5 g7e6 c5e6 a8b6 e6d4 b6a4 d4b5 c8a7 b5a7 a4c5 a7b5 c5d3 b5d4 d3b2 d4b3 b2d1 b3d2 d1b2 d2c4 b2c4,23,c3b1 a6b4 b1a3 b4c6 a3b1 a8b6 b1a3 b6a4 a3b1 a4c3 b1c3 c6e5 c3b5 c8a7 b5a7 e5c6 a7c6 h5f4 c6a5 f4d3 a5b3 d3c1 b3c1
+NNNNvN,WW,30,16,15170534,7N/8/8/8/8/3n4/7N/1N3N2,32,b1a3 d3b2 a3b5 b2d3 b5d6 d3c5 d6c4 c5e6 c4a3 e6c5 h2f3 c5a4 h8g6 a4c3 a3c4 c3a2 f1d2 a2b4 f3g1 b4a2 g6e5 a2b4 e5d3 b4d3 c4b2 d3b2 d2e4 b2a4 e4c3 a4c3 g1e2 c3e2,30,d3e1 h2f3 e1f3 f1h2 f3h2 b1c3 h2g4 c3e2 g4e3 e2c1 e3f5 c1d3 f5d4 d3b2 d4c6 b2a4 c6b4 h8f7 b4d3 f7e5 d3e5 a4c3 e5c4 c3e2 c4e3 e2c1 e3c2 c1a2 c2b4 a2b4
+NNNNNvN,LL,27,8,161654338,NN6/5N1N/N7/8/8/2n5/8/8,27,h7f8 c3b5 f7d6 b5d6 f8e6 d6b5 e6d4 b5d4 b8c6 d4c6 a6c5 c6e7 c5b3 e7d5 a8b6 d5b6 b3d4 b6a4 d4c6 a4c5 c6e7 c5e6 e7c8 e6c7 c8a7 c7b5 a7b5,29,c3b5 f7d6 b5d6 a6b4 d6b7 b4c2 b7a5 b8a6 a5b7 a6b4 b7a5 b4d5 a5b7 a8b6 b7d8 b6c4 d8b7 c4a5 b7a5 h7f6 a5b3 c2b4 b3a1 b4c2 a1c2 d5b4 c2b4 f6d5 b4d5
+NNNNNvN,WW,32,16,48938820,8/8/7N/4N3/3N4/8/7N/N2n4,32,h6g8 d1f2 e5d3 f2d3 d4b5 d3f4 b5d6 f4d5 g8h6 d5f4 h6f5 f4d5 f5g3 d5c7 d6b5 c7b5 h2f1 b5c7 a1b3 c7a8 b3a5 a8c7 g3e4 c7a8 e4c3 a8b6 a5c4 b6c4 f1d2 c4d2 c3b1 d2b1,32,d1f2 e5d3 f2d3 h2f1 d3c1 d4e2 c1e2 f1e3 e2g3 e3f1 g3f1 h6f7 f1h2 f7d6 h2f3 d6c8 f3e5 a1b3 e5c4 c8b6 c4b6 b3d4 b6a4 d4c6 a4c5 c6e7 c5e6 e7c8 e6c7 c8a7 c7b5 a7b5
+NNNNNNvN,LL,13,56,1033114274,3N2N1/NN6/1N6/N7/8/8/2n5/8,13,g8h6 c2b4 b6d5 b4d5 b7c5 d5b4 c5a6 b4a6 a5c4 a6b4 a7b5 b4c6 d8c6,27,c2b4 b6d5 b4d5 g8f6 d5f6 a7b5 f6g4 d8e6 g4f2 a5c4 f2h1 c4e3 h1f2 e3f5 f2d1 b5c3 d1c3 e6d8 c3a2 b7c5 a2b4 d8c6 b4c6 f5d4 c6d4 c5b3 d4b3
+NNNNNNvN,WW,32,8,380558330,NN6/1N6/N7/3N4/8/8/2N5/2n5,32,a6c7 c1a2 d5c3 a2c3 c7e8 c3a2 c2a3 a2b4 a3c2 b4c2 a8c7 c2a1 b7d6 a1b3 e8f6 b3c1 b8a6 c1e2 a6c5 e2c1 c5b3 c1b3 c7d5 b3a1 d6c4 a1b3 c4d2 b3d2 f6e4 d2e4 d5c3 e4c3,32,c1a2 d5c3 a2c3 c2a1 c3b5 b7d6 b5d6 a6b4 d6e8 a8c7 e8c7 b4d5 c7d5 a1b3 d5f4 b3d2 f4d3 d2b1 d3c1 b8c6 c1b3 c6a5 b3a5 b1c3 a5c4 c3e2 c4e3 e2c1 e3c2 c1a2 c2b4 a2b4
+NNNNNNNvN,LL,25,16,14423634966,1N1N4/8/3N4/N7/3N4/3nN3/8/N7,25,d6b5 d3c5 b8a6 c5a6 b5c7 a6c7 e3d5 c7d5 a1b3 d5c7 d4b5 c7b5 b3d4 b5d4 d8e6 d4e6 a5c4 e6d4 c4b2 d4b3 b2d1 b3d2 d1b2 d2c4 b2c4,25,d3e5 d4f3 e5f3 a5b7 f3g1 a1b3 g1h3 b3c1 h3g1 c1e2 g1e2 b8d7 e2c1 d8c6 c1a2 c6b4 a2b4 e3d5 b4d5 d7b6 d5b6 d6c4 b6c4 b7a5 c4a5
+NNNNNNNvN,WW,34,16,7979595176,N7/7N/7N/4N3/8/8/2nN3N/7N,34,d2e4 c2e1 e5d3 e1d3 e4c5 d3c5 h2f3 c5b3 f3d2 b3d2 h6f5 d2b1 f5d4 b1a3 d4b3 a3b1 b3d2 b1d2 a8c7 d2c4 h1f2 c4a5 c7d5 a5b3 h7f8 b3a1 f8d7 a1b3 d7c5 b3c5 f2d3 c5d3 d5b4 d3b4,40,c2e1 e5d3 e1d3 h1f2 d3f2 d2e4 f2e4 h7g5 e4g5 h2f3 g5f3 h6g8 f3e1 g8h6 e1c2 h6f7 c2e3 f7g5 e3f5 g5h3 f5d6 h3f4 d6e4 f4g2 e4c3 g2e1 c3e2 a8b6 e2f4 b6d5 f4d5 e1f3 d5b4 f3d2 b4d3 d2b1 d3b2 b1a3 b2c4 a3c4
+NvQ,LL,1,540,8,8/8/8/8/8/8/8/q3N3,3,e1c2 a1a3 c2a3,1,a1e1
+NvQ,WW,2,1968,22,8/8/8/8/8/8/3N4/q7,2,d2b1 a1b1,2,a1b1 d2b1
+NNvQ,LL,5,8,14246,8/8/N5N1/8/8/8/8/3q4,7,g6h8 d1b1 a6b4 b1b4 h8f7 b4d6 f7d6,5,d1a1 g6e5 a1a6 e5c4 a6c4
+NNvQ,WW,6,8,16082,7N/8/N7/8/8/8/8/3q4,6,h8g6 d1a1 g6e5 a1a6 e5c4 a6c4,6,d1b1 a6b4 b1b4 h8f7 b4d6 f7d6
+NNNvQ,LL,7,16,286726,8/N7/N5N1/8/8/8/8/3q4,9,g6h8 d1d2 a6b4 d2b4 a7b5 b4b5 h8f7 b5e5 f7e5,7,d1a1 a6b8 a1a7 b8d7 a7d7 g6e7 d7e7
+NNNvQ,WW,8,8,331742,7N/N7/N7/8/8/8/8/3q4,8,h8g6 d1a1 a6b8 a1a7 b8d7 a7d7 g6e7 d7e7,8,d1d2 a6b4 d2b4 a7b5 b4b5 h8f7 b5e5 f7e5
+NNNNvQ,LL,5,8,5082386,N5NN/8/N7/8/8/8/8/3q4,5,h8g6 d1d7 a6b4 d7c6 b4c6,9,d1a1 a6b4 a1a8 b4a6 a8a6 g8f6 a6f6 h8f7 f6f7
+NNNNvQ,WW,8,18636,168588,8/8/8/7N/N7/8/8/q3N1N1,8,a4b2 a1b2 e1g2 b2g2 g1f3 g2f3 h5f4 f3f4,8,a1a4 e1c2 a4c2 g1e2 c2e2 h5f4 e2d3 f4d3
+NNNNNvQ,LL,3,360,3332558,8/8/3N3N/6N1/5N1N/8/8/q7,3,d6b5 a1a3 b5a3,11,a1a2 d6c4 a2c4 f4d3 c4d3 g5e4 d3e4 h4f3 e4f3 h6f5 f3f5
+NNNNNvQ,WW,10,624,7657814,N7/8/8/8/8/7N/4N3/qN4N1,10,a8b6 a1b1 e2c1 b1b6 h3f2 b6f2 c1a2 f2a2 g1e2 a2e2,10,a1b1 e2c1 b1c1 h3f2 c1g1 a8b6 g1f2 b6a4 f2b2 a4b2
+NNNNNNvQ,LL,3,160,44049598,8/4N3/3N3N/6N1/5N1N/8/8/q7,3,d6b5 a1a3 b5a3,13,a1a2 d6c4 a2c4 e7c6 c4c6 f4d3 c6h6 d3b2 h6g5 b2d1 g5h4 d1f2 h4f2
+NNNNNNvQ,WW,8,7024,58399916,8/7N/8/N7/8/7N/8/q1N3NN,12,a5b7 a1c1 g1e2 c1h1 b7a5 h1h3 a5b7 h3h7 e2c1 h7b7 c1b3 b7b3,8,a1a5 c1a2 a5a2 g1e2 a2e2 h1f2 e2f2 h3f2
+NNNNNNNvQ,LL,3,40,726348490,3N4/4N3/3N3N/6N1/5N1N/8/8/q7,3,d6b5 a1a3 b5a3,15,a1a2 d6c4 a2c4 d8b7 c4f4 b7a5 f4g5 a5b3 g5e7 b3a1 e7h4 a1b3 h4h6 b3c1 h6c1
+NNNNNNNvQ,WW,10,13104,1155255354,7N/5N2/6N1/8/6N1/5N2/1N6/qN6,14,b1c3 a1b2 f3d4 b2c3 f7d6 c3d4 g4f6 d4d6 g6e5 d6e5 f6d5 e5d5 h8f7 d5f7,10,a1b2 b1c3 b2c3 f3d4 c3d4 g4f6 d4f6 f7d6 f6g6 h8g6
+NvR,LL,1,496,6,8/8/8/8/8/8/8/r2N4,3,d1b2 a1a4 b2a4,1,a1d1
+NvR,WW,2,1900,18,8/8/8/8/8/8/1N6/r7,2,b2a4 a1a4,2,a1a4 b2a4
+NNvR,LL,9,8,10192,8/8/6N1/8/5N2/8/8/2r5,9,f4h5 c1d1 h5g7 d1d3 g6h8 d3d4 g7e6 d4d8 e6d8,23,c1a1 f4d5 a1a2 g6e5 a2a8 e5g4 a8a1 g4f6 a1a2 f6g8 a2a1 g8e7 a1a2 e7g6 a2a1 g6f4 a1a8 f4g2 a8a1 g2e1 a1e1 d5e3 e1e3
+NNvR,WW,14,8,22320,8/8/5NN1/8/8/8/1r6/8,14,g6e5 b2a2 f6d7 a2h2 d7b6 h2h1 b6c4 h1h8 c4b2 h8a8 b2a4 a8a4 e5c4 a4c4,16,b2c2 f6h7 c2c3 h7f6 c3c1 f6h7 c1c2 h7f6 c2c3 f6h7 c3d3 g6h8 d3d4 h7f6 d4d5 f6d5
+NNNvR,LL,11,8,303920,8/7N/8/6N1/6N1/8/8/3r4,11,g4h6 d1d2 h6g8 d2d4 g5e4 d4e4 g8e7 e4e7 h7f6 e7d7 f6d7,13,d1a1 g5e6 a1b1 h7f6 b1a1 e6d4 a1a2 d4c2 a2c2 g4h2 c2h2 f6h5 h2h5
+NNNvR,WW,14,64,140504,N7/8/2N5/8/8/8/8/1r5N,16,a8c7 b1h1 c7d5 h1g1 c6b4 g1g8 b4c2 g8h8 c2e3 h8a8 e3g2 a8a1 g2e1 a1e1 d5e3 e1e3,14,b1h1 a8b6 h1f1 c6a7 f1e1 a7b5 e1e2 b5a7 e2e3 b6a8 e3d3 a7b5 d3a3 b5a3
+NNNNvR,LL,11,24,4961906,6N1/8/7N/7N/N7/8/8/3r4,11,h5g7 d1d3 a4c3 d3c3 h6f7 c3c4 f7h8 c4d4 g7e6 d4d8 e6d8,19,d1d2 a4b2 d2b2 g8e7 b2a2 e7d5 a2a1 h5g7 a1a2 g7e6 a2a1 h6g4 a1a2 g4f2 a2f2 d5f6 f2f6 e6f4 f6f4
+NNNNvR,WW,14,8,4464014,8/6N1/8/7N/N6N/8/8/3r4,16,h4g6 d1d2 a4b2 d2b2 g6e5 b2a2 e5d7 a2a1 h5f4 a1a2 f4e2 a2e2 d7e5 e2e5 g7e6 e5e6,14,d1d8 g7e8 d8e8 a4b2 e8e7 h5g7 e7g7 h4g6 g7g6 b2d1 g6d6 d1b2 d6d1 b2d1
+NNNNNvR,LL,11,8,60976814,N5NN/8/8/8/N5N1/8/8/3r4,13,g8h6 d1d3 a4c3 d3c3 g4e3 c3e3 a8b6 e3e7 b6d7 e7d7 h6f5 d7d4 f5d4,11,d1a1 a4b2 a1a8 b2a4 a8a4 g8e7 a4g4 e7g8 g4g8 h8g6 g8g6
+NNNNNvR,WW,20,16,237850928,NN6/8/8/8/3rN3/8/7N/7N,20,e4d2 d4d2 a8b6 d2h2 b6d5 h2h1 b8c6 h1g1 c6b4 g1g8 b4c2 g8h8 c2e3 h8a8 e3g2 a8a1 g2e1 a1e1 d5e3 e1e3,20,d4e4 h2g4 e4g4 h1g3 g4g3 a8c7 g3f3 b8a6 f3h3 a6b8 h3g3 b8a6 g3f3 a6b8 f3f4 c7a8 f4e4 a8b6 e4a4 b6a4
+NNNNNNvR,LL,11,24,593713160,N6N/8/6N1/8/N5NN/8/8/3r4,11,g4h6 d1d5 a4c5 d5c5 a8c7 c5c7 g6e7 c7e7 h4f3 e7e1 f3e1,13,d1a1 a4b2 a1a8 g6e5 a8h8 b2a4 h8h4 e5c4 h4g4 a4c3 g4c4 c3a4 c4a4
+NNNNNNvR,WW,12,81796,11661298,8/8/2N5/7N/8/7N/N3N3/r2N4,12,a2b4 a1d1 b4d3 d1d3 c6a5 d3h3 a5b3 h3b3 e2c3 b3c3 h5g3 c3g3,12,a1d1 c6d8 d1d8 e2g3 d8b8 a2b4 b8b4 g3e4 b4e4 h3f2 e4f4 h5f4
+NNNNNNNvR,LL,11,32,2290316608,6N1/4NN1N/6N1/5N2/5N2/8/8/1r6,11,f7h8 b1g1 f4g2 g1g2 f5g3 g2g3 h7g5 g3g5 e7c6 g5g6 h8g6,17,b1a1 e7d5 a1a2 f4g2 a2g2 d5b4 g2g6 b4a2 g6g8 f5g7 g8g7 a2b4 g7f7 b4a6 f7h7 a6c7 h7c7
+NNNNNNNvR,WW,14,34120,45245194,8/8/1N6/8/N7/N7/1N3N1N/r5N1,14,a4c3 a1a3 b2c4 a3c3 b6a4 c3c4 a4c3 c4c3 f2d3 c3d3 g1h3 d3h3 h2f3 h3f3,14,a1a3 a4c3 a3c3 b6c8 c3c8 b2c4 c8c4 f2e4 c4e4 g1e2 e4e2 h2f1 e2d2 f1d2
+QvB,LL,1,608,18,8/8/8/8/8/8/1Q6/b7,1,b2a1,1,a1b2
+QvB,WW,2,2576,20,8/8/8/8/8/8/2Q5/b7,2,c2b2 a1b2,2,a1b2 c2b2
+QQvB,LL,1,21528,78,8/8/8/8/8/8/1Q6/b2Q4,1,b2a1,3,a1b2 d1a1 b2a1
+QQvB,WW,2,50376,130,8/8/8/8/8/8/2QQ4/b7,4,d2d4 a1d4 c2b2 d4b2,2,a1b2 c2b2
+QQQvB,LL,1,391792,186,8/8/8/8/8/8/1Q6/b2QQ3,1,b2a1,5,a1b2 d1d4 b2d4 e1a1 d4a1
+QQQvB,WW,2,642296,570,8/8/8/8/8/8/2QQQ3/b7,6,d2d4 a1d4 c2c3 d4c3 e2b2 c3b2,2,a1b2 c2b2
+QQQQvB,LL,1,4585944,290,8/8/8/8/8/8/1Q6/b2QQQ2,1,b2a1,7,a1b2 d1d4 b2d4 e1c3 d4c3 f1a1 c3a1
+QQQQvB,WW,2,5933936,2000,8/8/8/8/8/8/2QQQQ2/b7,8,e2e5 a1e5 c2c7 e5c7 d2a5 c7a5 f2b6 a5b6,2,a1b2 c2b2
+QQQQQvB,LL,1,38647500,320,8/8/8/8/8/8/1Q6/b2QQQQ1,1,b2a1,9,a1b2 e1c3 b2c3 d1d2 c3d2 f1f4 d2f4 g1c1 f4c1
+QQQQQvB,WW,2,41527384,6004,8/8/8/8/8/8/2QQQQQ1/b7,10,e2e5 a1e5 c2c7 e5c7 d2a5 c7a5 f2b6 a5b6 g2f2 b6f2,2,a1b2 c2b2
+QQQQQQvB,LL,1,247002664,278,8/8/8/8/8/8/1Q6/b2QQQQQ,1,b2a1,11,a1b2 e1c3 b2c3 d1d2 c3d2 f1f4 d2f4 g1e3 f4e3 h1c1 e3c1
+QQQQQQvB,WW,2,218342920,16014,8/8/8/8/8/8/2QQQQQQ/b7,12,f2f6 a1f6 d2d4 f6d4 c2c3 d4c3 e2e1 c3e1 h2h4 e1h4 g2f2 h4f2,2,a1b2 c2b2
+QQQQQQQvB,LL,1,1198751560,63804,8/8/8/8/8/2Q5/Q7/bQ1Q1QQQ,1,a2a1,13,a1c3 a2a5 c3a5 b1b4 a5b4 d1d2 b4d2 f1f4 d2f4 g1e3 f4e3 h1c1 e3c1
+QQQQQQQvB,WW,2,817469576,54910,8/8/8/8/8/1Q6/2QQQQQQ/b7,14,f2f6 a1f6 d2d4 f6d4 b3b6 d4b6 c2c5 b6c5 e2e3 c5e3 g2g5 e3g5 h2d2 g5d2,2,a1b2 b3b2
+QvK,LL,1,420,2,8/8/8/8/8/8/8/kQ6,1,b1a1,1,a1b1
+QvK,WW,2,2056,20,8/8/8/8/8/8/2Q5/k7,2,c2a2 a1a2,2,a1a2 c2a2
+QQvK,LL,3,8,48126,1Q3Q2/8/8/8/8/3k4/8/8,3,b8a7 d3d4 a7d4,9,d3d2 b8b7 d2d1 b7b6 d1c1 b6b2 c1b2 f8a3 b2a3
+QQvK,WW,4,468,460,8/8/8/8/8/4QQ2/8/k7,6,e3c5 a1a2 f3b3 a2b3 c5a3 b3a3,4,a1a2 e3a3 a2a3 f3a3
+QQQvK,LL,1,299028,122,8/8/8/8/8/8/Q7/k1QQ4,1,a2a1,5,a1a2 c1a3 a2a3 d1a4 a3a4
+QQQvK,WW,8,64,19460,8/8/8/2Q4Q/6Q1/8/8/k7,8,g4d7 a1a2 c5a3 a2a3 d7a4 a3a4 h5a5 a4a5,8,a1b1 c5d6 b1c1 d6d2 c1d2 g4a4 d2c2 a4c2
+QQQQvK,LL,9,8,10086238,QQ3QQ1/8/8/8/8/8/3k4/8,9,b8b7 d2e1 f8a3 e1f1 g8g1 f1g1 a3a1 g1f1 a1f1,11,d2d1 a8a7 d1c1 b8b1 c1b1 a7a1 b1a1 g8a2 a1a2 f8a3 a2a3
+QQQQvK,WW,10,120,182286,8/8/8/6QQ/6Q1/5Q2/8/k7,10,g4c8 a1a2 f3b3 a2b3 c8c2 b3c2 g5c1 c2c1 h5d1 c1d1,10,a1a2 f3c6 a2b1 c6c2 b1c2 g5c1 c2c1 g4a4 c1c2 a4c2
+QQQQQvK,LL,1,30507400,140,8/8/8/8/8/8/Q7/k1QQQQ2,1,a2a1,9,a1a2 c1a3 a2a3 d1a4 a3a4 e1a5 a4a5 f1a6 a5a6
+QQQQQvK,WW,12,112,43027798,5Q2/4QQ2/Q7/8/8/7Q/8/2k5,12,e7e8 c1b1 a6a1 b1a1 f7a2 a1a2 h3b3 a2b3 e8a4 b3a4 f8a3 a4a3,12,c1b1 a6a1 b1a1 f7e8 a1a2 h3b3 a2b3 e8a4 b3a4 e7a3 a4a3 f8a3
+QQQQQQvK,LL,1,198190904,96,8/8/8/8/8/8/Q7/k1QQQQQ1,1,a2a1,11,a1a2 c1a3 a2a3 d1a4 a3a4 e1a5 a4a5 f1a6 a5a6 g1a7 a6a7
+QQQQQQvK,WW,14,544,23358714,8/8/2Q4Q/6QQ/5Q2/7Q/8/k7,14,g5d8 a1a2 h3a3 a2a3 f4b4 a3b4 c6a4 b4a4 h5b5 a4b5 d8a5 b5a5 h6a6 a5a6,14,a1a2 h3d7 a2a3 f4b4 a3b4 c6c3 b4c3 d7d3 c3d3 h5e2 d3e2 g5a5 e2d2 a5d2
+QQQQQQQvK,LL,1,979079156,70,8/8/8/8/8/8/Q7/k1QQQQQQ,1,a2a1,13,a1a2 c1a3 a2a3 d1a4 a3a4 e1a5 a4a5 f1a6 a5a6 g1a7 a6a7 h1a8 a7a8
+QQQQQQQvK,WW,14,776,245055072,8/3Q4/3Q4/2Q3QQ/5Q2/4Q3/8/k7,16,d6e7 a1a2 e3b3 a2b3 c5c2 b3c2 d7d3 c2d3 f4d4 d3d4 e7e4 d4e4 g5e3 e4e3 h5e2 e3e2,14,a1a2 e3b3 a2b3 c5c3 b3c3 f4c4 c3c4 d6b4 c4b4 d7a4 b4a4 g5a5 a4a5 h5a5
+QvN,LL,1,540,8,8/8/8/8/8/8/8/n3Q3,1,e1a1,3,a1b3 e1a1 b3a1
+QvN,WW,2,1968,22,8/8/8/8/8/8/3Q4/n7,2,d2c2 a1c2,2,a1c2 d2c2
+QQvN,LL,1,8932,28,8/8/8/8/8/8/8/n3QQ2,1,e1a1,5,a1b3 e1a5 b3a5 f1c4 a5c4
+QQvN,WW,4,188,990,8/8/8/8/6QQ/8/8/n7,6,g4d4 a1b3 d4c5 b3c5 h4a4 c5a4,4,a1b3 g4a4 b3a1 a4a1
+QQQvN,LL,1,160756,68,8/8/8/8/8/8/8/n3QQQ1,1,e1a1,7,a1b3 e1a5 b3a5 f1c4 a5c4 g1b6 c4b6
+QQQvN,WW,6,48,17860,8/8/8/6Q1/5Q1Q/8/8/n7,8,f4d4 a1b3 h4e1 b3d4 e1e2 d4e2 g5c1 e2c1,6,a1b3 g5a5 b3a5 f4a4 a5b3 a4b3
+QQQQvN,LL,1,2032972,138,8/8/8/8/8/8/8/n3QQQQ,1,e1a1,9,a1b3 e1a5 b3a5 f1c4 a5c4 g1b6 c4b6 h1a8 b6a8
+QQQQvN,WW,8,8,559312,8/4Q3/8/6Q1/6QQ/8/8/n7,10,e7a7 a1b3 g5c1 b3c1 g4e2 c1e2 a7g1 e2g1 h4h3 g1h3,8,a1c2 e7a3 c2a3 g5b5 a3b5 g4a4 b5a3 a4a3
+QQQQQvN,LL,1,16972028,642,8/8/8/8/8/8/2Q5/n3QQQQ,1,e1a1,9,a1c2 e1b4 c2b4 f1a6 b4a6 g1c5 a6c5 h1b7 c5b7
+QQQQQvN,WW,10,8,5464484,8/4Q3/3Q4/6QQ/6Q1/8/8/n7,12,d6a6 a1b3 g4d4 b3d4 a6c6 d4c6 g5b5 c6e7 b5c6 e7c6 h5a5 c6a5,10,a1c2 e7e1 c2e1 d6d3 e1d3 g4b4 d3b4 g5a5 b4a2 a5a2
+QQQQQQvN,LL,1,96228220,16658,8/8/8/8/8/Q7/2Q5/n3QQQQ,1,a3a1,11,a1c2 e1b1 c2a3 b1c2 a3c2 g1d4 c2d4 f1e2 d4e2 h1c1 e2c1
+QQQQQQvN,WW,12,112,39343536,8/3Q4/3Q3Q/8/5QQQ/8/8/n7,14,d6a6 a1b3 a6a5 b3a5 d7b7 a5b7 h4d8 b7d8 f4f7 d8f7 g4a4 f7h6 a4g4 h6g4,12,a1c2 d6a3 c2a3 d7b5 a3b5 f4c7 b5c7 h6a6 c7a6 g4a4 a6b4 a4b4
+QQQQQQQvN,LL,1,374475648,44050,8/8/8/8/8/1Q6/4QQ2/n3QQQQ,1,e1a1,13,a1b3 e1a5 b3a5 h1c6 a5c6 e2e5 c6e5 f1c4 e5c4 f2b2 c4b2 g1d1 b2d1
+QQQQQQQvN,WW,12,42496,119258100,8/8/3Q2Q1/8/8/1Q6/3QQQ1Q/n7,14,d2a5 a1b3 d6b8 b3a5 b8b3 a5b3 f2d4 b3d4 e2b5 d4b5 h2c7 b5c7 g6a6 c7a6,12,a1b3 d2a5 b3a5 e2c4 a5c4 d6a3 c4a3 g6b1 a3b1 f2a2 b1a3 a2a3
+QvQ,LL,1,1456,2,8/8/8/8/8/8/8/qQ6,1,b1a1,1,a1b1
+QvQ,WW,2,2576,20,8/8/8/8/8/8/2Q5/q7,2,c2a2 a1a2,2,a1a2 c2a2
+QQvQ,LL,1,48896,60,8/8/8/8/8/8/Q7/q1Q5,1,a2a1,3,a1a2 c1a1 a2a1
+QQvQ,WW,2,50664,130,8/8/8/8/8/8/2QQ4/q7,4,c2a4 a1a4 d2a2 a4a2,2,a1a2 c2a2
+QQQvQ,LL,1,706176,430,8/8/8/8/8/8/2QQ4/q4Q2,1,f1a1,5,a1f1 c2b1 f1b1 d2a2 b1a2
+QQQvQ,WW,2,648832,570,8/8/8/8/8/8/2QQQ3/q7,6,c2a4 a1a4 d2a5 a4a5 e2a2 a5a2,2,a1a2 c2a2
+QQQQvQ,LL,1,6068440,1422,8/8/8/8/8/8/2QQQ3/q5Q1,1,g1a1,7,a1g1 c2b1 g1b1 d2b4 b1b4 e2b2 b4b2
+QQQQvQ,WW,2,6082892,2000,8/8/8/8/8/8/2QQQQ2/q7,8,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a2 a6a2,2,a1a2 c2a2
+QQQQQvQ,LL,1,36219528,3998,8/8/8/8/8/8/2QQQQ2/q6Q,1,h1a1,9,a1h1 c2b1 h1b1 d2b4 b1b4 e2b5 b4b5 f2b2 b5b2
+QQQQQvQ,WW,2,44505504,6004,8/8/8/8/8/8/2QQQQQ1/q7,10,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a2 a7a2,2,a1a2 c2a2
+QQQQQQvQ,LL,1,164464344,15996,8/8/8/8/8/8/3QQQQQ/qQ6,1,b1a1,11,a1b1 d2b4 b1b4 e2b5 b4b5 f2b6 b5b6 g2b7 b6b7 h2b2 b7b2
+QQQQQQvQ,WW,2,264404704,16014,8/8/8/8/8/8/2QQQQQQ/q7,12,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2,2,a1a2 c2a2
+QQQQQQQvQ,LL,1,600228936,38876,8/8/8/8/8/Q7/3QQQQQ/qQ6,1,a3a1,13,a1a3 b1a1 a3a1 d2a5 a1a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2
+QQQQQQQvQ,WW,2,1308643336,54910,8/8/8/8/8/1Q6/2QQQQQQ/q7,14,b3a3 a1a3 c2a4 a3a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2,2,a1a2 b3a2
+QvR,LL,1,896,2,8/8/8/8/8/8/8/rQ6,1,b1a1,1,a1b1
+QvR,WW,2,2576,20,8/8/8/8/8/8/2Q5/r7,2,c2a2 a1a2,2,a1a2 c2a2
+QQvR,LL,1,33488,60,8/8/8/8/8/8/Q7/r1Q5,1,a2a1,3,a1a2 c1a1 a2a1
+QQvR,WW,2,50584,130,8/8/8/8/8/8/2QQ4/r7,4,c2a4 a1a4 d2a2 a4a2,2,a1a2 c2a2
+QQQvR,LL,1,580080,320,8/8/8/8/8/8/1QQ5/r3Q3,1,b2a1,5,a1e1 b2a1 e1a1 c2a2 a1a2
+QQQvR,WW,2,648560,570,8/8/8/8/8/8/2QQQ3/r7,6,c2a4 a1a4 d2a5 a4a5 e2a2 a5a2,2,a1a2 c2a2
+QQQQvR,LL,1,6365832,982,8/8/8/8/8/8/1QQQ4/r4Q2,1,b2a1,7,a1f1 b2a1 f1a1 c2a4 a1a4 d2a2 a4a2
+QQQQvR,WW,2,6079592,2000,8/8/8/8/8/8/2QQQQ2/r7,8,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a2 a6a2,2,a1a2 c2a2
+QQQQQvR,LL,1,50154192,2568,8/8/8/8/8/8/1QQQQ3/r5Q1,1,b2a1,9,a1g1 b2a1 g1a1 c2a4 a1a4 d2a5 a4a5 e2a2 a5a2
+QQQQQvR,WW,2,44442280,6004,8/8/8/8/8/8/2QQQQQ1/r7,10,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a2 a7a2,2,a1a2 c2a2
+QQQQQQvR,LL,1,304610104,6002,8/8/8/8/8/8/1QQQQQ2/r6Q,1,b2a1,11,a1h1 b2a1 h1a1 c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a2 a6a2
+QQQQQQvR,WW,2,263040032,16014,8/8/8/8/8/8/2QQQQQQ/r7,12,c2a4 a1a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2,2,a1a2 c2a2
+QQQQQQQvR,LL,1,1486449312,38876,8/8/8/8/8/Q7/3QQQQQ/rQ6,1,a3a1,13,a1a3 b1a1 a3a1 d2a5 a1a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2
+QQQQQQQvR,WW,2,1285606200,54910,8/8/8/8/8/1Q6/2QQQQQQ/r7,14,b3a3 a1a3 c2a4 a3a4 d2a5 a4a5 e2a6 a5a6 f2a7 a6a7 g2a8 a7a8 h2a2 a8a2,2,a1a2 b3a2
+RvB,LL,1,256,18,8/8/8/8/8/8/1R6/b7,3,b2a2 a1b2 a2b2,1,a1b2
+RvB,WW,2,2576,20,8/8/8/8/8/8/2R5/b7,2,c2b2 a1b2,2,a1b2 c2b2
+RRvB,LL,1,6736,76,8/8/8/8/8/8/1R6/b1R5,1,c1a1,3,a1b2 c1a1 b2a1
+RRvB,WW,4,776,720,8/8/8/8/3R4/8/1R6/b7,4,b2a2 a1d4 a2a1 d4a1,4,a1b2 d4a4 b2a1 a4a1
+RRRvB,LL,1,251792,178,8/8/8/8/8/8/1R6/b1RR4,1,c1a1,5,a1b2 c1c3 b2c3 d1a1 c3a1
+RRRvB,WW,6,560,137750,8/7R/4R3/8/6R1/8/8/1b6,6,e6a6 b1h7 g4e4 h7e4 a6a8 e4a8,6,b1h7 g4g8 h7g8 e6a6 g8a2 a6a2
+RRRRvB,LL,1,4505712,270,8/8/8/8/8/8/1R6/b1RRR3,1,c1a1,7,a1b2 c1c3 b2c3 d1d2 c3d2 e1c1 d2c1
+RRRRvB,WW,8,448,1552134,8/8/4R3/8/6RR/8/2R5/1b6,8,c2a2 b1a2 g4a4 a2e6 a4a2 e6a2 h4c4 a2c4,8,b1c2 h4h7 c2h7 g4g8 h7g8 e6a6 g8a2 a6a2
+RRRRRvB,LL,1,50925348,280,8/8/8/8/8/8/1R6/b1RRRR2,1,c1a1,9,a1b2 c1c3 b2c3 d1d2 c3d2 e1e3 d2e3 f1c1 e3c1
+RRRRRvB,WW,10,272,17492778,8/8/4R3/8/2R3RR/3R4/8/1b6,10,c4a4 b1d3 h4h7 d3h7 g4g8 h7g8 a4a1 g8e6 a1a2 e6a2,10,b1d3 c4c2 d3c2 h4h7 c2h7 g4g8 h7g8 e6a6 g8a2 a6a2
+RRRRRRvB,LL,1,403882192,208,8/8/8/8/8/8/1R6/b1RRRRR1,1,c1a1,11,a1b2 c1c3 b2c3 d1d2 c3d2 e1e3 d2e3 f1f2 e3f2 g1e1 f2e1
+RRRRRRvB,WW,12,184,258413972,R3R3/7R/8/5R2/8/8/4R2R/1b6,12,a8a1 b1f5 h2f2 f5h7 a1b1 h7b1 f2f5 b1f5 e2c2 f5c2 e8e4 c2e4,12,b1f5 h2f2 f5h7 f2f5 h7f5 e2c2 f5c2 a8a4 c2a4 e8a8 a4e8 a8e8
+RRRRRRRvB,LL,1,2344180664,126,8/8/8/8/8/8/1R6/b1RRRRRR,1,c1a1,13,a1b2 c1c3 b2c3 d1d2 c3d2 e1e3 d2e3 f1f2 e3f2 g1g3 f2g3 h1e1 g3e1
+RRRRRRRvB,WW,14,328,827419924,4R3/6R1/4R2R/2R5/8/4R3/5R2/b7,14,c5a5 a1g7 e6e7 g7h6 f2f4 h6f4 e3g3 f4g3 e7c7 g3c7 e8b8 c7a5 b8b4 a5b4,14,a1g7 e6e7 g7h6 f2f4 h6f4 e3g3 f4g3 e8b8 g3b8 e7a7 b8a7 c5a5 a7c5 a5c5
+RvK,LL,1,224,2,8/8/8/8/8/8/8/kR6,1,b1a1,1,a1b1
+RvK,WW,2,1176,20,8/8/8/8/8/8/2R5/k7,2,c2a2 a1a2,2,a1a2 c2a2
+RRvK,LL,1,12796,58,8/8/8/8/8/8/R7/kR6,1,a2a1,3,a1a2 b1a1 a2a1
+RRvK,WW,4,2160,378,8/8/8/8/8/2RR4/8/k7,6,c3c4 a1a2 d3a3 a2a3 c4a4 a3a4,4,a1a2 c3a3 a2a3 d3a3
+RRRvK,LL,1,319240,178,8/8/8/8/8/8/1R6/k1RR4,1,c1a1,5,a1b2 c1c2 b2c2 d1b1 c2b1
+RRRvK,WW,8,132,15090,8/8/8/4R3/3RR3/8/8/k7,12,d4d3 a1b1 d3f3 b1a1 e4c4 a1a2 f3a3 a2a3 c4a4 a3a4 e5a5 a4a5,8,a1b2 d4d5 b2a3 e4a4 a3a4 d5a5 a4a5 e5a5
+RRRRvK,LL,1,4913120,270,8/8/8/8/8/8/1R6/k1RRR3,1,c1a1,7,a1b2 c1c2 b2c2 d1d2 c2d2 e1c1 d2c1
+RRRRvK,WW,10,1072,288360,8/8/4R3/4RR2/5R2/8/8/k7,14,e5e3 a1b1 e3d3 b1a1 e6c6 a1a2 d3a3 a2a3 f4a4 a3a4 f5a5 a4a5 c6a6 a5a6,10,a1b2 f5f6 b2a3 f4a4 a3a4 e5a5 a4a5 e6a6 a5a6 f6a6
+RRRRRvK,LL,1,53417680,280,8/8/8/8/8/8/1R6/k1RRRR2,1,c1a1,9,a1b2 c1c2 b2c2 d1d2 c2d2 e1e2 d2e2 f1d1 e2d1
+RRRRRvK,WW,14,40,3424556,8/8/4RRRR/8/8/2R5/8/k7,20,f6f4 a1a2 c3c5 a2b1 c5c1 b1c1 g6g3 c1b1 e6e5 b1a1 h6c6 a1a2 g3a3 a2a3 f4a4 a3a4 e5a5 a4a5 c6a6 a5a6,14,a1a2 c3c6 a2a3 e6e5 a3a4 e5b5 a4b5 c6c4 b5c4 f6a6 c4c5 a6a1 c5b6 g6b6
+RRRRRRvK,LL,1,437026620,208,8/8/8/8/8/8/1R6/k1RRRRR1,1,c1a1,11,a1b2 c1c2 b2c2 d1d2 c2d2 e1e2 d2e2 f1f2 e2f2 g1e1 f2e1
+RRRRRRvK,WW,18,264,143111912,7R/7R/3R4/5R2/5R1R/8/8/k7,18,f4c4 a1a2 c4c5 a2a1 c5c3 a1a2 c3a3 a2a3 h4a4 a3a4 f5a5 a4a5 d6a6 a5a6 h7a7 a6a7 h8a8 a7a8,18,a1b2 h4h6 b2c1 d6g6 c1d1 f4a4 d1e1 f5f2 e1f2 g6g3 f2g3 a4f4 g3f4 h6a6 f4g3 a6a1 g3h2 h7h2
+RRRRRRRvK,LL,15,8,19161368100,R7/7R/7R/8/3k4/8/1R6/R4RR1,15,a8h8 d4d3 b2e2 d3e2 f1f2 e2f2 a1a2 f2g1 a2f2 g1f2 h6a6 f2g1 a6a1 g1f1 a1f1,31,d4d3 b2e2 d3e2 f1f2 e2f2 a1a2 f2g1 a2f2 g1f2 h7c7 f2e1 a8a4 e1e2 a4g4 e2d1 c7c1 d1c1 h6h3 c1d1 g4f4 d1c1 f4e4 c1b1 e4d4 b1a1 d4c4 a1a2 h3a3 a2a3 c4a4 a3a4
+RRRRRRRvK,WW,22,8,1225230980,5R1R/5RRR/5R2/8/8/3R4/8/k7,30,f7c7 a1a2 d3a3 a2a3 h7h5 a3a2 c7d7 a2a1 f6e6 a1b1 f8f3 b1a2 f3a3 a2a3 h8c8 a3a2 c8c4 a2a1 d7d3 a1a2 d3a3 a2a3 c4a4 a3a4 h5a5 a4a5 e6a6 a5a6 g7a7 a6a7,22,a1b1 f6h6 b1c1 d3a3 c1d1 f7a7 d1e1 f8f2 e1f2 a3e3 f2e3 a7a1 e3f3 g7g2 f3g2 a1f1 g2f1 h6a6 f1g1 a6a1 g1f1 a1f1
+RvN,LL,1,496,6,8/8/8/8/8/8/8/n2R4,1,d1a1,3,a1b3 d1a1 b3a1
+RvN,WW,2,1900,18,8/8/8/8/8/8/1R6/n7,2,b2b3 a1b3,2,a1b3 b2b3
+RRvN,LL,1,12012,18,8/8/8/8/8/8/8/n2RR3,1,d1a1,5,a1b3 d1d2 b3d2 e1b1 d2b1
+RRvN,WW,4,1248,868,8/8/8/8/4RR2/8/8/n7,6,e4a4 a1b3 a4a5 b3a5 f4c4 a5c4,4,a1b3 e4a4 b3a1 a4a1
+RRRvN,LL,1,225176,38,8/8/8/8/8/8/8/n2RRR2,1,d1a1,7,a1b3 d1d2 b3d2 e1e2 d2f1 e2d2 f1d2
+RRRvN,WW,6,1376,15208,8/8/8/4R3/5RR1/8/8/n7,8,f4a4 a1b3 e5c5 b3c5 a4a6 c5a6 g4b4 a6b4,6,a1b3 e5a5 b3a5 f4a4 a5c4 a4c4
+RRRRvN,LL,1,3312744,128,8/8/8/8/8/8/8/n2RR1RR,1,d1a1,13,a1c2 e1e3 c2e3 d1d5 e3d5 g1d1 d5b6 d1d5 b6d5 h1d1 d5b4 d1d3 b4d3
+RRRRvN,WW,8,848,163154,8/8/8/3RR1R1/3R4/8/8/n7,10,d4a4 a1b3 d5d2 b3d2 a4c4 d2c4 e5e3 c4e3 g5d5 e3d5,8,a1b3 d5b5 b3d4 b5b3 d4b3 e5a5 b3a5 g5a5
+RRRRRvN,LL,1,35980900,550,8/8/8/8/8/8/2R5/nR1RR1R1,1,b1a1,11,a1c2 e1e3 c2e3 d1d5 e3d5 b1b4 d5b4 g1b1 b4a2 b1b4 a2b4
+RRRRRvN,WW,10,2364,3038938,8/8/3RR1R1/3R4/4R3/8/8/n7,12,d5a5 a1b3 d6b6 b3a5 b6b3 a5b3 e4d4 b3d4 e6e2 d4e2 g6g1 e2g1,10,a1c2 e4b4 c2b4 d6b6 b4d5 b6b4 d5b4 e6a6 b4a6 g6a6
+RRRRRRvN,LL,1,287943472,508,8/8/8/8/8/8/2R5/nR1RR1RR,1,b1a1,15,a1c2 e1e3 c2e3 d1d5 e3d5 b1b4 d5b4 g1b1 b4a2 b1b4 a2b4 h1b1 b4a2 b1b4 a2b4
+RRRRRRvN,WW,12,4736,17587740,8/8/5R2/3R1R1R/4R1R1/8/8/n7,14,d5d1 a1b3 d1c1 b3c1 e4e2 c1e2 g4g1 e2g1 h5h3 g1h3 f5g5 h3g5 f6e6 g5e6,12,a1c2 e4e1 c2e1 d5d3 e1d3 g4b4 d3b4 f6a6 b4a6 f5a5 a6c5 a5c5
+RRRRRRRvN,LL,1,1727468916,23338,8/8/8/8/8/R7/2R5/nR1RRRR1,1,a3a1,13,a1c2 e1e2 c2a3 b1b5 a3b5 d1d4 b5d4 e2e6 d4e6 f1f4 e6f4 g1g2 f4g2
+RRRRRRRvN,WW,14,12872,114710378,8/8/6R1/3RR1RR/5R1R/8/8/n7,16,f4f1 a1b3 d5d2 b3d2 e5e3 d2f1 g5a5 f1e3 g6g2 e3g2 h4f4 g2f4 a5a3 f4h5 a3g3 h5g3,14,a1b3 d5d2 b3d2 f4f1 d2f1 e5e3 f1e3 h4c4 e3c4 g6b6 c4b6 g5a5 b6a4 a5a4
+RvQ,LL,1,896,2,8/8/8/8/8/8/8/qR6,1,b1a1,1,a1b1
+RvQ,WW,2,2576,20,8/8/8/8/8/8/2R5/q7,2,c2a2 a1a2,2,a1a2 c2a2
+RRvQ,LL,1,40768,58,8/8/8/8/8/8/R7/qR6,1,a2a1,3,a1a2 b1a1 a2a1
+RRvQ,WW,2,57080,108,8/8/8/8/8/8/1RR5/q7,4,b2b1 a1b1 c2a2 b1a2,2,a1b2 c2b2
+RRRvQ,LL,1,813776,422,8/8/8/8/8/8/2RR4/qR6,1,b1a1,5,a1b1 c2c1 b1c1 d2b2 c1b2
+RRRvQ,WW,2,888160,438,8/8/8/8/8/8/1RRR4/q7,6,b2b1 a1b1 c2c1 b1c1 d2b2 c1b2,2,a1b2 c2b2
+RRRRvQ,LL,1,9646328,1412,8/8/8/8/8/8/2RRR3/qR6,1,b1a1,7,a1b1 c2c1 b1c1 d2d1 c1d1 e2c2 d1c2
+RRRRvQ,WW,4,33064,32162,8/8/8/8/2R5/2RR4/1R6/q7,8,c4a4 a1a4 b2a2 a4a2 c3c2 a2c2 d3b3 c2b3,4,a1b2 c3a3 b2a3 d3a3
+RRRRRvQ,LL,1,76729080,3986,8/8/8/8/8/8/2RRRR2/qR6,1,b1a1,9,a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2d2 e1d2
+RRRRRvQ,WW,6,137888,175886,8/8/8/8/3R4/4RR2/2R2R2/q7,10,c2c1 a1c1 e3e1 c1e1 f2e2 e1e2 d4a4 e2f3 a4a3 f3a3,6,a1d4 f3f5 d4e3 c2a2 e3f2 a2f2
+RRRRRRvQ,LL,1,434137424,9992,8/8/8/8/8/8/2RRRRR1/qR6,1,b1a1,11,a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2f1 e1f1 g2e2 f1e2
+RRRRRRvQ,WW,8,391500,659238,8/8/8/8/3R4/1R2RRR1/6R1/q7,12,b3b1 a1b1 d4b4 b1b4 e3e4 b4e4 g3g5 e4f3 g2e2 f3e2 g5b5 e2b5,8,a1d4 e3e5 d4e5 f3f4 e5f4 b3a3 f4g3 a3g3
+RRRRRRRvQ,LL,1,1791214276,22862,8/8/8/8/8/8/2RRRRRR/qR6,1,b1a1,13,a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2f1 e1f1 g2g1 f1g1 h2f2 g1f2
+RRRRRRRvQ,WW,10,751224,2045102,8/8/8/8/3R4/4RRRR/2R4R/q7,14,c2c1 a1c1 e3e1 c1e1 g3g1 e1g1 h2a2 g1d4 a2a1 d4a1 f3f1 a1f1 h3d3 f1d3,10,a1d4 e3e5 d4e5 f3f4 e5f4 h3h5 f4g3 c2a2 g3h2 a2h2
+RvR,LL,1,896,2,8/8/8/8/8/8/8/rR6,1,b1a1,1,a1b1
+RvR,WW,2,3136,18,8/8/8/8/8/8/1R6/r7,2,b2a2 a1a2,2,a1a2 b2a2
+RRvR,LL,1,40768,58,8/8/8/8/8/8/R7/rR6,1,a2a1,3,a1a2 b1a1 a2a1
+RRvR,WW,2,75264,108,8/8/8/8/8/8/1RR5/r7,4,b2b1 a1b1 c2b2 b1b2,2,a1a2 b2a2
+RRRvR,LL,1,884352,318,8/8/8/8/8/8/1RR5/r2R4,1,d1a1,5,a1d1 b2b1 d1b1 c2b2 b1b2
+RRRvR,WW,2,1179136,438,8/8/8/8/8/8/1RRR4/r7,6,b2b1 a1b1 c2c1 b1c1 d2c2 c1c2,2,a1a2 b2a2
+RRRRvR,LL,1,12261760,980,8/8/8/8/8/8/1RRR4/r3R3,1,e1a1,7,a1e1 b2b1 e1b1 c2c1 b1c1 d2c2 c1c2
+RRRRvR,WW,2,13531840,1428,8/8/8/8/8/8/1RRRR3/r7,8,b2b1 a1b1 c2c1 b1c1 d2d1 c1d1 e2d2 d1d2,2,a1a2 b2a2
+RRRRRvR,LL,1,122398080,2566,8/8/8/8/8/8/1RRRR3/r4R2,1,f1a1,9,a1f1 b2b1 f1b1 c2c1 b1c1 d2d1 c1d1 e2d2 d1d2
+RRRRRvR,WW,2,120770496,4002,8/8/8/8/8/8/1RRRRR2/r7,10,b2b1 a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2e2 e1e2,2,a1a2 b2a2
+RRRRRRvR,LL,1,935493888,6000,8/8/8/8/8/8/1RRRRR2/r5R1,1,g1a1,11,a1g1 b2b1 g1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2e2 e1e2
+RRRRRRvR,WW,2,866740224,10008,8/8/8/8/8/8/1RRRRRR1/r7,12,b2b1 a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2f1 e1f1 g2f2 f1f2,2,a1a2 b2a2
+RRRRRRRvR,LL,1,5659407488,12866,8/8/8/8/8/8/1RRRRRR1/r6R,1,h1a1,13,a1h1 b2b1 h1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2f1 e1f1 g2f2 f1f2
+RRRRRRRvR,WW,2,5087824896,22878,8/8/8/8/8/8/1RRRRRRR/r7,14,b2b1 a1b1 c2c1 b1c1 d2d1 c1d1 e2e1 d1e1 f2f1 e1f1 g2g1 f1g1 h2g2 g1g2,2,a1a2 b2a2
