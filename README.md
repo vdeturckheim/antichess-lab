@@ -5,6 +5,14 @@ All backends emit the same JSON proof format and run a separate square-array
 verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
+## Research campaign
+
+[Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [530 continuation certificates](bench/frontier/README.md)
+
+The compact search reproduces the losses after 1.Nf3 and 1.f4.
+The continuation archive rules out moves below named unresolved lines.
+Those parent questions remain separate.
+
 ## A verified opening proof
 
 After **1.Nc3**, Black can force a win starting with **1...d5**. A single

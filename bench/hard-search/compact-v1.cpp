@@ -1,0 +1,219 @@
+// DFPN with implicit siblings. Deferred children all have one positive
+// prior and occupy no slots until they actually receive work.
+#include "../../src/fen.hpp"
+#include "../../src/proof.hpp"
+#include <fstream>
+#include <iomanip>
+using namespace anti;
+using U = unsigned;
+struct Slot {
+  U pn, dn, first, next;
+  uint16_t move, pending;
+  bool solved() const { return !pn || !dn; }
+  Move get() const {
+    return {uint8_t(move & 63), uint8_t((move >> 6) & 63), uint8_t(move >> 12)};
+  }
+};
+static_assert(sizeof(Slot) == 20);
+uint16_t pack(Move m) { return m.from | (m.to << 6) | (m.promotion << 12); }
+std::string uci(Move m) {
+  std::string s{char('a' + m.from % 8), char('1' + m.from / 8),
+                char('a' + m.to % 8), char('1' + m.to / 8)};
+  if (m.promotion)
+    s.push_back(" pnbrqk"[m.promotion]);
+  return s;
+}
+struct Compact {
+  std::unique_ptr<Slot[]> tree;
+  std::unique_ptr<CacheEntry[]> cache;
+  U bits, cap, scale, slack, used = 1;
+  size_t hits = 0, expanded = 0, generated = 1;
+  bool stopped = false;
+  Compact(U capacity, U keyBits, U weight, U loosen)
+      : tree(new Slot[size_t(capacity) + 1]),
+        cache(new CacheEntry[1u << keyBits]{}), bits(keyBits), cap(capacity),
+        scale(weight), slack(loosen) {
+    tree[1] = {1, 1, 0, 0, 0, 0};
+  }
+  CacheEntry &lookup(const Board &b) {
+    Bits k = b.side[0] ^ (b.side[1] * 0x9e3779b97f4a7c15ULL);
+    for (int i = 1; i <= 6; i++)
+      k = (k ^ b.pieces[i]) * 0x517cc1b727220a95ULL;
+    return cache[(k >> (64 - bits)) ^ unsigned(b.turn)];
+  }
+  void visit(U id, const Board &b, U phi, U delta, U depth) {
+    Slot &n = tree[id];
+    if (depth >= 256) {
+      n.pn = n.dn = infinity;
+      return;
+    }
+    auto &entry = lookup(b);
+    if (entry.id && std::memcmp(&entry.board, &b, sizeof b) == 0) {
+      auto &v = tree[entry.id];
+      n.first = v.first;
+      n.pending = v.pending;
+      n.pn = v.pn;
+      n.dn = v.dn;
+      ++hits;
+      return;
+    }
+    MoveBuffer<MaxMoves> list;
+    bool ready = false;
+    U us = shedCost(b.side[b.turn], scale),
+      them = shedCost(b.side[1 - b.turn], scale);
+    if (!n.first && !n.pending) {
+      expand(b, tables, list);
+      ready = true;
+      ++expanded;
+      if (list.count <= 0) {
+        n.pn = list.count < 0 ? infinity : 0;
+        n.dn = list.count < 0 ? 0 : infinity;
+        return;
+      }
+      if (list.count > MaxMoves) {
+        stopped = true;
+        return;
+      }
+      generated += list.count;
+      n.pending = list.count;
+      n.pn = us;
+      n.dn = them * n.pending;
+    }
+    while (!stopped && !n.solved() && n.pn < phi && n.dn < delta) {
+      U best = n.pending ? us : infinity,
+        second = n.pending > 1 ? us : infinity, choice = 0;
+      // Newest child is first. Prefer the oldest child for ties, as
+      // in the left-to-right dense implementation.
+      for (U j = n.first; j; j = tree[j].next) {
+        U score = tree[j].dn;
+        if (score <= best) {
+          second = best;
+          best = score;
+          choice = j;
+        } else
+          second = smaller(second, score);
+      }
+      if (!choice) {
+        if (used == cap) {
+          stopped = true;
+          return;
+        }
+        if (!ready) {
+          expand(b, tables, list);
+          ready = true;
+        }
+        if (!n.pending || n.pending > list.count)
+          throw std::logic_error("invalid reservation");
+        Move m = list.moves[list.count - n.pending];
+        choice = ++used;
+        tree[choice] = {them, us, 0, n.first, pack(m), 0};
+        n.first = choice;
+        --n.pending;
+      }
+      auto &v = tree[choice];
+      U rest = n.dn - v.pn;
+      U next = smaller(phi, second + 1 + (slack ? second / slack : 0));
+      visit(choice, b.after(v.get()), delta - rest, next, depth + 1);
+      n.pn = smaller(second, v.dn);
+      n.dn = smaller(infinity, rest + v.pn);
+    }
+    if (n.pn == infinity && !n.solved())
+      n.dn = infinity;
+    if (n.solved())
+      entry = {b, id, 1};
+  }
+  std::vector<Node> proof{1};
+  void extract(U id, U dest, U depth = 0) {
+    if (depth > 512 || proof.size() > 32000000)
+      throw DrawRisk{};
+    const auto &n = tree[id];
+    if (!n.solved())
+      throw std::logic_error("open proof edge");
+    U first = proof.size();
+    auto &out = proof[dest];
+    out.move = n.get();
+    out.proof = n.pn;
+    out.disproof = n.dn;
+    out.first = first;
+    U ids[MaxMoves], size = 0;
+    for (U j = n.first; j; j = tree[j].next) {
+      if (!n.pn && tree[j].dn)
+        continue;
+      if (size == MaxMoves)
+        throw std::logic_error("too many moves");
+      ids[size++] = j;
+      if (!n.pn)
+        break;
+    }
+    out.count = size;
+    proof.resize(first + size);
+    for (U k = 0; k < size; k++)
+      extract(ids[size - 1 - k], first + k, depth + 1);
+  }
+};
+int main(int argc, char **argv) try {
+  if (argc < 6)
+    throw std::runtime_error("usage: compact slots cache_bits scale slack "
+                             "output.json [uci...] < fen");
+  U cap = std::stoul(argv[1]), bits = std::stoul(argv[2]),
+    scale = std::stoul(argv[3]), slack = std::stoul(argv[4]);
+  if (!cap || cap > 4200000000u || bits < 1 || bits > 26 || scale > 32)
+    throw std::runtime_error("invalid options");
+  std::string fen, word;
+  std::getline(std::cin, fen);
+  Position p = parse(fen);
+  int clock;
+  std::istringstream in(fen);
+  if (!(in >> word >> word >> word >> word >> clock) || clock < 0)
+    throw std::runtime_error("missing clock");
+  for (int k = 6; k < argc; k++) {
+    auto moves = legal(p);
+    int j = 0;
+    while (j < moves.count && uci(moves.items[j]) != argv[k])
+      ++j;
+    if (j == moves.count)
+      throw std::runtime_error("bad prefix");
+    auto m = moves.items[j];
+    clock = kind(p.squares[m.from]) == Pawn || p.squares[m.to] ? 0 : clock + 1;
+    p = play(p, m);
+  }
+  using Clock = std::chrono::steady_clock;
+  auto t = Clock::now();
+  Compact c(cap, bits, scale, slack);
+  c.visit(1, Board(p), infinity, infinity, 0);
+  auto end = Clock::now();
+  const auto &n = c.tree[1];
+  std::string result = "unknown";
+  size_t verified = 0;
+  std::ostringstream cert;
+  if (n.solved())
+    try {
+      c.extract(1, 0);
+      Verifier v{c.proof};
+      v.check(0, p, clock, cert);
+      verified = v.checked;
+      result = n.pn ? "loss" : "win";
+    } catch (const DrawRisk &) {
+      result = "rejected";
+    }
+  auto done = Clock::now();
+  if (verified) {
+    std::ofstream file(argv[5]);
+    file << cert.view() << '\n';
+    file.close();
+    if (!file)
+      throw std::runtime_error("write proof failed");
+  }
+  std::cout << std::fixed << std::setprecision(6) << result << "," << verified
+            << "," << c.expanded << "," << c.used << "," << c.generated << ","
+            << c.hits << "," << std::chrono::duration<double>(end - t).count()
+            << "," << std::chrono::duration<double>(done - t).count() << ","
+            << n.pn << "," << n.dn << '\n';
+  for (U j = n.first; j; j = c.tree[j].next) {
+    auto &ch = c.tree[j];
+    std::cerr << uci(ch.get()) << " " << ch.pn << " " << ch.dn << '\n';
+  }
+} catch (const std::exception &e) {
+  std::cerr << e.what() << '\n';
+  return 1;
+}
