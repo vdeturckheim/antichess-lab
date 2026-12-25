@@ -15,6 +15,8 @@ for file in "$s"/proofs/b4-*.dag.gz;do
     stagegraph[12])
       read -r row line < <(sed -n "${key#stagegraph}p" "$s/dag-stress.lines")
       read -r -a path <<<"$line";;
+    ba3-d3) row=5;path=(c7c5 b4c5 a7a5 c5c6 b8c6 c1a3 a5a4 a3e7 g8e7 d2d3);;
+    ba3-qd7) row=5;path=(c7c5 b4c5 a7a5 c5c6 b8c6 c1a3 a5a4 a3e7 g8e7 d2d4 c6d4 d1d4 d8a5 d4d7);;
     whole) row=5;path=();;
     *) row=5;path=(c7c5 b4c5 a7a5 c5c6 b8c6 "$key");;
   esac

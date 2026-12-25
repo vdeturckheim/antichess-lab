@@ -37,6 +37,26 @@ root only. It is a known branch of the antichess opening solution.
 The new certificate was assembled from 1,645 locally verified fragments
 including the 24.Nxb5 strategy above.
 
+## Two subtrees after 4.Ba3
+
+Following **1.b4 c5 2.bxc5 a5 3.c6 Nxc6 4.Ba3 a4 5.Bxe7 Ngxe7**,
+both of these strategies prove a Black win. These are reproductions
+on specific branches of a known opening solution.
+
+| Continuation | Expanded nodes | Distinct states | Black choices | Longest line (plies) | Longest quiet run |
+|---|---:|---:|---:|---:|---:|
+| [6.d3](proofs/b4-ba3-d3.dag.gz) | 181,643,670 | 755,478 | 328,129 | 108 | 45 |
+| [6.d4 Nxd4 7.Qxd4 Qa5 8.Qxd7](proofs/b4-ba3-qd7.dag.gz) | 110,324,385,005,625 | 451,254 | 289,043 | 144 | 79 |
+
+The second strategy includes work from a companion search. Public
+antichess Syzygy probes guided that search, including moves for the
+endgame proofs at rows 14, 15 and 23 of [the input](stageb43u.lines).
+The five [intermediate certificates](proofs/relay43) can be replayed
+with [this script](relay43.sh) once the checker and paths tools are
+built. Both final certificates replay from the rules alone, without
+a tablebase, network access or an external proof. Their expanded tree
+sizes count repeated visits and are unrelated to search effort.
+
 ## Replay
 
 From a clean checkout with a C++23 compiler, Bash and gzip, run
