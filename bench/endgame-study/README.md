@@ -2,6 +2,8 @@
 
 * [Five-piece clock experiments](FIVE.md) find seven diagrams where a
   deadline adds a hundred plies to the fastest win.
+* [A 144-ply clocked win](LONGEST.md) includes a complete optimal line
+  reconstructed from three four-piece tables.
 * [A 96-ply first sacrifice](BBKK.md) depends on the clock differing by
   a single ply.
 * [CPU versus CUDA](RACE.md) compares time to an independently checked
