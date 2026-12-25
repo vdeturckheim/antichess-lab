@@ -51,11 +51,11 @@ if [[ "$name" == promotions || "$name" == large || "$name" == population ]]; the
   "$CARGO_TARGET_DIR/release/check-promotions" "$out/tables" "$out/tables6" \
     "$input" "$work" "$out/$name.tsv" >"$out/$name.tmp"
   # Require exactly one prefix per requested move. Fail on every open
-  # mask except the larger study's explicitly untested pushes.
+  # mask, including eight-man quiet promotions.
   cut -f2 "$out/$name.tsv" | LC_ALL=C sort >"$out/expected.txt"
   (cd "$work"; printf '%s\n' *.uci) | LC_ALL=C sort | cmp - "$out/expected.txt"
   awk -F, -v size="$name" 'NR>1 {
-    if ($4!="-" && !(size=="large" && $2=="push")) exit 1
+    if ($4!="-") exit 1
     if ((size=="large") != (length($1)==9)) exit 1
     if(!seen[$1]++) n++
   } END {if (n!=(size=="large" ? 5 : 30)) exit 1}' "$out/$name.tmp"

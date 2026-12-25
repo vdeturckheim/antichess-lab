@@ -190,14 +190,33 @@ moves. The remaining 42 use [strategy prefixes](large.tar.gz) with
 Black win and 35 prove White safety. Every nonterminal capture boundary
 is checked against the public six-piece tables.
 
-The 148 push witnesses still have eight men after promotion. Five have
-an immediate compulsory White capture for every promotion type.
-All other 143 push masks (715 moves) remain **untested** by this audit.
-An Unknown entry carries no outcome. This checks specific examples
-and aggregate population totals, without recounting each bin.
+All **148 push witnesses** also passed. Five have an immediate compulsory
+White capture for every promotion type. For the other 143 diagrams,
+the C++ exporter follows rank files through a second material layer.
+The Rust replay allows a Black capture from eight to seven and follows
+the certificate until a terminal result or a capture into public
+six-piece coverage. Of 715 such promotions, Black wins 343 and White
+can avoid losing in 372. This tests specific examples and aggregate
+population totals, without independently recounting each bin.
+
+Overall, all 296 masks and 1,490 moves passed. The 757 prefix files
+cover 5,609,224 states summed over proofs. The 442,302 returns to
+active states occur only in White non-loss strategies, where an infinite
+line suffices. Black win proofs must be acyclic. The zero direct Syzygy
+count printed by the program excludes probes at the capture boundaries.
 
 Using the same cached public files as above, run the following.
 
 ~~~sh
 bash bench/cross-check/verify.sh --large
 ~~~
+
+The command also writes build/cross-check/large.tsv. To regenerate
+the push proofs, keep the compressed [eight-man ranks](../seven/EIGHT.md)
+and the lower layers on the workers. On each worker, copy the TSV into
+the same relative path and pass the available two-letter material pairs
+to `bash bench/cross-check/push.sh RN RB RR RQ RK`, adjusting the list
+for that worker. Use fresh build/push directories. Collect the 715
+files from build/push/proofs across all 25 pairs. On the verification
+host, run `bash bench/cross-check/archive-push.sh` and repeat the
+verification command. This retains the 42 earlier capture strategies.

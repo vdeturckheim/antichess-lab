@@ -64,6 +64,9 @@ impl Search<'_> {
             return Some(black);
         };
         if first.is_capture() {
+            if black && p.board().occupied().count() == 8 {
+                return None;
+            }
             if !black {
                 return Some(true);
             } // White takes the only Black man.
@@ -156,7 +159,7 @@ fn inspect(
             )
         } else if q.board().occupied().count() == 8 {
             // A quiet eight-piece promotion cannot be probed from this
-            // cache. Check only terminal or immediately forced outcomes.
+            // cache. Verify longer lines through supplied prefix files.
             let replies = q.legal_moves();
             if replies.is_empty() {
                 direct += 1;
@@ -167,7 +170,17 @@ fn inspect(
                 direct += 1;
                 (Some(true), "BlackEmptyNext".into())
             } else {
-                (None, "Unknown".into())
+                match evidence.try_file(
+                    tables,
+                    &q,
+                    material,
+                    expected,
+                    &UciMove::from_move(mv, CastlingMode::Standard).to_string(),
+                ) {
+                    Some(true) => (Some(true), "PrefixBlackWins".into()),
+                    Some(false) => (Some(false), "PrefixBlackCannotWin".into()),
+                    None => (None, "Unknown".into()),
+                }
             }
         } else {
             match independent(tables, &q) {

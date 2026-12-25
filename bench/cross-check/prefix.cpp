@@ -16,10 +16,10 @@ void prefix(const Position &p, int depth) {
   require(valid(r, p.side), "wrong outcome");
   if (!emitted.insert(key).second)
     return;
-  require(depth < 2000 && emitted.size() <= 1000000, "prefix too large");
+  require(depth < 2000 && emitted.size() <= 5000000, "prefix too large");
   auto l = legal(p);
-  if (!l.count || p.squares[l.items[0].to])
-    return; // all captures settled by independent verifier
+  if (!l.count || (p.squares[l.items[0].to] && (!p.side || (key >> 48) <= 6)))
+    return; // White captures and seven-man captures are leaves
   if (bool(p.side) == blackWins) {
     Move pick{};
     int score = INT_MAX;

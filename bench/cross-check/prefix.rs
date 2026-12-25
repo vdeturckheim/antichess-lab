@@ -1,5 +1,5 @@
-// Replay a seven-piece strategy down to the first compulsory capture.
-// Public Syzygy decides every resulting nonterminal position.
+// Replay seven- and eight-piece prefixes. A Black capture from eight
+// continues in seven. Public Syzygy supplies six-man capture results.
 use super::*;
 use std::path::PathBuf;
 
@@ -14,7 +14,7 @@ struct Proof<'a> {
 impl Proof<'_> {
     fn visit(&mut self, p: &Antichess, depth: usize) {
         // White men are all identical and Black has just one piece.
-        // No captures, pawn moves or promotions occur within this prefix.
+        // A capture reduces the population without changing either type.
         let key = (p.us(), p.them(), p.turn());
         if let Some(&complete) = self.done.get(&key) {
             if !complete {
@@ -56,7 +56,7 @@ impl Proof<'_> {
 }
 
 pub fn replay(tb: &Tables, p: &Antichess, data: &str) -> (bool, usize, usize) {
-    assert_eq!(p.board().occupied().count(), 7);
+    assert!(matches!(p.board().occupied().count(), 7 | 8));
     let mut lines = data.lines();
     let black_wins = match lines.next() {
         Some("black") => true,
