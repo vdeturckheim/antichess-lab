@@ -8,6 +8,13 @@ documents public overlap.
 
 ## 1. Minimum opposition for arbitrary winning promotion sets
 
+The strongest result is the [complete classification of ten capture
+promotions](pawn/captures/MIXED.md). When both capture destinations
+are available, **all 1,024 assignments** of winning and non-winning
+promotions occur. At most six White non-pawns suffice and 196
+assignments require six. [The minimum examples](pawn/captures/ordered.csv)
+give the FENs. This extends the earlier straight-promotion study below.
+
 In unclocked antichess, let Black have only a pawn and White have only
 non-pawns. Require Black to move and have exactly the five straight
 promotions. For **every subset** of the five promotion types, some

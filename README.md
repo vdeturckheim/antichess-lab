@@ -8,6 +8,14 @@ use tablebases and compact DAGs with independent replay.
 
 ## Research campaign
 
+**[Every subset of ten capture promotions can win](bench/pawn/captures/MIXED.md).**
+Choose any combination of the ten legal moves of a lone Black pawn
+capturing either way on the last rank. There is a diagram where exactly
+those moves win. At most six White non-pawns suffice.
+[All 1,024 minimum examples](bench/pawn/captures/ordered.csv) · [Campaign report](bench/FINAL.md)
+
+[Seven-rook draw cycle](bench/seven/rare/) · [Eight-man promotion audit](bench/cross-check/PROMOTIONS.md#eight-man-extension) · [Complete 1.b4 strategy](bench/hard-search/FOCUS.md) · [Proof-size trade-offs](bench/hard-search/TRADEOFFS.md)
+
 [Candidate discoveries](bench/CANDIDATES.md) · [All 32 promotion sets](bench/pawn/masks/) · [Clock thresholds](bench/endgame-study/THRESHOLDS.md) · [Five-piece census](bench/five/)
 
 [183 certified draws and a stalemate classification](bench/fortress/README.md) · [Bishop endings](bench/seven/bishops/README.md)
