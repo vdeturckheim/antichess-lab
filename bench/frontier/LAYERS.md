@@ -13,9 +13,9 @@ Bd5**, White wins with **7.Bxg8**. The difficult defense was 7...Bxa2.
 We combined a proof against it with the two other replies, 7...Bxg8
 and 7...Rxg8. Complete replay takes 113,165 expanded nodes. The
 combined strategy visits 26,796 distinct positions under the merger's
-board, turn and en passant key. The [public solution view](https://antichess.onrender.com/)
-already reports a White win following 6.Nxd2. We classify this continuation
-as an independent reproduction. It leaves 6...Bf3 and 6...Be4 to certify
+board, turn and en passant key. A [control experiment](PUBLIC.md)
+found conflicting evidence about the scope of a public win label. We
+treat this as a potential coverage gap. It leaves 6...Bf3 and 6...Be4 to certify
 in our own search.
 
 ~~~sh
