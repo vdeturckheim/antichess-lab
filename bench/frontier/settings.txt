@@ -55,3 +55,5 @@ highpromotion promo12 3500000 4 6 0 12 black 0
 highpromotion promo14 3500000 4 6 0 14 black 0
 highpromotion promo16 3500000 4 6 0 16 black 0
 third layer624 97000000 8 9 3 17 mover 1
+almost closewhite 210000000 7 7 1 25 white 1
+almost closeblack 210000000 7 7 1 25 black 1

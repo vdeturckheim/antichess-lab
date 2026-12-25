@@ -186,3 +186,14 @@ Run `bash bench/frontier/redo.sh layer624` to search again or
 The GPU was occupied with retrograde work. Summed search and proof time
 was about 15,605 CPU worker seconds across eight workers. This includes
 contention with the table builder.
+
+## One candidate left
+
+A bigger search on the [36 last edges](results/almost/) still produced
+**zero** proofs. We tried both colors independently with 210 million
+slots per run, 13,156,038,549 expansions combined. Run
+`bash bench/frontier/redo.sh closewhite` and repeat with `closeblack`.
+A bounded failure carries no draw information. A mover win on the last
+edge would resolve a parent loss, while a mover loss would supply a
+winning move for that parent. In either case the whole parent strategy
+would still need replay with its own clock and history.

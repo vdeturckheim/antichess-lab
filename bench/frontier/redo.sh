@@ -15,7 +15,7 @@ while read -r suite name slots workers scale slack depth color reset;do
  test -s "$d/$name.tsv"
  unset RESET_LAYER
  export COMPACT="$d/dag"
- case "$name" in wide1|lastblack|lastwhite|hardblack|hardwhite|layer624|promo*) export COMPACT="$d/wide";; esac
+ case "$name" in wide1|lastblack|lastwhite|hardblack|hardwhite|layer624|closewhite|closeblack|promo*) export COMPACT="$d/wide";; esac
  if [[ $reset == 1 ]];then export RESET_LAYER=1;fi
  TARGET_COLOR=$color BLACK_DEPTH=$depth bash "$f/deep.sh" \
    "redo-$name" "$slots" "${THREADS:-$workers}" "$scale" "$slack" "$d/$name.tsv"
