@@ -6,6 +6,8 @@ r=bench/pawn/captures/wdl
 test "$(find "$d/shards" -name '*.csv' |wc -l)" -eq 210
 echo "file,off_target,seconds,peak_kib" >"$d/time.csv"
 cat "$d"/shards/*.time >>"$d/time.csv"
+test "$(wc -l <"$d/time.csv")" -eq 211
+awk -F, 'NR>1 && (NF!=4 || $3<=0 || $4<=0 || seen[$1,$2]++){exit 1}' "$d/time.csv"
 head -1 "$r/results.csv" >"$d/six.csv"
 awk -F, '
 $1!=6 || NF!=7 || $2>$3 || $3>242 || $4<2 || $4%2{exit 1}

@@ -1,5 +1,7 @@
 # Antichess research campaign, 25 December 2026
 
+[Follow-up results and player experiments](ROUND2.md)
+
 We started at [97fbb21](https://github.com/vdeturckheim/antichess-lab/tree/97fbb21)
 with [six hard regression openings](PRESSURE.md). The strongest
 research results came from asking which promotions can win and how

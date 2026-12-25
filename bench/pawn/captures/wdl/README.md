@@ -1,5 +1,7 @@
 # When a non-win can be a draw
 
+[Complete six-White census and eight further certificates](SIX.md)
+
 [Every win set](../MIXED.md) is possible when a lone Black pawn must
 promote by capturing on one of two squares. Here we distinguish **wins,
 draws and losses** for all ten choices. The diagrams have no other Black

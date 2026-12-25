@@ -191,11 +191,19 @@ fn process(tb: &Tb, s: &str) -> Option<String> {
 fn main() {
     let arg = std::env::args().nth(1).unwrap();
     let mut tb = Tb::with_filesystem(Arc::new(cache::Cache));
-    for (dir, n) in [("tables", 1260), ("tables6", 25), ("mixed", 130)] {
-        assert_eq!(tb.add_directory(Path::new(&arg).join(dir)).unwrap(), n);
-    }
-    if let Some(path) = std::env::var_os("PAIR_EXTRA") {
-        assert_eq!(tb.add_directory(path).unwrap(), 155);
+    if let Some(all) = std::env::var_os("PAIR_ALL") {
+        assert_eq!(
+            tb.add_directory(Path::new(&arg).join("tables")).unwrap(),
+            1260
+        );
+        assert_eq!(tb.add_directory(all).unwrap(), 630);
+    } else {
+        for (dir, n) in [("tables", 1260), ("tables6", 25), ("mixed", 130)] {
+            assert_eq!(tb.add_directory(Path::new(&arg).join(dir)).unwrap(), n);
+        }
+        if let Some(path) = std::env::var_os("PAIR_EXTRA") {
+            assert_eq!(tb.add_directory(path).unwrap(), 155);
+        }
     }
     let mut seen = HashSet::new();
     for line in io::stdin().lock().lines() {

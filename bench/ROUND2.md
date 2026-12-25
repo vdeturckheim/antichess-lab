@@ -1,0 +1,7 @@
+# Follow-up campaign, 25 December 2026
+
+* **Practical play.** [Checking your next compulsory capture](minimum/PLAY.md) raised complete verified wins from 8,804 to 10,899 on 12,977 selected pawnless positions. The archive contains 19,703 successful strategy trees across both rules. [76 opening drills](minimum/lessons.pgn) are separate from this experiment.
+* **Promotion coverage.** [48.9 billion diagrams](pawn/captures/wdl/SIX.md) yielded 1,022 of 1,024 ordered win sets at exactly six White men, including 1,014 with no draws. Eight further unordered draw-free pairs have independent strategy replay. The earlier [sheltered study](pawn/captures/sheltered/) covers all 1,024 across sizes.
+* **Tempo.** The [paired-turn census](endgame-study/tempo/) gives concrete positions where changing whose turn it is reverses the result.
+* **Opening reproduction.** [1.h3 Nh6](hard-search/BEASLEY.md) reached 16 of 19 complete replies. Another 62 verified fragments reduce a candidate for 2.c3 to two obligations. The 2.f3 and 2.g3 branches also remain incomplete.
+* **Limits.** No new named opening solution or historical priority claim. Research computation for this follow-up ran remotely. The new play trials and three-machine sweep used native CPUs. See the [first report](FINAL.md) for separate GPU measurements. Next targets are independent regeneration of the missing six-White pair, testing the five draw-free gaps at larger sizes, and evaluating the recapture rule on human games.

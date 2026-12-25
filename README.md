@@ -8,6 +8,8 @@ use tablebases and compact DAGs with independent replay.
 
 ## Research campaign
 
+[Practical sacrifice rules and 76 opening drills](bench/minimum/PLAY.md) · [Follow-up research report](bench/ROUND2.md)
+
 **[Every subset of ten capture promotions can win](bench/pawn/captures/MIXED.md).**
 Choose any combination of the ten legal moves of a lone Black pawn
 capturing either way on the last rank. There is a diagram where exactly
