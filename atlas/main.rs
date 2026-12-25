@@ -1,4 +1,5 @@
 mod five;
+mod single;
 mod symmetry;
 fn classes() -> Vec<String> {
     let pieces = ['N', 'B', 'R', 'Q', 'K'];
@@ -348,6 +349,7 @@ fn main() {
     let args: Vec<_> = env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("probe5")=>five::probe(Path::new(&args[2]),&args[3]),
+        Some("single")=>single::probe(Path::new(&args[2]),&args[3]),
         Some("classes") => {
             for name in classes() {
                 println!("{name}");
@@ -383,7 +385,7 @@ fn main() {
                 .unwrap()
                 .success());
         }
-        _ => panic!("usage: atlas classes | generate DIR [MATERIAL...] | quiet DIR [MATERIAL...] | check DIR | unpack DIR OUT | probe DIR FEN | probe5 DIR FEN"),
+        _ => panic!("usage: atlas classes | generate DIR [MATERIAL...] | quiet DIR [MATERIAL...] | check DIR | unpack DIR OUT | probe DIR FEN | probe5 DIR FEN | single DIR FEN"),
     }
 }
 
