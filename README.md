@@ -21,7 +21,18 @@ In two bishops against a king, the longest decisive result rises from
 
 On the ASUS GX10, CPU DFPN is the best of the tested options for opening
 proofs. CUDA has a clearer advantage for building reusable endgame tables.
-Both experiments below use a white rook and knight against a black bishop,
+
+### Full four-piece generation benchmark
+
+On the same GX10, the symmetry-reduced CUDA solver beat the multicore Rust
+solver on all 295 material classes. Summing four-trial medians gives **6.93 s
+on CUDA versus 23.60 s on CPU**, a 3.41× speedup. Every generated rank
+matched the published atlas. These times cover in-memory generation and
+transfer to the host. Verification runs separately.
+
+[Methods, raw trials and reproduction](bench/README.md) include the ARM NEON
+comparison and a 20-core control. The earlier experiments below use a white
+rook and knight against a black bishop,
 adding a black non-royal king for the four-piece case. The material was
 chosen to keep captures inside the indexed set without pawn promotions.
 

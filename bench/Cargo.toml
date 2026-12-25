@@ -1,0 +1,11 @@
+[package]
+name = "atlas-bench"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+rayon = "1.11"
+
+[features]
+cuda = []
