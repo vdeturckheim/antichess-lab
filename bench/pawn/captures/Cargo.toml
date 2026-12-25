@@ -40,3 +40,11 @@ path = "wdl/count.rs"
 [[bin]]
 name = "pair-witness"
 path = "wdl/witness.rs"
+
+[[bin]]
+name = "lessons"
+path = "../../minimum/lessons.rs"
+
+[[bin]]
+name = "choices"
+path = "../../minimum/choices.rs"

@@ -1,0 +1,987 @@
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Nh3 Bxd2 5.Nxd2 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk1nr/pppp1p1p/n3p1p1/8/8/4P2N/P1PN1PPP/R1BQK2R w - - 0 6"]
+
+6.Qh5 gxh5 7.g4 hxg4 8.Rb1 gxh3 9.Rxb7 Bxb7 10.Ba3 Bxh1 11.Ne4 Bxe4 12.Kf1 Bxc2 13.Bb4 Nxb4 14.Ke2 Nxa2 15.e4 Bxe4 16.Kf3 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 b5 2.Bxb5 Bb7 3.Bxd7 Bxg2 4.Bxe8 Bxh1 5.Bxf7 Qxd2 6.Nxd2 a6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rn3bnr/2p1pBpp/p7/8/8/4P3/PPPN1P1P/R1BQK1Nb w - - 0 7"]
+
+7.Bxg8 Rxg8 8.Ne4 Bxe4 9.Qh5 Bxc2 10.Qxh7 Bxh7 11.Rb1 Bxb1 12.b3 Bxa2 13.e4 Bxb3 14.Bh6 gxh6 15.f3 Rxg1 16.h4 Rxe1 17.f4 Rxe4 18.h5 Rxf4 1-0
+
+[Event "Forced captures after 1.e3 b5 2.Bxb5 Bb7 3.Bxd7 Bxg2 4.Bxe8 Bxh1 5.Bxf7 Qxd2 6.Nxd2 Nc6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r4bnr/p1p1pBpp/2n5/8/8/4P3/PPPN1P1P/R1BQK1Nb w - - 1 7"]
+
+7.Bxg8 Rxg8 8.Ne4 Bxe4 9.Qh5 Bxc2 10.Qxh7 Bxh7 11.Rb1 Bxb1 12.Ke2 Bxa2 13.b4 Nxb4 14.Kd3 Nxd3 15.Bd2 Nxf2 16.e4 Nxe4 17.Bg5 Nxg5 18.Nh3 Nxh3 1-0
+
+[Event "Forced captures after 1.e3 b5 2.Bxb5 Bb7 3.Bxd7 Bxg2 4.Bxe8 Bxh1 5.Bxf7 Qxd2 6.Nxd2 Nd7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r4bnr/p1pnpBpp/8/8/8/4P3/PPPN1P1P/R1BQK1Nb w - - 1 7"]
+
+7.Bxg8 Rxg8 8.Ne4 Bxe4 9.Qxd7 Bxc2 10.Qxe7 Bxe7 11.Rb1 Bxb1 12.Bd2 Bxa2 13.Bb4 Bxb4 14.Kd2 Bxd2 15.f4 Bxe3 16.Nf3 Bxf4 17.Nd4 Bxh2 18.Nb3 Bxb3 1-0
+
+[Event "Forced captures after 1.e3 b5 2.Bxb5 Bb7 3.Bxd7 Bxg2 4.Bxe8 Bxh1 5.Bxf7 Qxd2 6.Nxd2 c5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rn3bnr/p3pBpp/8/2p5/8/4P3/PPPN1P1P/R1BQK1Nb w - - 0 7"]
+
+7.Bxg8 Rxg8 8.b4 cxb4 9.Ba3 bxa3 10.Ne4 Bxe4 11.Qd8 Bxc2 12.Qxb8 Rxb8 13.e4 Bxe4 14.Nf3 Bxf3 15.Rb1 Rxb1 16.h4 Rxe1 17.h5 Bxh5 18.f3 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 b5 2.Bxb5 Bb7 3.Bxd7 Bxg2 4.Bxe8 Bxh1 5.Bxf7 Qxd2 6.Nxd2 Bg2"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rn3bnr/p1p1pBpp/8/8/8/4P3/PPPN1PbP/R1BQK1N1 w - - 1 7"]
+
+7.Bxg8 Rxg8 8.Nh3 Bxh3 9.Qg4 Bxg4 10.Kd1 Bxd1 11.Ne4 Bxc2 12.h4 Bxe4 13.f3 Bxf3 14.e4 Bxe4 15.Rb1 Bxb1 16.b3 Bxa2 17.h5 Bxb3 18.Bh6 gxh6 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 Nc5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk1nr/pppp1ppp/4p3/2n5/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 1 6"]
+
+6.Qxf7 Kxf7 7.Ne4 Nxe4 8.Kd1 Nxf2 9.Ke1 Nxh1 10.Kf2 Nxf2 11.g4 Nxg4 12.e4 Nxh2 13.Bg5 Qxg5 14.Rd1 Qxg1 15.Rxd7 Bxd7 16.a4 Bxa4 17.e5 Bxc2 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 Ke7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bq2nr/ppppkppp/n3p3/8/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 1 6"]
+
+6.Qxb7 Bxb7 7.Rb1 Bxg2 8.Rb5 Bxh1 9.Ne4 Bxe4 10.h4 Bxc2 11.Kd1 Bxd1 12.Rb4 Nxb4 13.e4 Nxa2 14.e5 Nxc1 15.h5 Bxh5 16.Nf3 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 f6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk1nr/pppp2pp/n3pp2/8/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 0 6"]
+
+6.Qxb7 Bxb7 7.Rb1 Bxg2 8.Rb5 Bxh1 9.Ne4 Bxe4 10.Kf1 Bxc2 11.a4 Bxa4 12.Nh3 Bxb5 13.f3 Bxf1 14.e4 Bxh3 15.e5 fxe5 16.Bf4 exf4 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 Ne7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk2r/ppppnppp/n3p3/8/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 1 6"]
+
+6.Qxb7 Bxb7 7.Rb1 Bxg2 8.Rb5 Bxh1 9.Ne4 Bxe4 10.h4 Bxc2 11.Kd1 Bxd1 12.Rb4 Nxb4 13.e4 Nxa2 14.e5 Nxc1 15.h5 Bxh5 16.Nf3 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk2r/pppp1ppp/n3pn2/8/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 1 6"]
+
+6.Qxb7 Bxb7 7.Rb1 Bxg2 8.Rb5 Bxh1 9.Rh5 Nxh5 10.Ne4 Bxe4 11.Nh3 Bxc2 12.Kd1 Bxd1 13.f3 Bxf3 14.Ng5 Qxg5 15.Ba3 Qxe3 16.h4 Qxa3 1-0
+
+[Event "Forced captures after 1.Nh3 e6 2.b4 Bxb4 3.e3 Bxd2 4.Bxd2 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk1nr/pppp1p1p/4p1p1/8/8/4P2N/P1PB1PPP/RN1QKB1R w - - 0 5"]
+
+5.Qh5 gxh5 6.g4 hxg4 7.Bg2 gxh3 8.Bxb7 Bxb7 9.Nc3 Bxh1 10.Ne4 Bxe4 11.Ke2 Bxc2 12.e4 Bxe4 13.Bg5 Qxg5 14.Rc1 Qxc1 15.Kf3 Bxf3 16.a3 Qxa3 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qh5 Bxd2 5.Bxd2 d5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk1nr/ppp2ppp/n3p3/3p3Q/8/4P3/P1PB1PPP/RN2K1NR w - - 0 6"]
+
+6.Qxf7 Kxf7 7.e4 dxe4 8.Bb4 Nxb4 9.a4 Nxc2 10.Ra2 Nxe1 11.Na3 Nxg2 12.Nf3 exf3 13.Rd1 Qxd1 14.h3 Qxa4 15.Rb2 Qxa3 16.Rxb7 Bxb7 17.h4 Nxh4 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.b4 cxb4 4.d3 d5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pp2pppp/n7/3p4/1p6/3PP3/P1P2PPP/RNBQK1NR w - - 0 5"]
+
+5.Qg4 Bxg4 6.Kd1 Bxd1 7.Nd2 Bxc2 8.Ne2 Bxd3 9.Rf1 Bxe2 10.Nb3 Bxf1 11.h3 Bxg2 12.Nd4 Bxh3 13.Ba3 bxa3 14.Rf1 Bxf1 15.e4 dxe4 16.Nf3 exf3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.b4 cxb4 4.d3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pp2pppp/n2p4/8/1p6/3PP3/P1P2PPP/RNBQK1NR w - - 0 5"]
+
+5.Qg4 Bxg4 6.Kd1 Bxd1 7.Nd2 Bxc2 8.Nh3 Bxd3 9.Ne4 Bxe4 10.g3 Bxh1 11.f3 Bxf3 12.Ba3 bxa3 13.Rd1 Bxd1 14.g4 Bxg4 15.e4 Bxh3 16.e5 dxe5 1-0
+
+[Event "Forced captures after 1.g3 c5 2.b4 cxb4 3.Nh3 f5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1pp1pp/8/5p2/1p6/6PN/P1PPPP1P/RNBQKB1R w - - 0 4"]
+
+4.g4 fxg4 5.Bg2 gxh3 6.Bxb7 Bxb7 7.Bb2 Bxh1 8.Bxg7 Bxg7 9.Qc1 Bxa1 10.Qb2 Bxb2 11.d4 Bxd4 12.Kd2 Bxf2 13.Na3 bxa3 14.Ke1 Bxe1 15.c3 Bxc3 16.e4 Bxe4 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.b4 cxb4 4.g3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/pp2pppp/n2p4/8/1p6/4P1P1/P1PP1P1P/RNBQK1NR w - - 0 5"]
+
+5.Qg4 Bxg4 6.Kd1 Bxd1 7.d3 Bxc2 8.Nd2 Bxd3 9.Ne4 Bxe4 10.Nh3 Bxh1 11.f3 Bxf3 12.Ba3 bxa3 13.Rd1 Bxd1 14.g4 Bxg4 15.e4 Bxh3 16.e5 dxe5 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.b4 Bxb4 4.Qf3 Bxd2 5.Nxd2 g5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqk1nr/pppp1p1p/n3p3/6p1/8/4PQ2/P1PN1PPP/R1B1K1NR w - - 0 6"]
+
+6.Qxb7 Bxb7 7.Rb1 Bxg2 8.Rb2 Bxh1 9.h4 gxh4 10.Ne4 Bxe4 11.Rb5 Bxc2 12.Kd1 Bxd1 13.Rb4 Nxb4 14.e4 Nxa2 15.e5 Nxc1 16.Nf3 Bxf3 1-0
+
+[Event "Forced captures after 1.a4 e6 2.e3 f5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp2pp/4p3/5p2/P7/4P3/1PPP1PPP/RNBQKBNR w - - 0 3"]
+
+3.Qg4 fxg4 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Ne2 Bxe3 8.Nf4 Bxf4 9.Rg1 Bxh2 10.Bb4 Bxg1 11.d4 Bxd4 12.g3 Bxa1 13.Bd6 cxd6 14.a5 Qxa5 15.Bb5 Qxb5 16.Nc3 Bxc3 1-0
+
+[Event "Forced captures after 1.a4 e6 2.e3 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1p1p/4p1p1/8/P7/4P3/1PPP1PPP/RNBQKBNR w - - 0 3"]
+
+3.Qh5 gxh5 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Nh3 Bxe3 8.g4 hxg4 9.Bg2 gxh3 10.Bxb7 Bxb7 11.c4 Bxh1 12.d4 Bxd4 13.a5 Bxa1 14.Nc3 Bxc3 15.a6 Nxa6 16.Bc5 Nxc5 1-0
+
+[Event "Forced captures after 1.Na3 c5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1ppppp/8/2p5/8/N7/PPPPPPPP/R1BQKBNR w - - 0 2"]
+
+2.b4 cxb4 3.Bb2 bxa3 4.Bxg7 Bxg7 5.Qb1 Bxa1 6.Qxb7 Bxb7 7.g3 Bxh1 8.Bg2 Bxg2 9.d4 Bxd4 10.Kd2 Bxf2 11.g4 Bxg1 12.h3 Bxh3 13.Kd3 Bxg4 14.Kc4 Bxe2 15.c3 Bxc4 1-0
+
+[Event "Forced captures after 1.b3 e6 2.Bb2"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/8/1P6/PBPPPPPP/RN1QKBNR b - - 1 2"]
+
+2... g5 3.Bxh8 Bg7 4.Bxg7 Nh6 5.Bxh6 Ke7 6.Bxg5 Qg8 7.Bxe7 Qxg2 8.Bxg2 b5 9.Bxa8 c5 10.Bxc5 e5 11.Bxa7 b4 12.Bxb8 h5 13.Bxe5 d5 14.Bxd5 h4 15.Bxf7 Bh3 16.Nxh3 0-1
+
+[Event "Forced captures after 1.b3 e6 2.d3"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/8/1P1P4/P1P1PPPP/RNBQKBNR b - - 0 2"]
+
+2... Qg5 3.Bxg5 Kd8 4.Bxd8 a6 5.Bxc7 Ra7 6.Bxb8 b6 7.Bxa7 e5 8.Bxb6 Bc5 9.Bxc5 d6 10.Bxd6 g5 11.Bxe5 Nh6 12.Bxh8 f6 13.Bxf6 a5 14.Bxg5 Bd7 15.Bxh6 Ba4 16.bxa4 0-1
+
+[Event "Forced captures after 1.b3 e6 2.e3 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1p1p/4p1p1/8/8/1P2P3/P1PP1PPP/RNBQKBNR w - - 0 3"]
+
+3.Qh5 gxh5 4.b4 Bxb4 5.d4 Bxe1 6.Ba3 Bxf2 7.Nh3 Bxe3 8.d5 exd5 9.Bc4 dxc4 10.Bc5 Bxc5 11.Na3 Bxa3 12.g4 hxg4 13.Rab1 gxh3 14.Rxb7 Bxb7 15.c3 Bxh1 1-0
+
+[Event "Forced captures after 1.c4 b5 2.cxb5 e6 3.d3"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/p1pp1ppp/4p3/1P6/8/3P4/PP2PPPP/RNBQKBNR b - - 0 3"]
+
+3... Qg5 4.Bxg5 Kd8 5.Bxd8 d5 6.Bxc7 Nc6 7.bxc6 e5 8.Bxe5 g5 9.Bxh8 Bd7 10.cxd7 Bg7 11.Bxg7 Nh6 12.Bxh6 f5 13.Bxg5 h6 14.Bxh6 f4 15.Bxf4 Rb8 16.Bxb8 d4 17.Bxa7 0-1
+
+[Event "Forced captures after 1.c4 b5 2.cxb5 e6 3.d4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/p1pp1ppp/4p3/1P6/3P4/8/PP2PPPP/RNBQKBNR b - - 0 3"]
+
+3... Qg5 4.Bxg5 Kd8 5.Bxd8 d5 6.Bxc7 Nc6 7.bxc6 Rb8 8.Bxb8 g6 9.Bxa7 e5 10.dxe5 Nh6 11.Qxd5 f6 12.exf6 Be6 13.Qxe6 Bc5 14.Bxc5 Rf8 15.Bxf8 g5 16.Bxh6 g4 17.Qxg4 0-1
+
+[Event "Forced captures after 1.c4 e6 2.e3 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1p1p/4p1p1/8/2P5/4P3/PP1P1PPP/RNBQKBNR w - - 0 3"]
+
+3.Qh5 gxh5 4.b4 Bxb4 5.d4 Bxe1 6.e4 Bxf2 7.Nh3 Bxd4 8.Na3 Bxa1 9.g4 hxg4 10.Be2 gxh3 11.Bb2 Bxb2 12.Rg1 Bxa3 13.Rxg8 Rxg8 14.Bg4 Rxg4 15.e5 Rxc4 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Qh5 c5 3.Qxf7 Kxf7 4.Bd3 Na6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bq1bnr/p2ppkpp/np6/2p5/8/3BP3/PPPP1PPP/RNB1K1NR w - - 2 5"]
+
+5.Bxa6 Bxa6 6.Kf1 Bxf1 7.Nc3 Bxg2 8.Rb1 Bxh1 9.Nd5 Bxd5 10.Nh3 Bxa2 11.d3 Bxb1 12.Bd2 Bxc2 13.f4 Bxd3 14.Bb4 cxb4 15.e4 Bxe4 16.f5 Bxf5 17.b3 Bxh3 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qe2 c5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p2ppppp/np6/2p5/8/4P3/PPPPQPPP/RNB1K1NR w - - 0 4"]
+
+4.Qxa6 Bxa6 5.Kf1 Bxf1 6.Nc3 Bxg2 7.Rb1 Bxh1 8.Nd5 Bxd5 9.Nh3 Bxa2 10.d3 Bxb1 11.Bd2 Bxc2 12.f4 Bxd3 13.Bb4 cxb4 14.e4 Bxe4 15.f5 Bxf5 16.b3 Bxh3 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qe2 f6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p1ppp1pp/np3p2/8/8/4P3/PPPPQPPP/RNB1K1NR w - - 0 4"]
+
+4.Qxa6 Bxa6 5.Kf1 Bxf1 6.Nc3 Bxg2 7.Rb1 Bxh1 8.Nd5 Bxd5 9.Nh3 Bxa2 10.b4 Bxb1 11.d3 Bxc2 12.f4 Bxd3 13.e4 Bxe4 14.f5 Bxf5 15.b5 Bxh3 16.Bg5 fxg5 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qe2 g5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p1pppp1p/np6/6p1/8/4P3/PPPPQPPP/RNB1K1NR w - - 0 4"]
+
+4.Qxa6 Bxa6 5.Kf1 Bxf1 6.Na3 Bxg2 7.c4 Bxh1 8.h4 gxh4 9.e4 Bxe4 10.d3 Bxd3 11.c5 bxc5 12.b4 cxb4 13.Nc2 Bxc2 14.Ba3 bxa3 15.Rd1 Bxd1 16.Nf3 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 Nb8"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/p1pppppp/1p6/8/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 2 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.Bb2 Bxb2 7.Na3 Bxa3 8.b4 Bxb4 9.d3 Bxe1 10.Nf3 Bxf2 11.Ng5 Bxe3 12.Nxh7 Rxh7 13.Rd1 Rxh2 14.Ra1 Rxg2 15.Rh1 Rxc2 16.Rh4 Rxa2 17.Rd4 Bxd4 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 Rb8"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "1rbqkbnr/p1pppppp/np6/8/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 2 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.Bb2 Bxb2 7.b4 Nxb4 8.a4 Nxc2 9.e4 Nxe1 10.Nh3 Nxg2 11.Re1 Nxe1 12.d3 Nxd3 13.Ng1 Nxf2 14.e5 Bxe5 15.Nd2 Bxh2 16.Nb3 Bxg1 17.Na5 bxa5 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 c6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p2ppppp/npp5/8/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 0 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.Bb2 Bxb2 7.b4 Nxb4 8.a4 Nxc2 9.e4 Nxe1 10.Nh3 Nxg2 11.Re1 Nxe1 12.d3 Nxd3 13.Ng1 Nxf2 14.e5 Bxe5 15.Nd2 Bxh2 16.Nb3 Bxg1 17.Na5 bxa5 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 e6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p1pp1ppp/np2p3/8/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 0 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.b4 Nxb4 7.a4 Nxc2 8.e4 Nxe1 9.Na3 Nxg2 10.Bb2 Bxb2 11.f3 Bxa3 12.f4 Nxf4 13.Nh3 Nxh3 14.a5 bxa5 15.Rc1 Bxc1 16.e5 Bxd2 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 Nh6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkb1r/p1pppppp/np5n/8/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 2 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.Bb2 Bxb2 7.b4 Nxb4 8.a4 Nxc2 9.e4 Nxe1 10.Nh3 Nxg2 11.Na3 Bxa3 12.Nf4 Nxf4 13.Rc1 Bxc1 14.d3 Nxd3 15.h4 Nxf2 16.h5 Nxe4 17.a5 bxa5 1-0
+
+[Event "Forced captures after 1.e3 b6 2.Ba6 Nxa6 3.Qg4 h5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkbnr/p1ppppp1/np6/7p/6Q1/4P3/PPPP1PPP/RNB1K1NR w - - 0 4"]
+
+4.Qxg7 Bxg7 5.b3 Bxa1 6.b4 Nxb4 7.a4 Nxc2 8.e4 Nxe1 9.Ne2 Nxg2 10.Re1 Nxe1 11.d3 Nxd3 12.Bd2 Nxf2 13.h4 Nxe4 14.Ba5 bxa5 15.Nd2 Nxd2 16.Nc3 Bxc3 1-0
+
+[Event "Forced captures after 1.Nh3 e6 2.e3 g6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1p1p/4p1p1/8/8/4P2N/PPPP1PPP/RNBQKB1R w - - 0 3"]
+
+3.Qh5 gxh5 4.g4 hxg4 5.Bg2 gxh3 6.Bxb7 Bxb7 7.d4 Bxh1 8.e4 Bxe4 9.Nc3 Bxc2 10.Nd5 exd5 11.Kd1 Bxd1 12.b4 Bxb4 13.f3 Bxf3 14.Ba3 Bxa3 15.Rd1 Bxd1 1-0
+
+[Event "Forced captures after 1.Nh3 f5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppppp1pp/8/5p2/8/7N/PPPPPPPP/RNBQKB1R w - - 0 2"]
+
+2.g4 fxg4 3.Bg2 gxh3 4.Bxb7 Bxb7 5.Nc3 Bxh1 6.Nd5 Bxd5 7.Rb1 Bxa2 8.c3 Bxb1 9.Qc2 Bxc2 10.b3 Bxb3 11.Kd1 Bxd1 12.d3 Bxe2 13.c4 Bxd3 14.Bf4 Bxc4 15.Bxc7 Qxc7 16.f4 Qxf4 1-0
+
+[Event "Forced captures after 1.g3 g6 2.b3 Nh6 3.Nh3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk2r/ppppppbp/6pn/8/8/1P4PN/P1PPPP1P/RNBQKB1R w - - 3 4"]
+
+4.Bb2 Bxb2 5.Bg2 Bxa1 6.Bxb7 Bxb7 7.e3 Bxh1 8.Qh5 gxh5 9.f3 Bxf3 10.e4 Bxe4 11.c4 Bxb1 12.Ke2 Bxa2 13.Ng1 Bxb3 14.Nf3 Bxc4 15.Kd3 Bxd3 16.Ne5 Bxe5 17.h4 Bxg3 1-0
+
+[Event "Forced captures after 1.g3 Nh6 2.b3 g6 3.Nh3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk2r/ppppppbp/6pn/8/8/1P4PN/P1PPPP1P/RNBQKB1R w - - 2 4"]
+
+4.Bb2 Bxb2 5.Bg2 Bxa1 6.Bxb7 Bxb7 7.e3 Bxh1 8.Qh5 gxh5 9.f3 Bxf3 10.e4 Bxe4 11.c4 Bxb1 12.Ke2 Bxa2 13.Ng1 Bxb3 14.Nf3 Bxc4 15.Kd3 Bxd3 16.Ne5 Bxe5 17.h4 Bxg3 1-0
+
+[Event "Forced captures after 1.g3 Nh6 2.c4 Na6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkb1r/pppppppp/n6n/8/2P5/6P1/PP1PPP1P/RNBQKBNR w - - 1 3"]
+
+3.c5 Nxc5 4.Qa4 Nxa4 5.Bg2 Nxb2 6.Bxb7 Bxb7 7.Bxb2 Bxh1 8.Bxg7 Bxg7 9.Nh3 Bxa1 10.e4 Bxe4 11.Nf4 Bxb1 12.f3 Bxa2 13.d4 Bxd4 14.Kf2 Bxf2 15.h4 Bxg3 16.h5 Bxf4 1-0
+
+[Event "Forced captures after 1.g3 Nh6 2.Nh3 g6 3.b3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk2r/ppppppbp/6pn/8/8/1P4PN/P1PPPP1P/RNBQKB1R w - - 1 4"]
+
+4.Bb2 Bxb2 5.Bg2 Bxa1 6.Bxb7 Bxb7 7.e3 Bxh1 8.Qh5 gxh5 9.f3 Bxf3 10.e4 Bxe4 11.c4 Bxb1 12.Ke2 Bxa2 13.Ng1 Bxb3 14.Nf3 Bxc4 15.Kd3 Bxd3 16.Ne5 Bxe5 17.h4 Bxg3 1-0
+
+[Event "Forced captures after 1.g4 g6 2.c4 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk1nr/ppppppbp/6p1/8/2P3P1/8/PP1PPP1P/RNBQKBNR w - - 1 3"]
+
+3.b4 Bxa1 4.Bb2 Bxb2 5.Na3 Bxa3 6.Nf3 Bxb4 7.Qa1 Bxd2 8.Qxh8 Bxe1 9.Qxg8 Bxf2 10.Qxe8 Qxe8 11.e3 Bxe3 12.Nd4 Bxd4 13.c5 Bxc5 14.Rg1 Bxg1 15.Bc4 Bxh2 16.Bxf7 Qxf7 17.g5 Qxa2 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.Qf3 Ke7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bq1bnr/ppppkppp/n3p3/8/8/4PQ2/PPPP1PPP/RNB1K1NR w - - 2 4"]
+
+4.Qxb7 Bxb7 5.Nc3 Bxg2 6.Ke2 Bxh1 7.Ne4 Bxe4 8.Kf1 Bxc2 9.d3 Bxd3 10.Nh3 Bxf1 11.e4 Bxh3 12.b4 Nxb4 13.Be3 Nxa2 14.Bxa7 Rxa7 15.Rxa2 Rxa2 16.e5 Rxf2 1-0
+
+[Event "Forced captures after 1.e3 e6 2.Ba6 Nxa6 3.Qf3 Ne7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1bqkb1r/ppppnppp/n3p3/8/8/4PQ2/PPPP1PPP/RNB1K1NR w - - 2 4"]
+
+4.Qxb7 Bxb7 5.Nc3 Bxg2 6.Rb1 Bxh1 7.Ne4 Bxe4 8.c4 Bxb1 9.Kf1 Bxa2 10.b3 Bxb3 11.h4 Bxc4 12.e4 Bxf1 13.d3 Bxd3 14.h5 Bxe4 15.Bh6 gxh6 16.Nf3 Bxf3 1-0
+
+[Event "Forced captures after 1.a3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/8/P7/1PPPPPPP/RNBQKBNR w - - 0 2"]
+
+2.g4 Bxg4 3.Bg2 Bxe2 4.Bxb7 Bxd1 5.Bxa8 Bxc2 6.Ra2 Bxb1 7.Nf3 Bxa2 8.b3 Bxb3 9.a4 Bxa4 10.Ne5 dxe5 11.d3 Qxd3 12.Bf4 exf4 13.Bd5 Qxd5 14.Kf1 Qxh1 15.Ke2 Qxh2 16.f3 Qxe2 1-0
+
+[Event "Forced captures after 1.a4 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/P7/8/1PPPPPPP/RNBQKBNR w - - 0 2"]
+
+2.g4 Bxg4 3.Bg2 Bxe2 4.Bxb7 Bxd1 5.Bxa8 Bxc2 6.Na3 Bxa4 7.Kd1 Bxd1 8.Bc6 Nxc6 9.b4 Nxb4 10.Ra2 Nxa2 11.h3 Nxc1 12.Nc2 Bxc2 13.Ne2 Nxe2 14.Rg1 Nxg1 15.d4 Nxh3 16.d5 Nxf2 1-0
+
+[Event "Forced captures after 1.a4 e6 2.d3"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/P7/3P4/1PP1PPPP/RNBQKBNR b - - 0 2"]
+
+2... Qg5 3.Bxg5 Kd8 4.Bxd8 a6 5.Bxc7 Ra7 6.Bxb8 a5 7.Bxa7 Bc5 8.Bxc5 d6 9.Bxd6 e5 10.Bxe5 Nh6 11.Bxg7 Rg8 12.Bxh6 Rxg2 13.Bxg2 Be6 14.Bxb7 Bc8 15.Bxc8 f5 16.Bxf5 0-1
+
+[Event "Forced captures after 1.a4 e6 2.d4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/P2P4/8/1PP1PPPP/RNBQKBNR b - - 0 2"]
+
+2... Qg5 3.Bxg5 Kd8 4.Bxd8 a6 5.Bxc7 Ra7 6.Bxb8 a5 7.Bxa7 b6 8.Bxb6 f5 9.Bxa5 Bb4 10.Bxb4 d6 11.Bxd6 f4 12.Bxf4 g5 13.Bxg5 e5 14.dxe5 Nh6 15.Bxh6 Rd8 16.Qxd8 Bd7 17.Qxd7 0-1
+
+[Event "Forced captures after 1.a4 e6 2.e3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkb1r/pppp1ppp/4pn2/8/P7/4P3/1PPP1PPP/RNBQKBNR w - - 1 3"]
+
+3.Qh5 Nxh5 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Nh3 Bxe3 8.Bd6 cxd6 9.Nf2 Bxf2 10.d4 Bxd4 11.h3 Bxa1 12.a5 Qxa5 13.Bb5 Qxb5 14.Nc3 Bxc3 15.Rf1 Qxf1 16.h4 Qxg2 1-0
+
+[Event "Forced captures after 1.Nc3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/8/2N5/PPPPPPPP/R1BQKBNR w - - 0 2"]
+
+2.g4 Bxg4 3.Bg2 Bxe2 4.Bxb7 Bxd1 5.Bxa8 Bxc2 6.d3 Bxd3 7.Kf1 Bxf1 8.Nh3 Bxh3 9.Bc6 Nxc6 10.b4 Nxb4 11.Be3 Nxa2 12.Bxa7 Nxc3 13.Ra2 Nxa2 14.Bc5 dxc5 15.Rd1 Qxd1 16.f3 Qxf3 1-0
+
+[Event "Forced captures after 1.b3 e6 2.d4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/3P4/1P6/P1P1PPPP/RNBQKBNR b - - 0 2"]
+
+2... Qg5 3.Bxg5 Ba3 4.Nxa3 Kd8 5.Bxd8 d6 6.Bxc7 Nd7 7.Bxd6 Nf8 8.Bxf8 Nh6 9.Bxg7 Rg8 10.Bxh6 Rxg2 11.Bxg2 Bd7 12.Bxb7 a5 13.Bxa8 e5 14.dxe5 Ba4 15.bxa4 f6 16.exf6 0-1
+
+[Event "Forced captures after 1.b3 e6 2.e3 f5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp2pp/4p3/5p2/8/1P2P3/P1PP1PPP/RNBQKBNR w - - 0 3"]
+
+3.Qg4 fxg4 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Ne2 Bxe3 8.Nf4 Bxf4 9.Rg1 Bxh2 10.Bc1 Bxg1 11.Bg5 Qxg5 12.d4 Bxd4 13.g3 Bxa1 14.Nc3 Bxc3 15.Bb5 Qxb5 16.a4 Qxa4 1-0
+
+[Event "Forced captures after 1.b3 e6 2.e3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkb1r/pppp1ppp/4pn2/8/8/1P2P3/P1PP1PPP/RNBQKBNR w - - 1 3"]
+
+3.Qh5 Nxh5 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Nh3 Bxe3 8.Bd6 cxd6 9.d4 Bxd4 10.a4 Bxa1 11.a5 Qxa5 12.Ng5 Qxg5 13.g4 Qxg4 14.Nc3 Bxc3 15.Rg1 Qxg1 16.h4 Qxf1 1-0
+
+[Event "Forced captures after 1.b4 e5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/1P6/8/P1PPPPPP/RNBQKBNR w - - 0 2"]
+
+2.d3 Bxb4 3.Nf3 Bxe1 4.Nxe5 Bxf2 5.Nxf7 Kxf7 6.Be3 Bxe3 7.Qc1 Bxc1 8.e3 Bxe3 9.Rg1 Bxg1 10.h4 Qxh4 11.g3 Qxg3 12.d4 Bxd4 13.Be2 Bxa1 14.Bg4 Qxg4 15.Nc3 Bxc3 16.a4 Qxa4 1-0
+
+[Event "Forced captures after 1.c3 e6 2.d3"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/4p3/8/8/2PP4/PP2PPPP/RNBQKBNR b - - 0 2"]
+
+2... Qg5 3.Bxg5 Kd8 4.Bxd8 e5 5.Bxc7 Na6 6.Bxe5 g5 7.Bxh8 Nf6 8.Bxf6 Bd6 9.Bxg5 Bxh2 10.Rxh2 b5 11.Rxh7 d5 12.Rxf7 Rb8 13.Rxa7 Nb4 14.cxb4 Ra8 15.Rxa8 d4 16.Rxc8 0-1
+
+[Event "Forced captures after 1.c4 e6 2.e3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkb1r/pppp1ppp/4pn2/8/2P5/4P3/PP1P1PPP/RNBQKBNR w - - 1 3"]
+
+3.Qh5 Nxh5 4.b4 Bxb4 5.d3 Bxe1 6.Ba3 Bxf2 7.Ne2 Bxe3 8.Nd4 Bxd4 9.Bc1 Bxa1 10.d4 Bxd4 11.Bg5 Qxg5 12.g4 Qxg4 13.c5 Bxc5 14.Na3 Bxa3 15.Rg1 Qxg1 16.h4 Qxf1 1-0
+
+[Event "Forced captures after 1.d3 e5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppp1ppp/8/4p3/8/3P4/PPP1PPPP/RNBQKBNR w - - 0 2"]
+
+2.Bf4 exf4 3.b4 Bxb4 4.Nh3 Bxe1 5.Nxf4 Bxf2 6.e3 Bxe3 7.a4 Bxf4 8.Rg1 Bxh2 9.Qf3 Bxg1 10.Qxb7 Bxb7 11.Be2 Bxg2 12.d4 Bxd4 13.a5 Bxa1 14.Ba6 Nxa6 15.Nc3 Bxc3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 a5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/1p1ppppp/8/p1p5/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Na3 Bxh1 6.e4 Bxe4 7.Nb5 Bxc2 8.Bd3 Bxd3 9.Nd6 exd6 10.Kf1 Bxf1 11.Nh3 Bxh3 12.d4 cxd4 13.Bg5 Qxg5 14.Rc1 Qxc1 15.a3 Qxb2 16.a4 Qxf2 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp2pppp/3p4/2p5/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxf7 Kxf7 4.b4 cxb4 5.g4 Bxg4 6.Nf3 Bxf3 7.Bd3 Bxh1 8.Bxh7 Rxh7 9.h4 Rxh4 10.f3 Bxf3 11.Kd1 Bxd1 12.d3 Bxc2 13.Nd2 Bxd3 14.Ba3 bxa3 15.Rh1 Rxh1 16.Ne4 Bxe4 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 e5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1p1ppp/8/2p1p3/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Nc3 Bxh1 6.Ba6 Nxa6 7.Ne4 Bxe4 8.Kf1 Bxc2 9.d3 Bxd3 10.Nh3 Bxf1 11.e4 Bxh3 12.Bg5 Qxg5 13.Rc1 Qxc1 14.a4 Qxb2 15.a5 Qxf2 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 e6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1p1ppp/4p3/2p5/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Na3 Bxh1 6.b4 cxb4 7.Bb2 bxa3 8.Bxg7 Bxg7 9.f4 Bxa1 10.f5 exf5 11.Bg4 fxg4 12.Nh3 gxh3 13.e4 Bxe4 14.Ke2 Bxc2 15.Kd3 Bxd3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 f5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1pp1pp/8/2p2p2/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Na3 Bxh1 6.b4 cxb4 7.Bb2 bxa3 8.Bxg7 Bxg7 9.Kf1 Bxa1 10.Bg4 fxg4 11.Nh3 gxh3 12.f3 Bxf3 13.e4 Bxe4 14.Ke2 Bxc2 15.Kd3 Bxd3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 f6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1pp1pp/5p2/2p5/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 0 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Nc3 Bxh1 6.b4 cxb4 7.d4 bxc3 8.e4 Bxe4 9.Kf1 Bxc2 10.Rb1 Bxb1 11.Nh3 Bxa2 12.Bd2 cxd2 13.d5 Bxd5 14.Bc4 Bxc4 15.f4 Bxf1 16.f5 Bxh3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Qf3 Nf6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkb1r/pp1ppppp/5n2/2p5/8/4PQ2/PPPP1PPP/RNB1KBNR w - - 2 3"]
+
+3.Qxb7 Bxb7 4.Be2 Bxg2 5.Nc3 Bxh1 6.b4 cxb4 7.d4 bxc3 8.Bh5 Nxh5 9.Nf3 Bxf3 10.e4 Bxe4 11.Ke2 Bxc2 12.Rb1 Bxb1 13.Kf3 Bxa2 14.Bd2 cxd2 15.d5 Bxd5 16.h4 Bxf3 1-0
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.b4 cxb4 4.d3 Qc7 5.f4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1b1kbnr/ppqppppp/n7/8/1p3P2/3PP3/P1P3PP/RNBQK1NR b - - 0 5"]
+
+5... Qxf4 6.exf4 e5 7.fxe5 g5 8.Bxg5 f5 9.exf6 Nxf6 10.Bxf6 Nc7 11.Bxh8 Bg7 12.Bxg7 h6 13.Bxh6 Kf8 14.Bxf8 d5 15.Bxb4 Bg4 16.Qxg4 Rc8 17.Qxc8 b5 18.Qxc7 d4 19.Qxa7 0-1
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.Ne2 Qb6 4.Ng1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1b1kbnr/pp1ppppp/nq6/2p5/8/4P3/PPPP1PPP/RNBQK1NR b - - 3 4"]
+
+4... Qxb2 5.Bxb2 g5 6.Bxh8 e5 7.Bxe5 Nc7 8.Bxc7 Rb8 9.Bxb8 b6 10.Bxa7 d5 11.Bxb6 Ke7 12.Bxc5 Ke6 13.Bxf8 Nh6 14.Bxh6 g4 15.Qxg4 Ke5 16.Qxc8 Kd4 17.exd4 f5 18.Qxf5 0-1
+
+[Event "Forced captures after 1.e3 c5 2.Ba6 Nxa6 3.Ne2 Qb6 4.e4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "r1b1kbnr/pp1ppppp/nq6/2p5/4P3/8/PPPPNPPP/RNBQK2R b - - 0 4"]
+
+4... Qxb2 5.Bxb2 g5 6.Bxh8 e5 7.Bxe5 Nc7 8.Bxc7 Rb8 9.Bxb8 Ke7 10.Bxa7 Nh6 11.Bxc5 Bg7 12.Bxe7 Bxa1 13.Bxg5 d6 14.Bxh6 Bf5 15.exf5 Bd4 16.Nxd4 b5 17.Nxb5 f6 18.Nxd6 0-1
+
+[Event "Forced captures after 1.e3 d5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/8/4P3/PPPP1PPP/RNBQKBNR w - - 0 2"]
+
+2.Qg4 Bxg4 3.Kd1 Bxd1 4.a3 Bxc2 5.Ra2 Bxb1 6.Nh3 Bxa2 7.b3 Bxb3 8.a4 Bxa4 9.Bb5 Bxb5 10.Rf1 Bxf1 11.d4 Bxg2 12.Bd2 Bxh3 13.e4 dxe4 14.Bc1 Qxd4 15.f3 exf3 16.Bd2 Qxd2 1-0
+
+[Event "Forced captures after 1.e3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/8/4P3/PPPP1PPP/RNBQKBNR w - - 0 2"]
+
+2.Qg4 Bxg4 3.Kd1 Bxd1 4.Nc3 Bxc2 5.Bd3 Bxd3 6.Ne4 Bxe4 7.Nh3 Bxg2 8.Ng5 Bxh1 9.Nxh7 Rxh7 10.Rb1 Rxh2 11.b3 Rxf2 12.d4 Rxa2 13.Bb2 Rxb2 14.Rxh1 Rxb3 15.d5 Rxe3 16.Rh3 Rxh3 1-0
+
+[Event "Forced captures after 1.e4 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w - - 0 2"]
+
+2.Qg4 Bxg4 3.Kd1 Bxd1 4.Nc3 Bxc2 5.Bd3 Bxd3 6.Na4 Bxe4 7.b3 Bxg2 8.d3 Bxh1 9.Nc5 dxc5 10.f4 Qxd3 11.b4 cxb4 12.f5 Qxf5 13.Ba3 bxa3 14.Rf1 Qxf1 15.Nh3 Qxh3 1-0
+
+[Event "Forced captures after 1.g3 c5 2.Bg2"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "0-1"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pp1ppppp/8/2p5/8/6P1/PPPPPPBP/RNBQK1NR b - - 1 2"]
+
+2... b5 3.Bxa8 Bb7 4.Bxb7 Na6 5.Bxa6 d6 6.Bxb5 Qc7 7.Bxe8 h6 8.Bxf7 Rh7 9.Bxg8 h5 10.Bxh7 g6 11.Bxg6 Qa5 12.Bxh5 Qxa2 13.Rxa2 a5 14.Rxa5 d5 15.Rxc5 e5 16.Rxd5 Be7 17.Rxe5 Bc5 18.Rxc5 0-1
+
+[Event "Forced captures after 1.g4 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/3p4/8/6P1/8/PPPPPP1P/RNBQKBNR w - - 0 2"]
+
+2.Nc3 Bxg4 3.Bg2 Bxe2 4.Bxb7 Bxd1 5.Bxa8 Bxc2 6.d3 Bxd3 7.Kf1 Bxf1 8.Nh3 Bxh3 9.Bc6 Nxc6 10.b4 Nxb4 11.Be3 Nxa2 12.Bxa7 Nxc3 13.Ra2 Nxa2 14.Bc5 dxc5 15.Rd1 Qxd1 16.f3 Qxf3 1-0
+
+[Event "Forced captures after 1.g4 g6 2.b3 d6"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pp1p/3p2p1/8/6P1/1P6/P1PPPP1P/RNBQKBNR w - - 0 3"]
+
+3.a4 Bxg4 4.Bg2 Bxe2 5.Bxb7 Bxd1 6.Bxa8 Bxc2 7.Na3 Bxb3 8.Rb1 Bxa4 9.Rxb8 Qxb8 10.Bc6 Bxc6 11.Kf1 Bxh1 12.Kg2 Bxg2 13.Bb2 Qxb2 14.Nc2 Qxc2 15.Ne2 Qxd2 16.Ng1 Qxf2 17.Nh3 Bxh3 1-0
+
+[Event "Forced captures after 1.g4 g6 2.b3 Bg7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Variant "Antichess"]
+[SetUp "1"]
+[FEN "rnbqk1nr/ppppppbp/6p1/8/6P1/1P6/P1PPPP1P/RNBQKBNR w - - 1 3"]
+
+3.Na3 Bxa1 4.Bb2 Bxb2 5.Bg2 Bxa3 6.Bxb7 Bxb7 7.Qb1 Bxh1 8.Qb2 Bxb2 9.d4 Bxd4 10.Kd2 Bxf2 11.a4 Bxg1 12.a5 Bxh2 13.a6 Nxa6 14.b4 Nxb4 15.Ke3 Nxc2 16.g5 Nxe3 1-0
