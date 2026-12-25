@@ -4,6 +4,11 @@
 // the entire emitted strategy needs external history-aware replay.
 #define MERGE_LIBRARY
 #include "../frontier/merge.cpp"
+#ifdef HARD_BRIDGE_DAG
+#define CERT_LIBRARY
+#include "check-dag.cpp"
+#include "strategy.hpp"
+#endif
 namespace {
 struct Stats {
   uint64_t tried = 0, accepted = 0, added = 0, direct = 0, terminal = 0;
@@ -88,10 +93,39 @@ int main(int argc, char **argv) try {
           extra <= 50000000);
   {
     std::ifstream in(argv[5]);
+#ifdef HARD_BRIDGE_DAG
+    auto root = parse(argv[4]);
+    std::istringstream fen(argv[4]);
+    int quiet;
+    std::string tmp;
+    require(bool(fen >> tmp >> tmp >> tmp >> tmp >> quiet));
+    cert::Replay checked{in};
+    checked.verify(root, quiet);
+    add(root, root.side);
+    // The initial order affects the availability of new states within
+    // the same pass. Traverse by UCI, independent of hash iteration.
+    for (Id i = 0; i < pool.size(); ++i) {
+      Position p = pool[i].pos;
+      auto &state = checked.states.at(cert::identity(p));
+      if (!state.height)
+        continue;
+      if (p.side) {
+        add(play(p, state.choice), false);
+        continue;
+      }
+      auto moves = legal(p);
+      std::sort(moves.items, moves.items + moves.count,
+                [](Move a, Move b) { return uci(a) < uci(b); });
+      for (int j = 0; j < moves.count; ++j)
+        add(play(p, moves.items[j]), true);
+    }
+    require(pool.size() == checked.states.size());
+#else
     std::string json;
     require(bool(std::getline(in, json)) && in.peek() == EOF);
     Reader r{json};
     require(r.visit(parse(argv[4])) == 0 && r.s.empty());
+#endif
   }
   auto n = pool.size();
   for (int j = 0; j < rounds; j++) {
@@ -102,8 +136,12 @@ int main(int argc, char **argv) try {
       break;
   }
   minimize();
+#ifdef HARD_BRIDGE_DAG
+  writeStrategy(std::cout);
+#else
   emit(0);
   std::cout << '\n';
+#endif
   std::cerr << "result," << n << ',' << pool.size() << ',' << pool[0].cost
             << '\n';
 } catch (const std::exception &e) {

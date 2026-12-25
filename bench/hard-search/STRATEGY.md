@@ -17,6 +17,16 @@ The [4.Ba3 subtree](proofs/b4-c1a3.dag.gz) can also be checked on its
 own after **1.b4 c5 2.bxc5 a5 3.c6 Nxc6 4.Ba3**. Its 981,109 Black
 choices cover 2,001,142 states. See [replay](#replay) below.
 
+To replay just the original full root, run
+`bench/hard-search/replay-dag.sh whole` from the repository root.
+The [campaign report](FOCUS.md) gives the search recipe and costs.
+See also [subsequent optimization experiments](TRADEOFFS.md) on this
+same strategy. Two optimized certificates are available for
+[fewer Black choices](proofs/b4-whole-choices.dag.gz) or
+[a smaller expanded proof](proofs/b4-whole-tree.dag.gz).
+Use `bench/hard-search/replay-dag.sh whole-choices whole-tree`
+to check both.
+
 ## A ten-billion-node strategy in 39 KB
 
 Two positions late in a **1.b4** variation produced large forced wins
