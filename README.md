@@ -7,12 +7,15 @@ without books, tablebases or saved answers.
 
 ## Endgame atlas
 
-[Download the verified tables](https://github.com/vdeturckheim/antichess-lab/releases/tag/atlas-v1)
-or [explore the census and probe a FEN](data/README.md). The atlas covers
-every pawnless two-against-one material class and six four-piece matchups.
+[Atlas 2](https://github.com/vdeturckheim/antichess-lab/releases/tag/atlas-v2)
+covers all 295 pawnless four-piece material classes. The longest unclocked
+forced result takes 148 plies. A separate search found 448,752 decisive
+positions where the defender can force at least 100 quiet plies before
+a capture or terminal. [Probe a FEN with Cargo or reproduce the census](data/FOUR.md).
+
+[Atlas 1](data/README.md) covers every pawnless two-against-one class.
 In two bishops against a king, the longest decisive result rises from
 6 plies with same-colored bishops to 47 with opposite-colored bishops.
-The C++ probe runs without CUDA.
 
 ## Where CUDA pays off
 

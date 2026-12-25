@@ -22,15 +22,17 @@ struct Probe {
         sides[color(pc)].push_back(kind(pc));
       }
     for (auto &v : sides) {
-      if (v.empty() || v.size() > 2)
-        throw std::runtime_error("expected one or two pieces per player");
+      if (v.empty() || v.size() > 3)
+        throw std::runtime_error("expected one to three pieces per player");
       std::sort(v.begin(), v.end());
     }
     if (sides[0].size() == 1 && sides[1].size() == 1)
       sides[0].push_back(sides[0][0]);
     count = int(sides[0].size() + sides[1].size());
+    if (count > 4)
+      throw std::runtime_error("expected at most four pieces");
     for (swap = 0; swap < 2; ++swap) {
-      if (sides[swap].size() != 2)
+      if (sides[swap].size() < sides[1 ^ swap].size())
         continue;
       std::string name;
       for (int c = 0; c < 2; ++c) {
@@ -38,7 +40,7 @@ struct Probe {
           name += 'v';
         int j = c;
         for (int k : sides[c ^ swap]) {
-          men[j] = k | ((c ^ swap) << 3);
+          men[j == 4 ? 3 : j] = k | ((c ^ swap) << 3);
           name += " PNBRQK"[k];
           j += 2;
         }
@@ -56,13 +58,13 @@ struct Probe {
     throw std::runtime_error("material table unavailable");
   }
   int rank(const Position &p) {
-    int index = 0, stride = 2, last[2] = {};
+    int index = 0, stride = 2, last[16] = {};
     for (int i = 0; i < count; ++i) {
-      int s = (i >= 2 && men[i] == men[i - 2]) ? last[i % 2] + 1 : 0;
+      int s = last[men[i]];
       while (s < 64 && p.squares[s] != men[i])
         ++s;
       s = std::min(64, s);
-      last[i % 2] = s;
+      last[men[i]] = s + 1;
       index += s * stride;
       stride *= 65;
     }

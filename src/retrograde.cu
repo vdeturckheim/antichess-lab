@@ -22,9 +22,10 @@ struct Layout {
   int men[4]{Rook, Bishop | 8, Knight, King | 8};
   HD int piece(int i) const { return men[i]; }
   HD bool ordered() const {
-    for (int j = 2; j < count; ++j)
-      if (men[j] == men[j - 2] && square[j] < square[j - 2])
-        return false;
+    for (int j = 1; j < count; ++j)
+      for (int k = 0; k < j; ++k)
+        if (men[j] == men[k] && square[j] < square[k])
+          return false;
     return true;
   }
   HD bool decode(int index, Board &board) {
@@ -40,7 +41,7 @@ struct Layout {
       Bits mask = bit(s);
       if ((board.side[0] | board.side[1]) & mask)
         return false;
-      board.side[j % 2] |= mask;
+      board.side[color(men[j])] |= mask;
       board.pieces[kind(piece(j))] |= mask;
     }
     return ordered() && (board.side[0] || board.side[1]);
@@ -50,11 +51,12 @@ struct Layout {
     for (int j = 0; j < count; ++j) {
       int s = square[j];
       q.square[j] = s == move.from ? move.to : s == move.to ? 64 : s;
-      if (j >= 2 && men[j] == men[j - 2] && q.square[j] < q.square[j - 2]) {
-        int tmp = q.square[j];
-        q.square[j] = q.square[j - 2];
-        q.square[j - 2] = tmp;
-      }
+      for (int k = 0; k < j; ++k)
+        if (men[j] == men[k] && q.square[j] < q.square[k]) {
+          int tmp = q.square[j];
+          q.square[j] = q.square[k];
+          q.square[k] = tmp;
+        }
     }
     int key = 0;
     for (int j = count - 1; j >= 0; --j)
@@ -65,17 +67,21 @@ struct Layout {
 // Positive means win for the mover, negative means loss. Magnitude is
 // plies to a terminal plus one. Unresolved states at the fixed point draw.
 HD Rank evaluate(int index, Layout layout, const Rank *prev,
-                 const Tables &lookup, int round) {
+                 const Tables &lookup, int round, const Rank *cut = nullptr) {
   if (prev[index])
     return prev[index];
   Board b{};
 
   if (!layout.decode(index, b))
     return 0;
-  Expansion moves;
+  // Three queens can exceed the 64-move inline buffer.
+  MoveBuffer<81> moves;
   expand(b, lookup, moves);
   if (moves.count <= 0)
     return moves.count < 0 ? -1 : 1;
+  // In the reset search a mandatory capture ends the quiet interval.
+  if (cut && (b.side[1 - b.turn] & bit(moves.moves[0].to)))
+    return (cut[index] > 0) - (cut[index] < 0);
   bool allWin = true;
   for (int j = 0; j < moves.count; j++) {
     Rank child = prev[layout.child(b.turn, moves.moves[j])];
@@ -87,11 +93,12 @@ HD Rank evaluate(int index, Layout layout, const Rank *prev,
   return allWin ? -round : 0;
 }
 __global__ void sweep(int size, Layout layout, const Rank *prev, Rank *next,
-                      const Tables *lookup, int round, int *changed) {
+                      const Tables *lookup, int round, int *changed,
+                      const Rank *cut = nullptr) {
   int i = blockIdx.x * blockDim.x + threadIdx.x;
   if (i >= size)
     return;
-  next[i] = evaluate(i, layout, prev, *lookup, round);
+  next[i] = evaluate(i, layout, prev, *lookup, round, cut);
   unsigned active = __activemask();
   if (__any_sync(active, next[i] != prev[i]) &&
       threadIdx.x % 32 == __ffs(active) - 1)
@@ -99,7 +106,8 @@ __global__ void sweep(int size, Layout layout, const Rank *prev, Rank *next,
 }
 // Independent square-array generation and successor encoding. Distances
 // must decrease on the winning strategy, including every losing reply.
-void verify(const std::vector<Rank> &result, Layout layout) {
+void verify(const std::vector<Rank> &result, Layout layout,
+            const Rank *cut = nullptr) {
   int pieces = layout.count;
   int wins = 0, losses = 0, draws = 0, errors = 0;
 #pragma omp parallel for reduction(+ : wins, losses, draws, errors)
@@ -126,12 +134,11 @@ void verify(const std::vector<Rank> &result, Layout layout) {
         auto q = play(p, moves.items[j]);
         int key = 0;
         for (int k = pieces - 1; k >= 0; k--) {
-          // Locate the second identical piece independently by scanning past
-          // the first.
           auto end = q.squares + 64;
           auto it = std::find(q.squares, end, l.piece(k));
-          if (k >= 2 && l.piece(k) == l.piece(k - 2) && it != end)
-            it = std::find(it + 1, end, l.piece(k));
+          for (int z = 0; z < k && it != end; ++z)
+            if (l.piece(z) == l.piece(k))
+              it = std::find(it + 1, end, l.piece(k));
           auto sq = it - q.squares;
           key = 65 * key + sq;
         }
@@ -147,6 +154,12 @@ void verify(const std::vector<Rank> &result, Layout layout) {
         expected = shortest + 1;
       else if (!draw)
         expected = -longest - 1;
+    }
+    if (cut) {
+      if (moves.count && p.squares[moves.items[0].to])
+        expected = (expected > 0) - (expected < 0);
+      errors +=
+          ((result[i] > 0) - (result[i] < 0)) != ((cut[i] > 0) - (cut[i] < 0));
     }
     errors += expected != result[i];
     wins += expected > 0;
@@ -192,10 +205,15 @@ void save(const std::vector<Rank> &ranks, Layout layout,
   std::ofstream data;
   data.exceptions(std::ios::failbit | std::ios::badbit);
   data.open(dir + "/" + name + ".i16", std::ios::binary);
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+  data.write(reinterpret_cast<const char *>(ranks.data()),
+             ranks.size() * sizeof(Rank));
+#else
   for (auto r : ranks) {
     data.put(char(unsigned(r) & 255));
     data.put(char((unsigned(r) >> 8) & 255));
   }
+#endif
   data.close();
   for (int turn = 0; turn < 2; ++turn) {
     int w = 0, d = 0, l = 0, example = -1, depth = -1;
@@ -218,9 +236,12 @@ void save(const std::vector<Rank> &ranks, Layout layout,
       }
     }
     int total = 64 * 63 * 62 * (layout.count == 4 ? 61 : 1);
-    for (int j = 2; j < layout.count; ++j)
-      if (layout.men[j] == layout.men[j - 2])
-        total /= 2;
+    for (int j = 1; j < layout.count; ++j) {
+      int copies = 1;
+      for (int k = 0; k < j; ++k)
+        copies += layout.men[j] == layout.men[k];
+      total /= copies;
+    }
     if (w + d + l != total)
       throw std::runtime_error("placement count mismatch");
     csv << name << "," << (turn ? "b" : "w") << "," << w << "," << d << "," << l
@@ -237,7 +258,8 @@ void build(Layout layout, int trials, const std::string &name = "",
            const std::string &dir = "", std::ostream *csv = nullptr) {
   int pieces = layout.count;
   int size = pieces == 3 ? 2 * 65 * 65 * 65 : 2 * 65 * 65 * 65 * 65;
-  std::vector<Rank> cpu(size), scratch(size), gpu(size);
+  bool gpuOnly = trials < 0;
+  std::vector<Rank> cpu(gpuOnly ? 0 : size), scratch(cpu.size()), gpu(size);
   Rank *prev, *next;
   int *dirty;
   Tables *lookup;
@@ -247,8 +269,8 @@ void build(Layout layout, int trials, const std::string &name = "",
   check(cudaMalloc(&dirty, sizeof(int)));
   check(cudaMalloc(&lookup, sizeof(Tables)));
   check(cudaMemcpy(lookup, &tables, sizeof(Tables), cudaMemcpyHostToDevice));
-  for (int trial = 0; trial <= trials; trial++) {
-    for (int lane = 0; lane < 2; lane++) {
+  for (int trial = 0; trial <= std::max(0, trials); trial++) {
+    for (int lane = gpuOnly ? 1 : 0; lane < 2; lane++) {
       bool device = (lane + trial) % 2;
       auto start = Clock::now();
       if (device)
@@ -286,11 +308,55 @@ void build(Layout layout, int trials, const std::string &name = "",
                 << trial << "," << (device ? "gpu" : "cpu") << "," << round
                 << "," << ms << std::endl;
     }
-    if (cpu != gpu)
+    if (!gpuOnly && cpu != gpu)
       throw std::runtime_error("backend mismatch");
   }
   verify(gpu, layout);
-  if (csv)
+  if (trials == -2) {
+    Rank *cut;
+    check(cudaMalloc(&cut, bytes));
+    check(cudaMemcpy(cut, gpu.data(), bytes, cudaMemcpyHostToDevice));
+    check(cudaMemset(prev, 0, bytes));
+    int changed = 1;
+    for (int r = 1; changed; ++r) {
+      if (r >= 32767)
+        throw std::runtime_error("rank overflow");
+      check(cudaMemset(dirty, 0, sizeof(int)));
+      sweep<<<(size + 255) / 256, 256>>>(size, layout, prev, next, lookup, r,
+                                         dirty, cut);
+      check(cudaGetLastError());
+      check(cudaMemcpy(&changed, dirty, sizeof(int), cudaMemcpyDeviceToHost));
+      std::swap(prev, next);
+    }
+    std::vector<Rank> quiet(size);
+    check(cudaMemcpy(quiet.data(), prev, bytes, cudaMemcpyDeviceToHost));
+    cudaFree(cut);
+    verify(quiet, layout, gpu.data());
+    for (int turn = 0; turn < 2; ++turn) {
+      int peak = -1, example = -1, win = 0, loss = 0;
+      for (int i = turn; i < size; i += 2) {
+        if (!quiet[i])
+          continue;
+        Board b{};
+        Layout l = layout;
+        if (!l.decode(i, b) ||
+            std::find(l.square, l.square + 4, 64) != l.square + 4)
+          continue;
+        int span = std::abs(quiet[i]) - 1;
+        if (span > peak) {
+          peak = span;
+          example = i;
+        }
+        win += span >= 100 && quiet[i] > 0;
+        loss += span >= 100 && quiet[i] < 0;
+      }
+      *csv << name << "," << (turn ? "b" : "w") << "," << peak << "," << win
+           << "," << loss << ",";
+      if (example >= 0)
+        *csv << fen(layout, example);
+      *csv << std::endl;
+    }
+  } else if (csv)
     save(gpu, layout, name, dir, *csv);
   cudaFree(prev);
   cudaFree(next);
@@ -298,29 +364,47 @@ void build(Layout layout, int trials, const std::string &name = "",
   cudaFree(dirty);
 }
 int main(int argc, char **argv) {
-  if (argc >= 3 && std::string(argv[1]) == "atlas") {
+  if (argc >= 3 &&
+      (std::string(argv[1]) == "atlas" || std::string(argv[1]) == "census" ||
+       std::string(argv[1]) == "quiet")) {
     std::string dir = argv[2];
     std::filesystem::create_directories(dir);
     std::ofstream csv;
     csv.exceptions(std::ios::failbit | std::ios::badbit);
-    csv.open(dir + "/atlas.csv");
-    csv << "material,turn,wins,draws,losses,max_plies,example_result,fen\n";
+    bool quiet = std::string(argv[1]) == "quiet";
+    if (quiet && argc == 3)
+      throw std::runtime_error("quiet requires four-piece class names");
+    csv.open(dir + (quiet ? "/quiet.csv" : "/atlas.csv"));
+    if (quiet)
+      csv << "material,turn,max_quiet_plies,wins_ge100,losses_ge100,fen\n";
+    else
+      csv << "material,turn,wins,draws,losses,max_plies,example_result,fen\n";
     std::string letters = " PNBRQK";
     if (argc > 3) {
       for (int i = 3; i < argc; ++i) {
         std::string n = argv[i];
-        if (n.size() != 5 || n[2] != 'v')
-          throw std::runtime_error("expected XXvYY");
+        auto split = n.find('v');
+        if (n.size() != 5 || (split != 2 && split != 3))
+          throw std::runtime_error("expected XXvYY or XXXvY");
         Layout l{4};
         for (int j = 0; j < 4; ++j) {
-          auto k = letters.find(n[(j % 2) * 3 + j / 2]);
+          int pos = split == 2 ? (j % 2) * 3 + j / 2
+                               : (j == 1   ? 4
+                                  : j == 0 ? 0
+                                           : j - 1);
+          auto k = letters.find(n[pos]);
           if (k < Knight || k > King)
             throw std::runtime_error("expected NBRQK");
-          l.men[j] = int(k) | ((j % 2) * 8);
-          if (j >= 2 && l.men[j] < l.men[j - 2])
-            throw std::runtime_error("use NBRQK order");
+          l.men[j] = int(k) | ((pos > int(split)) * 8);
+          for (int z = 0; z < j; ++z)
+            if (color(l.men[j]) == color(l.men[z]) && l.men[j] < l.men[z])
+              throw std::runtime_error("use NBRQK order");
         }
-        build(l, 0, n, dir, &csv);
+        build(l,
+              quiet                              ? -2
+              : std::string(argv[1]) == "census" ? -1
+                                                 : 0,
+              n, dir, &csv);
       }
       return 0;
     }
