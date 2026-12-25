@@ -29,6 +29,6 @@ struct Result {
 };
 #ifdef ENABLE_CUDA
 Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
-                    unsigned steps);
+                    unsigned steps, bool graph = false);
 #endif
 } // namespace anti

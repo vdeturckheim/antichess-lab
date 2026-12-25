@@ -94,6 +94,7 @@ done
 | `native` | A persistent cooperative CUDA grid schedules, expands and propagates the tree in device memory | Descents per worker per round, default 64 |
 | `hybrid` | CPU schedules root branches and updates the root. CUDA workers independently search and update subtrees | Descents per worker per round, default 64 |
 | `wave` | A persistent cooperative CUDA grid compacts selected positions into queues by depth, then propagates in reverse depth order | Frontier width, default 512 |
+| `graph` | CUDA wavefront with shared positions and reverse updates to incoming edges | Frontier width, default 512 |
 
 DFPN shares a node arena and gives each worker a 65,536-entry transposition
 table. Entries require full board equality, including side and en passant.
@@ -110,12 +111,102 @@ The wave grid uses up to 16 blocks of 256 threads.
 
 The subtree kernels support up to 64 moves at the two partition points.
 A wider split returns unknown. Deeper expansions support up to 512 moves.
-DFPN and wave support wide roots. CUDA requires cooperative launch support
+DFPN, wave and graph support wide roots. CUDA requires cooperative launch support
 and enough concurrent blocks for the grid. The GPU paths copy the used portion
 of a solved tree to the CPU for verification. That transfer is included in
 the timing.
 
 ## Architecture benchmark on ASUS GX10
+
+### Sharing positions on the GPU
+
+The `graph` backend extends the wavefront search with a GPU-resident directed
+acyclic graph. It interns selected positions at equal ply, checking both
+colors, all piece bitboards, side to move and en passant after hashing.
+The depth restriction prevents back edges. Eight failed probes fall back to
+a private node. A worker can expand a forced chain locally before its
+intermediate positions are indexed.
+
+One task per shared position proceeds each round. During the reverse sweep
+it publishes its child range and proof numbers to every linked incoming
+edge, preserving each move. Inactive ancestors refresh when selected.
+The first task to claim a position supplies its quota, so scheduling can
+change work and proof size. Proof numbers can count shared descendants more
+than once. The verifier replays the unfolded strategy on each path, including
+draw checks. History-dependent failures return unknown.
+
+Graph hits count newly linked edges. DFPN hits count reused closed proofs.
+The same slot limit allows different memory footprints. Graph reserves an
+extra 80-byte key and 16-byte link per slot on GB10 plus up to 32 MiB of
+hash slots. At 20 million slots that is roughly 1.95 GB of extra storage.
+
+#### GX10 results
+
+In a [ladder rerun](tests/gb10-graph.csv) at width 512, sharing reduced
+median verified latency on 1.d4 from 67.83 to 27.88 ms and on 1.d3 from
+40.21 to 27.56 ms. It cost time on 1.e4 (30.59 to 36.70 ms) and 1.Nc3 e6
+(158 to 169 ms). CPU DFPN won all six solved positions. The Provari pilot
+overlapped this run, so we repeated the most promising continuation in
+isolation.
+
+**1.b4 h5**, five warm trials per configuration, 20 million slots per trial.
+Times include C++ verification. Every certificate also passed python-chess
+replay outside the timer. [Trial data](tests/gb10-graph-focus.csv)
+
+| Backend | Verified wins | Median time to proof |
+|---|---:|---:|
+| CPU DFPN, 2 threads | 5/5 | 47.98 ms |
+| CUDA graph, width 4096 | 5/5 | 485.20 ms |
+| CUDA graph, width 512 | 5/5 | 1,312.16 ms |
+| CUDA wave, width 512 | 5/5 | 2,134.17 ms |
+| CUDA wave, width 4096 | 0/5 | unknown |
+
+Graph at width 512 ranged from 799 to 1,744 ms. At width 4096 it used
+6.86–7.33 million slots where wave exhausted all 20 million. Sharing can
+change which proofs fit in memory at a fixed slot cap. CPU was still about
+ten times faster than the fastest tested GPU configuration on this position.
+
+#### External coverage pilot
+
+On [Provari's 100 antichess e3 positions](https://github.com/aiorla/provari/blob/v0.8.0/data/antichess-e3-v1.jsonl),
+DFPN (2 threads), graph and wave (width 4096) each returned 100 unknowns
+at two million slots. [Provari 0.9.0](https://github.com/aiorla/provari/releases/tag/v0.9.0)
+with its antichess network, two threads, 256 MB and one second per position
+proved ac-e3-0066. Its own checker accepted the proof. All five configurations
+above still returned unknown on that position at 20 million slots. Graph at
+width 512 recorded 1.89 million hits without finding a proof. High reuse
+alone does not predict success.
+
+The [pilot data](tests/gb10-e3.csv) measure coverage under different limits.
+The first row includes startup for our modes. Provari reports search time
+separately from checking. Runs overlapped and no tablebases were supplied.
+These data cannot establish relative speed or reproduce a long-budget score.
+
+Run the following from the project root with Provari on PATH, its antichess
+network installed and a fresh output directory.
+
+```sh
+CONFIGS="graph/512 wave/512 dfpn/2" bash tests/architectures.sh
+curl -fsSL https://raw.githubusercontent.com/aiorla/provari/v0.8.0/data/antichess-e3-v1.jsonl -o suite.jsonl
+jq -r .fen suite.jsonl > suite.fen
+provari bench suite.jsonl --variant antichess --threads 2 --seconds 1 \
+  --workers 1 --memory 256 --proofs proofs --out results.jsonl
+provari check proofs/*.pvr
+for config in dfpn/2 graph/4096 wave/4096; do
+  mode=${config%/*}
+  build/antichess "$mode" prove 2000000 "${config#*/}" < suite.fen > "$mode.jsonl"
+done
+{
+  head -1 tests/ladder.fen
+  for i in 1 2 3 4 5; do sed -n '6p' tests/ladder.fen; done
+  sed -n '66p' suite.fen
+} > focus.fen
+for config in dfpn/2 graph/4096 wave/4096 graph/512 wave/512; do
+  build/antichess "${config%/*}" prove 20000000 "${config#*/}" < focus.fen > "${config%/*}-${config#*/}.jsonl"
+done
+```
+
+### Original four-way comparison
 
 **CPU DFPN finished first on all six solved positions.** Among the CUDA
 designs, the queued wavefront solver finished first on each one. For 1.e4
@@ -280,7 +371,7 @@ board layouts with the same player to move and nonterminal positions at
 as fresh roots without earlier repetition history. Draw risks, exhausted
 budgets or depth limits can yield unknown. DFPN and the original modes limit
 selection to 256 plies. CUDA subtree workers have 128 local path slots, and
-wave selection has 128 levels.
+wave and graph selection have 128 levels.
 The solver does not certify draws.
 
 Optional regression checks use python-chess outside the timed path. Each

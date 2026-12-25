@@ -16,3 +16,14 @@ FENS
 [[ $output == *'"move":"e5d6"'* && $output == *'"move":"a7b8k"'* ]]
 limited=$(echo "8/8/8/8/8/8/p7/K7 w - - 0 1" | "$engine" "$backend" prove 1)
 [[ "$limited" == '{"outcome":"unknown"}' ]]
+if [[ $backend == graph ]]; then
+    # Reuse the arena on a position with same-ply transpositions. Both
+    # searches must rediscover shared edges and pass the native verifier.
+    stats=$(mktemp)
+    trap 'rm -f "$stats" "$stats.out"' EXIT
+    fen=$(head -1 "$(dirname "$0")/ladder.fen")
+    printf '%s\n' "$fen" "$fen" | "$engine" graph prove 2000000 512 \
+        2>"$stats" | cut -d '"' -f4 > "$stats.out"
+    [[ $(cat "$stats.out") == $'win\nwin' ]]
+    [[ $(grep -c 'hits=[1-9]' "$stats") == 2 ]]
+fi

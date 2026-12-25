@@ -11,7 +11,7 @@ head -1 tests/ladder.fen > "$out/input"
 for ((i=0;i<rounds;i++)); do head -5 tests/ladder.fen >> "$out/input"; done
 tail -2 tests/ladder.fen >> "$out/input"
 echo "backend,setting,position,trial,outcome,expanded,stored,verified,search_us,total_us,hits"
-for config in ${CONFIGS:-dfpn/2 native/64 hybrid/64 wave/512}; do
+for config in ${CONFIGS:-dfpn/2 native/64 hybrid/64 wave/512 graph/512}; do
     mode=${config%/*}
     setting=${config#*/}
     "$engine" "$mode" prove "$budget" "$setting" < "$out/input" > "$out/results" 2> "$out/stats" ||

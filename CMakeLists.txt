@@ -24,7 +24,7 @@ endif()
 if(BUILD_TESTING AND UNIX)
     set(proof_backends dfpn)
     if(ENABLE_CUDA)
-        list(APPEND proof_backends native hybrid wave)
+        list(APPEND proof_backends native hybrid wave graph)
     endif()
     foreach(backend IN LISTS proof_backends)
         add_test(NAME proof_${backend} COMMAND bash

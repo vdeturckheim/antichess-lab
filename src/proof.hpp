@@ -219,9 +219,10 @@ inline void prove(Position root, unsigned budget, int batch,
     }
   }
 #ifdef ENABLE_CUDA
-  else if (mode == "native" || mode == "hybrid" || mode == "wave")
+  else if (mode == "native" || mode == "hybrid" || mode == "wave" ||
+           mode == "graph")
     result = device_solve(Board(root), budget, mode == "hybrid", mode == "wave",
-                          batch);
+                          batch, mode == "graph");
 #endif
   else {
     static Search search;

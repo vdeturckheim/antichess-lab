@@ -44,11 +44,12 @@ void gpu_expand(const Board *boards, Expansion *result, int n, bool follow) {
 
 #include "tree.hpp"
 #include <cooperative_groups.h>
+#include <cuda/atomic>
 namespace anti {
 namespace {
 struct State {
   unsigned used, limit, stop;
-  unsigned long long expanded;
+  unsigned long long expanded, hits;
   Bits active;
   unsigned sizes[129], nextCount, done;
 };
@@ -261,16 +262,72 @@ struct Task {
   Board board;
   unsigned id, quota;
 };
+// Each incoming edge keeps its own move. Canonical nodes own child ranges.
+// Equal ply is required so even repeated boards cannot create back edges.
+struct Link {
+  unsigned owner, visited, head, next;
+};
+struct Graph {
+  Link *links = nullptr;
+  Board *keys = nullptr;
+  unsigned *slots = nullptr;
+  unsigned mask = 0;
+
+  __device__ unsigned bind(unsigned id, Board b, unsigned depth, State *state) {
+    Link &edge = links[id];
+    if (edge.owner)
+      return edge.owner - 1;
+    b.turn += 2 * depth;
+    Bits h = b.side[0] ^ (b.side[1] * 0x9e3779b97f4a7c15ULL);
+    for (int k = 1; k <= 6; ++k)
+      h = (h ^ b.pieces[k]) * 0x517cc1b727220a95ULL;
+    h ^= (Bits(b.turn + 131 * (b.ep + 1)) * 0x9e3779b97f4a7c15ULL);
+    keys[id] = b;
+    unsigned start = unsigned(h ^ (h >> 32));
+    for (unsigned j = 0; j < 8; ++j) {
+      cuda::atomic_ref<unsigned, cuda::thread_scope_device> slot(
+          slots[(start + j) & mask]);
+      unsigned value = 0;
+      if (slot.compare_exchange_strong(value, id + 1,
+                                       cuda::memory_order_acq_rel))
+        break;
+      unsigned other = value - 1;
+      const Board &key = keys[other];
+      bool equal = key.turn == b.turn && key.ep == b.ep &&
+                   key.side[0] == b.side[0] && key.side[1] == b.side[1];
+      for (int k = 1; k <= 6 && equal; ++k)
+        equal = key.pieces[k] == b.pieces[k];
+      if (equal) {
+        edge.next = atomicExch(&links[other].head, id);
+        edge.owner = value;
+        atomicAdd(&state->hits, 1ULL);
+        return other;
+      }
+    }
+    // Bounded probing can miss reuse, never assume a match on collision.
+    edge.owner = id + 1;
+    return id;
+  }
+  __device__ void publish(Node *tree, unsigned id) {
+    for (unsigned i = links[id].head; i; i = links[i].next) {
+      Move move = tree[i].move;
+      tree[i] = tree[id];
+      tree[i].move = move;
+    }
+  }
+};
+template <bool Shared>
 __global__ void wavefront(Board root, Node *tree, State *state,
                           const Tables *lookup, Task *queue, unsigned *history,
-                          unsigned width) {
+                          unsigned width, Graph graph) {
   auto grid = cooperative_groups::this_grid();
   auto &sizes = state->sizes;
   auto &nextCount = state->nextCount;
   auto &done = state->done;
   unsigned lane = blockIdx.x * blockDim.x + threadIdx.x;
-  unsigned work = 0;
+  unsigned work = 0, round = 0;
   do {
+    ++round;
     if (!lane) {
       queue[0] = {root, 0, width};
       sizes[0] = (tree[0].solved() || state->stop) ? 0 : 1;
@@ -286,9 +343,23 @@ __global__ void wavefront(Board root, Node *tree, State *state,
       for (unsigned i = lane; i < sizes[depth]; i += blockDim.x * gridDim.x) {
         Task task = current[i];
         unsigned id = task.id;
-        Node &node = tree[id];
         unsigned &saved = history[depth * width + i];
         saved = ~0u;
+        constexpr unsigned publishOnly = 1u << 31;
+        if constexpr (Shared) {
+          id = graph.bind(id, task.board, depth, state);
+          if (atomicExch(&graph.links[id].visited, round) == round)
+            continue;
+          saved = id | publishOnly;
+          if (tree[id].solved())
+            continue;
+          if (tree[id].count) {
+            propagate(tree, id);
+            if (tree[id].solved())
+              continue;
+          }
+        }
+        Node &node = tree[id];
         if (!node.count) {
           unsigned forced[12], length = 0;
           while (true) {
@@ -354,8 +425,12 @@ __global__ void wavefront(Board root, Node *tree, State *state,
       --depth;
       for (unsigned i = lane; i < sizes[depth]; i += blockDim.x * gridDim.x) {
         unsigned id = history[depth * width + i];
-        if (id != ~0u)
+        if (id == ~0u)
+          continue;
+        if (!(id & (1u << 31)))
           propagate(tree, id);
+        if constexpr (Shared)
+          graph.publish(tree, id & ~(1u << 31));
       }
       grid.sync();
     }
@@ -368,6 +443,27 @@ __global__ void wavefront(Board root, Node *tree, State *state,
     atomicAdd(&state->expanded, (unsigned long long)work);
 }
 struct DeviceArena {
+  Graph graph{};
+  unsigned graphCapacity = 0;
+  void resetGraph(unsigned budget) {
+    if (budget > graphCapacity) {
+      check(cudaFree(graph.links));
+      check(cudaFree(graph.keys));
+      check(cudaFree(graph.slots));
+      graph = {};
+      graphCapacity = 0;
+      unsigned size = 1;
+      while (size < budget && size < (1u << 23))
+        size *= 2;
+      graph.mask = size - 1;
+      check(cudaMalloc(&graph.links, sizeof(Link) * budget));
+      check(cudaMalloc(&graph.keys, sizeof(Board) * budget));
+      check(cudaMalloc(&graph.slots, sizeof(unsigned) * size));
+      graphCapacity = budget;
+    }
+    check(cudaMemset(graph.links, 0, sizeof(Link) * budget));
+    check(cudaMemset(graph.slots, 0, sizeof(unsigned) * (graph.mask + 1)));
+  }
   Task *queue = nullptr;
   unsigned *history = nullptr;
   unsigned width = 0;
@@ -393,6 +489,9 @@ struct DeviceArena {
     check(cudaMalloc(&state, sizeof(State)));
   }
   ~DeviceArena() {
+    cudaFree(graph.links);
+    cudaFree(graph.keys);
+    cudaFree(graph.slots);
     cudaFree(queue);
     cudaFree(history);
     cudaFree(tree);
@@ -414,9 +513,12 @@ struct DeviceArena {
 };
 } // namespace
 Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
-                    unsigned steps) {
+                    unsigned steps, bool graph) {
+  wave |= graph;
   static DeviceArena arena;
   arena.prepare(budget);
+  if (graph)
+    arena.resetGraph(budget);
   auto tree = arena.tree;
   auto state = arena.state;
   static std::vector<Node> host;
@@ -432,10 +534,10 @@ Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
   if (!hybrid) {
     if (wave) {
       void *waveArgs[] = {&root,        &tree,          &state, &arena.lookup,
-                          &arena.queue, &arena.history, &steps};
-      check(cudaLaunchCooperativeKernel((void *)wavefront,
-                                        std::min(16u, (steps + 255) / 256), 256,
-                                        waveArgs));
+                          &arena.queue, &arena.history, &steps, &arena.graph};
+      check(cudaLaunchCooperativeKernel(
+          graph ? (void *)wavefront<true> : (void *)wavefront<false>,
+          std::min(16u, (steps + 255) / 256), 256, waveArgs));
       check(cudaGetLastError());
     } else
       check(cudaLaunchCooperativeKernel((void *)workers, 64, 64, args));
@@ -469,6 +571,6 @@ Result device_solve(Board root, unsigned budget, bool hybrid, bool wave,
     check(cudaMemcpy(host.data() + 1, tree + 1, (used - 1) * sizeof(Node),
                      cudaMemcpyDeviceToHost));
   }
-  return {host.data(), size_t(summary.expanded), used, 0};
+  return {host.data(), size_t(summary.expanded), used, size_t(summary.hits)};
 }
 } // namespace anti
