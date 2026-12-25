@@ -1,0 +1,7 @@
+round,move,verified_fragments,unique_states,verified_nodes,peak_rss_kib,merge_s
+leverage,g1h3,6,17681,18754,10240,0.04
+leverage,g2g4,757,1045091,1507184,372992,5.93
+leverage,g2g3,592,1792718,4357647,722176,8.46
+leverage2,g1h3,4,17801,18754,10240,0.04
+leverage2,g2g4,754,1224531,1485265,462720,6.61
+leverage2,g2g3,607,1829557,4283773,693824,13.00
