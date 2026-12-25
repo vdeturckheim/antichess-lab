@@ -1,0 +1,22 @@
+[package]
+name = "sheltered"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+default-run = "sheltered"
+[dependencies]
+shakmaty = { version = "=0.30.3", features = ["variant"] }
+shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
+
+[[bin]]
+name = "sheltered"
+path = "study.rs"
+
+[[bin]]
+name = "prefix"
+path = "../pair-prefix.rs"
+
+[[bin]]
+name = "ordered"
+path = "../six.rs"
