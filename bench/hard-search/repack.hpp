@@ -20,6 +20,10 @@ struct Repack {
       n.pending = 0;
       return;
     }
+#ifdef HARD_SEED
+    if (n.pending == graft::marker)
+      return;
+#endif
     if (!n.pn && n.first) {
       U best = n.first;
       while (best && search.tree[best].dn)
@@ -50,7 +54,10 @@ struct Repack {
     for (U i = 1; i <= old; ++i)
       if (map[i]) {
         Slot n = search.tree[i];
-        n.first = map[n.first];
+#ifdef HARD_SEED
+        if (n.pending != graft::marker)
+#endif
+          n.first = map[n.first];
         n.next = map[n.next];
         search.tree[map[i]] = n;
       }

@@ -229,3 +229,76 @@ To launch additional cold searches on the missing replies, use
 after the guided trial script. This schedules three more rounds for 1.b4.
 Each round writes its chosen Black moves and the remaining White defenses
 under `build/runs/wave-*`. Scripts use GNU xargs and taskset on Linux.
+
+### Further rounds
+
+[Five additional hints](alternatives.lines) come from the public explorer's
+analysis of [4.Ba3](https://antichess.onrender.com/#pgn=b4_c5_bxc5_a5_c6_Nxc6_Ba3),
+[6.Bxe7](https://antichess.onrender.com/#pgn=b4_c5_bxc5_a5_c6_Nxc6_d3_g5_Bxg5_Nb4_Bxe7),
+[6.Kxf2](https://antichess.onrender.com/#pgn=b4_c5_bxc5_a5_c6_Nxc6_g4_Qb6_Na3_Qxf2_Kxf2),
+[3.c4](https://antichess.onrender.com/#pgn=h3_Nh6_f3_e6_c4) and
+[2.Qa4](https://antichess.onrender.com/#pgn=c3_e5_Qa4).
+The [archived rounds](waves/) freeze the other candidate moves for
+reproduction. Waves 1–8 targeted 1.b4, waves 10–12 targeted 1.h3 and 1.c3.
+Each wave can split a single unresolved line into many. The number of
+unresolved leaves can increase even as more defenses are proved.
+
+```sh
+# Continue from the root.sh and prefix.sh runs above.
+CORES="0 1 2 3" bench/hard-search/waves.sh
+bench/hard-search/records.sh >build/hard-trials.csv
+build/inventory tests/harder.fen build/hard-trials.csv
+```
+
+The [inventory](inventory.csv) deduplicates [ordinary cold trials](trials.csv)
+by position, turn, en passant square and halfmove clock. Distinct positions
+can include both an ancestor and its descendants. Each solved row reflects
+a successful standalone replay. A position is unresolved if none of its
+trials returned a verified answer. Separate experiments with repacking or
+an imported strategy pool are excluded from this tally.
+
+## Sharing strategy fragments
+
+The [importer](import.cpp) checks Black-winning JSON trees again before
+building a read-only memory-mapped [pool](seed.hpp) of exact boards, each
+with a pointer into the underlying proof. On collision the larger subtree
+wins the slot. For the same board we keep the smaller tree. Full board
+comparison prevents hash collisions from establishing a win. The pool
+omits the halfmove clock and history. Every strategy using it must pass
+fresh verification from the new root. An incompatible graft can therefore
+waste a trial. The binary pool is disposable and host-specific.
+
+The [1.h4 test](pool-h4.sh) starts over from the opening with 20M slots,
+a 2^20 local cache and depth parameter 72. It has no prescribed first
+move. The full pool uses [56 previously checked leaves](pool4.rows) of
+the 2...Bh6 strategy. The two ablations remove one proof apiece. All
+[three repeats per condition](pool4.csv) produced identical node counts.
+
+| Preloaded leaves | Expansions | Pool hits | Median seconds | Outcome |
+|---|---:|---:|---:|---|
+| None | 19,840,296 | 0 | 5.551 | Unknown |
+| All 56 | 399,677 | 434 | 0.505 | Black win |
+| Omit 3.gxh6 | 402,198 | 432 | 0.556 | Black win |
+| Omit 7.c5 | 19,713,261 | 766 | 4.482 | Unknown |
+
+Both successful conditions yielded 1,181,872 verified nodes. The times
+include internal verification but exclude standalone replay and all prior
+work to solve, check and index the fragments. The host ran concurrent
+searches. This is a coverage sensitivity test. One missing difficult
+branch defeated the strategy even with many more cache hits.
+
+```sh
+# From the same Linux build directory after the guided trials.
+bash bench/hard-search/smoke-pool.sh
+bash bench/hard-search/pool-h4.sh
+bash bench/hard-search/pool-test.sh
+bash bench/hard-search/retry.sh
+```
+
+For 1.b4 the [first pool](pool5.rows) used 312 previously replayed
+subtrees. With 440M slots, a 2^22 cache, depth parameter 110 and up to
+six collections, the root stayed unresolved after 484,046,885 expansions
+and 48,780 pool hits. The matching cold run stayed unresolved after
+530,760,421 expansions. Both stopped when the second collection recovered
+less than 5% of space. The amounts of work differ, so neither time
+supports a speedup claim.

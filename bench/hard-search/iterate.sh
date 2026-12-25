@@ -14,7 +14,7 @@ indices=("$@")
 for ((wave=first;wave<=last;++wave));do
   archive="build/runs/wave-$wave"
   mkdir -p "$archive"
-  lists=("$study"/{h4,deeper,drill,guided,next}.lines)
+  lists=("$study"/{h4,deeper,drill,guided,next,alternatives}.lines)
   for ((prev=1;prev<wave;++prev));do
     if [[ -s build/runs/wave-$prev/moves.lines ]];then lists+=("build/runs/wave-$prev/moves.lines");fi
   done

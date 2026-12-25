@@ -2,6 +2,9 @@
 // prior and occupy no slots until they actually receive work.
 #include "../../src/fen.hpp"
 #include "../../src/proof.hpp"
+#ifdef HARD_SEED
+#include "seed.hpp"
+#endif
 #include <fstream>
 #include <iomanip>
 using namespace anti;
@@ -26,6 +29,9 @@ std::string uci(Move m) {
   return s;
 }
 struct Compact {
+#ifdef HARD_SEED
+  graft::View pool;
+#endif
   std::unique_ptr<Slot[]> tree;
   std::unique_ptr<CacheEntry[]> cache;
   U bits, cap, scale, slack, used = 1;
@@ -88,6 +94,18 @@ struct Compact {
       ++hits;
       return;
     }
+#ifdef HARD_SEED
+    if (pool.head) {
+      auto imported = pool.find(b);
+      if (imported) {
+        n.first = imported;
+        n.pending = graft::marker;
+        n.pn = b.turn ? 0 : infinity;
+        n.dn = b.turn ? infinity : 0;
+        return;
+      }
+    }
+#endif
     MoveBuffer<MaxMoves> list;
     bool ready = false;
     U us = shedCost(b.side[b.turn], scale),
@@ -167,12 +185,42 @@ struct Compact {
     }
   }
   std::vector<Node> proof{1};
+#ifdef HARD_SEED
+  void importProof(U source, U dest, U depth, bool win, Move incoming) {
+    if (depth > 512 || proof.size() > 32000000)
+      throw DrawRisk{};
+    if (source >= pool.head->count)
+      throw std::runtime_error("invalid strategy index");
+    auto &n = pool.nodes[source];
+    if (n.count > MaxMoves || n.first > pool.head->count ||
+        n.count > pool.head->count - n.first)
+      throw std::runtime_error("invalid strategy range");
+    auto first = U(proof.size());
+    proof[dest] = Node{.first = first,
+                       .proof = win ? 0 : infinity,
+                       .disproof = win ? infinity : 0,
+                       .move = incoming,
+                       .count = n.count};
+    proof.resize(first + n.count);
+    for (U j = 0; j < n.count; j++) {
+      Slot tmp{};
+      tmp.move = pool.nodes[n.first + j].move;
+      importProof(n.first + j, first + j, depth + 1, !win, tmp.get());
+    }
+  }
+#endif
   void extract(U id, U dest, U depth = 0) {
     if (depth > 512 || proof.size() > 32000000)
       throw DrawRisk{};
     const auto &n = tree[id];
     if (!n.solved() || n.excluded())
       throw std::logic_error("open proof edge");
+#ifdef HARD_SEED
+    if (n.pending == graft::marker) {
+      importProof(n.first, dest, depth, !n.pn, n.get());
+      return;
+    }
+#endif
     U first = proof.size();
     auto &out = proof[dest];
     out.move = n.get();
@@ -236,6 +284,13 @@ int main(int argc, char **argv) try {
     if (c.cutoff > 256)
       throw std::runtime_error("depth > 256");
   }
+#ifdef HARD_SEED
+  if (auto *path = std::getenv("POOL")) {
+    if (c.target != 1)
+      throw std::runtime_error("only Black strategy pools supported");
+    c.pool.open(path);
+  }
+#endif
   c.visit(1, Board(p), infinity, infinity, 0);
   if (auto *rounds = std::getenv("REPACK")) {
     if (!c.cutoff)
@@ -278,10 +333,16 @@ int main(int argc, char **argv) try {
             << c.hits << "," << std::chrono::duration<double>(end - t).count()
             << "," << std::chrono::duration<double>(done - t).count() << ","
             << n.pn << "," << n.dn << "," << c.exclusions << '\n';
+#ifdef HARD_SEED
+  std::cerr << "#imports " << c.pool.hits << "\n";
+  if (n.pending == graft::marker)
+    return 0;
+#endif
   for (U j = n.first; j; j = c.tree[j].next) {
     auto &ch = c.tree[j];
     std::cerr << uci(ch.get()) << " " << ch.pn << " " << ch.dn << '\n';
   }
+  return 0;
 } catch (const std::exception &e) {
   std::cerr << e.what() << '\n';
   return 1;
