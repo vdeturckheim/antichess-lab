@@ -73,3 +73,34 @@ g++ -O3 -std=c++20 -fopenmp "$r/find.cpp" -o "$d/find"
 cmp "$d/draws.fen" "$r/draws.fen"
 gzip -dc "$r/exit.dag.gz" |cmp - "$d/generated.dag"
 ~~~
+
+## Can a pawn promote into this cycle?
+
+Yes, but Black can do better. Among the 80 draws, only two have White
+to move and the Black king on rank one. Reflecting files exchanges them.
+For either, replacing the king by a pawn one rank back gives a legal
+straight promotion. One parent is
+
+~~~text
+7R/7R/3R2RR/7R/4R3/8/2p5/8 b - - 0 1
+~~~
+
+| Black promotion | Result for Black | Remaining plies |
+|---|---|---:|
+| [Knight](promotion/N.dag.gz) | Loss | 14 |
+| [Bishop](promotion/B.dag.gz) | Win | 7 |
+| [Rook](promotion/R.dag.gz) | Loss | 14 |
+| [Queen](promotion/Q.dag.gz) | Win | 7 |
+| King | Draw | Infinite under optimal unclocked play |
+
+Thus promoting to king can reach a drawn position even though the
+[seven-rooks-against-pawn table](../../pawn/EIGHT.md) has **no draws**.
+Under a capture promotion there would be only six rooks left.
+Distances are from the checked ranks. Replay establishes each winner
+and the length of the stored strategy against longest resistance.
+
+Use Bash 4 or newer. Run `bash bench/seven/rare/promotion/replay.sh`
+alongside the draw checker. It lists the two drawn successors and checks
+all four decisive strategies for the representative. With the RN, RB,
+RR and RQ archives, build/seven/check and build/seven/export, regenerate
+the strategies via `bash bench/seven/rare/promotion.sh`.
