@@ -9,6 +9,27 @@ and maxima](large/results.csv) are from the mover's perspective under
 unclocked antichess. The draw rule here is infinite play. Do not infer
 a 50-move result from a long unclocked win.
 
+## Completed census
+
+All **25 classes** passed exhaustive verification. Across 1,770,466,147,200
+placements with turn, the mover has 937,149,063,468 wins, 27,162,710,164
+draws and 806,154,373,568 losses. The maximum of 120 plies occurs in
+seven kings against one. The [separate clock audit](../endgame-study/homogeneous/)
+shows that the ordinary 100-ply limit preserves every optimal distance
+in this material family when the clock starts at zero.
+
+Of the 25 public unknowns, White wins 22, draws one and loses two.
+Both losses take three plies. One has seven queens facing a knight,
+the other seven kings facing a bishop. All 24 decisive samples have
+offline strategies. The two additional one-ply controls agree with
+the public endpoint. No benchmark involved searching for these
+particular outcomes before choosing the examples.
+
+Summing the [per-class intervals](large/jobs.csv) gives 7,157 seconds
+of generation and 2,085 seconds of independent checking on two
+overlapping workers. For a paired CPU and CUDA speed comparison see
+[the smaller complete tables](MATCH.md).
+
 ## Four examples
 
 The [public service](EIGHT-PRIOR.md) returned unknown on every quiet

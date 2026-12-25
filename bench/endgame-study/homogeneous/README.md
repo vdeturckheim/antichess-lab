@@ -17,8 +17,8 @@ Five kings can take longer to reach a capture than seven.
 | Six kings | 118 | 94 | ≤87 |
 | Seven kings | 120 | 88 | ≤87 |
 
-We checked 173 material orientations at publication, including 23 of
-the 25 eight-piece orientations. The total was 1,870,786,487,424
+We checked all 175 material orientations, including all 25 eight-piece
+orientations. The total is 2,012,423,779,200
 placements and turns, counting colors as listed, including unreachable
 positions. The [audit](audit.rs) prints current coverage and rejects any
 additional class requiring a dedicated clock search. This study is
