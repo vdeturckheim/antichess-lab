@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 publish = false
+default-run = "capture-masks"
 [dependencies]
 shakmaty = { version = "=0.30.3", features = ["variant"] }
 shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
@@ -11,3 +12,15 @@ shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
 [[bin]]
 name = "capture-masks"
 path = "capture.rs"
+
+[[bin]]
+name = "pairs-five"
+path = "five.rs"
+
+[[bin]]
+name = "ten"
+path = "ten.rs"
+
+[[bin]]
+name = "six-alike"
+path = "six.rs"

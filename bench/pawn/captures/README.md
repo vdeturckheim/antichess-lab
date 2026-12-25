@@ -96,3 +96,10 @@ bash bench/pawn/captures/check.sh compact
 bash bench/cross-check/fetch.sh
 bash bench/pawn/captures/check.sh compact --forward
 ~~~
+
+## Follow-up
+
+[Destination pairs through five and six alike](PAIRS.md) extends the
+census to 443 of 528 possible pairs. [Ten winning promotions](TEN.md)
+gives a table-free replay of the unique five-White example up to file
+reflection with ten wins and neither immediate capture.
