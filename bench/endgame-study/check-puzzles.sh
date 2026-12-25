@@ -20,5 +20,6 @@ done
 "$tmp/peaks" "$dir" | diff - "$src/peaks.csv"
 "$tmp/puzzle" "$dir" | diff - "$src/puzzle.csv"
 "$tmp/puzzle" "$dir" hundred | diff - "$src/hundred.csv"
+"$tmp/puzzle" "$dir" extrema < "$src/peaks.csv" | diff - "$src/extrema.csv"
 "$tmp/witness" "$dir/RQKvK.i16" | diff - "$src/witness.csv"
 echo 'All CPU puzzle checks passed.'

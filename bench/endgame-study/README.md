@@ -1,7 +1,11 @@
 # Winning before the clock runs out
 
-[Five-piece puzzles and clock experiments](FIVE.md) include a unique winning
-move that changes a 14-ply win to 108 plies under a late clock.
+* [Five-piece clock experiments](FIVE.md) find seven diagrams where a
+  deadline adds a hundred plies to the fastest win.
+* [A 96-ply first sacrifice](BBKK.md) depends on the clock differing by
+  a single ply.
+* [CPU versus CUDA](RACE.md) compares time to an independently checked
+  White-win table on one GB10.
 
 What happens when a player follows a shortest winning line in pawnless
 antichess, but the opponent defends by trying to reach a draw on the move

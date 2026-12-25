@@ -1,0 +1,3 @@
+solver,threads,rounds,solve_s,check_s,verified_s,peak_rss_kib
+CPU,20,33,1.46755,0.567872,2.03542,646976
+CUDA,20,33,0.673359,0.565097,1.23846,706560

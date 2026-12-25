@@ -195,14 +195,70 @@ void show(const Position &p, int spare, std::string line, int ply) {
   if (!ply && count != 1)
     throw std::runtime_error("expected unique move");
 }
+// Follow every line on which both sides optimize the clocked distance.
+// This second check of the maximal-delay examples has no bitboard or
+// symmetry code and searches all legal moves at each node.
+void optimal(const Position &p, int spare, int value, const std::string &fen,
+             std::string line, int winning) {
+  auto moves = legal(p);
+  std::vector<Move> best;
+  int count = 0;
+  for (int i = 0; i < moves.count; ++i) {
+    Move m = moves.items[i];
+    int v = child(p, m, spare);
+    count += v < 0;
+    if (value == (value > 0 ? 1 - v : -1 - v))
+      best.push_back(m);
+  }
+  if (best.empty())
+    throw std::runtime_error("missing optimal move");
+  if (line.empty())
+    winning = count;
+  for (auto m : best) {
+    std::string next = line.empty() ? move(m) : line + " " + move(m);
+    if (p.squares[m.to]) {
+      if (!p.side || p.squares[m.to] != Knight || m.to != 1 || value != -110)
+        throw std::runtime_error("unexpected final offer");
+      std::cout << fen << "," << winning << "," << next << ",108\n";
+    } else {
+      if (!spare)
+        throw std::runtime_error("late quiet move");
+      optimal(play(p, m), spare - 1, value > 0 ? 1 - value : -1 - value, fen,
+              next, winning);
+    }
+  }
+}
+void extrema() {
+  std::cout
+      << "fen,winning_first_moves,optimal_line_to_capture,remaining_plies\n";
+  std::string row;
+  int count = 0;
+  std::getline(std::cin, row);
+  while (std::getline(std::cin, row)) {
+    std::string fen = row.substr(0, row.find(','));
+    int h = std::stoi(fen.substr(fen.rfind(" - - ") + 5));
+    if (h < 93 || h > 98)
+      throw std::runtime_error("unexpected starting clock");
+    auto p = parse(fen);
+    int r = five(p, 99 - h);
+    if (r != std::stoi(row.substr(row.rfind(',') + 1)) + 1)
+      throw std::runtime_error("peak replay mismatch");
+    optimal(p, 99 - h, r, fen, "", 0);
+    ++count;
+  }
+  if (count != 14)
+    throw std::runtime_error("missing peak positions");
+}
 int main(int argc, char **argv) try {
   bool hundred = argc == 3 && std::string(argv[2]) == "hundred";
-  if (argc != 2 && !hundred)
-    throw std::runtime_error("puzzle ATLAS_RAW_DIR [hundred]");
+  bool peaks = argc == 3 && std::string(argv[2]) == "extrema";
+  if (argc != 2 && !hundred && !peaks)
+    throw std::runtime_error("puzzle ATLAS_RAW_DIR [hundred|extrema]");
   int slot = 0;
   std::vector<std::string> names =
-      hundred ? std::vector<std::string>{"NRQvK", "NRKvK", "NQKvK", "RQKvK"}
-              : std::vector<std::string>{"BKKvK", "NBKvK", "NKKvK"};
+      (hundred || peaks)
+          ? std::vector<std::string>{"NRQvK", "NRKvK", "NQKvK", "RQKvK"}
+          : std::vector<std::string>{"BKKvK", "NBKvK", "NKKvK"};
   const std::string letters = " PNBRQK";
   for (const auto &name : names) {
     auto &r = tables[slot++];
@@ -214,6 +270,10 @@ int main(int argc, char **argv) try {
     if (!f.read(reinterpret_cast<char *>(r.data()), N * sizeof(int16_t)) ||
         f.peek() != EOF)
       throw std::runtime_error("rank file missing");
+  }
+  if (peaks) {
+    extrema();
+    return 0;
   }
   if (hundred) {
     Position pos = parse("5Q2/8/8/8/8/2R5/3N1K2/k7 w - - 98 1");

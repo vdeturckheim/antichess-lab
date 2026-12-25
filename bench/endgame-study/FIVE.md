@@ -25,6 +25,13 @@ has **seven diagrams up to rotation and reflection**. Each occurs at
 two clocks, always with eight orientations, giving 112 diagram and clock
 pairs. The black king stands in the corner in six of the seven diagrams.
 
+**Each diagram has just one winning first move.** The same sacrifice
+ends all 26 [optimal continuations](extrema.csv) to the first capture
+in the listed orientations. White offers a knight on b1. Black must
+take it, leaving a win in 108 plies. The two longest examples require
+a queen maneuver first. The CPU puzzle checker confirms these lines
+with an independent square-array search.
+
 | Clocks | Diagrams up to symmetry | Unclocked | Clocked |
 |---|---:|---:|---:|
 | 97 and 98 | 4 | 10 | 110 |
