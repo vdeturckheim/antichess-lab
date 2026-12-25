@@ -3,7 +3,9 @@
 #include "../../src/board.hpp"
 #include <algorithm>
 #include <chrono>
+#ifndef CPU_SEVEN
 #include <cuda_runtime.h>
+#endif
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
@@ -73,8 +75,12 @@ struct Layer {
     return index * 2 + turn;
   }
   __device__ static Bits swapBytes(Bits v) {
+#ifdef CPU_SEVEN
+    return __builtin_bswap64(v);
+#else
     return (Bits(__byte_perm(U(v), 0, 0x0123)) << 32) |
            __byte_perm(U(v >> 32), 0, 0x0123);
+#endif
   }
   __device__ Bits attacks(int type, int s, Bits occupied) const {
     if (type == Knight || type == King)
@@ -104,8 +110,7 @@ struct Layer {
     }
   }
 };
-__global__ void seed(Layer g, const short *prev) {
-  Id i = Id(blockIdx.x) * blockDim.x + threadIdx.x;
+__device__ inline void seedAt(Layer g, const short *prev, Id i) {
   if (i >= Id(16) * g.span)
     return;
   int a;
@@ -149,11 +154,14 @@ __global__ void seed(Layer g, const short *prev) {
   g.state[2 * i] = x;
   g.state[2 * i + 1] = y;
   U events = (abs(x) > bias ? 1u : 0u) | (abs(y) > bias ? 2u : 0u);
+#ifdef CPU_SEVEN
+  g.events[i >> 4] |= events << ((i & 15) * 2);
+#else
   if (events)
     atomicOr(g.events + (i >> 4), events << ((i & 15) * 2));
+#endif
 }
-__global__ void propagate(Layer g, int depth) {
-  U word = blockIdx.x * blockDim.x + threadIdx.x;
+__device__ inline void propagateAt(Layer g, int depth, U word) {
   if (word >= g.span)
     return;
   U pending = g.events[word];
@@ -192,12 +200,23 @@ __global__ void propagate(Layer g, int depth) {
   if (work || later)
     atomicExch(g.dirty, 1u);
 }
-__global__ void pack(Layer g, short *dst) {
-  Id id = Id(blockIdx.x) * blockDim.x + threadIdx.x;
+__device__ inline void packAt(Layer g, short *dst, Id id) {
   if (id >= Id(32) * g.span)
     return;
   int x = g.state[id];
   dst[id] = x > bias ? x - bias : x < -bias ? x + bias : 0;
+}
+#ifdef CPU_SEVEN
+} // namespace seven
+#else
+__global__ void seed(Layer g, const short *prev) {
+  seedAt(g, prev, Id(blockIdx.x) * blockDim.x + threadIdx.x);
+}
+__global__ void propagate(Layer g, int depth) {
+  propagateAt(g, depth, blockIdx.x * blockDim.x + threadIdx.x);
+}
+__global__ void pack(Layer g, short *dst) {
+  packAt(g, dst, Id(blockIdx.x) * blockDim.x + threadIdx.x);
 }
 void check(cudaError_t e) {
   if (e != cudaSuccess)
@@ -208,7 +227,7 @@ template <class T> T *alloc(size_t n) {
   check(cudaMalloc(&p, n * sizeof(T)));
   return p;
 }
-#ifndef EIGHT_MAN
+#if !defined(EIGHT_MAN) && !defined(SEVEN_LIBRARY)
 void run(std::string pair, int maxN, std::string dir) {
   std::string types = "  NBRQK";
   if (pair.size() != 2 ||
@@ -319,4 +338,5 @@ int main(int argc, char **argv) try {
   std::cerr << e.what() << std::endl;
   return 1;
 }
+#endif
 #endif
