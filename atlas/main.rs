@@ -1,4 +1,5 @@
 mod five;
+mod promotions;
 mod single;
 mod symmetry;
 fn classes() -> Vec<String> {
@@ -348,6 +349,7 @@ fn unpack(source: &Path, target: &Path, subset: &[String]) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("promotions") => promotions::run(Path::new(&args[2])),
         Some("probe5")=>five::probe(Path::new(&args[2]),&args[3]),
         Some("single")=>single::probe(Path::new(&args[2]),&args[3]),
         Some("classes") => {

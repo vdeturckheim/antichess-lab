@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five promotions | Antichess Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:#172c34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:990px;margin:5vh auto;padding:20px}h1{font:clamp(30px,5vw,55px) Georgia,serif;margin:.25em 0}
+small{font-weight:bold;letter-spacing:.14em;color:#256453}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%;margin-top:28px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;box-shadow:0 4px 15px #102c3420;align-self:start;container-type:inline-size}
+#board span{display:grid;place-items:center;background:#fcf7e4;font:10cqw/1 "DejaVu Sans","Apple Symbols",serif}
+#board .dark{background:#86aaa1}button{font:inherit;font-weight:600;background:transparent;color:inherit;border-radius:8px;border:1px solid;padding:.6em .8em;cursor:pointer}
+#options{display:flex;gap:6px;flex-wrap:wrap}button[aria-pressed=true]{color:#fff;background:#165144}
+#choice{font:26px Georgia,serif;margin:18px 0 6px}#results{display:flex;gap:.7em;flex-wrap:wrap}b{color:#165144}
+code{display:block;background:white;padding:12px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:680px){section{display:flex;flex-direction:column;gap:24px}#board{width:100%;max-width:410px}}
+</style><main>
+<small>ANTICHESS LAB &nbsp; / &nbsp; 32 POSITIONS</small>
+<h1>Which promotions win?</h1>
+Select exactly the pieces you want to win for Black. Each combination has a diagram with the fewest possible pawnless White pieces. Black has one pawn and must promote without capturing.
+<section><div id="board" aria-label="White at bottom"></div><div>
+<div id="options"></div><div aria-live="polite">
+<div id="choice"></div><div id="results"></div><p id="count"></p><code id="fen"></code></div>
+<p>White's first rank is at the bottom. Both kings move as ordinary pieces. Outcomes assume no move clock. The alternatives can lose or draw.</p>
+<button id="next">Next example →</button></div></section>
+<script>
+const rows=[
+["-",1,"LLLLL","8/8/8/8/8/2N5/2p5/8 b - - 0 1",1322],
+["N",1,"WLLLL","8/8/8/8/8/8/p3N3/8 b - - 0 1",40],
+["B",1,"LWLLL","8/8/8/8/8/8/p7/2N5 b - - 0 1",104],
+["NB",2,"WWLLL","8/8/8/8/8/8/p7/2N1N3 b - - 0 1",1878],
+["R",1,"LLWLL","8/8/8/8/8/2K5/p7/8 b - - 0 1",164],
+["NR",1,"WLWLL","8/8/8/8/8/8/p7/3N4 b - - 0 1",22],
+["BR",2,"LWWLL","8/8/8/8/5N2/8/Np6/8 b - - 0 1",2348],
+["NBR",2,"WWWLL","8/8/8/8/1N6/8/p2N4/8 b - - 0 1",68],
+["Q",2,"LLLWD","8/K7/8/8/8/8/p3N3/8 b - - 0 1",112],
+["NQ",3,"WLLWL","8/8/8/8/8/R7/1Np5/B7 b - - 0 1",436],
+["BQ",2,"LWLWD","8/4N3/8/8/5N2/8/p7/8 b - - 0 1",336],
+["NBQ",3,"WWLWL","8/8/8/8/8/1B6/Np6/3N4 b - - 0 1",1638],
+["RQ",1,"LDWWD","1B6/8/8/8/8/8/1p6/8 b - - 0 1",100],
+["NRQ",2,"WLWWD","N7/4N3/8/8/8/8/3p4/8 b - - 0 1",12],
+["BRQ",1,"LWWWL","8/8/8/8/8/8/p7/4N3 b - - 0 1",20],
+["NBRQ",2,"WWWWD","8/8/1N6/8/8/8/1p6/7N b - - 0 1",28],
+["K",1,"LLLLW","8/8/8/1N6/8/8/3p4/8 b - - 0 1",12],
+["NK",1,"WLLLW","8/8/8/8/8/8/1p3N2/8 b - - 0 1",28],
+["BK",1,"LWLLW","8/8/8/8/8/8/pN6/8 b - - 0 1",52],
+["NBK",1,"WWLLW","8/8/8/8/8/8/p5N1/8 b - - 0 1",36],
+["RK",2,"LLWLW","8/8/8/8/7N/8/pN6/8 b - - 0 1",538],
+["NRK",1,"WLWLW","8/8/8/8/4N3/8/p7/8 b - - 0 1",64],
+["BRK",2,"LWWLW","8/8/N7/8/8/8/p7/5N2 b - - 0 1",252],
+["NBRK",2,"WWWLW","N7/8/8/8/8/8/p7/7N b - - 0 1",48],
+["QK",2,"LDLWW","8/8/8/1N6/8/8/2p5/6K1 b - - 0 1",2],
+["NQK",2,"WDLWW","8/8/8/N7/8/8/3p4/7K b - - 0 1",4],
+["BQK",3,"LWLWW","8/8/8/4N3/2N5/3N4/p7/8 b - - 0 1",3548],
+["NBQK",3,"WWLWW","8/8/8/8/1N6/8/NpR5/8 b - - 0 1",2372],
+["RQK",2,"LLWWW","3N4/8/8/8/8/8/K2p4/8 b - - 0 1",22],
+["NRQK",2,"WDWWW","8/8/N7/8/8/8/2p5/6K1 b - - 0 1",48],
+["BRQK",1,"LWWWW","8/8/8/8/8/8/p7/6N1 b - - 0 1",86],
+["NBRQK",1,"WWWWW","8/8/8/8/8/8/p7/5N2 b - - 0 1",360],
+]
+const el=id=>document.getElementById(id), names=['Knight','Bishop','Rook','Queen','King']
+let pick=9
+const buttons=names.map((name,i)=>{
+ const button=document.createElement('button')
+ button.textContent=name
+ button.onclick=()=>{pick^=1<<i;show()}
+ el('options').append(button)
+ return button
+})
+function show(){
+ const [abbr,n,result,fen,total]=rows[pick]
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(pick>>i&1))))
+ el('choice').textContent=abbr==='-'?'No winning choice':abbr+' win'+(abbr.length===1?'s':'')
+ el('results').textContent=[...result].map((c,i)=>'NBRQK'[i]+' '+({W:'win',L:'loss',D:'draw'})[c]).join(' · ')
+ el('fen').textContent=fen
+ el('count').textContent='Minimum opposition: '+n+' White '+(n===1?'piece':'pieces')+'. '+total.toLocaleString('en')+' diagrams realize this winning set at that minimum.'
+ const board=el('board')
+ board.replaceChildren()
+ const cells=fen.split(' ')[0].replaceAll('/','').replace(/[1-8]/g,n=>' '.repeat(+n))
+ Array.from(cells).forEach((c,i)=>{
+   const sq=document.createElement('span')
+   sq.className=(i+Math.floor(i/8))%2?'dark':''
+   sq.textContent=({p:'♟',N:'♘',B:'♗',R:'♖',Q:'♕',K:'♔'})[c]||' '
+   board.append(sq)
+ })
+}
+el('next').onclick=()=>{pick=(pick+1)%32;show()}
+show()
+</script></main></html>
