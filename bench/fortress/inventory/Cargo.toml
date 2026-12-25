@@ -1,0 +1,8 @@
+[package]
+name = "stalemate-inventory"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+varisat = "=0.2.2"
