@@ -85,6 +85,9 @@ the set of available states.
 | Condition 3 with initial budget | 2,735,601 | 558,846,056,518 | 140 | 51 |
 | Condition 3 then mode 4 | 2,699,141 | 785,741,284,226 | 140 | 51 |
 | Condition 3 then mode 5 | 2,732,232 | 558,846,056,518 | 140 | 51 |
+| Condition 3 with larger budget | 2,736,832 | 557,205,623,464 | 140 | 51 |
+| Larger budget then mode 4 | 2,700,418 | 783,622,619,959 | 140 | 51 |
+| Larger budget then mode 5 | 2,733,415 | 557,205,623,464 | 140 | 51 |
 
 The [first expansion runs](bridge-root.csv) had a much greater impact
 than local reassignment of choices. The pool changed by only 268,631
@@ -107,6 +110,16 @@ maximum line of 140 plies in this comparison. Their objectives differ.
   tree growth. Its expanded proof is **192.23 times smaller** than
   the original, with 225,275 fewer Black decisions. It occupies
   2,666,358 bytes compressed.
+
+We also tested sensitivity to the budget. A [complete scan](bridge-full.csv)
+under condition 3 with a five-million-state allowance added 2,749,788
+states. The expanded cost fell another 0.29% compared with the capped
+scan. The number of decisions increased by 1,231. Repeating
+[the local optimization](refine-full.csv) confirmed the same trade-off.
+For identical mode and a larger budget we saw slightly smaller expanded
+trees with slightly more distinct decisions in both cases. The two
+archived variants use the original budget. All expanded-budget results
+can be regenerated from those same scripts and the initial certificate.
 
 These are alternative proofs of an already solved opening. We have
 no basis to compare our exact-state counts directly with external
@@ -131,6 +144,8 @@ s=bench/hard-search
 "$s/bridge-root.sh"
 "$s/bridge-repeat.sh"
 "$s/refine-root.sh"
+"$s/bridge-full.sh"
+"$s/refine-root.sh" full
 gzip -dc "$s/proofs/b4-whole-choices.dag.gz" |cmp - build/prune/refine-4.dag
 gzip -dc "$s/proofs/b4-whole-tree.dag.gz" |cmp - build/prune/refine-5.dag
 ```
