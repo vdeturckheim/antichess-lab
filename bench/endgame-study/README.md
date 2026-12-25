@@ -11,6 +11,49 @@ non-overlapping placement in the orientation listed in [Atlas 2](../../data/FOUR
 including unreachable positions. Rotations and reflections count separately,
 identical pieces are interchangeable, and each side to move counts once.
 
+## All 100 clocks
+
+Among the 295 classes, every class has a position where a late clock
+turns a decisive result into a draw. In 188 classes some surviving result
+takes longer. In 204 classes the choice among equally fast moves can
+change a win to a draw. These counts include all starting clocks.
+
+The first delay occurs at clock 5. The maximum is **40 extra plies**,
+seen only in NBKvR. The number of slower wins peaks at clock 95. At clock
+99 any quiet move draws, so every surviving win must already have reached
+a reset or terminal boundary and suffers no delay.
+
+| Initial clock | Newly drawn | Slower | Must deviate | Tie-sensitive | Max extra plies |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 448,752 | 0 | 3,632 | 1,064 | 0 |
+| 5 | 514,296 | 312 | 6,456 | 2,288 | 2 |
+| 25 | 2,350,548 | 70,820 | 79,012 | 13,568 | 18 |
+| 50 | 10,306,832 | 1,380,020 | 1,463,932 | 190,316 | 22 |
+| 75 | 29,717,196 | 3,770,536 | 4,637,616 | 2,226,320 | 30 |
+| 95 | 82,038,428 | 20,021,148 | 22,642,900 | 10,728,046 | 40 |
+| 99 | 2,725,957,664 | 0 | 0 | 0 | 0 |
+
+Each row uses the 5,342,712,184 originally decisive positions, including
+wins and losses for the mover. The slower column is a subset of must
+deviate. See [all clocks](results/four-summary.csv),
+[compressed per-class data](results/four-clocks.csv.gz) and
+[run timings](results/four-runtime.csv).
+
+### A rook sacrifice that waits
+
+In `8/7N/8/8/3r4/8/1K6/B7 b - - 97 1`, Black moves the only black
+piece, a rook. Without a clock, d4e4 wins in four. With a clock, that
+move draws. Only d4a4 wins and it takes 44 plies. The [CPU audit](late.cpp)
+enumerates all legal play through the first capture, then consults the
+shorter three-piece continuation. It reproduces the maximum gap separately
+for each number of pieces held by the eventual winner.
+
+| Winner's pieces | Class | Unclocked plies | Clocked plies | Delay |
+|---:|---|---:|---:|---:|
+| 1 | NBKvR | 4 | 44 | 40 |
+| 2 | BBvRK | 8 | 46 | 38 |
+| 3 | BBQvK | 12 | 50 | 38 |
+
 ## Four-piece results from a fresh clock
 
 Of the 5,731,091,520 placements and turns in 295 material classes, only six
@@ -65,6 +108,35 @@ certified bounds. It also computes minimum and maximum forced quiet spans
 on the directed acyclic graph of locally fastest winner moves and all
 legal defensive replies. It verifies the counts independently of the
 clock-layer algorithm.
+
+## How large can a delay be?
+
+Write `t = 99 − h` for the number of safe quiet moves remaining. A
+clock-aware winner must reach a capture or terminal within t + 1 plies.
+The three-piece continuation then takes at most 47 plies. A slower win
+must have originally taken at least t + 1 plies, since an earlier forced
+finish would automatically fit. Thus the delay is at most 47 plies.
+The winner is always the player on move at the terminal, so the two
+durations have the same parity. This tightens that ceiling to 46.
+
+A further bound depends on how many pieces the winner holds. Every
+pawnless player with one to three pieces has a legal move. Any friendly
+piece in the interior has at least four possible destinations one step
+away or one knight jump away, and at most two friendly blockers. With
+all the pieces on the rim, every piece except a corner rook can enter
+the interior. If a corner rook is blocked by friends, those adjacent
+pieces can enter the interior. An available enemy target already gives
+a legal capture.
+
+For a slower win, the defender must be able to delay the first capture
+for at least t + 1 quiet moves against an unclocked fastest strategy.
+Otherwise that strategy would complete safely given the three-piece
+bound. The winner still has k pieces, requiring k captures by the
+defender and at least 2k − 1 more plies. Hence the unclocked distance is
+at least t + 2k and the delay is at most 48 − 2k. For k = 3 the first
+capture must remove one of the winner's pieces, so the remaining
+winner moves next. Their distance is even and thus at most 46. This
+further reduces the delay ceiling to 40 by parity.
 
 ## Model
 
@@ -121,6 +193,12 @@ claim.
 
 ## Reproduce the four-piece study
 
+The GB10 runs spent a summed 373 s in setup and reference-graph
+construction, 229 s in CUDA evaluation and readback, and 199 s in
+CPU comparison and reporting. These stages perform different work.
+Timings exclude generation and hash checks of unclocked tables and
+process overhead. The checker uses 20 OpenMP threads.
+
 Use Linux, CUDA 13, a C++20 compiler with OpenMP, Rust, and 23 GB of free
 disk. Commands assume the repository root. The defaults target GB10,
 `/usr/local/cuda/bin/nvcc` and 20 CPU threads. Override `ARCH`, `NVCC`,
@@ -139,4 +217,11 @@ c++ -std=c++20 -O3 "$src/witness.cpp" -o "$dir/witness"
 bash "$src/run.sh"
 rustc --edition=2021 -O "$src/aggregate.rs" -o "$dir/aggregate"
 "$dir/aggregate" data/pawnless-4.csv "$dir/clocks.csv" > "$dir/summary.csv"
+diff "$dir/summary.csv" "$src/results/four-summary.csv"
+bash "$src/export.sh" four "$dir"
+# Independently check the three maximum gaps.
+c++ -O3 -std=c++20 "$src/late.cpp" -o "$dir/late"
+"$dir/late" "$dir/tables" NBKvR '8/7N/8/8/3r4/8/1K6/B7 b - - 97 1'
+"$dir/late" "$dir/tables" BBvRK '8/3B4/8/8/7B/8/8/r1k5 w - - 96 1'
+"$dir/late" "$dir/tables" BBQvK '4k3/8/8/8/8/8/1QB2B2/8 w - - 96 1'
 ```
