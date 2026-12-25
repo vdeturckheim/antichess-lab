@@ -123,22 +123,27 @@ int main(int argc, char **argv) {
     if (mode != "cpu" && mode != "dfpn"
 #ifdef ENABLE_CUDA
         && mode != "gpu" && mode != "native" && mode != "hybrid" &&
-        mode != "wave" && mode != "graph"
+        mode != "wave" && mode != "graph" && mode != "burst" &&
+        mode != "tickets"
 #endif
     )
       throw std::runtime_error("unsupported backend");
     if (argc > 2 && std::string(argv[2]) == "prove") {
       auto budget = argc > 3 ? std::stoull(argv[3]) : 10000000;
       int batch = argc > 4 ? std::stoi(argv[4])
-                           : (mode == "dfpn"                        ? 2
-                              : mode == "gpu"                       ? 256
-                              : (mode == "wave" || mode == "graph") ? 512
-                              : mode == "cpu"                       ? 32
-                                                                    : 64);
+                           : (mode == "dfpn"                           ? 2
+                              : mode == "gpu"                          ? 256
+                              : (mode == "burst" || mode == "tickets") ? 4096
+                              : (mode == "wave" || mode == "graph")    ? 512
+                              : mode == "cpu"                          ? 32
+                                                                       : 64);
+      int burst = mode == "burst" ? (argc > 5 ? std::stoi(argv[5]) : 8) : 0;
+      if (mode == "burst" && (burst < 1 || burst > 1024))
+        throw std::runtime_error("invalid local budget");
       if (!budget || budget > 1000000000 || batch < 1 || batch > 65536)
         throw std::runtime_error("invalid budget or batch");
       for (size_t i = 0; i < positions.size(); i++)
-        prove(positions[i], budget, batch, mode, clocks[i]);
+        prove(positions[i], budget, batch, mode, clocks[i], burst);
       return 0;
     }
     if (mode != "cpu" && mode != "gpu")

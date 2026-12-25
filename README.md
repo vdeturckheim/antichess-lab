@@ -117,6 +117,8 @@ done
 | `hybrid` | CPU schedules root branches and updates the root. CUDA workers independently search and update subtrees | Descents per worker per round, default 64 |
 | `wave` | A persistent cooperative CUDA grid compacts selected positions into queues by depth, then propagates in reverse depth order | Frontier width, default 512 |
 | `graph` | CUDA wavefront with shared positions and reverse updates to incoming edges | Frontier width, default 512 |
+| `tickets` | Parallel CUDA selection and last-child propagation with device certificate extraction | Frontier width, default 4096 |
+| `burst` | CUDA wavefront with bounded local DFPN | Frontier width, default 4096 |
 
 DFPN shares a node arena and gives each worker a 65,536-entry transposition
 table. Entries require full board equality, including side and en passant.
@@ -134,11 +136,18 @@ The wave grid uses up to 16 blocks of 256 threads.
 The subtree kernels support up to 64 moves at the two partition points.
 A wider split returns unknown. Deeper expansions support up to 512 moves.
 DFPN, wave and graph support wide roots. CUDA requires cooperative launch support
-and enough concurrent blocks for the grid. The GPU paths copy the used portion
-of a solved tree to the CPU for verification. That transfer is included in
-the timing.
+and enough concurrent blocks for the grid. The timing includes transfer of the
+solved tree or extracted strategy to the CPU for verification.
 
 ## Architecture benchmark on ASUS GX10
+
+### All 400 positions after one move per side
+
+The [opening benchmark](bench/OPENINGS.md) compares five CUDA configurations
+with single-thread CPU DFPN. The CPU solved 79 positions and the best GPU
+coverage was 55 at one million stored nodes. On 34 shared repeat successes
+the tickets scheduler cut latency by 3.21× relative to wave at width 4096.
+CPU still finished first on each one.
 
 ### Sharing positions on the GPU
 

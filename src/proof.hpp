@@ -2,6 +2,7 @@
 #include "board.hpp"
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <iostream>
 #include <span>
 #include <sstream>
@@ -205,7 +206,7 @@ struct Verifier {
   }
 };
 inline void prove(Position root, unsigned budget, int batch,
-                  const std::string &mode, int clock) {
+                  const std::string &mode, int clock, unsigned burst = 0) {
   using Clock = std::chrono::steady_clock;
   auto start = Clock::now();
   Result result{};
@@ -220,9 +221,9 @@ inline void prove(Position root, unsigned budget, int batch,
   }
 #ifdef ENABLE_CUDA
   else if (mode == "native" || mode == "hybrid" || mode == "wave" ||
-           mode == "graph")
+           mode == "graph" || mode == "burst" || mode == "tickets")
     result = device_solve(Board(root), budget, mode == "hybrid", mode == "wave",
-                          batch, mode == "graph");
+                          batch, mode == "graph", burst, mode == "tickets");
 #endif
   else {
     static Search search;
@@ -233,7 +234,8 @@ inline void prove(Position root, unsigned budget, int batch,
     result = {search.tree.data(), search.expanded, search.tree.size(), 0};
   }
   auto solved = Clock::now();
-  Verifier verifier{{result.tree, result.stored}};
+  Verifier verifier{
+      {result.tree, result.entries ? result.entries : result.stored}};
   std::ostringstream certificate;
   if (result.tree[0].solved()) {
     try {
@@ -251,7 +253,11 @@ inline void prove(Position root, unsigned budget, int batch,
             << std::chrono::duration<double, std::micro>(solved - start).count()
             << " total_us="
             << std::chrono::duration<double, std::micro>(end - start).count()
-            << " hits=" << result.hits << "\n";
+            << " hits=" << result.hits;
+  if (std::getenv("ANTI_PROFILE"))
+    std::cerr << " batches=" << result.batches << " levels=" << result.levels
+              << " tasks=" << result.tasks;
+  std::cerr << "\n";
   std::cout << certificate.view() << '\n' << std::flush;
 }
 } // namespace anti
