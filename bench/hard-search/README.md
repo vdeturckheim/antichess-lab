@@ -302,3 +302,73 @@ and 48,780 pool hits. The matching cold run stayed unresolved after
 530,760,421 expansions. Both stopped when the second collection recovered
 less than 5% of space. The amounts of work differ, so neither time
 supports a speedup claim.
+
+## Coverage and repetition after 4.Nh3
+
+The eleven waves and earlier ordinary searches totalled **79,403,992,662
+expansions**. Across 2,593 trials we saw 2,531 distinct positions, proving
+2,043 Black wins and one White win. The remaining 487 positions had
+no independently verified outcome in these trials. The separate
+[full-root and pooled runs](pooled.csv) include unsuccessful repacked
+searches of 1.b4, 1.h3 and 1.c3 after 1.89, 0.96 and 1.47 billion
+expansions, respectively. All three openings remain incomplete here.
+
+After **1.b4 c5 2.bxc5 a5 3.c6 Nxc6**, 15 of 20 White fourth moves
+had direct proofs. The [follow-up](retry.sh) reused [733 completed
+strategies](retry5.rows) from 1.b4 searches across the five outstanding
+choices. The pool contained 1,677,066 nodes and 641,680 occupied slots.
+It produced no result for 4.Ba3, 4.d3, 4.g3 or 4.g4. For 4.Nh3 it reached
+a candidate after 609,363,012 expansions and 14,294 hits. Replay rejected
+the candidate at a repeated position.
+
+A separate build adds a [shortcut pass](shortcut.hpp) after finite tree
+extraction. Whenever a position recurs along a path, a strictly smaller
+subtree at the same position and with the same outcome may replace its
+ancestor. An expired en passant right is compatible only if the full
+legal move lists agree. The rewrite preserves the incoming move and
+decreases the number of reachable nodes. It can never close a proof by
+pointing back to an ancestor. Clock claims and the entire repaired tree
+still undergo strict checks. The **same search** with 39 shortcuts yielded
+a replayed [288,865-node Black win](proofs/b4-Nh3.json.gz), bringing that
+split to 16/20 fourth moves. The [test](shortcut-test.cpp) exercises an
+artificial four-ply detour, en passant and the clock rule.
+
+```sh
+# After build.sh, waves.sh and retry.sh.
+c++ -O3 -std=c++23 bench/hard-search/shortcut-test.cpp -o build/shortcut-test
+build/shortcut-test >build/shortcut.json
+build/replay "$(head -1 tests/ladder.fen)" build/shortcut.json
+PREFIX=repair SOLVER=build/graft-repair bench/hard-search/retry.sh g1h3 4
+# Include the previous recycle.sh and pool-test.sh runs for this ledger.
+bench/hard-search/pooled-records.sh >build/pooled.csv
+```
+
+### Three strategies for one position
+
+The warm proof uses **9...Rh3** after 4.Nh3 g5 5.Nxg5 Qc7 6.Nxf7
+Qxh2 7.Rxh2 Kxf7 8.Rxh7 Rxh7 9.d3. For a controlled comparison we
+froze the solved sibling trees from the earlier splits. We searched
+the position after each selected Black ninth move from scratch using
+[compare9.sh](compare9.sh). The
+[public strategy](https://antichess.onrender.com/#pgn=b4_c5_bxc5_a5_c6_Nxc6_Nh3_g5_Nxg5_Qc7_Nxf7_Qxh2_Rxh2_Kxf7_Rxh7_Rxh7_d3)
+supplied **9...Nh6**. It took 727,234 expansions to prove the resulting
+position. Its 7,112-node proof produces an
+[18,978-node strategy](proofs/b4-Nh3-Nh6.json.gz) after 4.Nh3.
+The corresponding **9...Rh3** trial took 288,122,474 expansions for
+190,799 nodes, giving [202,665 nodes](proofs/b4-Nh3-Rh3.json.gz) with
+the same siblings. The differing Black choice alone changes the size
+of these complete strategies by more than tenfold.
+
+```sh
+fen='r1bqkbnr/1p1ppppp/2n5/p7/8/7N/P1PPPPPP/RNBQKB1R b - - 1 4'
+for n in b4-Nh3 b4-Nh3-Nh6 b4-Nh3-Rh3;do
+  gzip -dc "bench/hard-search/proofs/$n.json.gz" >"build/$n.json"
+  build/replay "$fen" "build/$n.json"
+done
+bash bench/hard-search/compare9.sh
+```
+
+## Checking fourth moves
+
+[The fourth-ply experiment](FOURTH.md) asks how often off-strategy
+Black moves still win after 1.b4 c5, 1.h3 Nh6 or 1.c3 e5.

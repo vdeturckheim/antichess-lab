@@ -244,6 +244,9 @@ struct Compact {
   }
 };
 #include "repack.hpp"
+#ifdef HARD_SHORTCUT
+#include "shortcut.hpp"
+#endif
 int main(int argc, char **argv) try {
   if (argc < 6)
     throw std::runtime_error("usage: compact slots cache_bits scale slack "
@@ -313,6 +316,11 @@ int main(int argc, char **argv) try {
   if (n.solved() && !n.excluded())
     try {
       c.extract(1, 0);
+#ifdef HARD_SHORTCUT
+      Shortcut repair{c.proof, {}};
+      repair.walk(0, p);
+      std::cerr << "#shortcuts " << repair.removed << "\n";
+#endif
       Verifier v{c.proof};
       v.check(0, p, clock, cert);
       verified = v.checked;

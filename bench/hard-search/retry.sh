@@ -10,8 +10,8 @@ fi
 export BLACK_DEPTH=110 REPACK=6 POOL=build/train5.bin
 fen=$(sed -n 5p tests/harder.fen)
 prefix=(c7c5 b4c5 a7a5 c5c6 b8c6 "$1")
-name=build/retry-$1
-taskset -c "$2" build/graft 620000000 22 6 0 "$name.json" "${prefix[@]}" <<<"$fen" >"$name.tmp" 2>"$name.edges"
+name=build/${PREFIX:-retry}-$1
+taskset -c "$2" "${SOLVER:-build/graft}" 620000000 22 6 0 "$name.json" "${prefix[@]}" <<<"$fen" >"$name.tmp" 2>"$name.edges"
 if grep -qE '^(win|loss),' "$name.tmp"; then
   leaf=$(build/paths fen "$fen" "${prefix[@]}")
   build/replay "$leaf" "$name.json" >"$name.replay"
