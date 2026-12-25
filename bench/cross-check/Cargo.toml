@@ -1,0 +1,19 @@
+[package]
+name = "check-five"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+default-run = "check-five"
+
+[[bin]]
+name = "check-five"
+path = "probe.rs"
+
+[[bin]]
+name = "check-clock"
+path = "../endgame-study/syzygy.rs"
+
+[dependencies]
+shakmaty = { version = "=0.30.3", features = ["variant"] }
+shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
