@@ -199,6 +199,16 @@ fn main() {
         assert!(count > 0);
         assert_eq!(std::mem::take(&mut pairs[n][x][y]), count, "{line}");
     }
+    for line in include_str!("small.csv").lines().skip(1) {
+        let row: Vec<_> = line.split(',').collect();
+        atlas::audit_witness(
+            Path::new(&args[1]),
+            row[6],
+            row[0].parse().unwrap(),
+            2,
+            [bits(row[4]), bits(row[5])],
+        );
+    }
     assert_eq!(pairs, [[[0u64; 32]; 32]; 5]);
     println!("all masks and pairs agree on {total} positions");
 }

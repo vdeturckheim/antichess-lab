@@ -8,13 +8,18 @@ cd build/cross-check
 export LC_ALL=C
 base=https://tablebase.lichess.ovh/tables/antichess
 case "${1:-}" in
-  --promotions)
+  --promotions|--capture-pairs)
     part=6-pawnless
     expected=aa261200372843569fc0ac2fed23b785b5cc5ba5f4531cc6df90b8a8299d3328
     list=all6.md5
     tables=tables6
     validated=validated6.txt
     count=25
+    if [[ $1 == --capture-pairs ]]; then
+      tables=mixed
+      validated=mixed.validated
+      count=130
+    fi
     ;;
   "")
     part=2-3-4-5-pawnless
@@ -24,7 +29,7 @@ case "${1:-}" in
     validated=validated.txt
     count=1260
     ;;
-  *) echo 'usage: bash bench/cross-check/fetch.sh [--promotions]' >&2; exit 1 ;;
+  *) echo 'usage: bash bench/cross-check/fetch.sh [--promotions|--capture-pairs]' >&2; exit 1 ;;
 esac
 url="$base/$part"
 if [[ ! -s "$list" ]]; then
@@ -37,6 +42,10 @@ if [[ "$tables" == tables6 ]]; then
   grep -E ' (NNNNN|BBBBB|RRRRR|QQQQQ|KKKKK)v[NBRQK]\.stbw$' "$list" >manifest6.md5
   test "$(wc -l <manifest6.md5)" -eq 25
   list=manifest6.md5
+elif [[ "$tables" == mixed ]]; then
+  grep -E ' (RBBBN|KRBBN|KBBBN|KBBNN|KBNNN|KKBBN|KKBNN|KKKBN|BBBNN|BBNNN|KKNNN|KKBBB|KKKNN|KKKBB|BBBBN|[KRQ]BBBB|[BKRQ]NNNN|KKKK[NBRQ])v[NBRQK]\.stbw$' "$list" >mixed.md5
+  test "$(wc -l <mixed.md5)" -eq 130
+  list=mixed.md5
 fi
 cd "$tables"
 shopt -s nullglob

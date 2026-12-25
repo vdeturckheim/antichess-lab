@@ -127,9 +127,13 @@ impl Tally<'_> {
 }
 fn main() {
     let path = env::args().nth(1).expect("usage: pairs-five TABLE_DIR");
+    let small = env::args().nth(2).is_some_and(|v| v == "--small");
+    if small {
+        println!("white,mask_a,mask_b,positions,left_wins,right_wins,fen");
+    }
     let mut tb = Tb::with_filesystem(Arc::new(cache::Cache));
     assert_eq!(tb.add_directory(path).unwrap(), 1260);
-    for n in 2..=5 {
+    for n in 2..=if small { 4 } else { 5 } {
         let mut matrix = [[0u64; 3]; 3];
         let mut counts: Vec<Cell> = (0..1024).map(|_| Cell::default()).collect();
         let mut probes = 0;
@@ -154,6 +158,21 @@ fn main() {
         }
         eprintln!("white={n} immediate x all-five {matrix:?}");
         if n < 5 {
+            if small {
+                for (i, c) in counts.iter().enumerate() {
+                    if c.n > 0 {
+                        println!(
+                            "{n},{},{},{},{},{},{}",
+                            name(i / 32),
+                            name(i % 32),
+                            c.n,
+                            name(c.left),
+                            name(c.right),
+                            c.fen
+                        )
+                    }
+                }
+            }
             continue;
         }
         println!("mask_a,mask_b,positions,left_wins,right_wins,fen");

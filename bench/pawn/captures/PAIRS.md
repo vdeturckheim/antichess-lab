@@ -1,5 +1,9 @@
 # When either promotion capture is legal
 
+**Update.** [The mixed six-man follow-up](MIXED.md) fills all 85 gaps
+from this stage. The [complete lookup](ordered.csv) includes every ordered
+pattern and its minimum number of White men.
+
 **Two diagrams out of 674,812,500** let Black win with all ten
 promotions without offering an immediate capture on either square.
 They are file reflections of each other. The [study and replay](TEN.md)
@@ -32,8 +36,8 @@ The first two rows exhaust those sizes. At exactly five, 237 pairs
 appear for the first time while 15 seen at smaller sizes are absent.
 With six identical men, 14 more appear. Their minimum is therefore
 six even if mixed material is allowed. The [99 gaps through five](gaps.csv)
-mark which ones these are. The remaining 85 could still occur with
-six mixed White men or with larger inventories.
+mark which ones these are. The remaining 85 required a further search with
+six mixed White men.
 
 * Through four White men, NQ, NBQ, NBRQ, NQK and NBQK each occur only
   opposite the full set. With five they have 25, 27, 19, 24 and 24
@@ -44,7 +48,7 @@ six mixed White men or with larger inventories.
   sets. All 136 pairs with no rook win on either square occur.
   Of the 99 missing pairs, 43 have R in exactly one set and 56 in both.
 * Only two equal pairs remain absent even after checking six identical
-  men. Can both destinations give exactly NBR, or both exactly NRK?
+  men. Both NBR and NRK occur on both squares with six mixed White men.
 
 ## What the board forces
 

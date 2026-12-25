@@ -4,6 +4,7 @@ cd "$(dirname "$0")/../../.."
 src=bench/pawn/captures
 out=build/cross-check
 mkdir -p "$out"
+cut -d, -f1-4 "$src/small.csv" | cmp - "$src/pairs.csv"
 rustc -O --edition 2024 "$src/reverse.rs" -o "$out/reverse"
 "$out/reverse" "${1:-compact}" "$src/capture.csv" "$src/pairs.csv"
 if [[ ${2:-} == --forward ]]; then

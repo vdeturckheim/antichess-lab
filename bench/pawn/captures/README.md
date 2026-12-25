@@ -1,5 +1,9 @@
 # A choice of two promotion squares
 
+**Update.** [All 1,024 ordered win patterns](MIXED.md) now have verified
+[minimum-material examples](ordered.csv). The counts below refer to the
+original study through four White men.
+
 **Every subset of winning promotion types occurs with four White men and
 one Black pawn forced to capture.** This holds separately with exactly
 one legal destination and exactly two. Some subsets require four White

@@ -24,3 +24,11 @@ path = "ten.rs"
 [[bin]]
 name = "six-alike"
 path = "six.rs"
+
+[[bin]]
+name = "search-mixed"
+path = "mixed.rs"
+
+[[bin]]
+name = "pair-prefix"
+path = "pair-prefix.rs"

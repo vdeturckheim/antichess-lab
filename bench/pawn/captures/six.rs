@@ -1,6 +1,34 @@
 #[allow(dead_code)]
 mod forward {
     include!("capture.rs");
+    pub fn ordered(args: &[String]) {
+        let mut tb = Tb::with_filesystem(Arc::new(cache::Cache));
+        for (path, n) in args[1..4].iter().zip([1260, 25, 130]) {
+            assert_eq!(tb.add_directory(path).unwrap(), n);
+        }
+        let mut count = 0;
+        for line in std::fs::read_to_string(&args[4]).unwrap().lines().skip(1) {
+            let fields: Vec<_> = line.split(',').collect();
+            let p: Antichess = fields[4]
+                .parse::<Fen>()
+                .unwrap()
+                .into_position(CastlingMode::Standard)
+                .unwrap();
+            assert_eq!(p.turn(), Color::Black);
+            assert_eq!(p.us().count(), 1);
+            assert_eq!(p.board().by_role(Role::Pawn), p.us());
+            assert_eq!(p.them().count(), fields[3].parse::<usize>().unwrap());
+            assert_eq!(p.legal_moves().len(), 10);
+            let [l, r] = masks(&tb, &p);
+            assert_eq!(name(l), fields[1]);
+            assert_eq!(name(r), fields[2]);
+            assert_eq!(l + 32 * r, count);
+            assert_eq!(count, fields[0].parse::<usize>().unwrap());
+            count += 1;
+        }
+        assert_eq!(count, 1024);
+        eprintln!("verified all 1024 ordered pairs and 10240 promotion choices");
+    }
 
     pub fn run() {
         let args: Vec<_> = env::args().collect();
@@ -67,5 +95,9 @@ mod forward {
     }
 }
 fn main() {
+    let args: Vec<_> = std::env::args().collect();
+    if args.len() == 5 {
+        return forward::ordered(&args);
+    }
     forward::run()
 }
