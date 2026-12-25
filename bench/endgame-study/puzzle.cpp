@@ -1,5 +1,5 @@
-// Independent CPU solver for two NBKKvK positions. Inputs are only the
-// published Atlas 2 four-piece ranks. No CUDA or five-piece data required.
+// Independent CPU solver for late-clock five-piece positions. Inputs are only
+// the published Atlas 2 four-piece ranks. No CUDA or five-piece data required.
 #include "../../src/fen.hpp"
 #include <algorithm>
 #include <array>
@@ -11,7 +11,8 @@
 #include <vector>
 using namespace anti;
 constexpr int N = 2 * 65 * 65 * 65 * 65;
-std::array<std::vector<int16_t>, 3> tables;
+std::array<std::vector<int16_t>, 4> tables;
+int codes[7][7][7]{};
 std::unordered_map<uint64_t, int16_t> memo;
 struct Entry {
   int table, id;
@@ -37,7 +38,9 @@ Entry index(const Position &p) {
   if (n != 3 || black < 0)
     throw std::runtime_error("outside puzzle material");
   std::sort(white.begin(), white.end());
-  int code = white[0].first == Bishop ? 0 : white[1].first == Bishop ? 1 : 2;
+  int code = codes[white[0].first][white[1].first][white[2].first] - 1;
+  if (code < 0)
+    throw std::runtime_error("material outside selected puzzle");
   return {code, p.side + 2 * (white[0].second +
                               65 * (black + 65 * (white[1].second +
                                                   65 * white[2].second)))};
@@ -184,7 +187,7 @@ void show(const Position &p, int spare, std::string line, int ply) {
     if (!chosen)
       continue;
     ++count;
-    if (!ply && r > 0 && move(m) != "d3c4")
+    if (!ply && r > 0 && move(m) != (spare == 1 ? "d2b1" : "d3c4"))
       throw std::runtime_error("unexpected solution");
     if (spare && !p.squares[m.to])
       show(play(p, m), spare - 1, line + move(m) + " ", ply + 1);
@@ -193,17 +196,47 @@ void show(const Position &p, int spare, std::string line, int ply) {
     throw std::runtime_error("expected unique move");
 }
 int main(int argc, char **argv) try {
-  if (argc != 2)
-    throw std::runtime_error("puzzle ATLAS_RAW_DIR");
+  bool hundred = argc == 3 && std::string(argv[2]) == "hundred";
+  if (argc != 2 && !hundred)
+    throw std::runtime_error("puzzle ATLAS_RAW_DIR [hundred]");
   int slot = 0;
-  for (auto name : {"BKKvK", "NBKvK", "NKKvK"}) {
+  std::vector<std::string> names =
+      hundred ? std::vector<std::string>{"NRQvK", "NRKvK", "NQKvK", "RQKvK"}
+              : std::vector<std::string>{"BKKvK", "NBKvK", "NKKvK"};
+  const std::string letters = " PNBRQK";
+  for (const auto &name : names) {
     auto &r = tables[slot++];
+    codes[letters.find(name[0])][letters.find(name[1])][letters.find(name[2])] =
+        slot;
     r.resize(N);
     std::ifstream f(std::string(argv[1]) + "/" + name + ".i16",
                     std::ios::binary);
     if (!f.read(reinterpret_cast<char *>(r.data()), N * sizeof(int16_t)) ||
         f.peek() != EOF)
       throw std::runtime_error("rank file missing");
+  }
+  if (hundred) {
+    Position pos = parse("5Q2/8/8/8/8/2R5/3N1K2/k7 w - - 98 1");
+    if (whiteWithin(pos, 9) || !whiteWithin(pos, 10) || five(pos, 1) != 111)
+      throw std::runtime_error("unexpected hundred-ply result");
+    int fast = 0;
+    auto moves = legal(pos);
+    for (int i = 0; i < moves.count; ++i) {
+      auto m = moves.items[i];
+      if (!pos.squares[m.to] && whiteWithin(play(pos, m), 9)) {
+        ++fast;
+        if (move(m) != "d2b3")
+          throw std::runtime_error("unexpected fastest move");
+      }
+    }
+    if (fast != 1)
+      throw std::runtime_error("expected unique shortest move");
+    std::cout << "moves,clock_before_last_move,capture,signed_plies_from_last_"
+                 "mover\n";
+    show(pos, 1, "", 0);
+    std::cerr << "cached five-piece unclocked states=" << win.size()
+              << " four-piece clock states=" << memo.size() << "\n";
+    return 0;
   }
   Position late = parse("8/8/8/8/7B/3K4/6N1/k2K4 w - - 96 1");
   Position fresh = parse("8/6N1/8/8/8/8/5B2/kK1K4 b - - 0 1");
