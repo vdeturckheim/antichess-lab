@@ -24,6 +24,8 @@ column report Black's win, draw or loss separately, in NBRQK order.
 The census gives 160 distinct five-letter outcomes out of 243 conceivable
 strings. Twenty first occur with one White piece, 77 with two and 63
 with three. The other 83 strings are absent within this exact scope.
+An [extension to four White pieces](FOUR.md) adds 25 more patterns
+and includes two that occur only once up to file reflection.
 
 For example, only queen wins here, despite the two kings being legal
 after promotion to king.

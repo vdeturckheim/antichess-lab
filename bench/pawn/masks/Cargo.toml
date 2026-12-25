@@ -2,7 +2,7 @@
 name = "promotion-audit"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.97"
 publish = false
 [dependencies]
 shakmaty = { version = "=0.30.3", features = ["variant"] }
@@ -11,3 +11,6 @@ shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
 [[bin]]
 name = "audit"
 path = "audit.rs"
+
+[features]
+four = []

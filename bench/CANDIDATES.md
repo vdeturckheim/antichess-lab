@@ -22,6 +22,12 @@ promotion outcomes. [Beasley](cross-check/PROMOTIONS.md) studied single
 winning promotions decades ago. The research claim is the complete
 subset classification with tight material bounds.
 
+With two capture destinations, [one diagram up to reflection](pawn/captures/TEN.md)
+allows ten winning promotions without either promoted man being
+immediately capturable, among 674,812,500 diagrams with five White
+non-pawns. With fewer White men this never happens. The ten finite
+strategies can be checked without any tablebase.
+
 ## 2. A draw clock separates optimal distance from local move choice
 
 For pawnless antichess through five pieces, start with no prior
@@ -45,7 +51,18 @@ termination are different events. [Public tablebases](https://tablebase.lichess.
 also establish much earlier outcome and zeroing-distance coverage.
 The question here varies the clock and quantifies over strategies.
 
-## 3. Exhaustive counts beyond the public probes
+## 3. All draws with seven rooks against a king
+
+For one through six rooks against a lone king there are no draws.
+With seven rooks, exactly 80 placements with turn are drawn. Each
+has one drawing move and reaches [one four-ply cycle up to symmetry](seven/rare/)
+in at most two plies. Every one of the 1,552 exits loses. A 203 KiB
+certificate lets an independent checker verify all 80 draws offline.
+Excluding other draws requires the complete census. A targeted search
+for RRRRRRRvK and seven rooks in antichess did not locate this
+classification. Private tables and unindexed work remain possible.
+
+## 4. Exhaustive counts beyond the public probes
 
 [Seven-piece](seven/PRIOR.md) coverage includes public answers to
 individual positions. The [eight-piece probes](seven/EIGHT-PRIOR.md)
@@ -57,7 +74,9 @@ answer.
 
 ## What we would not announce as a discovery
 
-* Three [known opening losses](hard-search/) were reproduced.
+* Four known opening losses were reproduced, three [from scratch](hard-search/)
+  and [1.b4 with hints](hard-search/FOCUS.md). The [smaller certificates](hard-search/TRADEOFFS.md)
+  improve our own baseline.
 * [594 continuation proofs](frontier/) exclude moves under openings
   marked with question marks. None of these exclusions settles the
   corresponding named root by itself.
