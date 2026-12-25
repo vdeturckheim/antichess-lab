@@ -145,7 +145,7 @@ int main(int argc, char **argv) try {
   if (argc != 3)
     throw std::runtime_error("relax bound directory < input.tsv");
   U cap = std::stoul(argv[1]);
-  if (!cap || cap > 64)
+  if (!cap || cap > 128)
     throw std::runtime_error("bound");
   Search s;
   std::string line;
