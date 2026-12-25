@@ -86,3 +86,6 @@ MODE=counter CORES="0 1 2 3 7 8 9 10 11 15 16 17 18 19" bash "$s/refute.sh"
 bash "$s/refute-pack.sh"
 bash "$s/refute-pack.sh" counter
 ```
+
+[Exact minima across all 878 positions](MINIMA.md) include both the
+837 positions here and the 41 Black-to-move parents.
