@@ -526,8 +526,13 @@ __host__ __device__ constexpr bool hinted(Backend b) {
 }
 template <Backend Policy>
 __device__ __forceinline__ unsigned priority(const Node &n, unsigned ply) {
+  // Group finite costs by their highest set bit to keep more lanes
+  // exploring distinct paths. Preserve the horizon sentinel exactly.
+  if constexpr (Policy == Backend::bands)
+    return n.disproof == infinity ? infinity : 32u - __clz(n.disproof);
   unsigned cost = Policy == Backend::counter || Policy == Backend::negamax ||
-                          Policy == Backend::adaptive || ply % 2 == 0
+                          Policy == Backend::adaptive ||
+                          Policy == Backend::material || ply % 2 == 0
                       ? n.disproof
                       : n.proof;
   if constexpr (!hinted(Policy))
@@ -621,6 +626,19 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         forced[length++] = id;
         id = tree[id].first;
         board = board.after(tree[id].move);
+      }
+      if constexpr (Policy == Backend::material || Policy == Backend::bands) {
+        Node &n = tree[id];
+        if (n.count) {
+          unsigned a = shedCost(board.side[board.turn], 6),
+                   d = shedCost(board.side[1 - board.turn], 6);
+          n.proof = a;
+          n.disproof = n.count * d;
+          for (unsigned j = n.first; j < n.first + n.count; ++j) {
+            tree[j].proof = d;
+            tree[j].disproof = a;
+          }
+        }
       }
       if constexpr (hinted(Policy))
         if (!tree[id].solved() && depth + length < offerLimit)
@@ -924,6 +942,8 @@ Result device_solve(Board root, unsigned budget, Backend mode, unsigned steps,
       auto kernel = async                       ? branches
                     : mode == Backend::offers   ? tickets<Backend::offers>
                     : mode == Backend::counter  ? tickets<Backend::counter>
+                    : mode == Backend::bands    ? tickets<Backend::bands>
+                    : mode == Backend::material ? tickets<Backend::material>
                     : mode == Backend::negamax  ? tickets<Backend::negamax>
                     : mode == Backend::adaptive ? tickets<Backend::adaptive>
                                                 : tickets<Backend::tickets>;

@@ -11,6 +11,7 @@
 void gpu_expand(const anti::Board *, anti::Expansion *, int, bool);
 #endif
 #include "dfpn.hpp"
+#include "pressure.hpp"
 namespace anti {
 struct Search {
   std::vector<Node> tree;
@@ -210,7 +211,61 @@ inline void prove(Position root, unsigned budget, int batch,
   using Clock = std::chrono::steady_clock;
   auto start = Clock::now();
   Result result{};
-  if (mode == "dfpn") {
+  std::ostringstream certificate;
+  size_t checked = 0;
+  auto solved = start;
+  if (mode == "pressure") {
+    // Diversify the cost assigned to open leaves. Each search owns its
+    // arena and transposition table. The first replayed proof stops peers.
+    struct Plan {
+      unsigned policy, scale, slack;
+    };
+    static constexpr Plan plans[] = {
+        {3, 6, 0}, {4, 8, 2}, {3, 8, 0}, {6, 10, 2}, {4, 10, 0},
+        {3, 2, 2}, {4, 4, 2}, {0, 1, 0}, {3, 10, 0}, {2, 4, 2}};
+    int n = std::min<unsigned>(
+        {unsigned(batch), budget, unsigned(std::size(plans))});
+#ifndef _OPENMP
+    n = 1;
+#endif
+    static std::vector<Pressure> workers;
+    workers.resize(n);
+    std::atomic<int> winner{-1};
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static, 1) num_threads(n)
+#endif
+    for (int i = 0; i < n; i++) {
+      auto &w = workers[i];
+      auto plan = plans[i];
+      w.winner = &winner;
+      w.solve(Board(root), budget / n + unsigned(i < int(budget % n)),
+              plan.scale, plan.slack, plan.policy);
+      w.winner = nullptr;
+      if (!w.storage[0].solved())
+        continue;
+      auto found = Clock::now();
+      Verifier v{{w.storage.get(), w.used}};
+      std::ostringstream json;
+      try {
+        v.check(0, root, clock, json);
+      } catch (const DrawRisk &) {
+        continue;
+      }
+      int expected = -1;
+      if (winner.compare_exchange_strong(expected, i)) {
+        certificate = std::move(json);
+        checked = v.checked;
+        solved = found;
+      }
+    }
+    for (auto &w : workers) {
+      result.expanded += w.worker.expanded;
+      result.hits += w.worker.hits;
+      result.stored += w.used;
+    }
+    if (!checked)
+      solved = Clock::now();
+  } else if (mode == "dfpn") {
     static Dfpn engine;
     engine.solve(Board(root), budget, batch);
     result = {engine.storage.get(), 1, std::min(budget, engine.used.load()), 0};
@@ -231,23 +286,25 @@ inline void prove(Position root, unsigned budget, int batch,
     search.solve(Board(root), budget, batch, mode == "gpu");
     result = {search.tree.data(), search.expanded, search.tree.size(), 0};
   }
-  auto solved = Clock::now();
-  Verifier verifier{
-      {result.tree, result.entries ? result.entries : result.stored}};
-  std::ostringstream certificate;
-  if (result.tree[0].solved()) {
-    try {
-      verifier.check(0, root, clock, certificate);
-    } catch (DrawRisk &) {
-      verifier.checked = 0;
-      certificate.str("");
+  if (mode != "pressure") {
+    solved = Clock::now();
+    Verifier verifier{
+        {result.tree, result.entries ? result.entries : result.stored}};
+    if (result.tree[0].solved()) {
+      try {
+        verifier.check(0, root, clock, certificate);
+      } catch (DrawRisk &) {
+        verifier.checked = 0;
+        certificate.str("");
+      }
     }
+    checked = verifier.checked;
   }
-  if (!verifier.checked)
+  if (!checked)
     certificate << "{\"outcome\":\"unknown\"}";
   auto end = Clock::now();
   std::cerr << "expanded=" << result.expanded << " stored=" << result.stored
-            << " verified=" << verifier.checked << " search_us="
+            << " verified=" << checked << " search_us="
             << std::chrono::duration<double, std::micro>(solved - start).count()
             << " total_us="
             << std::chrono::duration<double, std::micro>(end - start).count()

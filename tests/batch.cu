@@ -236,6 +236,7 @@ int main(int argc, char **argv) {
   std::vector<unsigned> counts(n);
   std::vector<State> stats(n);
   std::vector<Dfpn> workers(omp_get_max_threads());
+  std::vector<Pressure> weighted(omp_get_max_threads());
   std::vector<int> known(n);
   std::vector<std::vector<Node>> proofs(n);
   omp_set_max_active_levels(1);
@@ -245,7 +246,8 @@ int main(int argc, char **argv) {
   for (int trial = 0; trial <= repeats; trial++)
     for (int j = 0; j < argc - 3; j++) {
       std::string mode = argv[3 + (j + trial) % (argc - 3)];
-      bool hostMode = mode == "cpu" || mode == "cpuOffers";
+      bool hostMode = mode == "cpu" || mode == "cpuOffers" ||
+                      mode == "pressure" || mode == "unit";
       int gpuRoots = 0;
       std::vector<int> results(n);
       unsigned long long work = 0, hits = 0;
@@ -269,6 +271,15 @@ int main(int argc, char **argv) {
       auto start = Clock::now();
       std::vector<Node> estimates(n);
       auto solveOne = [&](int i, unsigned slots) {
+        if (mode == "pressure" || mode.starts_with("scoutPressure") ||
+            mode == "unit" || mode.starts_with("scoutUnit")) {
+          auto &p = weighted[omp_get_thread_num()];
+          bool unit = mode == "unit" || mode.starts_with("scoutUnit");
+          p.solve(boards[i], slots, unit ? 1 : 6, 0, unit ? 0 : 3);
+          estimates[i] = p.storage[0];
+          replay(i, p.storage.get(), p.used);
+          return p.worker.expanded;
+        }
         auto &w = workers[omp_get_thread_num()];
         if (mode == "cpuOffers" || mode.starts_with("scoutOffer"))
           w.solve<true>(boards[i], slots, 1);
@@ -358,6 +369,10 @@ int main(int argc, char **argv) {
             check(cudaMemcpy(input, ordered.data(), roots * sizeof(Board),
                              cudaMemcpyHostToDevice));
             auto scoutKernel = batch<Backend::negamax, false>;
+            if (name.ends_with("Bands"))
+              scoutKernel = batch<Backend::bands, false>;
+            if (name.ends_with("Material"))
+              scoutKernel = batch<Backend::material, false>;
             if (name.ends_with("Counter"))
               scoutKernel = batch<Backend::counter, false>;
             if (name.ends_with("Early"))
@@ -423,6 +438,10 @@ int main(int argc, char **argv) {
             kernel = batch<Backend::counter, 0, 2>;
           else if (name == "mid")
             kernel = batch<Backend::counter, 0, 8>;
+          else if (name == "bands")
+            kernel = batch<Backend::bands, false>;
+          else if (name == "material")
+            kernel = batch<Backend::material, false>;
           else if (name == "negamax" || split)
             kernel = batch<Backend::negamax, false>;
           else if (name != "counter")

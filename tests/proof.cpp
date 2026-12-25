@@ -16,6 +16,21 @@ int main() {
   if (search.tree[0].disproof || verifier.checked != 2)
     return 1;
 
+  // Reuse the same arena across policies and shrinking budgets. An
+  // exhausted search cannot rediscover a win from a previous generation.
+  Pressure race;
+  for (unsigned policy = 0; policy <= 6; ++policy) {
+    race.solve(Board(p), 128, 8, 2, policy);
+    Verifier replay{{race.storage.get(), race.used}};
+    std::ostringstream json;
+    replay.check(0, p, 0, json);
+    if (race.storage[0].disproof || replay.checked != 2)
+      return 1;
+    race.solve(Board(p), 1, 8, 0, policy);
+    if (race.storage[0].solved() || race.used != 1)
+      return 1;
+  }
+
   // A fabricated loss that omits a second mandatory capture must fail.
   p.squares[1] = King | 8;
   try {
@@ -73,6 +88,11 @@ int main() {
   if (forced.count != 1 || forced.moves[0].from != 2 ||
       forced.moves[0].to != 38)
     return 1;
+  race.solve(Board(wide), full.count + 1, 6, 0, 3);
+  if (race.storage[0].count != full.count ||
+      race.used != unsigned(full.count + 1))
+    return 1;
+
   Position blocked;
   blocked.squares[48] = Pawn;
   blocked.squares[56] = Pawn | 8;

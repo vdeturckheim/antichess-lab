@@ -25,6 +25,16 @@ HD inline void terminal(Node &n, int count) {
   n.proof = count < 0 ? infinity : 0;
   n.disproof = count < 0 ? 0 : infinity;
 }
+// Remaining pieces estimate the cost of a finite shedding strategy.
+// Only unknown leaves receive these strictly positive priors.
+HD inline unsigned shedCost(Bits pieces, unsigned scale) {
+#ifdef __CUDA_ARCH__
+  unsigned count = __popcll(pieces);
+#else
+  unsigned count = __builtin_popcountll(pieces);
+#endif
+  return 1u << smaller(10u, count * scale / 16);
+}
 struct Result {
   const Node *tree;
   size_t expanded, stored, hits;
@@ -44,7 +54,9 @@ enum class Backend {
   offers,
   counter,
   negamax,
-  adaptive
+  adaptive,
+  material,
+  bands
 };
 inline Backend backend(std::string_view name) {
 #ifdef ENABLE_CUDA
@@ -56,7 +68,8 @@ inline Backend backend(std::string_view name) {
              {"burst", Backend::burst},       {"tickets", Backend::tickets},
              {"branches", Backend::branches}, {"offers", Backend::offers},
              {"counter", Backend::counter},   {"negamax", Backend::negamax},
-             {"adaptive", Backend::adaptive}};
+             {"adaptive", Backend::adaptive}, {"material", Backend::material},
+             {"bands", Backend::bands}};
   for (auto entry : gpu)
     if (entry.name == name)
       return entry.value;
@@ -68,7 +81,8 @@ inline Backend backend(std::string_view name) {
 constexpr bool ticketMode(Backend b) {
   return b == Backend::tickets || b == Backend::branches ||
          b == Backend::offers || b == Backend::counter ||
-         b == Backend::negamax || b == Backend::adaptive;
+         b == Backend::negamax || b == Backend::adaptive ||
+         b == Backend::material || b == Backend::bands;
 }
 #ifdef ENABLE_CUDA
 Result device_solve(Board root, unsigned budget, Backend mode, unsigned steps,

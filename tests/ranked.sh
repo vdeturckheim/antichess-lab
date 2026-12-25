@@ -10,3 +10,5 @@ sed -n 2p "$d/out" >"$d/two"
 "$2" "$(head -1 "$d/input"|cut -f2)" "$d/one" |grep -q '^loss,2$'
 "$2" "$(sed -n 2p "$d/input")" "$d/two" |grep -q '^win,1$'
 tail -1 "$d/out"|grep -q '^{"outcome":"unknown"}$'
+"$1" 4096 50 pressure <"$d/input" >"$d/weighted"
+cmp "$d/weighted" "$d/out"

@@ -5,6 +5,20 @@ All backends emit the same JSON proof format and run a separate square-array
 verifier before reporting a win or loss. They start from the supplied position
 without books, tablebases or saved answers.
 
+## A verified opening proof
+
+After **1.Nc3**, Black can force a win starting with **1...d5**. A single
+material-weighted CPU worker found the strategy from scratch in 11.34
+and 13.18 seconds on the GX10. This reproduces a known opening result.
+[Download the certificate](bench/results/pressure/Nc3.json.gz) or
+[inspect the search experiments](bench/PRESSURE.md).
+
+```sh
+gzip -dc bench/results/pressure/Nc3.json.gz > build/Nc3.json
+build/replay "$(head -1 tests/harder.fen)" build/Nc3.json
+# win,119483
+```
+
 ## Endgame atlas
 
 [Atlas 2](https://github.com/vdeturckheim/antichess-lab/releases/tag/atlas-v2)
@@ -19,9 +33,19 @@ In two bishops against a king, the longest decisive result rises from
 
 ## Where CUDA pays off
 
-On the ASUS GX10, use CPU DFPN for an individual opening and CUDA for
-bulk endgame generation. For batches of openings the largest improvement
-came from deciding which roots deserve a second search. Across twelve
+On the ASUS GX10, use CPU search for openings and CUDA for bulk
+endgame generation. The [material-weighted search study](bench/PRESSURE.md)
+compares a multicore CPU race with two CUDA schedules. Four CPU workers
+cut the combined time on six tuning positions from 62.1 to 16.2 ms.
+On 80 separate positions the race missed two baseline proofs at equal
+total capacity. Use a larger budget for coverage.
+
+```sh
+head -1 tests/ladder.fen | build/antichess pressure prove 20000000 4
+OMP_NUM_THREADS=20 build/ranked 2000000 50 pressure < tests/ladder.fen
+```
+
+Earlier experiments used standard DFPN. Across twelve
 400-input samples, ranked CPU search averaged **130.53 verified results
 in 901 ms**. Searching the remaining roots concurrently on CUDA gave the
 same average in 1,000 ms. Full CPU search reached 131.75 in 1,939 ms.
@@ -139,6 +163,7 @@ done
 | CLI backend | Who selects work and updates proof numbers? | Fourth argument |
 |---|---|---|
 | `dfpn` | CPU depth-first proof-number search (DFPN), parallelized across root moves with OpenMP | Thread limit, default 2 |
+| `pressure` | CPU workers race independent DFPN searches with different cost models and split the slot budget | Workers, default 4, maximum 10 |
 | `native` | A persistent cooperative CUDA grid schedules, expands and propagates the tree in device memory | Descents per worker per round, default 64 |
 | `hybrid` | CPU schedules root branches and updates the root. CUDA workers independently search and update subtrees | Descents per worker per round, default 64 |
 | `wave` | A persistent cooperative CUDA grid compacts selected positions into queues by depth, then propagates in reverse depth order | Frontier width, default 512 |
@@ -148,10 +173,12 @@ done
 | `branches` | Independently scheduled blocks share root priorities | Lanes per move, default 128, maximum 256 |
 | `offers` | Ticket ties favor moves onto attacked squares | Frontier width, default 4096 |
 | `negamax` | Tickets choose minimum child disproof at every ply | Frontier width, default 4096 |
+| `material` | CUDA negamax weights open leaves by remaining pieces | Frontier width, default 4096 |
+| `bands` | CUDA material search groups costs by highest set bit | Frontier width, default 4096 |
 | `counter` | Negamax selection with the sacrifice tie-break | Frontier width, default 4096 |
 | `adaptive` | Negamax selection with a variable lane budget | Maximum width, default 4096 |
 
-DFPN shares a node arena and gives each worker a 65,536-entry transposition
+Standard DFPN shares a node arena and gives each worker a 65,536-entry transposition
 table. Entries require full board equality, including side and en passant.
 Only completed proofs can be reused. Each search starts a new cache generation.
 A build without OpenMP runs DFPN serially.

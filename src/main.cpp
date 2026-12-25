@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
       }
       return 0;
     }
-    if (mode != "cpu" && mode != "dfpn"
+    if (mode != "cpu" && mode != "dfpn" && mode != "pressure"
 #ifdef ENABLE_CUDA
         && mode != "gpu" && backend(mode) == Backend::host
 #endif
@@ -94,6 +94,8 @@ int main(int argc, char **argv) {
       int batch = 64;
       if (argc > 4)
         batch = std::stoi(argv[4]);
+      else if (mode == "pressure")
+        batch = 4;
       else if (mode == "dfpn")
         batch = 2;
       else if (mode == "gpu")
@@ -109,6 +111,8 @@ int main(int argc, char **argv) {
       int burst = mode == "burst" ? (argc > 5 ? std::stoi(argv[5]) : 8) : 0;
       if (mode == "burst" && (burst < 1 || burst > 1024))
         throw std::runtime_error("invalid local budget");
+      if (mode == "pressure" && batch > 10)
+        throw std::runtime_error("pressure supports 1 to 10 searches");
       if (mode == "branches" && batch > 256)
         throw std::runtime_error("maximum branch width is 256");
       if (!budget || budget > 1000000000 || batch < 1 || batch > 65536)

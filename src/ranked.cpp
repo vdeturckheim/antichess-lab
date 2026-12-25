@@ -7,9 +7,9 @@
 using namespace anti;
 
 int main(int argc, char **argv) try {
-  if (argc != 3)
+  if (argc != 3 && (argc != 4 || std::string_view(argv[3]) != "pressure"))
     throw std::runtime_error(
-        "usage: ranked slots keep_percent < positions.tsv");
+        "usage: ranked slots keep_percent [pressure] < positions.tsv");
   auto requested = std::stoull(argv[1]);
   int keep = std::stoi(argv[2]);
   if (requested < 4096 || requested > 1000000000 || keep < 0 || keep > 100)
@@ -37,6 +37,7 @@ int main(int argc, char **argv) try {
   threads = std::min<size_t>(pos.size(), omp_get_max_threads());
 #endif
   std::vector<Dfpn> workers(threads);
+  std::vector<Pressure> weighted(threads);
   std::vector<std::string> output(pos.size());
   std::vector<unsigned> score(pos.size());
   std::vector<size_t> order(pos.size());
@@ -49,14 +50,21 @@ int main(int argc, char **argv) try {
 #ifdef _OPENMP
       id = omp_get_thread_num();
 #endif
-      auto &engine = workers[id];
-      engine.solve(Board(pos[i]), budget, 1);
-      const Node &root = engine.storage[0];
+      std::span<const Node> tree;
+      if (argc == 4) {
+        auto &p = weighted[id];
+        p.solve(Board(pos[i]), budget, 6, 0, 3);
+        tree = {p.storage.get(), p.used};
+      } else {
+        auto &engine = workers[id];
+        engine.solve(Board(pos[i]), budget, 1);
+        tree = {engine.storage.get(), std::min(engine.used.load(), budget)};
+      }
+      const Node &root = tree[0];
       score[i] = std::min(root.proof, root.disproof);
       if (!root.solved())
         continue;
-      Verifier verifier{
-          {engine.storage.get(), std::min(engine.used.load(), budget)}};
+      Verifier verifier{tree};
       std::ostringstream json;
       try {
         verifier.check(0, pos[i], clocks[i], json);
