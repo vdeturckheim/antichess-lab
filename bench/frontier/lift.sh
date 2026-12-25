@@ -8,7 +8,7 @@ d=build/frontier
 f=bench/frontier
 mkdir -p "$d/$out"
 dest=$d/$out
-sed -n "${line}p" "$f/critical.tsv" >"$dest/root"
+sed -n "${line}p" "${ROOTS:-$f/critical.tsv}" >"$dest/root"
 IFS=$'\t' read -r key fen <"$dest/root"
 "$d/expand" <"$dest/root"|awk -v k="$key$move" '$1==k' >"$dest/attack"
 test "$(wc -l <"$dest/attack")" -eq 1

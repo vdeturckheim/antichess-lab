@@ -86,7 +86,7 @@ struct Reader {
     return id;
   }
 };
-void minimize() {
+void minimize(bool partial = false) {
   using Item = std::pair<Cost, Id>;
   std::priority_queue<Item, std::vector<Item>, std::greater<Item>> q;
   for (Id i = 0; i < pool.size(); i++) {
@@ -106,7 +106,7 @@ void minimize() {
       Move m = l.items[j];
       auto it = indexOf.find(key(play(n.pos, m)));
       if (it == indexOf.end() || pool[it->second].win == n.win) {
-        require(n.win);
+        require(n.win || partial);
         continue;
       }
       pool[it->second].parents.push_back({i, m});
@@ -146,6 +146,7 @@ void emit(Id i, unsigned depth = 0) {
   }
   std::cout << "]}";
 }
+#ifndef MERGE_LIBRARY
 int main(int argc, char **argv) try {
   require(argc >= 3);
   for (int i = 2; i < argc; i++) {
@@ -163,3 +164,4 @@ int main(int argc, char **argv) try {
   std::cerr << e.what() << '\n';
   return 1;
 }
+#endif

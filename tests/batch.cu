@@ -6,7 +6,10 @@
 #include <numeric>
 #include <random>
 namespace anti {
-constexpr unsigned slots = 1 << 21, cap = 32768;
+#ifndef BATCH_PROOF_CAP
+#define BATCH_PROOF_CAP 32768
+#endif
+constexpr unsigned slots = 1 << 21, cap = BATCH_PROOF_CAP;
 struct Entry {
   unsigned ready, owner;
   Board key;

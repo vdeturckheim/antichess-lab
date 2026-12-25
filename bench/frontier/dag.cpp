@@ -7,6 +7,13 @@
 #include <unordered_map>
 using namespace anti;
 using U = unsigned;
+#ifdef WIDE_DFPN
+using Bound = uint64_t;
+constexpr Bound ceilingPN = Bound(1) << 60;
+#else
+using Bound = unsigned;
+constexpr Bound ceilingPN = anti::infinity;
+#endif
 // Reuse the first completed strategy at each position. Its outgoing
 // links go to already completed states, so every reused link decreases
 // completion order. Preserve the incoming move of each occurrence.
@@ -31,7 +38,8 @@ struct Fold {
   }
 };
 struct Vertex {
-  U pn, dn, head, pending;
+  Bound pn, dn;
+  U head, pending;
 };
 struct Arc {
   U dest, next;
@@ -75,7 +83,7 @@ struct Dag {
     nodes[nodesUsed] = {pn, dn, 0, 0};
     return nodesUsed;
   }
-  void visit(U id, const Board &b, U phi, U delta, U layer, U depth) {
+  void visit(U id, const Board &b, Bound phi, Bound delta, U layer, U depth) {
     if (depth >= 256) {
       stop = true;
       return;
@@ -89,8 +97,8 @@ struct Dag {
       return;
     if (layer >= limit) {
       // Unavailable to the attacker. This cannot prove a defender win.
-      n = U(b.turn) == target ? Vertex{infinity, 0, 0, 0}
-                              : Vertex{0, infinity, 0, 0};
+      n = U(b.turn) == target ? Vertex{ceilingPN, 0, 0, 0}
+                              : Vertex{0, ceilingPN, 0, 0};
       cut++;
       return;
     }
@@ -103,8 +111,8 @@ struct Dag {
       ready = true;
       expanded++;
       if (moves.count <= 0) {
-        n = moves.count < 0 ? Vertex{infinity, 0, 0, 0}
-                            : Vertex{0, infinity, 0, 0};
+        n = moves.count < 0 ? Vertex{ceilingPN, 0, 0, 0}
+                            : Vertex{0, ceilingPN, 0, 0};
         return;
       }
       if (moves.count > MaxMoves)
@@ -113,9 +121,10 @@ struct Dag {
       n.pending = moves.count;
     }
     while (!stop) {
-      U best = n.pending ? us : infinity,
-        second = n.pending > 1 ? us : infinity, choice = 0;
-      U sum = them * n.pending;
+      Bound best = n.pending ? us : ceilingPN,
+            second = n.pending > 1 ? us : ceilingPN;
+      U choice = 0;
+      Bound sum = them * n.pending;
       // Other parents may have changed every live child since the last call.
       for (U a = n.head; a; a = arcs[a].next) {
         auto &v = nodes[arcs[a].dest];
@@ -124,8 +133,8 @@ struct Dag {
           best = v.dn;
           choice = a;
         } else
-          second = smaller(second, v.dn);
-        sum = smaller(infinity, sum + v.pn);
+          second = std::min(second, v.dn);
+        sum = std::min(ceilingPN, sum + v.pn);
       }
       n.pn = best;
       n.dn = sum;
@@ -148,9 +157,9 @@ struct Dag {
         continue;
       }
       auto &a = arcs[choice];
-      U rest = sum - nodes[a.dest].pn;
+      Bound rest = sum - nodes[a.dest].pn;
       visit(a.dest, b.after(a.move), delta - rest,
-            smaller(phi, second + 1 + (slack ? second / slack : 0)),
+            std::min(phi, second + 1 + (slack ? second / slack : 0)),
             next(b, a.move, layer), depth + 1);
     }
   }
@@ -161,8 +170,8 @@ struct Dag {
     auto &n = nodes[id];
     if ((n.pn && n.dn) || (n.pn && n.pending))
       throw std::runtime_error("open");
-    proof[out].proof = n.pn;
-    proof[out].disproof = n.dn;
+    proof[out].proof = n.pn ? anti::infinity : 0;
+    proof[out].disproof = n.dn ? anti::infinity : 0;
     U ids[MaxMoves], k = 0;
     for (U a = n.head; a; a = arcs[a].next) {
       auto &v = nodes[arcs[a].dest];
@@ -206,7 +215,7 @@ int main(int argc, char **argv) try {
     throw std::runtime_error("limit");
   auto t = Clock::now();
   Dag d(cap, bits, scale, slack, target, limit);
-  d.visit(1, Board(p), infinity, infinity, 0, 0);
+  d.visit(1, Board(p), ceilingPN, ceilingPN, 0, 0);
   auto end = Clock::now();
   auto &n = d.nodes[1];
   size_t checked = 0;

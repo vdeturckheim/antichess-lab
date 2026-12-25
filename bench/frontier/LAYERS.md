@@ -74,3 +74,48 @@ bash "$f/deep.sh" fold3 120000000 1 6 0 "$d/test3.tsv"
 "$d/collect" layered dagb fold3 branches
 bash "$f/lift.sh" 13 f7g8 thirteen layered
 ~~~
+
+## Deeper splits
+
+The [next round](results/deeper/) reduced the Bxa2 subtree to 88,728 nodes
+by combining multiple strategies. The full Bd5 certificate shrank from
+113,165 to **88,781** nodes. One further win in the Nilatac Gambit came
+after 6...Qxc2 7.Qxc2 Nb8.
+
+For 6...Be4 7.Nxe4 c5 in the Knight Variation, direct budgets up to
+1.05 billion implicit slots failed to deliver a verified win. We split
+on 8.Nxc5, searched all 13 Black replies, and recursed down the
+difficult defense 8...Na6. A key tactical sequence was 9.Nxa6 Rd8
+10.Qxd8 e5 11.Bxg8 Rxg8 12.Qxf8 Rxf8 13.Nh3. An independent replay
+of the assembled 8.Nxc5 strategy counted 10,913 nodes. Allowing other
+legal edges among the known states brought the tree down to **10,827**.
+This settles one more defense. Other choices can still prevent a proof
+of the parent.
+
+Run `bash bench/frontier/reconstruct.sh` after building build/replay.
+This replays the strategies from the archives, lifts the c5 line
+one pair of plies at a time and checks the smaller graph-based version.
+[join.cpp](join.cpp) permits partially covered defense nodes but only
+propagates a win against all replies once the last is accounted for.
+The final replay always checks the full path and original halfmove clock.
+
+[Settings](settings.txt) and the per-suite input and trial tables record
+the campaigns below. The method name is a run id. Run, for example,
+`bash bench/frontier/redo.sh black4` to regenerate one run. Use a fresh
+build directory. The early daglarge screen preceded postorder reuse, so
+a rerun can convert a rejected candidate into a checked proof. Node
+and timing fields refer to the actual run recorded. Campaigns overlapped
+other work and were designed for coverage. Different tables can contain
+the same position. Counts are per suite.
+
+| Suite | Inputs | Accepted | Scope |
+|---|---:|---:|---|
+| [deeper](results/deeper/) | 8 | 2 | New search schedules on the hard replies |
+| [depth2](results/depth2/) | 141 | 116 | Additional two-ply splits |
+| [deeper3](results/deeper3/) | 113 | 68 | Forced captures, alternatives and counterproofs |
+| [rook](results/rook/) | 863 | 595 | Rook sacrifice and competing strategies |
+| [minor](results/minor/) | 201 | 163 | Deeper knight and pawn branches |
+
+The split strategy is speculative. It is possible to prove a large
+number of favorable descendants along a losing plan. Only the lifted,
+fully verified roots count as answers to the earlier questions.
