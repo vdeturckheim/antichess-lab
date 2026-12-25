@@ -1,5 +1,5 @@
 // Optional experiment. When a fixed arena fills, visit only reachable
-// open nodes and Black strategy edges, then renumber that graph in place.
+// open nodes and target strategy edges, then renumber that graph in place.
 // The relocation array costs four temporary bytes per slot.
 struct Repack {
   Compact &search;
@@ -11,9 +11,10 @@ struct Repack {
       return;
     map[id] = 1;
     auto &n = search.tree[id];
-    // White successes can refute proposed Black moves. Once their proof
+    // Opponent successes can refute target moves. Once their proof
     // data are discarded they must never become cache or certificate roots.
-    if (n.excluded() || (n.solved() && bool(n.pn) == bool(turn))) {
+    if (n.excluded() ||
+        (n.solved() && (turn ^ unsigned(n.pn != 0)) != search.target)) {
       n.move |= 0x8000;
       n.first = 0;
       n.pending = 0;

@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <vector>
 using namespace anti;
 std::string uci(Move m) {
   std::string s{char('a' + m.from % 8), char('1' + m.from / 8),
@@ -14,7 +15,7 @@ std::string uci(Move m) {
     s.push_back(" pnbrqk"[m.promotion]);
   return s;
 }
-std::string fen(const Position &p, int clock) {
+std::string fen(const Position &p, int clock, int fullmove) {
   std::string out;
   for (int y = 7; y >= 0; --y) {
     int empty = 0;
@@ -37,7 +38,7 @@ std::string fen(const Position &p, int clock) {
   return out + (p.side ? " b - " : " w - ") +
          (p.ep < 0 ? "-"
                    : std::string{char('a' + p.ep % 8), char('1' + p.ep / 8)}) +
-         " " + std::to_string(clock) + " 1";
+         " " + std::to_string(clock) + " " + std::to_string(fullmove);
 }
 Move parseMove(const Position &p, std::string key) {
   auto list = legal(p);
@@ -46,9 +47,61 @@ Move parseMove(const Position &p, std::string key) {
       return list.items[j];
   throw std::runtime_error("illegal prefix " + key);
 }
+struct Frontier {
+  size_t gaps = 0;
+  std::vector<std::string> rows;
+  bool impossible = false;
+  void append(const Frontier &more) {
+    gaps += more.gaps;
+    rows.insert(rows.end(), more.rows.begin(), more.rows.end());
+  }
+};
 struct Trie {
   std::map<std::string, Trie> children;
   std::string file;
+  // Choose one Black continuation, retain every White defense. A missing
+  // leaf is emitted as a work item and cannot be passed to the checker.
+  Frontier choose(Position p, std::string prefix = "") {
+    if (file == "!")
+      return {0, {}, true};
+    if (!file.empty())
+      return {0, {file + prefix}};
+    if (p.side) {
+      if (children.empty())
+        return {1, {"?" + prefix}};
+      Frontier best;
+      bool init = false;
+      for (auto &[key, child] : children) {
+        auto m = parseMove(p, key);
+        auto next = child.choose(play(p, m), prefix + " " + key);
+        if (next.impossible)
+          continue;
+        if (!init || next.gaps < best.gaps) {
+          best = std::move(next);
+          init = true;
+        }
+      }
+      if (!init) {
+        if (children.size() == size_t(legal(p).count))
+          return {0, {}, true};
+        return {1, {"?" + prefix}};
+      }
+      return best;
+    }
+    auto list = legal(p);
+    if (list.count < 1)
+      throw std::runtime_error("White has no replies at " + prefix);
+    Frontier out;
+    for (int j = 0; j < list.count; ++j) {
+      auto m = list.items[j];
+      std::string key = uci(m);
+      auto next = children[key].choose(play(p, m), prefix + " " + key);
+      if (next.impossible)
+        return next;
+      out.append(next);
+    }
+    return out;
+  }
   void emit(Position p) {
     if (!file.empty()) {
       if (!children.empty())
@@ -80,27 +133,32 @@ struct Trie {
 };
 int main(int argc, char **argv) try {
   if (argc < 3)
-    throw std::runtime_error("paths (fen|moves|join) 'FEN' [uci prefix ...]");
+    throw std::runtime_error(
+        "paths (fen|moves|join|select) 'FEN' [uci prefix ...]");
   auto p = parse(argv[2]);
   std::string mode = argv[1], token;
-  int clock;
+  int clock, fullmove = 1;
   std::istringstream fields(argv[2]);
   if (!(fields >> token >> token >> token >> token >> clock) || clock < 0)
     throw std::runtime_error("bad clock");
+  if (!(fields >> fullmove) || fullmove < 1)
+    fullmove = 1;
   for (int k = 3; k < argc; k++) {
     Move move = parseMove(p, argv[k]);
     clock = kind(p.squares[move.from]) == Pawn || p.squares[move.to]
                 ? 0
                 : clock + 1;
+    if (p.side)
+      ++fullmove;
     p = play(p, move);
   }
   if (mode == "fen")
-    std::cout << fen(p, clock) << '\n';
+    std::cout << fen(p, clock, fullmove) << '\n';
   else if (mode == "moves") {
     auto list = legal(p);
     for (int j = 0; j < list.count; j++)
       std::cout << uci(list.items[j]) << '\n';
-  } else if (mode == "join") {
+  } else if (mode == "join" || mode == "select") {
     Trie root;
     std::string line;
     while (std::getline(std::cin, line)) {
@@ -113,9 +171,19 @@ int main(int argc, char **argv) try {
       Trie *n = &root;
       while (record >> token)
         n = &n->children[token];
+      if (mode == "select" && (file == "?" || !n->file.empty()))
+        continue;
       if (!n->file.empty())
         throw std::runtime_error("duplicate prefix");
       n->file = file;
+    }
+    if (mode == "select") {
+      auto front = root.choose(p);
+      if (front.impossible)
+        throw std::runtime_error("all supplied Black strategies failed");
+      for (auto &row : front.rows)
+        std::cout << row << "\n";
+      return 0;
     }
     root.emit(p);
     std::cout << '\n';

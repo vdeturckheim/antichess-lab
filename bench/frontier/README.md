@@ -103,3 +103,35 @@ build/frontier/collect ext extended
 The collector verifies every input certificate again, checks for conflicting
 outcomes, and replays the merged tree. Run pack.sh with a suite name and
 its TSV to produce a fresh archive in the results directory.
+
+## Deeper searches
+
+The first pass on the named parents left all 102 unresolved.
+
+* [38 positions](results/n1.csv) received 500M dense weighted slots,
+  then 500M compact slots each with scale 6 and no slack.
+* [63 further positions](results/n2.csv) received 150M compact slots
+  each with scale 6 and no slack.
+* 1.c3 e6 appears in the two-ply opening run.
+
+For eight named parents with more than two legal moves and few remaining
+answers we picked 19 open [continuations](critical.tsv). A 450M-slot
+compact search and a one-sided 100M-slot search (scale 8, depth 96,
+up to ten repacks) succeeded on the same one. See the
+[focused results](results/focused/results.csv).
+
+We then tried seven candidate moves below five of the 19 continuations.
+The [95 replies](branches.tsv) yielded [80 verified wins](results/split/results.csv)
+for the next player with 45M slots, scale 6, depth 96 and three repacks.
+No candidate had every defense covered. A [230M-slot retry](results/splitmore.csv)
+on [eight difficult replies](resolve.tsv), depth 120 and eight repacks,
+still left those unknown. No slack was used in these runs.
+The one-sided runs target the mover and require the newer compact.cpp.
+For example, after compiling it to build/frontier/compact2, run
+
+```sh
+COMPACT=build/frontier/compact2 TARGET_COLOR=mover BLACK_DEPTH=96 REPACK=3 \
+  bash bench/frontier/deep.sh branches 45000000 6 6 0 bench/frontier/branches.tsv
+bash bench/frontier/replay.sh focused
+bash bench/frontier/replay.sh split
+```

@@ -9,9 +9,16 @@ without books, tablebases or saved answers.
 
 [Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [530 continuation certificates](bench/frontier/README.md)
 
-The compact search reproduces the losses after 1.Nf3 and 1.f4.
+The compact search reproduces the losses after 1.Nf3, 1.f4 and 1.h4.
 The continuation archive rules out moves below named unresolved lines.
 Those parent questions remain separate.
+
+* [A minimum 23-node stalemate proof](bench/minimum/README.md) improves a
+  [25-node strategy](bench/EXTENDED-AUDIT.md).
+* [A clock puzzle](bench/endgame-study/FIVE.md) has one winning king
+  sacrifice plan among 23 legal first moves.
+* [Five-piece distances](bench/five/README.md) includes two GPU algorithms,
+  CPU checks and a Rust probe.
 
 ## A verified opening proof
 

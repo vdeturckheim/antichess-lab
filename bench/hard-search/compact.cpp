@@ -31,7 +31,7 @@ struct Compact {
   U bits, cap, scale, slack, used = 1;
   size_t hits = 0, expanded = 0, generated = 1;
   bool stopped = false;
-  U cutoff = 0;
+  U cutoff = 0, target = 1;
   size_t exclusions = 0;
   const Board *path[257]{};
   bool repeats(const Board &b, U d) {
@@ -61,15 +61,15 @@ struct Compact {
   void visit(U id, const Board &b, U phi, U delta, U depth) {
     Slot &n = tree[id];
     if (cutoff) {
-      // Search for a Black strategy against every White continuation.
+      // Search for a target-side strategy against every continuation.
       // Treat any depth or cycle cutoff as an inadmissible strategy,
-      // never as an actual White proof. Tag these edges and their
+      // never as an actual opponent proof. Tag these edges and their
       // dependent results to exclude them from cache and certificates.
       path[depth] = &b;
       if (depth >= cutoff || repeats(b, depth)) {
         n.move |= 0x8000;
-        n.pn = b.turn ? infinity : 0;
-        n.dn = b.turn ? 0 : infinity;
+        n.pn = U(b.turn) == target ? infinity : 0;
+        n.dn = U(b.turn) == target ? 0 : infinity;
         ++exclusions;
         return;
       }
@@ -225,6 +225,12 @@ int main(int argc, char **argv) try {
   using Clock = std::chrono::steady_clock;
   auto t = Clock::now();
   Compact c(cap, bits, scale, slack);
+  if (auto *side = std::getenv("TARGET_COLOR")) {
+    if (std::string_view(side) == "white")
+      c.target = 0;
+    else if (std::string_view(side) != "black")
+      throw std::runtime_error("TARGET_COLOR must be white or black");
+  }
   if (auto *limit = std::getenv("BLACK_DEPTH")) {
     c.cutoff = std::stoul(limit);
     if (c.cutoff > 256)

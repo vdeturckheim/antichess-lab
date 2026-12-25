@@ -1,3 +1,4 @@
+mod five;
 mod symmetry;
 fn classes() -> Vec<String> {
     let pieces = ['N', 'B', 'R', 'Q', 'K'];
@@ -29,7 +30,7 @@ struct Table {
     black: [bool; 4],
     data: Vec<u8>,
 }
-fn fen(s: &str) -> (Vec<(u8, u8, bool)>, bool) {
+fn parse_men(s: &str, count: usize) -> (Vec<(u8, u8, bool)>, bool) {
     let mut fields = s.split_whitespace();
     let mut men = Vec::new();
     let rows: Vec<_> = fields.next().unwrap().split('/').collect();
@@ -51,7 +52,7 @@ fn fen(s: &str) -> (Vec<(u8, u8, bool)>, bool) {
         }
         assert_eq!(f, 8);
     }
-    assert_eq!(men.len(), 4);
+    assert_eq!(men.len(), count);
     let turn = match fields.next() {
         Some("w") => false,
         Some("b") => true,
@@ -95,7 +96,7 @@ impl Table {
         self.black[i] == self.black[j] && self.pieces[i] == self.pieces[j]
     }
     fn position(&self, s: &str, swap: bool) -> (Pos, bool) {
-        let (mut men, turn) = fen(s);
+        let (mut men, turn) = parse_men(s, 4);
         let mut p = [NONE; 4];
         for (i, sq) in p.iter_mut().enumerate() {
             let j = men
@@ -126,14 +127,30 @@ impl Table {
         let i = 4 * key + 2 * usize::from(t);
         i16::from_le_bytes([self.data[i], self.data[i + 1]]) as i32
     }
-    fn moves(&self, p: Pos, t: bool) -> Vec<(Pos, String, bool)> {
+}
+impl Rules<4> for Table {
+    fn types(&self) -> &[u8; 4] {
+        &self.pieces
+    }
+    fn colors(&self) -> &[bool; 4] {
+        &self.black
+    }
+    fn value(&self, p: Pos, t: bool) -> i32 {
+        self.rank(p, t)
+    }
+}
+trait Rules<const N: usize> {
+    fn types(&self) -> &[u8; N];
+    fn colors(&self) -> &[bool; N];
+    fn value(&self, p: [u8; N], t: bool) -> i32;
+    fn moves(&self, p: [u8; N], t: bool) -> Vec<([u8; N], String, bool)> {
         let mut list = Vec::new();
         let mut capture = false;
         for (i, &s) in p.iter().enumerate() {
-            if s == NONE || self.black[i] != t {
+            if s == NONE || self.colors()[i] != t {
                 continue;
             }
-            let pc = self.pieces[i];
+            let pc = self.types()[i];
             for dy in -2i16..=2 {
                 for dx in -2i16..=2 {
                     if !match pc {
@@ -156,7 +173,7 @@ impl Table {
                         q[i] = to;
                         let victim = p.iter().position(|&z| z == to);
                         if let Some(j) = victim {
-                            if self.black[j] == t {
+                            if self.colors()[j] == t {
                                 break;
                             }
                             q[j] = NONE;
@@ -182,16 +199,16 @@ impl Table {
         list
     }
     // Recompute all one-ply alternatives at every point on one optimal line.
-    fn trace(&self, mut p: Pos, mut t: bool) -> (i32, Vec<String>, usize) {
-        let root = self.rank(p, t);
+    fn trace(&self, mut p: [u8; N], mut t: bool) -> (i32, Vec<String>, usize) {
+        let root = self.value(p, t);
         let mut line = vec![];
         let (mut span, mut longest) = (0, 0);
         loop {
-            let r = self.rank(p, t);
+            let r = self.value(p, t);
             if !p
                 .iter()
                 .enumerate()
-                .any(|(i, &s)| s != NONE && self.black[i] != t)
+                .any(|(i, &s)| s != NONE && self.colors()[i] != t)
             {
                 assert_eq!(r, -1);
                 break;
@@ -201,7 +218,7 @@ impl Table {
                 assert_eq!(r, 1);
                 break;
             }
-            let ranks: Vec<_> = moves.iter().map(|m| self.rank(m.0, !t)).collect();
+            let ranks: Vec<_> = moves.iter().map(|m| self.value(m.0, !t)).collect();
             let best = *ranks.iter().filter(|&&x| x < 0).max().unwrap_or_else(|| {
                 if ranks.contains(&0) {
                     &0
@@ -267,7 +284,7 @@ fn audit(dir: &Path) {
     }
 }
 fn probe(dir: &Path, s: &str) {
-    let (men, _) = fen(s);
+    let (men, _) = parse_men(s, 4);
     for swap in [false, true] {
         let mut sides = [vec![], vec![]];
         for &(pc, _, b) in &men {
@@ -330,6 +347,7 @@ fn unpack(source: &Path, target: &Path, subset: &[String]) {
 fn main() {
     let args: Vec<_> = env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("probe5")=>five::probe(Path::new(&args[2]),&args[3]),
         Some("classes") => {
             for name in classes() {
                 println!("{name}");
@@ -365,7 +383,7 @@ fn main() {
                 .unwrap()
                 .success());
         }
-        _ => panic!("usage: atlas classes | generate DIR [MATERIAL...] | quiet DIR [MATERIAL...] | check DIR | unpack DIR OUT | probe DIR FEN"),
+        _ => panic!("usage: atlas classes | generate DIR [MATERIAL...] | quiet DIR [MATERIAL...] | check DIR | unpack DIR OUT | probe DIR FEN | probe5 DIR FEN"),
     }
 }
 

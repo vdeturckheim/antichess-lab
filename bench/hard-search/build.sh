@@ -3,7 +3,7 @@
 set -euo pipefail
 mkdir -p build/runs
 compiler=${CXX:-c++}
-for name in compact paths; do
+for name in compact paths inventory; do
   "$compiler" -std=c++23 -O3 "${ARCH_FLAGS:--mcpu=native}" bench/hard-search/$name.cpp -o "build/$name"
 done
 "$compiler" -std=c++23 -O3 tests/replay.cpp -o build/replay

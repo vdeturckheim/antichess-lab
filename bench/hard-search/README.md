@@ -1,10 +1,10 @@
 # Implicit siblings in antichess DFPN
 
-A fresh search now proves losses after **1.Nf3** and **1.f4** as well as
-1.Nc3. These are independent reproductions. Both first moves were already
+A fresh search now proves losses after **1.Nf3**, **1.f4** and **1.h4** as well as
+1.Nc3. These are independent reproductions. All three first moves were already
 classified as losses in [Antichess Solution Explorer](https://antichess.onrender.com/).
 The new experiments below use our own implementation and replayable strategies.
-The two full-root searches received the position after White's first move,
+The three full-root searches received the position after White's first move,
 without books, preselected moves, old search trees or endgame data.
 
 | Root | First moves in the certificate | Expanded | Allocated | Logical dense slots | Tree nodes | Seconds |
@@ -12,14 +12,15 @@ without books, preselected moves, old search trees or endgame data.
 | [1.Nc3](../results/pressure/Nc3.json.gz) | d5 Nxd5 Qxd5 | 81,819,262 | 84,918,770 | 721,854,329 | 119,483 | 9.31 |
 | [1.Nf3](proofs/Nf3.json.gz) | e5 Nxe5 Bd6 | 207,819,319 | 212,498,246 | 1,983,768,305 | 267,940 | 41.57 |
 | [1.f4](proofs/f4.json.gz) | e5 fxe5 Ba3 | 568,289,875 | 579,680,714 | 5,098,106,290 | 725,026 | 109.16 |
+| [1.h4](proofs/h4.json.gz) | g5 hxg5 Nh6 | 908,692,545 | 953,482,139 | 6,104,419,341 | 1,102,997 | 244.69 |
 
 Each row is a single observation under varying concurrent load on a
 DGX Spark CPU. Use the times as feasibility observations. They include
 allocation, search, extraction, independent move verification and JSON
 serialization in memory. They exclude disk writes and subsequent standalone
 replay. The 1.Nc3 link points to the previous release of the same opening's
-strategy. Our new traversal can order defenses differently. The 1.Nf3
-and 1.f4 downloads contain this experiment's original output.
+strategy. Our new traversal can order defenses differently. The 1.Nf3,
+1.f4 and 1.h4 downloads contain this experiment's original output.
 
 The [measurements](trials.csv) retain failures. Initial runs at 640M
 physical slots left all six harder openings unknown. A 700M-slot Nf3
@@ -55,22 +56,30 @@ search depths, so the cutoff is a search parameter rather than a bound
 on the final certificate length. The verifier checks the actual history
 on every path, including repetition and the halfmove clock.
 
+In 1.h4 the full-root trial selected **2...Nh6** after 1...g5
+2.hxg5. Its continuation 3.gxh6 Bxh6 4.Rxh6 Rg8 differs from
+[the explorer's 2...Bh6](https://antichess.onrender.com/#pgn=h4_g5_hxg5).
+The guided experiment below investigates that other choice. The
+[opening index](https://perpetualcheck.com/antichess/openings.php)
+attributes the original 1.h4 g5 solution to Nagorko in 2000. No priority
+claim is made for our continuation.
+
 ## Replay
 
 From the repository root, on any CPU build providing `build/replay`:
 
 ```sh
-for entry in "2 Nf3" "3 f4"; do
+for entry in "2 Nf3" "3 f4" "4 h4"; do
   set -- $entry
   gzip -dc "bench/hard-search/proofs/$2.json.gz" >"build/$2.json"
   build/replay "$(sed -n "${1}p" tests/harder.fen)" "build/$2.json"
 done
 ```
 
-The checker prints `win,267940` and `win,725026`. Black is to move.
+The checker prints `win,267940`, `win,725026` and `win,1102997`. Black is to move.
 The original strategies passed standalone replay on Linux and macOS.
-The [strategy merger](../frontier/merge.cpp) also shortened the two
-certificates separately to 260,720 and 718,069 nodes. Both shorter outputs
+The [strategy merger](../frontier/merge.cpp) also shortened the three
+certificates separately to 260,720, 718,069 and 1,099,638 nodes. All three shorter outputs
 passed replay. These counts measure expanded trees, including repeated
 subtrees. They do not establish global minimality or directly compare
 to indexed position counts.
@@ -79,14 +88,15 @@ to indexed position counts.
 
 Run from a clean build tree on Linux with C++23. The scripts use the
 Spark's core numbering and target ARM. Run the selected roots serially
-with about 40 GB available. Use `ARCH_FLAGS=-march=native` on x86.
-For only the two new proofs run the two `trial.sh` lines.
+with about 50 GB available. Use `ARCH_FLAGS=-march=native` on x86.
+For only the three new proofs run the three `trial.sh` lines.
 
 ```sh
 bash bench/hard-search/build.sh
 bash bench/hard-search/smoke.sh
 BLACK_DEPTH=96 bench/hard-search/trial.sh 2 5 700000000 22 6 0
 BLACK_DEPTH=128 bench/hard-search/trial.sh 3 6 1550000000 22 6 0
+BLACK_DEPTH=112 bench/hard-search/trial.sh 4 7 2100000000 23 6 0
 bash bench/hard-search/root.sh
 bash bench/hard-search/prefix.sh
 bash bench/hard-search/records.sh > build/hard-trials.csv
@@ -127,3 +137,95 @@ Partial coverage counts below do not establish a root win.
 The sole remaining reply after 1.b4 c5 2.bxc5 a5 was 3.c6. The search
 ranked 3...Nxc6 first by minimum child disproof. A follow-up at 100M
 slots per defense closed 15 of its 20 White continuations.
+
+## Alternative Black strategy after 1.h4
+
+The [second certificate](proofs/h4-Bh6.json.gz) uses 2...Bh6. After
+3.Rxh6 Nxh6 4.gxh6 we selected 4...Kf8, the lowest child disproof
+after 350M slots. That choice also appears in the
+[explorer](https://antichess.onrender.com/#pgn=h4_g5_hxg5_Bh6_Rxh6_Nxh6_gxh6).
+A first split closed 16 of 18 White moves. Raising the budget and changing
+the threshold proved a seventeenth. Further splitting the last defense
+5.c4 c5, then 6.b4 cxb4, left only 7.c5. A fresh worker found the win
+starting 7...b3 in 308,221,471 expansions. The 56 completed leaf
+certificates used 671,886,825 expansions collectively, excluding failed
+probes and move selection. We checked the assembled tree again from
+the opening. This strategy spans 1,181,930 nodes and at most 72 plies.
+The independent 2...Nh6 strategy has 1,102,997 nodes and at most
+74 plies. Neither establishes an optimum.
+
+```sh
+gzip -dc bench/hard-search/proofs/h4-Bh6.json.gz > build/h4-Bh6.json
+build/replay "$(sed -n '4p' tests/harder.fen)" build/h4-Bh6.json
+```
+
+## A failed search suggestion
+
+After 1.h3 Nh6 2.f3 we tried 2...g5, which the 340M-slot probe
+had ranked first by the smallest child disproof. The candidate fails
+to **3.f4!**. White can force a win in at most 32 more plies from the
+position after 2...g5. A direct search from that position supplied a
+[634-node proof](proofs/h3-g5.json.gz). The
+[explorer](https://antichess.onrender.com/#pgn=h3_Nh6_f3) gives
+2...e6 and its [2...g5 page](https://antichess.onrender.com/#pgn=h3_Nh6_f3_g5)
+returned no continuations when checked. Absence from this explorer
+does not establish novelty.
+
+```sh
+fen='rnbqkb1r/pppppp1p/7n/6p1/8/5P1P/PPPPP1P1/RNBQKBNR w - g6 0 3'
+gzip -dc bench/hard-search/proofs/h3-g5.json.gz > build/h3-g5.json
+build/replay "$fen" build/h3-g5.json
+echo "$fen" | TARGET_COLOR=white BLACK_DEPTH=96 build/compact 5000000 18 6 0 build/h3-white.json
+build/replay "$fen" build/h3-white.json
+```
+
+The `TARGET_COLOR` option chooses which side must find a finite strategy
+when `BLACK_DEPTH` is set. The default is Black. The cutoff variable
+retains its original name for reproducibility.
+
+## Reclaiming memory
+
+[Repacking](repack.hpp) is optional. When the arena fills, it removes
+unused alternatives of closed wins, drops strategy details of opponent
+wins and retains all open search paths. Closed results whose details have
+been removed carry an exclusion tag and cannot enter the verifier or the
+cache. Exact cache entries whose nodes survive are remapped. The index map
+costs four extra bytes per slot during a collection. Each subsequent
+search resumes its still live root estimates. The workflow stops if a
+collection saves under 5% of slots or its collection limit is reached.
+
+A 150M-slot Nf3 run reclaimed space twice, leaving 96,198,389 and
+81,481,681 live slots at collection. It verified a 267,913-node strategy
+after 210,159,322 expansions. Evicting old cache entries can change the
+resulting certificate. The cap limits simultaneous slots, not total work.
+
+```sh
+fen=$(sed -n '2p' tests/harder.fen)
+echo "$fen" | BLACK_DEPTH=96 REPACK=8 build/compact 150000000 22 6 0 build/collected.json
+build/replay "$fen" build/collected.json
+```
+
+## Extending partial coverage
+
+The [fixed candidate lists](deeper.lines) and [next splits](drill.lines)
+use estimates from incomplete cold searches. The [guided probes](guided.lines)
+use three further public opening hints from
+[1.h3 Nh6 2.c3](https://antichess.onrender.com/#pgn=h3_Nh6_c3),
+[1.h3 Nh6 2.f3](https://antichess.onrender.com/#pgn=h3_Nh6_f3), and
+[1.c3 e5 2.Nh3](https://antichess.onrender.com/#pgn=c3_e5_Nh3).
+The [next candidates](next.lines) use the ratio of child proof to
+disproof. [The planner](assemble.sh) rejects Black alternatives with
+a verified White refutation. It records all still missing defenses under
+each chosen strategy. [Iterated splitting](iterate.sh) adds one level of
+Black choices and evaluates every legal White reply to each move with a
+fresh worker. Its priority estimate is a heuristic. Only complete
+replayed roots and explicitly identified replayed subpositions count.
+
+For the independent full-root repacking experiments run
+`bash bench/hard-search/recycle.sh` serially with about 45 GB available.
+Temporary relocation storage is included in this recommendation.
+To launch additional cold searches on the missing replies, use
+`CORES="2 4 10 11" BLACK_DEPTH=100 bench/hard-search/iterate.sh 1 3 110000000 5`
+after the guided trial script. This schedules three more rounds for 1.b4.
+Each round writes its chosen Black moves and the remaining White defenses
+under `build/runs/wave-*`. Scripts use GNU xargs and taskset on Linux.
