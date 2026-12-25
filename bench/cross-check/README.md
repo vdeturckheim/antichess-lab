@@ -6,7 +6,28 @@ engine, using independently generated public tables, agrees on the
 winner. It also replays the example lines, including every legal move
 at each decision point.
 
+## Results
+
+All **1,750** [starting positions](../five/results/results.csv) and all
+[recorded lines](../five/results/lines.tsv) agreed with the independent
+unclocked outcome check. The [report](results.csv) records each starting
+position by material and turn.
+
+| Syzygy result for the player on move | Roots | Visits along lines |
+|---|---:|---:|
+| Win | 879 | 38,368 |
+| CursedWin | 15 | 547 |
+| Draw | 0 | 0 |
+| BlessedLoss | 15 | 562 |
+| Loss | 841 | 37,459 |
+
+The check covered 76,936 visits including roots and terminal boards,
+and 1,033,787 legal moves from the visited positions. These counts
+include repeated visits across different lines. The roots alone had
+26,674 legal moves. All examples were selected for decisive outcomes.
+
 ## What the check establishes
+
 
 [probe.rs](probe.rs) uses Shakmaty's antichess implementation and the
 [public pawnless Syzygy files](https://tablebase.lichess.ovh/tables/antichess/2-3-4-5-pawnless/).
