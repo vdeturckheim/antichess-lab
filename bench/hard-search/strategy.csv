@@ -1,4 +1,5 @@
 file,outcome,expanded,states,black_choices,height,max_quiet
+b4-d2d3.dag.gz,win,979999800,2219481,965931,116,35
 b4-g1h3.dag.gz,win,18754,17404,7919,44,5
 b4-g2g3.dag.gz,win,4283773,1498505,634169,92,16
 b4-g2g4.dag.gz,win,1485265,758449,332302,80,14

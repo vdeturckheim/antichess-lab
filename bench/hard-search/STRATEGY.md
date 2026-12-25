@@ -25,6 +25,18 @@ r7/8/6p1/1N2P3/p7/8/P7/8 b - - 0 24
 24...a3 25.Nxa3. Different searches selected different strategies.
 The two counts therefore need not decrease along that continuation.
 
+## A full strategy after 4.d3
+
+After **1.b4 c5 2.bxc5 a5 3.c6 Nxc6 4.d3**, this
+[Black win](proofs/b4-d2d3.dag.gz) contains 2,219,481 distinct
+positions and 965,931 Black choices. Its expanded tree has
+**979,999,800 nodes**. Maximum length is 116 plies and the largest
+quiet prefix count is 35. The independent verifier agreed on both the
+GB10 host and the Arm Mac. This establishes the result at the stated
+root only. It is a known branch of the antichess opening solution.
+The new certificate was assembled from 1,645 locally verified fragments
+including the 24.Nxb5 strategy above.
+
 ## Replay
 
 From a clean checkout with a C++23 compiler, Bash and gzip, run
