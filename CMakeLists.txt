@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(cuda_antichess LANGUAGES CXX)
+project(antichess_lab LANGUAGES CXX)
 option(ENABLE_CUDA "Build CUDA move generator" OFF)
 add_executable(antichess src/main.cpp)
 target_compile_features(antichess PRIVATE cxx_std_23)

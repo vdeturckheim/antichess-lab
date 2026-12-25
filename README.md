@@ -1,4 +1,4 @@
-# CUDA Antichess
+# AntichessLab
 
 This C++23 and CUDA solver searches for a finite winning strategy in antichess.
 All backends emit the same JSON proof format and run a separate square-array
