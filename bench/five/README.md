@@ -7,6 +7,32 @@ castling rights, en passant or royal kings. The [clock study](../endgame-study/F
 is a separate computation. A long unclocked win can become a draw under
 a move clock.
 
+## Completed census
+
+All **875** material classes passed exhaustive verification. Across
+714,798,000,000 placements with turn, the mover has 405,410,416,180 wins,
+35,949,158,112 draws and 273,438,425,708 losses. The longest forced result
+is a 176-ply White win in NKKvRK.
+
+~~~text
+7K/6K1/8/8/8/8/8/rk1N4 w - - 0 1
+~~~
+
+* [Outcome counts and maximum witnesses](results/results.csv) include both turns.
+* [Measurements](results/jobs.csv) cover 805 bitmap and 70 sweep jobs.
+  Solving took a combined 2,635 seconds and checking 8,329 seconds,
+  summed over overlapping jobs with different thread counts.
+* [Checksums](results/tables.sha256) refer to decompressed ranks.
+  [Rust probe traces](results/lines.tsv) follow 1,750 maximum witnesses.
+  The [homogeneous calculation](../seven/) also matched every five-piece
+  count and maximum on the 25 shared classes.
+
+To regenerate traces, run `bash bench/five/lines.sh metadata archives output`
+per worker, pointing to its CSV and checksum directory, its zstd directory
+and a fresh output directory. Concatenate the resulting TSV files and
+sort with `LC_ALL=C sort`. Columns give material, turn, FEN and probe output.
+Regenerate counts with the summary command below.
+
 ## Generate and probe one table
 
 On a GB10 with CUDA 13, OpenMP and a C++20 host compiler, use these
