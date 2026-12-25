@@ -124,6 +124,7 @@ int main(int argc, char **argv) try {
   require(proof.peek() == EOF && !proof.bad(), "trailing or unreadable input");
   cout << label << "," << result.expanded << "," << records.size() << ","
        << decisions << "," << result.depth << "\n";
+  return 0;
 } catch (const exception &e) {
   cerr << e.what() << '\n';
   return 1;

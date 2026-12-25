@@ -95,3 +95,9 @@ job writes its CSV last under build/seven/large. Move the summary files
 and compressed strategies from each worker into build/eight/laneN and
 run `bash bench/seven/collect.sh partial` for a subset, omitting partial
 for the complete set. The NN sample was exported as JSON instead of DAG.
+
+## A rare draw
+
+Seven rooks against one king produce [80 draws and just one cycle
+up to symmetry](rare/). Every deviation has a finite refutation.
+The compact certificate can be checked without CUDA or tables.

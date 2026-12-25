@@ -72,3 +72,6 @@ without the partial argument once all five worker outputs are present.
 Use a fresh build directory for each campaign. An existing CSV serves
 as a completion marker. To check the published witnesses independently
 follow the [Syzygy instructions](../cross-check/PROMOTIONS.md).
+
+The [eight-man extension](EIGHT.md) adds five classes and a compact
+promotion boundary with a seven-man control test.
