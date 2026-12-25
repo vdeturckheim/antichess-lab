@@ -65,3 +65,25 @@ and a four-byte counter. The largest test reserves 45.6 GB for those two
 arrays plus about 498 MB for compact proofs, before ancillary state, CPU
 storage and allocator overhead. Raising BATCH_PROOF_CAP from 32,768 to
 262,144 avoids truncation. Any overflow aborts the run.
+
+## A batch where no method won
+
+We selected [68 difficult positions](match/choke.tsv) from a failed
+attempt under 1.b4 c5 2.bxc5 a5 3.c6 Nxc6 4.d3. These were selected for
+difficulty under layered DFPN. Each has six to eight pieces, Black to
+move. At 30 million slots per root, all five methods found **zero**
+verified strategies on all trials. Median batch times were 2.98 seconds
+for weighted CPU, 4.39 for CPU, 6.87 for weighted hybrid, 8.11 for GPU
+material costs and 8.20 for GPU negamax. No time to a proof was observed.
+See [raw measurements](match/choke.csv).
+
+A [separate layered run](match/deeper.csv) on the local ARM CPU solved
+four with 108 million slots each. This illustrates budget sensitivity.
+It cannot establish comparative speed because both the algorithm and
+the budget changed. The [eventual 4.d3 proof](../hard-search/) avoided
+the need to close all those descendants.
+
+With the same build as above, run `bash bench/frontier/match/hard.sh device`.
+The CPU variant uses the wide binary from [the layered study](LAYERS.md)
+with `bash bench/frontier/match/hard.sh cpu`. Omit the argument to replay
+the four stored strategies with build/replay.
