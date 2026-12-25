@@ -153,4 +153,33 @@ HD inline void frontier(Board board, const Tables &lookup, Expansion &out,
     board = board.after(move);
   }
 }
+// Approximate capture offers on the current board, for ordering only.
+HD inline Bits offerTargets(const Board &b, const Tables &tab) {
+  Bits occupied = b.side[0] | b.side[1], opp = b.side[1 - b.turn];
+  Bits pawns = opp & b.pieces[Pawn];
+  Bits targets = b.turn ? ((pawns & 0xfefefefefefefefeULL) << 7) |
+                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) << 9)
+                        : ((pawns & 0xfefefefefefefefeULL) >> 9) |
+                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) >> 7);
+  for (Bits x = opp & b.pieces[Knight]; x; x &= x - 1)
+    targets |= tab.attacks[Knight][low(x)];
+  for (Bits x = opp & b.pieces[King]; x; x &= x - 1)
+    targets |= tab.attacks[King][low(x)];
+  for (int d = 0; d < 8; ++d) {
+    Bits sliders = opp & (b.pieces[Queen] | b.pieces[d % 2 ? Bishop : Rook]);
+    for (; sliders; sliders &= sliders - 1) {
+      Bits ray = tab.ray[d][low(sliders)], blockers = ray & occupied;
+      if (blockers) {
+#ifdef __CUDA_ARCH__
+        int last = 63 - __clzll(blockers);
+#else
+        int last = 63 - __builtin_clzll(blockers);
+#endif
+        ray ^= tab.ray[d][d < 4 ? low(blockers) : last];
+      }
+      targets |= ray;
+    }
+  }
+  return targets;
+}
 } // namespace anti

@@ -49,6 +49,23 @@ struct Dfpn {
     }
     return first;
   }
+  // Put offers first while preserving the relative order in each group.
+  static void prioritize(const Board &b, MoveBuffer<MaxMoves> &list) {
+    if (list.count < 2)
+      return;
+    Bits mask = offerTargets(b, tables);
+    Move quiet[MaxMoves];
+    int count = 0, deferred = 0;
+    for (int i = 0; i < list.count; i++) {
+      auto m = list.moves[i];
+      if (mask & bit(m.to))
+        list.moves[count++] = m;
+      else
+        quiet[deferred++] = m;
+    }
+    std::copy_n(quiet, deferred, list.moves + count);
+  }
+  template <bool Offers = false>
   void visit(Worker &w, unsigned id, const Board &b, unsigned phi,
              unsigned delta, int depth) {
     Node &n = storage[id];
@@ -82,6 +99,8 @@ struct Dfpn {
       auto start = allocate(r.count);
       if (!start)
         return;
+      if constexpr (Offers)
+        prioritize(b, r);
       n.first = start;
       n.count = r.count;
       n.disproof = r.count;
@@ -103,8 +122,9 @@ struct Dfpn {
       auto &child = storage[index];
       // Negamax DFPN: the child's proof replaces its contribution to the
       // parent sum. Its disproof competes with the next cheapest sibling.
-      visit(w, index, b.after(child.move), delta - n.disproof + child.proof,
-            smaller(phi, second + 1), depth + 1);
+      visit<Offers>(w, index, b.after(child.move),
+                    delta - n.disproof + child.proof, smaller(phi, second + 1),
+                    depth + 1);
       propagate(storage.get(), id);
     }
     // If every child has infinite disproof, selection has no remaining
@@ -114,6 +134,7 @@ struct Dfpn {
     if (n.solved())
       entry = {b, id, w.generation};
   }
+  template <bool Offers = false>
   void solve(Board root, unsigned budget, int threads) {
     if (capacity < budget) {
       storage = std::make_unique_for_overwrite<Node[]>(budget);
@@ -135,6 +156,8 @@ struct Dfpn {
       workers.clear();
       return;
     }
+    if constexpr (Offers)
+      prioritize(root, r);
     n.first = 1;
     n.count = r.count;
     for (int i = 0; i < r.count; i++)
@@ -159,8 +182,8 @@ struct Dfpn {
 #endif
         auto &child = storage[i];
         if (!child.solved() && child.disproof < threshold)
-          visit(workers[worker], i, root.after(child.move), infinity, threshold,
-                1);
+          visit<Offers>(workers[worker], i, root.after(child.move), infinity,
+                        threshold, 1);
       }
       propagate(storage.get(), 0);
       threshold = smaller(infinity, n.proof + n.proof / 4 + 1);

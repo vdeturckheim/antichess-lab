@@ -5,7 +5,7 @@
 #include <string>
 using namespace anti;
 std::string square(int s) { return {char('a' + s % 8), char('1' + s / 8)}; }
-std::string fen(const Position &p, int clock) {
+std::string fen(const Position &p, int clock, int fullmove) {
   std::string out;
   for (int y = 7; y >= 0; --y) {
     int empty = 0;
@@ -26,10 +26,13 @@ std::string fen(const Position &p, int clock) {
       out += '/';
   }
   return out + (p.side ? " b - " : " w - ") + (p.ep < 0 ? "-" : square(p.ep)) +
-         " " + std::to_string(clock) + " 2";
+         " " + std::to_string(clock) + " " + std::to_string(fullmove);
 }
 int main(int argc, char **argv) {
   std::mt19937 rng(argc > 1 ? std::stoul(argv[1]) : 0);
+  int plies = argc > 2 ? std::stoi(argv[2]) : (argc > 1 ? 3 : 2);
+  if (plies < 2 || plies > 4)
+    return 1;
   Position start{};
   int back[] = {Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook};
   for (int i = 0; i < 8; ++i) {
@@ -51,7 +54,7 @@ int main(int argc, char **argv) {
                       : 0;
       auto q = play(p, b);
       std::string extra;
-      if (argc > 1) {
+      for (int ply = 2; ply < plies; ply++) {
         auto choices = legal(q);
         if (!choices.count)
           return 1;
@@ -59,10 +62,11 @@ int main(int argc, char **argv) {
         clock =
             kind(q.squares[c.from]) == Pawn || q.squares[c.to] ? 0 : clock + 1;
         q = play(q, c);
-        extra = square(c.from) + square(c.to);
+        extra += square(c.from) + square(c.to);
       }
       std::cout << square(a.from) << square(a.to) << square(b.from)
-                << square(b.to) << extra << "\t" << fen(q, clock) << "\n";
+                << square(b.to) << extra << "\t" << fen(q, clock, 1 + plies / 2)
+                << "\n";
       ++count;
     }
   }

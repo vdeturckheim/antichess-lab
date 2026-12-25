@@ -1,4 +1,5 @@
 #include "proof.hpp"
+#include "fen.hpp"
 
 using namespace anti;
 
@@ -63,6 +64,15 @@ int main() {
       Board(ep).after(moves.moves[0]).side[1])
     return 1;
 
+  // 1.d3 g5 forces Bxg5. The sacrifice hint must preserve forced replies.
+  Position offered =
+      parse("rnbqkbnr/pppppp1p/8/6p1/8/3P4/PPP1PPPP/RNBQKBNR w - g6 0 2");
+  MoveBuffer<MaxMoves> forced;
+  expand(Board(offered), tables, forced);
+  Dfpn::prioritize(Board(offered), forced);
+  if (forced.count != 1 || forced.moves[0].from != 2 ||
+      forced.moves[0].to != 38)
+    return 1;
   Position blocked;
   blocked.squares[48] = Pawn;
   blocked.squares[56] = Pawn | 8;

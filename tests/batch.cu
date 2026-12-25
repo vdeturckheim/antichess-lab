@@ -2,6 +2,7 @@
 #include "../src/fen.hpp"
 #include "../src/gpu.cu"
 #include "../src/proof.hpp"
+#include <fstream>
 #include <numeric>
 #include <random>
 namespace anti {
@@ -11,7 +12,43 @@ struct Entry {
   Board key;
   Node node;
 };
+// A fingerprint collision can only perturb ordering. No entry can
+// supply a terminal value or an edge. Replace estimates on the next visit.
+struct Estimate {
+  Bits *table;
+  unsigned owner;
+  State *state;
+  __device__ bool find(const Board &, Node &) { return false; }
+  __device__ bool wants(const Node &n, unsigned depth) {
+    return depth > 0 && depth <= 8 && !n.solved() && n.proof < infinity &&
+           n.disproof < infinity;
+  }
+  __device__ Bits hash(const Board &b) {
+    Bits x = b.side[0] * 0x9e3779b97f4a7c15ULL + b.side[1];
+    for (int j = 1; j <= 6; j++)
+      x = (x ^ b.pieces[j]) * 0xbf58476d1ce4e5b9ULL;
+    x ^= (unsigned(b.ep + 1) * 2 + b.turn) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 29);
+  }
+  __device__ void publish(const Board &b, Node n) {
+    Bits key = hash(b);
+    Bits record = (key & 0xffffffff00000000ULL) | (Bits(owner) << 20) |
+                  (smaller(n.proof, 1023) << 10) | smaller(n.disproof, 1023);
+    atomicExch(&table[key & ((1u << 24) - 1)], record);
+  }
+  __device__ void seed(const Board &b, Node &n) {
+    Bits key = hash(b);
+    Bits record = atomicAdd(&table[key & ((1u << 24) - 1)], 0ULL);
+    if (!record || ((record ^ key) >> 32) || ((record >> 20) & 4095) == owner)
+      return;
+    n.proof = (record >> 10) & 1023;
+    n.disproof = record & 1023;
+    atomicAdd(&state->hits, 1ULL);
+  }
+};
 struct Cache {
+  __device__ void seed(const Board &, Node &) {}
+  __device__ bool wants(const Node &n, unsigned) { return n.solved(); }
   Entry *table;
   unsigned owner;
   State *state;
@@ -53,7 +90,7 @@ struct Cache {
     return true;
   }
 };
-template <Backend P, bool share>
+template <Backend P, int share, unsigned limit = 128>
 __device__ void searchRoot(unsigned i, const Board *input, State *states,
                            Node *tree, unsigned *pending, const Tables *lookup,
                            unsigned budget, Entry *table, unsigned step,
@@ -74,23 +111,27 @@ __device__ void searchRoot(unsigned i, const Board *input, State *states,
   unsigned work = 0, leaves = 0;
   auto block = cooperative_groups::this_thread_block();
   while (!s->stop && !tree[base].solved() && tree[base].proof != infinity) {
-    if constexpr (share)
+    if constexpr (share == 2)
+      ticketRound<P>(block, root, tree, s, lookup, pending, blockDim.x, base, 0,
+                     work, leaves,
+                     Estimate{reinterpret_cast<Bits *>(table), i, s}, limit);
+    else if constexpr (share == 1)
       ticketRound<P>(block, root, tree, s, lookup, pending, blockDim.x, base, 0,
                      work, leaves, Cache{table, i, s});
     else
       ticketRound<P>(block, root, tree, s, lookup, pending, blockDim.x, base, 0,
-                     work, leaves);
+                     work, leaves, nullptr, limit);
   }
   if (work)
     atomicAdd(&s->expanded, (unsigned long long)work);
 }
 
-template <Backend P, bool share>
+template <Backend P, int share, unsigned limit = 128>
 __global__ void batch(const Board *input, State *states, Node *tree,
                       unsigned *pending, const Tables *lookup, unsigned budget,
                       Entry *table, unsigned step, unsigned offset) {
-  searchRoot<P, share>(blockIdx.x, input, states, tree, pending, lookup, budget,
-                       table, step, offset);
+  searchRoot<P, share, limit>(blockIdx.x, input, states, tree, pending, lookup,
+                              budget, table, step, offset);
 }
 // One indivisible claim returns both previous counts. CPU takes the low
 // end, GPU the high end. Neither owner can pass the other.
@@ -204,6 +245,7 @@ int main(int argc, char **argv) {
   for (int trial = 0; trial <= repeats; trial++)
     for (int j = 0; j < argc - 3; j++) {
       std::string mode = argv[3 + (j + trial) % (argc - 3)];
+      bool hostMode = mode == "cpu" || mode == "cpuOffers";
       int gpuRoots = 0;
       std::vector<int> results(n);
       unsigned long long work = 0, hits = 0;
@@ -216,14 +258,24 @@ int main(int argc, char **argv) {
         try {
           v.check(root, pos[i], clocks[i], json);
           results[i] = nodes[root].proof ? -1 : 1;
+          if (n == 1 && trial == repeats && std::getenv("SAVE_PROOF")) {
+            std::ofstream file(std::getenv("SAVE_PROOF"));
+            if (!(file << json.str() << '\n'))
+              throw std::runtime_error("write certificate");
+          }
         } catch (const DrawRisk &) {
         }
       };
       auto start = Clock::now();
-      auto solveOne = [&](int i) {
+      std::vector<Node> estimates(n);
+      auto solveOne = [&](int i, unsigned slots) {
         auto &w = workers[omp_get_thread_num()];
-        w.solve(boards[i], budget, 1);
-        replay(i, w.storage.get(), std::min(budget, w.used.load()));
+        if (mode == "cpuOffers" || mode.starts_with("scoutOffer"))
+          w.solve<true>(boards[i], slots, 1);
+        else
+          w.solve(boards[i], slots, 1);
+        estimates[i] = w.storage[0];
+        replay(i, w.storage.get(), std::min(slots, w.used.load()));
         unsigned long long expanded = 1;
         for (auto &a : w.workers)
           expanded += a.expanded;
@@ -232,9 +284,9 @@ int main(int argc, char **argv) {
       auto cpu = [&](int first, int step) {
 #pragma omp parallel for schedule(dynamic, 1) reduction(+ : work)
         for (int i = first; i < n; i += step)
-          work += solveOne(i);
+          work += solveOne(i, budget);
       };
-      if (mode == "cpu")
+      if (hostMode)
         cpu(0, 1);
       else {
         auto k = mode.find_first_of("0123456789");
@@ -250,8 +302,71 @@ int main(int argc, char **argv) {
             roots = (n + step - 1 - offset) / step;
         if (!roots)
           throw std::runtime_error("empty split");
+        if ((name == "estimate" || name == "mix") && n > 4096)
+          throw std::runtime_error("estimate owner overflow");
         bool queue = mode.starts_with("queue");
-        if (queue) {
+        bool scout = mode.starts_with("scout");
+        unsigned deviceBudget = budget;
+        int unresolved = 0;
+        if (scout) {
+          if (budget < 4096)
+            throw std::runtime_error("scout budget too small");
+          unsigned scoutSlots = budget / (name.ends_with("Deep")   ? 8
+                                          : name.ends_with("Fast") ? 128
+                                                                   : 32);
+          deviceBudget -= scoutSlots;
+#pragma omp parallel for schedule(dynamic, 1) reduction(+ : work)
+          for (int i = 0; i < n; i++)
+            work += solveOne(i, scoutSlots);
+          for (int i = 0; i < n; i++)
+            if (!results[i])
+              order[unresolved++] = i;
+          std::mt19937 rng(42 + trial);
+          std::shuffle(order.begin(), order.begin() + unresolved, rng);
+          auto score = [&](int i) -> double {
+            const Node &v = estimates[i];
+            if (name == "scoutRandom")
+              return 0;
+            if (name == "scoutRatio")
+              return double(v.proof) / std::max(1u, v.disproof);
+            if (name.find("Min") != std::string::npos)
+              return std::min(v.proof, v.disproof);
+            if (name == "scoutHard")
+              return -double(v.proof);
+            return v.proof;
+          };
+          // High scores go to the GPU first, low scores to DFPN.
+          std::stable_sort(order.begin(), order.begin() + unresolved,
+                           [&](int i, int j) { return score(i) > score(j); });
+          int percent = name.ends_with("Wide")    ? 60
+                        : name.ends_with("Tight") ? 40
+                        : name.ends_with("Small") ? 30
+                                                  : 50;
+          roots = unresolved * percent / 100;
+          for (int i = 0; i < roots; i++)
+            ordered[i] = boards[order[i]];
+          check(cudaMemset(states, 0, n * sizeof(State)));
+          if (name == "scoutCpu")
+            roots = 0;
+          if (name.find("Skip") != std::string::npos) {
+            unresolved -= roots;
+            std::rotate(order.begin(), order.begin() + roots,
+                        order.begin() + unresolved + roots);
+            roots = 0;
+          }
+          if (roots) {
+            check(cudaMemcpy(input, ordered.data(), roots * sizeof(Board),
+                             cudaMemcpyHostToDevice));
+            auto scoutKernel = batch<Backend::negamax, false>;
+            if (name.ends_with("Counter"))
+              scoutKernel = batch<Backend::counter, false>;
+            if (name.ends_with("Early"))
+              scoutKernel = batch<Backend::counter, 0, 4>;
+            scoutKernel<<<roots, width>>>(input, states, tree, pending, lookup,
+                                          deviceBudget, table, 1, 0);
+            check(cudaGetLastError());
+          }
+        } else if (queue) {
           if (!width || width > 1024)
             throw std::runtime_error("invalid block count");
           std::iota(order.begin(), order.end(), 0);
@@ -283,7 +398,7 @@ int main(int argc, char **argv) {
                   1, std::memory_order_relaxed);
               if ((t & 65535) + (t >> 16) >= unsigned(n))
                 break;
-              work += solveOne(order[t & 65535]);
+              work += solveOne(order[t & 65535], budget);
               done++;
             }
           }
@@ -293,11 +408,21 @@ int main(int argc, char **argv) {
           check(cudaMemcpy(input, boards.data(), n * sizeof(Board),
                            cudaMemcpyHostToDevice));
           check(cudaMemset(states, 0, n * sizeof(State)));
-          if (name == "shared")
+          if (name == "shared" || name == "estimate" || name == "mix")
             check(cudaMemset(table, 0, slots * sizeof(Entry)));
           auto kernel = batch<Backend::counter, false>;
           if (name == "shared")
             kernel = batch<Backend::counter, true>;
+          else if (name == "estimate")
+            kernel = batch<Backend::negamax, 2>;
+          else if (name == "mix")
+            kernel = batch<Backend::counter, 2, 4>;
+          else if (name == "early")
+            kernel = batch<Backend::counter, 0, 4>;
+          else if (name == "opening")
+            kernel = batch<Backend::counter, 0, 2>;
+          else if (name == "mid")
+            kernel = batch<Backend::counter, 0, 8>;
           else if (name == "negamax" || split)
             kernel = batch<Backend::negamax, false>;
           else if (name != "counter")
@@ -311,6 +436,11 @@ int main(int argc, char **argv) {
           check(cudaGetLastError());
         }
         gpuRoots = roots;
+        if (scout) {
+#pragma omp parallel for schedule(dynamic, 1) reduction(+ : work)
+          for (int j = roots; j < unresolved; j++)
+            work += solveOne(order[j], deviceBudget);
+        }
         if (roots && direct) {
           if (split)
             cpu(1 - offset, 2);
@@ -321,7 +451,7 @@ int main(int argc, char **argv) {
                    roots * budget, i * budget);
         } else if (roots) {
           packStrategy<<<roots, 128>>>(tree, zeroCopy ? compactDevice : packed,
-                                       cap, sizes, budget);
+                                       cap, sizes, deviceBudget);
           check(cudaGetLastError());
           if (split)
             cpu(1 - offset, 2);
@@ -340,7 +470,9 @@ int main(int argc, char **argv) {
             }
 #pragma omp parallel for schedule(dynamic, 1)
           for (int i = 0; i < roots; i++)
-            replay(queue ? order[n - 1 - i] : i * step + offset,
+            replay(scout   ? order[i]
+                   : queue ? order[n - 1 - i]
+                           : i * step + offset,
                    zeroCopy ? compact + size_t(i) * cap : proofs[i].data(),
                    counts[i]);
         }
@@ -348,7 +480,7 @@ int main(int argc, char **argv) {
       double ms =
           std::chrono::duration<double, std::milli>(Clock::now() - start)
               .count();
-      if (mode != "cpu") {
+      if (!hostMode) {
         check(cudaMemcpy(stats.data(), states, n * sizeof(State),
                          cudaMemcpyDeviceToHost));
         if (mode.starts_with("queue")) {

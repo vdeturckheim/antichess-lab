@@ -517,25 +517,7 @@ __device__ void offers(Node *tree, unsigned id, const Board &b,
   const Node n = tree[id];
   if (n.count < 2)
     return;
-  Bits occupied = b.side[0] | b.side[1], opp = b.side[1 - b.turn];
-  Bits pawns = opp & b.pieces[Pawn];
-  Bits targets = b.turn ? ((pawns & 0xfefefefefefefefeULL) << 7) |
-                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) << 9)
-                        : ((pawns & 0xfefefefefefefefeULL) >> 9) |
-                              ((pawns & 0x7f7f7f7f7f7f7f7fULL) >> 7);
-  for (Bits x = opp & b.pieces[Knight]; x; x &= x - 1)
-    targets |= tab.attacks[Knight][low(x)];
-  for (Bits x = opp & b.pieces[King]; x; x &= x - 1)
-    targets |= tab.attacks[King][low(x)];
-  for (int d = 0; d < 8; ++d) {
-    Bits sliders = opp & (b.pieces[Queen] | b.pieces[d % 2 ? Bishop : Rook]);
-    for (; sliders; sliders &= sliders - 1) {
-      Bits ray = tab.ray[d][low(sliders)], blockers = ray & occupied;
-      if (blockers)
-        ray ^= tab.ray[d][d < 4 ? low(blockers) : 63 - __clzll(blockers)];
-      targets |= ray;
-    }
-  }
+  Bits targets = offerTargets(b, tab);
   for (unsigned i = n.first; i < n.first + n.count; ++i)
     tree[i].offer = bool(bit(tree[i].move.to) & targets);
 }
@@ -562,7 +544,7 @@ __device__ __forceinline__ void
 ticketRound(Group grid, Board root, Node *tree, State *state,
             const Tables *lookup, unsigned *pending, unsigned width,
             unsigned anchor, unsigned parity, unsigned &work, unsigned &leaves,
-            Cache cache = nullptr) {
+            Cache cache = nullptr, unsigned offerLimit = 128) {
   unsigned lane = grid.thread_rank();
   unsigned path[128];
   unsigned rank = lane, quota = width, id = anchor, depth = 0;
@@ -641,8 +623,12 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         board = board.after(tree[id].move);
       }
       if constexpr (hinted(Policy))
-        if (!tree[id].solved())
+        if (!tree[id].solved() && depth + length < offerLimit)
           offers(tree, id, board, *lookup);
+      if constexpr (!std::is_same_v<Cache, std::nullptr_t>) {
+        if (depth + length <= 8 && tree[id].count > 1)
+          cache.seed(board, tree[id]);
+      }
       while (length)
         propagate(tree, forced[--length]);
     }
@@ -654,7 +640,7 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         break;
       propagate(tree, parent);
       if constexpr (!std::is_same_v<Cache, std::nullptr_t>) {
-        if (tree[parent].solved()) {
+        if (cache.wants(tree[parent], depth)) {
           Board b = root;
           for (unsigned k = 1; k <= depth; ++k)
             b = b.after(tree[path[k]].move);

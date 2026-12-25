@@ -19,10 +19,30 @@ In two bishops against a king, the longest decisive result rises from
 
 ## Where CUDA pays off
 
-On the ASUS GX10, CPU DFPN leads for individual opening proofs. For
-[400 openings at once](bench/BATCH.md), one CPU/GPU split matched the
-CPU’s 82 verified results in 549 ms versus 1,066 ms. Reversing the split
-reduced coverage to 76. CUDA has a clearer advantage for building reusable endgame tables.
+On the ASUS GX10, use CPU DFPN for an individual opening and CUDA for
+bulk endgame generation. For batches of openings the largest improvement
+came from deciding which roots deserve a second search. Across twelve
+400-input samples, ranked CPU search averaged **130.53 verified results
+in 901 ms**. Searching the remaining roots concurrently on CUDA gave the
+same average in 1,000 ms. Full CPU search reached 131.75 in 1,939 ms.
+
+See the [extended comparison](bench/CAMPAIGN.md) for other budgets,
+four-ply tests, the single-position GPU sweep and five downloadable proofs.
+
+### Screen many positions on CPU
+
+The ranked executable accepts a FEN per line or a tab-separated key and
+FEN, including the halfmove clock. It emits one JSON result per input in
+the same order. The example gives each root up to four million slots and
+keeps the most promising half of unresolved inputs for the second pass.
+Skipped inputs remain unknown. Use the regular solver for a required root.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target ranked replay
+OMP_NUM_THREADS=20 build/ranked 4000000 50 <tests/complement.tsv >build/screen.jsonl
+bash tests/replay.sh "$PWD/build/replay"
+```
 
 ### Full four-piece generation benchmark
 
