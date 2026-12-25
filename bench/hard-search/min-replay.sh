@@ -7,9 +7,10 @@ trap 'rm -rf "$d"' EXIT
 s=bench/hard-search
 tar -xzf "$s/short.tar.gz" -C "$d"
 tar -xzf "$s/screen33.tar.gz" -C "$d"
+tar -xzf "$s/screen55.tar.gz" -C "$d"
 {
   awk -F, 'NR>1{print $1,$3}' "$s/short.csv"
-  awk -F, 'NR>1 && $2>0 {print $1,$2}' "$s/screen33.csv"
+  awk -F, 'FNR>1 && $2>0 {print $1,$2}' "$s/screen33.csv" "$s/screen55.csv"
 } >"$d/list"
 n=0
 while read -r key count;do
