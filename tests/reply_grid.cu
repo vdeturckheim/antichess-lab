@@ -81,6 +81,62 @@ __global__ void replies(const Board *positions, Node *tree, State *s,
   if (leaves)
     atomicAdd(&s->tasks, (Bits)leaves);
 }
+// Keep the same round boundaries but end idle blocks instead of making
+// every resident warp wait for the last job in each round.
+__global__ void scheduleReplies(Node *tree, State *s, Schedule *q,
+                                unsigned spread, unsigned trim) {
+  const unsigned moves = tree[0].count;
+  if (s->done)
+    return;
+  for (unsigned p = 1 + threadIdx.x; p <= moves; p += blockDim.x)
+    if (tree[p].count)
+      propagate(tree, p);
+  __syncthreads();
+  if (!threadIdx.x) {
+    if (moves)
+      propagate(tree, 0);
+    ++s->batches;
+    q->count = 0;
+  }
+  __syncthreads();
+  if (!s->stop && !tree[0].solved() && tree[0].proof != infinity) {
+    for (unsigned p = 1 + threadIdx.x; p <= moves; p += blockDim.x) {
+      Node parent = tree[p];
+      if (parent.solved() || parent.disproof == infinity ||
+          (spread && parent.disproof > Bits(spread) * tree[0].proof))
+        continue;
+      for (unsigned j = parent.first; j < parent.first + parent.count; ++j) {
+        Node c = tree[j];
+        if (c.solved() || c.proof == infinity ||
+            (trim && c.disproof > Bits(trim) * parent.proof))
+          continue;
+        q->jobs[atomicAdd(&q->count, 1u)] = {p, j};
+      }
+    }
+  }
+  __syncthreads();
+  if (!threadIdx.x && !q->count)
+    s->done = 1;
+}
+__global__ void runReplies(const Board *positions, Node *tree, State *s,
+                           const Tables *lookup, unsigned *pending,
+                           const Schedule *q, unsigned rounds) {
+  unsigned work = 0, leaves = 0;
+  for (unsigned j = blockIdx.x; j < q->count; j += gridDim.x) {
+    unsigned id = q->jobs[j].id;
+    for (unsigned r = 0; r < rounds; ++r) {
+      if (tree[id].solved() || tree[id].proof == infinity)
+        break;
+      ticketRound<Backend::negamax>(cooperative_groups::this_thread_block(),
+                                    positions[id], tree, s, lookup, pending,
+                                    blockDim.x, id, 2, work, leaves);
+    }
+  }
+  if (work)
+    atomicAdd(&s->expanded, (Bits)work);
+  if (leaves)
+    atomicAdd(&s->tasks, (Bits)leaves);
+}
 } // namespace anti
 int main(int argc, char **argv) {
   if (argc < 7)
@@ -96,7 +152,7 @@ int main(int argc, char **argv) {
   auto kernel = replies<Backend::negamax>;
   if (mode == "counter")
     kernel = replies<Backend::counter>;
-  else if (mode != "negamax" && mode != "cpu")
+  else if (mode != "negamax" && mode != "cpu" && mode != "split")
     return 1;
   DeviceArena arena;
   arena.prepare(budget);
@@ -107,6 +163,8 @@ int main(int argc, char **argv) {
   check(cudaDeviceGetAttribute(&sm, cudaDevAttrMultiProcessorCount, 0));
   check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&per, kernel, width, 0));
   unsigned blocks = std::min(512, sm * per);
+  if (argc > 7)
+    blocks = std::clamp(unsigned(std::stoul(argv[7])), 1u, blocks);
   std::vector<Node> host(DeviceArena::packLimit);
   std::string fen;
   // Construct the two-ply prefix with the independent antichess rules.
@@ -181,7 +239,22 @@ int main(int argc, char **argv) {
       void *args[] = {&positions,    &arena.tree,    &arena.state,
                       &arena.lookup, &arena.pending, &queue,
                       &rounds,       &spread,        &trim};
-      check(cudaLaunchCooperativeKernel((void *)kernel, blocks, width, args));
+      if (mode == "split") {
+        unsigned done = 0;
+        while (!done) {
+          for (int step = 0; step < 8; step++) {
+            scheduleReplies<<<1, 128>>>(arena.tree, arena.state, queue, spread,
+                                        trim);
+            runReplies<<<blocks, width>>>(positions, arena.tree, arena.state,
+                                          arena.lookup, arena.pending, queue,
+                                          rounds);
+          }
+          check(cudaGetLastError());
+          check(cudaMemcpy(&done, &arena.state->done, sizeof(done),
+                           cudaMemcpyDeviceToHost));
+        }
+      } else
+        check(cudaLaunchCooperativeKernel((void *)kernel, blocks, width, args));
       packStrategy<<<1, 128>>>(arena.tree, arena.packed, DeviceArena::packLimit,
                                arena.pending, budget);
       check(cudaGetLastError());

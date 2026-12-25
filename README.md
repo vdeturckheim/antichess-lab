@@ -26,6 +26,10 @@ came from deciding which roots deserve a second search. Across twelve
 in 901 ms**. Searching the remaining roots concurrently on CUDA gave the
 same average in 1,000 ms. Full CPU search reached 131.75 in 1,939 ms.
 
+[Nsight profiling](bench/PROFILE.md) shows why single-position latency
+suffers. On 1.e4 CUDA negamax processed twice as many expansions per
+second as CPU DFPN but expanded 17 times as many positions.
+
 See the [extended comparison](bench/CAMPAIGN.md) for other budgets,
 four-ply tests, the single-position GPU sweep and five downloadable proofs.
 

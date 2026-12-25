@@ -1,0 +1,7 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+99.1,308393984,704,438059.6,492608.0,768,849440,236639.5,"anti::runReplies(const anti::Board *, anti::Node *, anti::<unnamed>::State *, const anti::Tables *, unsigned int *, const anti::Schedule *, unsigned int)"
+0.7,2280352,704,3239.1,3456.0,704,20960,1137.0,"anti::scheduleReplies(anti::Node *, anti::<unnamed>::State *, anti::Schedule *, unsigned int, unsigned int)"
+0.2,553984,11,50362.2,45120.0,44736,103584,17652.9,"anti::<unnamed>::packStrategy(const anti::Node *, anti::Node *, unsigned int, unsigned int *, unsigned int)"
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+67.9,81504,121,673.6,608.0,544,2816,314.3,[CUDA memcpy Device-to-Host]
+32.1,38464,46,836.2,480.0,192,3104,717.5,[CUDA memcpy Host-to-Device]

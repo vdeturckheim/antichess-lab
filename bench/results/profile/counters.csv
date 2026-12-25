@@ -1,0 +1,426 @@
+case,metric,unit,value
+grid,SM Frequency,hz,2521815102.80
+grid,Elapsed Cycles,cycle,124317871
+grid,Memory Throughput,%,4.44
+grid,Duration,ns,49296960
+grid,L1/TEX Cache Throughput,%,4.61
+grid,L2 Cache Throughput,%,4.03
+grid,SM Active Cycles,cycle,119524986.25
+grid,Compute (SM) Throughput,%,4.50
+grid,Local Memory Spilling Requests,,0
+grid,Mem Busy,%,4.03
+grid,Max Bandwidth,%,4.44
+grid,L1/TEX Hit Rate,%,11.86
+grid,L2 Persisting Size,byte,4718592
+grid,L2 Compression Success Rate,%,0
+grid,L2 Compression Ratio,,0
+grid,L2 Compression Input Sectors,sector,0
+grid,L2 Hit Rate,%,99.79
+grid,Mem Pipes Busy,%,4.50
+grid,One or More Eligible,%,2.64
+grid,Issued Warp Per Scheduler,,0.03
+grid,No Eligible,%,97.36
+grid,Active Warps Per Scheduler,warp,5.00
+grid,Eligible Warps Per Scheduler,warp,0.03
+grid,Warp Cycles Per Issued Instruction,cycle,189.27
+grid,Warp Cycles Per Executed Instruction,cycle,239.54
+grid,Avg. Active Threads Per Warp,,5.97
+grid,Avg. Not Predicated Off Threads Per Warp,,5.90
+grid,Block Size,,128
+grid,Cluster Size,,0
+grid,Grid Size,,240
+grid,Preferred Cluster Size,,0
+grid,Registers Per Thread,register/thread,96
+grid,Shared Memory Configuration Size,byte,16384
+grid,Driver Shared Memory Per Block,byte/block,1024
+grid,Dynamic Shared Memory Per Block,byte/block,0
+grid,Static Shared Memory Per Block,byte/block,4
+grid,# SMs,SM,48
+grid,Stack Size,,2464
+grid,Threads,thread,30720
+grid,# TPCs,,24
+grid,Uses Green Context,,0
+grid,Waves Per SM,,1
+grid,Max Active Clusters,cluster,0
+grid,Max Cluster Size,block,8
+grid,Overall GPU Occupancy,%,0
+grid,Cluster Occupancy,%,0
+grid,Block Limit Barriers,block,24
+grid,Block Limit SM,block,24
+grid,Block Limit Registers,block,5
+grid,Block Limit Shared Mem,block,14
+grid,Block Limit Warps,block,12
+grid,Theoretical Active Warps per SM,warp,20
+grid,Theoretical Occupancy,%,41.67
+grid,Achieved Occupancy,%,41.64
+grid,Achieved Active Warps Per SM,warp,19.98
+grid,Branch Instructions Ratio,%,0.41
+grid,Branch Instructions,inst,199103259
+grid,Branch Efficiency,%,99.91
+grid,Avg. Divergent Branches,branches,656.86
+capped,SM Frequency,hz,2502209178.30
+capped,Elapsed Cycles,cycle,76038317
+capped,Memory Throughput,%,1.61
+capped,Duration,ns,30388448
+capped,L1/TEX Cache Throughput,%,1.10
+capped,L2 Cache Throughput,%,1.61
+capped,SM Active Cycles,cycle,71457700.31
+capped,Compute (SM) Throughput,%,1.03
+capped,Local Memory Spilling Requests,,0
+capped,Mem Busy,%,1.15
+capped,Max Bandwidth,%,1.61
+capped,L1/TEX Hit Rate,%,53.86
+capped,L2 Persisting Size,byte,4718592
+capped,L2 Compression Success Rate,%,0
+capped,L2 Compression Ratio,,0
+capped,L2 Compression Input Sectors,sector,0
+capped,L2 Hit Rate,%,98.74
+capped,Mem Pipes Busy,%,1.03
+capped,One or More Eligible,%,0.71
+capped,Issued Warp Per Scheduler,,0.01
+capped,No Eligible,%,99.29
+capped,Active Warps Per Scheduler,warp,1
+capped,Eligible Warps Per Scheduler,warp,0.01
+capped,Warp Cycles Per Issued Instruction,cycle,141.57
+capped,Warp Cycles Per Executed Instruction,cycle,174.71
+capped,Avg. Active Threads Per Warp,,7.74
+capped,Avg. Not Predicated Off Threads Per Warp,,7.45
+capped,Block Size,,128
+capped,Cluster Size,,0
+capped,Grid Size,,48
+capped,Preferred Cluster Size,,0
+capped,Registers Per Thread,register/thread,96
+capped,Shared Memory Configuration Size,byte,16384
+capped,Driver Shared Memory Per Block,byte/block,1024
+capped,Dynamic Shared Memory Per Block,byte/block,0
+capped,Static Shared Memory Per Block,byte/block,4
+capped,# SMs,SM,48
+capped,Stack Size,,2464
+capped,Threads,thread,6144
+capped,# TPCs,,24
+capped,Uses Green Context,,0
+capped,Waves Per SM,,0.20
+capped,Max Active Clusters,cluster,0
+capped,Max Cluster Size,block,8
+capped,Overall GPU Occupancy,%,0
+capped,Cluster Occupancy,%,0
+capped,Block Limit Barriers,block,24
+capped,Block Limit SM,block,24
+capped,Block Limit Registers,block,5
+capped,Block Limit Shared Mem,block,14
+capped,Block Limit Warps,block,12
+capped,Theoretical Active Warps per SM,warp,20
+capped,Theoretical Occupancy,%,41.67
+capped,Achieved Occupancy,%,8.38
+capped,Achieved Active Warps Per SM,warp,4.02
+capped,Branch Instructions Ratio,%,0.36
+capped,Branch Instructions,inst,27911316
+capped,Branch Efficiency,%,99.52
+capped,Avg. Divergent Branches,branches,655.91
+slice,SM Frequency,hz,2501310784.27
+slice,Elapsed Cycles,cycle,443198
+slice,Memory Throughput,%,2.25
+slice,Duration,ns,177184
+slice,L1/TEX Cache Throughput,%,6.05
+slice,L2 Cache Throughput,%,2.25
+slice,SM Active Cycles,cycle,38725.02
+slice,Compute (SM) Throughput,%,0.60
+slice,Local Memory Spilling Requests,,0
+slice,Mem Busy,%,1.07
+slice,Max Bandwidth,%,2.25
+slice,L1/TEX Hit Rate,%,90.65
+slice,L2 Persisting Size,byte,4718592
+slice,L2 Compression Success Rate,%,0
+slice,L2 Compression Ratio,,0
+slice,L2 Compression Input Sectors,sector,0
+slice,L2 Hit Rate,%,99.70
+slice,Mem Pipes Busy,%,0.51
+slice,One or More Eligible,%,6.91
+slice,Issued Warp Per Scheduler,,0.07
+slice,No Eligible,%,93.09
+slice,Active Warps Per Scheduler,warp,1.05
+slice,Eligible Warps Per Scheduler,warp,0.07
+slice,Warp Cycles Per Issued Instruction,cycle,15.22
+slice,Warp Cycles Per Executed Instruction,cycle,15.25
+slice,Avg. Active Threads Per Warp,,11.67
+slice,Avg. Not Predicated Off Threads Per Warp,,10.81
+slice,Block Size,,128
+slice,Cluster Size,,0
+slice,Grid Size,,240
+slice,Preferred Cluster Size,,0
+slice,Registers Per Thread,register/thread,74
+slice,Shared Memory Configuration Size,byte,32768
+slice,Driver Shared Memory Per Block,byte/block,1024
+slice,Dynamic Shared Memory Per Block,byte/block,0
+slice,Static Shared Memory Per Block,byte/block,0
+slice,# SMs,SM,48
+slice,Stack Size,,2464
+slice,Threads,thread,30720
+slice,# TPCs,,24
+slice,Uses Green Context,,0
+slice,Waves Per SM,,0.83
+slice,Max Active Clusters,cluster,0
+slice,Max Cluster Size,block,8
+slice,Overall GPU Occupancy,%,0
+slice,Cluster Occupancy,%,0
+slice,Block Limit Barriers,block,24
+slice,Block Limit SM,block,24
+slice,Block Limit Registers,block,6
+slice,Block Limit Shared Mem,block,32
+slice,Block Limit Warps,block,12
+slice,Theoretical Active Warps per SM,warp,24
+slice,Theoretical Occupancy,%,50
+slice,Achieved Occupancy,%,9.40
+slice,Achieved Active Warps Per SM,warp,4.51
+slice,Branch Instructions Ratio,%,0.17
+slice,Branch Instructions,inst,85934
+slice,Branch Efficiency,%,97.28
+slice,Avg. Divergent Branches,branches,7.85
+tickets,SM Frequency,hz,2521358130.24
+tickets,Elapsed Cycles,cycle,55237584
+tickets,Memory Throughput,%,1.48
+tickets,Duration,ns,21907840
+tickets,L1/TEX Cache Throughput,%,8.69
+tickets,L2 Cache Throughput,%,1.48
+tickets,SM Active Cycles,cycle,2180207.71
+tickets,Compute (SM) Throughput,%,0.24
+tickets,Local Memory Spilling Requests,,0
+tickets,Mem Busy,%,0.66
+tickets,Max Bandwidth,%,1.48
+tickets,L1/TEX Hit Rate,%,89.14
+tickets,L2 Persisting Size,byte,4718592
+tickets,L2 Compression Success Rate,%,0
+tickets,L2 Compression Ratio,,0
+tickets,L2 Compression Input Sectors,sector,0
+tickets,L2 Hit Rate,%,98.77
+tickets,Mem Pipes Busy,%,0.24
+tickets,One or More Eligible,%,5.61
+tickets,Issued Warp Per Scheduler,,0.06
+tickets,No Eligible,%,94.39
+tickets,Active Warps Per Scheduler,warp,1
+tickets,Eligible Warps Per Scheduler,warp,0.06
+tickets,Warp Cycles Per Issued Instruction,cycle,17.83
+tickets,Warp Cycles Per Executed Instruction,cycle,17.91
+tickets,Avg. Active Threads Per Warp,,17.85
+tickets,Avg. Not Predicated Off Threads Per Warp,,16.49
+tickets,Block Size,,128
+tickets,Cluster Size,,0
+tickets,Grid Size,,2
+tickets,Preferred Cluster Size,,0
+tickets,Registers Per Thread,register/thread,72
+tickets,Shared Memory Configuration Size,byte,32768
+tickets,Driver Shared Memory Per Block,byte/block,1024
+tickets,Dynamic Shared Memory Per Block,byte/block,0
+tickets,Static Shared Memory Per Block,byte/block,0
+tickets,# SMs,SM,48
+tickets,Stack Size,,2464
+tickets,Threads,thread,256
+tickets,# TPCs,,24
+tickets,Uses Green Context,,0
+tickets,Waves Per SM,,0.01
+tickets,Max Active Clusters,cluster,0
+tickets,Max Cluster Size,block,8
+tickets,Overall GPU Occupancy,%,0
+tickets,Cluster Occupancy,%,0
+tickets,Block Limit Barriers,block,24
+tickets,Block Limit SM,block,24
+tickets,Block Limit Registers,block,7
+tickets,Block Limit Shared Mem,block,32
+tickets,Block Limit Warps,block,12
+tickets,Theoretical Active Warps per SM,warp,28
+tickets,Theoretical Occupancy,%,58.33
+tickets,Achieved Occupancy,%,8.39
+tickets,Achieved Active Warps Per SM,warp,4.03
+tickets,Branch Instructions Ratio,%,0.17
+tickets,Branch Instructions,inst,4042737
+tickets,Branch Efficiency,%,94.37
+tickets,Avg. Divergent Branches,branches,769.73
+wide,SM Frequency,hz,2503070222.45
+wide,Elapsed Cycles,cycle,33348452
+wide,Memory Throughput,%,13.64
+wide,Duration,ns,13322976
+wide,L1/TEX Cache Throughput,%,6.89
+wide,L2 Cache Throughput,%,13.64
+wide,SM Active Cycles,cycle,22136603.27
+wide,Compute (SM) Throughput,%,3.07
+wide,Local Memory Spilling Requests,,0
+wide,Mem Busy,%,5.36
+wide,Max Bandwidth,%,13.64
+wide,L1/TEX Hit Rate,%,93.57
+wide,L2 Persisting Size,byte,4718592
+wide,L2 Compression Success Rate,%,0
+wide,L2 Compression Ratio,,0
+wide,L2 Compression Input Sectors,sector,0
+wide,L2 Hit Rate,%,98.59
+wide,Mem Pipes Busy,%,3.07
+wide,One or More Eligible,%,4.34
+wide,Issued Warp Per Scheduler,,0.04
+wide,No Eligible,%,95.66
+wide,Active Warps Per Scheduler,warp,1
+wide,Eligible Warps Per Scheduler,warp,0.04
+wide,Warp Cycles Per Issued Instruction,cycle,23.06
+wide,Warp Cycles Per Executed Instruction,cycle,23.32
+wide,Avg. Active Threads Per Warp,,21.09
+wide,Avg. Not Predicated Off Threads Per Warp,,19.46
+wide,Block Size,,128
+wide,Cluster Size,,0
+wide,Grid Size,,32
+wide,Preferred Cluster Size,,0
+wide,Registers Per Thread,register/thread,72
+wide,Shared Memory Configuration Size,byte,32768
+wide,Driver Shared Memory Per Block,byte/block,1024
+wide,Dynamic Shared Memory Per Block,byte/block,0
+wide,Static Shared Memory Per Block,byte/block,0
+wide,# SMs,SM,48
+wide,Stack Size,,2464
+wide,Threads,thread,4096
+wide,# TPCs,,24
+wide,Uses Green Context,,0
+wide,Waves Per SM,,0.10
+wide,Max Active Clusters,cluster,0
+wide,Max Cluster Size,block,8
+wide,Overall GPU Occupancy,%,0
+wide,Cluster Occupancy,%,0
+wide,Block Limit Barriers,block,24
+wide,Block Limit SM,block,24
+wide,Block Limit Registers,block,7
+wide,Block Limit Shared Mem,block,32
+wide,Block Limit Warps,block,12
+wide,Theoretical Active Warps per SM,warp,28
+wide,Theoretical Occupancy,%,58.33
+wide,Achieved Occupancy,%,8.45
+wide,Achieved Active Warps Per SM,warp,4.06
+wide,Branch Instructions Ratio,%,0.18
+wide,Branch Instructions,inst,33322525
+wide,Branch Efficiency,%,97.71
+wide,Avg. Divergent Branches,branches,2678.20
+batch,SM Frequency,hz,2503854019.32
+batch,Elapsed Cycles,cycle,514500287
+batch,Memory Throughput,%,51.79
+batch,Duration,ns,205482688
+batch,L1/TEX Cache Throughput,%,23.79
+batch,L2 Cache Throughput,%,51.79
+batch,SM Active Cycles,cycle,398096654.75
+batch,Compute (SM) Throughput,%,11.91
+batch,Local Memory Spilling Requests,,0
+batch,Mem Busy,%,22.90
+batch,Max Bandwidth,%,51.79
+batch,L1/TEX Hit Rate,%,81.74
+batch,L2 Persisting Size,byte,4718592
+batch,L2 Compression Success Rate,%,0
+batch,L2 Compression Ratio,,0
+batch,L2 Compression Input Sectors,sector,0
+batch,L2 Hit Rate,%,96.48
+batch,Mem Pipes Busy,%,11.68
+batch,One or More Eligible,%,15.34
+batch,Issued Warp Per Scheduler,,0.15
+batch,No Eligible,%,84.66
+batch,Active Warps Per Scheduler,warp,4.11
+batch,Eligible Warps Per Scheduler,warp,0.17
+batch,Warp Cycles Per Issued Instruction,cycle,26.77
+batch,Warp Cycles Per Executed Instruction,cycle,26.84
+batch,Avg. Active Threads Per Warp,,11.67
+batch,Avg. Not Predicated Off Threads Per Warp,,10.77
+batch,Block Size,,128
+batch,Cluster Size,,0
+batch,Grid Size,,400
+batch,Preferred Cluster Size,,0
+batch,Registers Per Thread,register/thread,90
+batch,Shared Memory Configuration Size,byte,32768
+batch,Driver Shared Memory Per Block,byte/block,1024
+batch,Dynamic Shared Memory Per Block,byte/block,0
+batch,Static Shared Memory Per Block,byte/block,0
+batch,# SMs,SM,48
+batch,Stack Size,,2544
+batch,Threads,thread,51200
+batch,# TPCs,,24
+batch,Uses Green Context,,0
+batch,Waves Per SM,,1.67
+batch,Max Active Clusters,cluster,0
+batch,Max Cluster Size,block,8
+batch,Overall GPU Occupancy,%,0
+batch,Cluster Occupancy,%,0
+batch,Block Limit Barriers,block,24
+batch,Block Limit SM,block,24
+batch,Block Limit Registers,block,5
+batch,Block Limit Shared Mem,block,32
+batch,Block Limit Warps,block,12
+batch,Theoretical Active Warps per SM,warp,20
+batch,Theoretical Occupancy,%,41.67
+batch,Achieved Occupancy,%,34.83
+batch,Achieved Active Warps Per SM,warp,16.72
+batch,Branch Instructions Ratio,%,0.17
+batch,Branch Instructions,inst,2024013653
+batch,Branch Efficiency,%,95.51
+batch,Avg. Divergent Branches,branches,308016.04
+endgame,SM Frequency,hz,2501551747.04
+endgame,Elapsed Cycles,cycle,9340471
+endgame,Memory Throughput,%,85.60
+endgame,Duration,ns,3733856
+endgame,L1/TEX Cache Throughput,%,37.58
+endgame,L2 Cache Throughput,%,85.60
+endgame,SM Active Cycles,cycle,9376551.67
+endgame,Compute (SM) Throughput,%,40.52
+endgame,Local Memory Spilling Requests,,0
+endgame,Mem Busy,%,40.44
+endgame,Max Bandwidth,%,85.60
+endgame,L1/TEX Hit Rate,%,95.19
+endgame,L2 Persisting Size,byte,4718592
+endgame,L2 Compression Success Rate,%,0
+endgame,L2 Compression Ratio,,0
+endgame,L2 Compression Input Sectors,sector,0
+endgame,L2 Hit Rate,%,92.46
+endgame,Mem Pipes Busy,%,37.72
+endgame,One or More Eligible,%,31.60
+endgame,Issued Warp Per Scheduler,,0.32
+endgame,No Eligible,%,68.40
+endgame,Active Warps Per Scheduler,warp,8.73
+endgame,Eligible Warps Per Scheduler,warp,0.76
+endgame,Warp Cycles Per Issued Instruction,cycle,27.62
+endgame,Warp Cycles Per Executed Instruction,cycle,27.65
+endgame,Avg. Active Threads Per Warp,,11.82
+endgame,Avg. Not Predicated Off Threads Per Warp,,8.68
+endgame,Block Size,,128
+endgame,Cluster Size,,0
+endgame,Grid Size,,47202
+endgame,Preferred Cluster Size,,0
+endgame,Registers Per Thread,register/thread,44
+endgame,Shared Memory Configuration Size,byte,32768
+endgame,Driver Shared Memory Per Block,byte/block,1024
+endgame,Dynamic Shared Memory Per Block,byte/block,0
+endgame,Static Shared Memory Per Block,byte/block,0
+endgame,# SMs,SM,48
+endgame,Stack Size,,1024
+endgame,Threads,thread,6041856
+endgame,# TPCs,,24
+endgame,Uses Green Context,,0
+endgame,Waves Per SM,,98.34
+endgame,Max Active Clusters,cluster,0
+endgame,Max Cluster Size,block,8
+endgame,Overall GPU Occupancy,%,0
+endgame,Cluster Occupancy,%,0
+endgame,Block Limit Barriers,block,24
+endgame,Block Limit SM,block,24
+endgame,Block Limit Registers,block,10
+endgame,Block Limit Shared Mem,block,32
+endgame,Block Limit Warps,block,12
+endgame,Theoretical Active Warps per SM,warp,40
+endgame,Theoretical Occupancy,%,83.33
+endgame,Achieved Occupancy,%,80.68
+endgame,Achieved Active Warps Per SM,warp,38.73
+endgame,Branch Instructions Ratio,%,0.02
+endgame,Branch Instructions,inst,14032581
+endgame,Branch Efficiency,%,62.30
+endgame,Avg. Divergent Branches,branches,15795.24
+full-metrics,dram__throughput.avg.pct_of_peak_sustained_elapsed,,n/a
+full-metrics,smsp__warp_issue_stalled_barrier_per_warp_active.pct,%,74.68
+full-metrics,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,%,17.19
+reduced-metrics,dram__throughput.avg.pct_of_peak_sustained_elapsed,,n/a
+reduced-metrics,smsp__warp_issue_stalled_barrier_per_warp_active.pct,%,73.64
+reduced-metrics,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,%,17.72
+split-metrics,dram__throughput.avg.pct_of_peak_sustained_elapsed,,n/a
+split-metrics,smsp__warp_issue_stalled_barrier_per_warp_active.pct,%,15.88
+split-metrics,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,%,44.38
+ticket-metrics,dram__throughput.avg.pct_of_peak_sustained_elapsed,,n/a
+ticket-metrics,smsp__warp_issue_stalled_barrier_per_warp_active.pct,%,37.80
+ticket-metrics,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,%,33.84
