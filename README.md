@@ -1,18 +1,21 @@
 # AntichessLab
 
 This C++23 and CUDA solver searches for a finite winning strategy in antichess.
-All backends emit the same JSON proof format and run a separate square-array
+The original search backends emit JSON proofs and run a separate square-array
 verifier before reporting a win or loss. They start from the supplied position
-without books, tablebases or saved answers.
+without books, tablebases or saved answers. Separate experiments below
+use tablebases and compact DAGs with independent replay.
 
 ## Research campaign
+
+[Candidate discoveries](bench/CANDIDATES.md) · [All 32 promotion sets](bench/pawn/masks/) · [Clock thresholds](bench/endgame-study/THRESHOLDS.md) · [Five-piece census](bench/five/)
 
 [183 certified draws and a stalemate classification](bench/fortress/README.md) · [Bishop endings](bench/seven/bishops/README.md)
 
 [Campaign log](bench/INTERIM.md) · [Seven pieces](bench/seven/README.md) · [Eight pieces](bench/seven/EIGHT.md) · [Matched opening benchmarks](bench/frontier/MATCH.md)
 
 
-[Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [588 child wins](bench/frontier/README.md)
+[Opening survey](bench/OPEN-QUESTIONS.md) · [Hard opening proofs](bench/hard-search/README.md) · [594 child wins](bench/frontier/README.md)
 
 The compact search reproduces the losses after 1.Nf3, 1.f4 and 1.h4.
 The continuation archive rules out moves below named unresolved lines.
