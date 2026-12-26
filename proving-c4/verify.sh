@@ -8,3 +8,4 @@ bash proving-c4/a6/verify.sh
 bash proving-c4/captures/verify.sh
 bash proving-c4/nxa6/verify.sh
 bash proving-c4/mixed-tt/verify.sh
+bash proving-c4/nxa6/rook/verify.sh
