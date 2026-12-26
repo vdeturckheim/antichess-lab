@@ -1,0 +1,30 @@
+# Search methods log
+
+This log records which decisions can be carried into a new antichess opening. The [opening results](c4-campaign.md) have a separate evidence trail.
+
+## How to extend the log
+
+Before changing the default, name the bottleneck, freeze inputs and choose a baseline. Change one setting per comparison. Record the revision, command, work budget, hardware, concurrent jobs, seed and whether tables or earlier proofs were available. Keep the tuned branch separate from other openings. Report failures, replay rejections, common wins, wins unique to each method, and time through verification. Include memory and energy if measured. Explain which result would reverse the decision.
+
+Only promote a strategy after replay against all legal defenses from its claimed root. A transposition or GPU screening result may prioritize searches. Recheck the clock, repetition history and effective en passant rights before accepting the combined strategy.
+
+## 2026-12-25 · Reusing proofs
+
+**Keep reuse optional.** On the selected [rook-offer positions](../proving-c4/rc1/), a pool of 100 verified strategies raised recovery from 1/16 to 10/16 with divisor 1. The [earlier 59-position comparison](c4.md) went the other way. A large pool can include little relevant material. For a different opening, compare cold and seeded runs on identical inputs and charge seed construction separately. Record how often the pool supplies a whole root, a useful descendant or no hit.
+
+## 2026-12-25 · GPU screening
+
+**Use local results to schedule deeper work.** [Two six-ply screens](../bench/c4gpu/front/) produced 16,087 and 27,055 distinct follow-up FENs. These counts describe the work queue. A future comparison should measure verified parent closures per hour with and without pruning. The [CUDA leaf solver](../bench/c4gpu/leaves/) already emits replayable Black strategies. Compare the union of CPU and GPU successes against each method alone and report duplicate work.
+
+## 2026-12-25 · Sibling costs across openings
+
+**Keep divisor 1 for shallow cold searches at 350,000 arcs.** The [paired experiment](../bench/transfer/) tested whether dividing the cost of siblings beyond the largest by three would help when subtrees overlap. Both runs used solver revision f47b72e, one low-priority GB10 CPU process, no imported proofs and no tables. Other CPU and GPU jobs were active. Every counted win passed independent replay. Memory and energy were not measured for this experiment.
+
+| Seed | Both solved | Only divisor 1 | Only divisor 3 | Neither | Common wins, ms (1 / 3) | All attempts, ms (1 / 3) |
+|---|---:|---:|---:|---:|---:|---:|
+| 20261225 | 41 | 6 | 0 | 93 | 590 / 1,120 | 14,911 / 13,590 |
+| 20261226 | 39 | 6 | 0 | 95 | 516 / 907 | 14,540 / 13,423 |
+
+Excluding 1.c4 and counting each distinct three-ply path once leaves **229 paths across six other openings**. Divisor 1 proved 80 Black wins and divisor 3 proved 70. The first setting recovered every win from the second. Divisor 3 finished the whole suite sooner, including failures, while divisor 1 was faster on the common wins. No opening result follows from a sample of White's second moves.
+
+The two seeds share 15 paths across the full seven-opening suite. The six comparison openings have been studied before and are separate from the 1.c4 tuning line. The next test raises the cap to 1.4 million arcs. Revisit the decision if the discounted search finds complementary proofs or produces more wins per unit of elapsed time on the other openings.

@@ -5,6 +5,7 @@ These working papers describe experiments conducted in Antichess Lab. They have 
 | Paper | Research question | Evidence |
 |---|---|---|
 | [Search architectures](architectures.md) | When do CPUs, GPUs and hybrid search reach a verified proof fastest? | [Proof benchmarks](../bench/PRESSURE.md) |
+| [Search methods log](methods-log.md) | Which changes transfer across openings? | [Paired runs](../bench/transfer/) |
 | [Exact endgames](endgames.md) | Which classes can be solved at scale, and how do promotion and move limits affect play? | [Table data](../data/), [endgame studies](../bench/endgame-study/) |
 | [Proof coverage after 1.c4](c4.md) | How far do forced captures and shared subproofs take us toward solving a first move? | [Certificates](../bench/c4root/plus/), [branch studies](../bench/README.md) |
 | [1.c4 campaign checkpoint](c4-campaign.md) | Which branches closed and which defenses still matter? | [Independent replay](../proving-c4/), [third Swiss checkpoint](../bench/knight/third/) |
