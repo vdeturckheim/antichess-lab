@@ -24,3 +24,12 @@ The two-round search also passed a restart test using ROUNDS=1 followed by RESUM
 The separate [5...Qxd2 6.Kxd2 Nc6](../qxd2) proof also wins with 7.Qxc6. Its remaining sibling obligation is under 6...Ne7 7.Qxc7 Nbd7. Both Nc6 wins are local to their respective positions. Neither settles 5.Qc2 or the value of 1.c4.
 
 The scripts `bash bench/swiss/run.sh c7` and `bash bench/swiss/run.sh h7` collect the larger experiments by machine. Use separate build directories on high-memory Linux hosts. The stages were run individually during exploration. Search logs include repeated positions and attempts for both colors. They are unsuitable for counting unique proofs or comparing CPU with GPU speed.
+
+## Interim measurements
+
+| Archive | Last adaptive stage included | Trials | Wins for the mover | Unknown | Expanded nodes |
+|---|---|---:|---:|---:|---:|
+| [c7](c7.csv.gz) | fn-1 | 7,435 | 3,546 | 3,889 | 32,869,994,862 |
+| [h7](h7.csv.gz) | zh7-9 | 12,127 | 6,151 | 5,976 | 43,129,101,942 |
+
+Each key concatenates UCI moves from the starting board. Rows report individual subsearches before propagation. To collect the same stages from the two corresponding working directories, run `FN_ROUNDS=1 bash bench/swiss/measure.sh c7` and `H7_ROUNDS=9 bash bench/swiss/measure.sh h7`. Search times are per worker and overlap.
