@@ -1,0 +1,14 @@
+e4e5 h2h4
+g1e2 h1a1
+g1e2 h1c1
+g1h3 h1a1
+g1h3 h1c1
+g2g3 h2h4
+g2g4 h2h4
+h2h3 h3h4
+h2h4 e4e5
+h2h4 g2g3
+h2h4 g2g4
+h2h4 h1h2
+h2h4 h1h3
+h2h4 h4h5

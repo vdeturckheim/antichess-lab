@@ -32,3 +32,5 @@ bash proving-c4/verify.sh
 ```
 
 The [paper](../papers/c4.md) explains the search budgets, negative results and prior work. The [experiment log](../bench/c4root/) contains the underlying measurements. A timeout never establishes a draw. A refutation deep in this tree does not settle 1.c4.
+
+[After 17.Ba6](captures/), the bishop capture loses to a forced stalemate. The rook and knight captures remain under investigation.
