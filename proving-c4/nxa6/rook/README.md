@@ -1,15 +1,33 @@
 # Rook offers after 18...b2
 
-From the [17...Nxa6 position](../), suppose White chooses 18.Ne2 or 18.Nh3 and Black answers 18...b2. The certificates cover 30 of the 32 White replies across the two positions. Every reply after 18.Nh3 loses. A White win after 18.Ne2 would have to offer the rook on a1 or c1.
+From the [17...Nxa6 position](../), suppose White chooses 18.Ne2 or 18.Nh3 and Black answers 18...b2. The certificates cover 31 of the 32 White replies across the two positions. Every reply after 18.Nh3 loses. A White win after 18.Ne2 would have to offer the rook on c1.
 
 | Route from 17...Nxa6 | Legal White replies | Proven Black wins | Unresolved here |
 |---|---:|---:|---|
-| 18.Ne2 b2 | 18 | 16 | 19.Ra1, 19.Rc1 |
+| 18.Ne2 b2 | 18 | 17 | 19.Rc1 |
 | 18.Nh3 b2 | 14 | 14 | None |
 
-The two unresolved choices might still lose. The results establish necessary conditions for a White win, with no claim of sufficiency.
+## Closing 19.Ra1
 
-The largest strategy begins 18.Nh3 b2 19.Ra1 bxa1=N. Its 92,215 Black choices yield 178,086 distinct states and 43,600,535,651 expanded nodes. Black wins within 132 plies from the position after 19.Ra1, with at most 48 consecutive quiet plies. These figures describe the submitted strategy.
+The largest supplied strategy begins 18.Ne2 b2 19.Ra1 bxa1=N. It makes 848,278 Black choices across 1,359,661 distinct states, or 11,066,221,929,712,306 nodes with every transposition expanded. The strategy wins within 152 plies, with at most 85 consecutive quiet plies. Only 19.Rc1 remains unresolved in this collection. This makes it a necessary condition for a White win after 18.Ne2 b2.
+
+The [earlier reduction](ra1/) stopped at two king promotions. The new [full strategy](g1e2-h1a1.dag) needs no tablebase assumptions. For each board below, Black is to move just after a capture and promotion. The clock is zero.
+
+| Frontier after White promotes | First Black move | Separate proof states | Expanded nodes |
+|---|---|---:|---:|
+| `6K1/8/1p6/2n5/6p1/8/8/r7 b - - 0 29` | g4g3 | 926,914 | 990,536,099,616,392 |
+| `6K1/8/1p6/2n2p2/8/8/6P1/r7 b - - 0 28` | f5f4 | 1,125,728 | 1,879,275,924,526,549 |
+
+These intermediate statistics describe the proofs before merging. The combined strategy reuses states and can choose other moves. A single frontier edge can occur several times in the expanded tree.
+
+### Generating the continuations
+
+1. Load giveaway and pawnless Syzygy WDL and DTZ data for both material classes and their capture and promotion dependencies from the [Lichess archive](https://tablebase.lichess.ovh/tables/antichess/). We used Rust with Shakmaty Antichess and shakmaty-syzygy 0.28.1 for search.
+2. Walk each board in depth-first order. Include every White move. On Black turns first try a capture or pawn move into a completed winning continuation. Otherwise prefer moves forcing a capture by White into a losing position for White, breaking ties by fewer replies. Fall back to the DTZ best move. Use table data to suggest moves only.
+3. Rebuild all legal edges between the visited positions, including Black moves omitted in step 2. Use the retrograde minimization in `bench/frontier/merge.cpp` with unsigned 128-bit costs, skipping sums that would overflow. Start Black wins at terminal nodes of cost 1. A Black node needs one proven child, with cost 1 plus the minimum child cost. A White node needs every child, with cost 1 plus their sum. Leave cycles without a terminal justification unresolved.
+4. Replay each resulting strategy independently. Join the two reachable graphs with the earlier reduction at the matching boards, then minimize again and emit Black moves in depth-first order. Check the complete strategy from the opening. Expanded cost alone cannot guarantee a safe clock.
+
+The intermediate searches are guidance for building similar strategies. The reproducible artifact here is the final move stream and its independent replay. No claim of global minimality is made.
 
 ## Verify
 

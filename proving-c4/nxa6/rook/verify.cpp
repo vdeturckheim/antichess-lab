@@ -313,7 +313,7 @@ int main(int argc, char **argv) try {
       auto n = moves.items[k];
       auto v = code(n);
       std::cout << u << ',' << v << ',';
-      if (u == "g1e2" && (v == "h1a1" || v == "h1c1")) {
+      if (u == "g1e2" && v == "h1c1") {
         std::cout << ",unknown,,,,,\n";
         continue;
       }

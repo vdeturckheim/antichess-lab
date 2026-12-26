@@ -6,3 +6,38 @@ proofs/g2g3.dag c8d7 g2g3
 proofs/g2g4.dag c8d7 g2g4
 proofs/h2h3.dag c8d7 h2h3
 proofs/h2h4.dag c8d7 h2h4
+proofs/22-e2f4.dag c8d7 c1e2 a8c8 e2f4
+proofs/22-e2d4.dag c8d7 c1e2 a8c8 e2d4
+proofs/22-g2g3.dag c8d7 c1e2 a8c8 g2g3
+proofs/22-g2g4.dag c8d7 c1e2 a8c8 g2g4
+proofs/22-h2h3.dag c8d7 c1e2 a8c8 h2h3
+proofs/22-h2h4.dag c8d7 c1e2 a8c8 h2h4
+proofs/22-e4e5.dag c8d7 c1e2 a8c8 e4e5
+proofs/22-e2c1.dag c8d7 c1e2 a8c8 e2c1
+proofs/22-e2c3.dag c8d7 c1e2 a8c8 e2c3
+proofs/e2g1d7a4e4e5.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5
+proofs/e2g1d7a4g1e2.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1e2
+proofs/e2g1d7a4g1f3.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1f3
+proofs/e2g1d7a4g1h3.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1h3
+proofs/e2g1d7a4g2g3.dag c8d7 c1e2 a8c8 e2g1 d7a4 g2g3
+proofs/e2g1d7a4g2g4.dag c8d7 c1e2 a8c8 e2g1 d7a4 g2g4
+proofs/e2g1d7a4h2h3.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h3
+proofs/e2g3c8f8g3e2.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3e2
+proofs/e2g3c8f8g3f1.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3f1
+proofs/e2g3c8f8g3f5.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3f5
+proofs/e2g3c8f8g3h5.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h5
+proofs/e2g3c8f8h2h3.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3
+proofs/24-h1g3.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h1g3
+proofs/24-g2g3.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 g2g3
+proofs/24-g2g4.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 g2g4
+proofs/24-h2h3.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h2h3
+proofs/24-h2h4.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h2h4
+proofs/24-e4e5.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 e4e5
+proofs/25-g2g3.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h1f2 f8f2 g2g3
+proofs/25-g2g4.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h1f2 f8f2 g2g4
+proofs/h4line50.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1h3
+proofs/h4line51.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1e2
+proofs/h4line52.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1f3
+proofs/h4line53.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g2g3
+proofs/h4line54.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g2g4
+proofs/h4line55.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 e4e5

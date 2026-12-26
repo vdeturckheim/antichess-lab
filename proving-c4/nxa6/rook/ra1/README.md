@@ -1,6 +1,6 @@
 # 19.Ra1 after 18.Ne2 b2
 
-**Black wins conditional on two Syzygy giveaway WDL entries.** From the [17...Nxa6 position](../../), the line 18.Ne2 b2 19.Ra1 leaves
+**Historical reduction.** The [parent study](../) now includes a complete proof to terminal states with no table assumptions. The smaller certificate here relies on two Syzygy giveaway WDL entries. From the [17...Nxa6 position](../../), the line 18.Ne2 b2 19.Ra1 leaves
 
 ```
 r1b5/8/np2p3/8/4P3/8/1p2N1PP/R7 b - - 1 19

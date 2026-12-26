@@ -38,3 +38,23 @@ WORKERS=4 bash proving-c4/rc1/index.sh
 ```
 
 The first command needs no search. It verifies the strategies, compares replay counts and rechecks all frozen inputs. The two optional searches write build/rc1/results.csv and build/rc1-index/index.csv. Timing and RSS vary. No external tablebase or GPU is required.
+
+## The remaining knight move
+
+After 20...Bd7 21.Ne2 Rc8, nine of eleven White moves lose. The two remaining moves pose different problems.
+
+| Continuation | Fully replayed Black wins | Remaining White moves |
+|---|---:|---|
+| 22.Ng1 Ba4 | 7/8 | 23.h4 |
+| 22.Ng1 Ba4 23.h4 Rf8 | 6/7 | 24.h5 |
+| 22.Ng3 Rf8 | 5/8 | 23.e5, 23.h4, 23.Nh1 |
+
+The [43 strategies](proofs.list) start after the listed UCI moves from the diagram. Each is an independent local result. The line after 22.Ng3 Rf8 23.Nh1 has a further **conditional Black win**. The other two White moves remain open even with this reduction.
+
+After 23.Nh1 Bb5, six of seven White moves lose by direct replay. After 24.Nf2 Rxf2, two replies lose by direct replay and the others lead to 25...Rxg2. Black then offers the rook on g4, g5 or g6 so that White must take it. Six resulting paths reach [four distinct six-piece positions](conditional/leaves.txt) after a capture. The [probe](conditional/probe.rs) checks coverage and requires full Black wins in the [Lichess giveaway table](https://tablebase.lichess.ovh/tables/antichess/6-giveaway/). These leaves have a fresh clock. The table is an external assumption.
+
+```sh
+bash proving-c4/rc1/conditional/check.sh
+```
+
+This optional check requires Rust 1.95+, Cargo, curl and sha256sum. It downloads a 333 MB WDL file into ignored storage unless TABLE points to a local BNPPvPP.gtbw. The offline checker above validates the explicit strategies independently.

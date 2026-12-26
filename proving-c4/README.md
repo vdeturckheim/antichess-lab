@@ -35,7 +35,7 @@ The [paper](../papers/c4.md) explains the search budgets, negative results and p
 
 [After 17.Ba6](captures/), the bishop capture loses to a forced stalemate. The rook and knight captures remain under investigation.
 
-After [17...Nxa6](nxa6/), seven White moves lose. White must try 18.Ne2, and after 18...b2 only 19.Ra1 and 19.Rc1 remain.
+After [17...Nxa6](nxa6/), seven White moves lose. White must try 18.Ne2, and after 18...b2 only 19.Rc1 remains.
 
 The [transposition table experiment](mixed-tt/) tests whether changing the index helps recover proofs with moving White pawns.
 
@@ -49,6 +49,8 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 
 [19.Rc1](rc1/) collapses the five promotions into one position. After 20...Bd7, eight of nine White replies lose. Only 21.Ne2 remains open there.
 
-[19.Ra1](nxa6/rook/ra1/) has a conditional Black win with two explicitly identified tablebase leaves. The offline replay checks the reduction up to those leaves.
+[19.Ra1](nxa6/rook/) loses to 19...bxa1=N. The final proof replaces both leaves of the [earlier tablebase reduction](nxa6/rook/ra1/) with explicit strategies. Replay covers 1,359,661 states. Across the two knight moves, 31 of 32 replies to ...b2 now lose.
 
 [Two king promotions](king/) on the 5...Qxd2 branch have fully independent Black proofs. The larger strategy needed a graph minimization pass to fit the verifier's counter.
+
+[The 15...e4 proof](../bench/knight/third/) on the 5...Qxd2 line covers every Black response to 16.Rc2, including all 16 replies after 16...Nc5 17.Rxc5. The archive includes 7,634 path certificates. Some are nested within others.
