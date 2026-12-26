@@ -73,3 +73,7 @@ This optional check requires Rust 1.95+, Cargo, curl and sha256sum. It downloads
 Run `bash proving-c4/rc1/waves.sh rcretry 2` to reproduce a single job, replacing the batch and ID as needed. The script prints expansion, arc, generation and hit counts, search seconds, then the independent result. A search run in DAG-only mode internally skips JSON export. Its raw status field is unsuitable for deciding proof validity. Only independent replay counts here.
 
 [The promotion study](promotions/) follows the 23.Nh1 branch beyond a tablebase leaf.
+
+[Testing 24.h5](h5/) leaves twelve candidate Black winning moves under the public table assumptions.
+
+Two of the four table positions have independent proofs in [the g4 reduction](g4/) and [the g5 promotion study](promotions/). They account for four of the six paths.

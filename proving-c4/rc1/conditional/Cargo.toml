@@ -15,3 +15,11 @@ shakmaty-syzygy = { version = "=0.28.1", features = ["variant"] }
 [[bin]]
 name = "promotion-check"
 path = "promotion.rs"
+
+[[bin]]
+name = "h5-check"
+path = "../h5/check.rs"
+
+[[bin]]
+name = "h5-search"
+path = "../h5/search.rs"

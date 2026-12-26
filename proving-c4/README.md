@@ -54,3 +54,5 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 [Two king promotions](king/) on the 5...Qxd2 branch have fully independent Black proofs. The larger strategy needed a graph minimization pass to fit the verifier's counter.
 
 [The 15...e4 proof](../bench/knight/third/) on the 5...Qxd2 line covers every Black response to 16.Rc2, including all 16 replies after 16...Nc5 17.Rxc5. The archive includes 7,634 path certificates. Some are nested within others.
+
+[The 24.h5 search](rc1/h5/) excludes nine Black replies by explicit wins and another six using tablebase bounds.

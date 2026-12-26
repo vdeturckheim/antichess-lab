@@ -12,8 +12,14 @@
 
 namespace cert {
 using namespace anti;
+
+#ifdef CERT_WIDE
+using TreeSize = __uint128_t;
+#else
+using TreeSize = uint64_t;
+#endif
 struct Stats {
-  uint64_t size = 0;
+  TreeSize size = 0;
   int height = 0, quiet = 0;
   Move choice{};
 };
@@ -61,7 +67,9 @@ struct Replay {
       check(enemy == bool(p.side), "White terminal win");
       return entry = result;
     }
+#ifndef CERT_EXACT_QUIET
     result.quiet = 1;
+#endif
     if (p.side) {
       std::string text;
       check(bool(std::getline(stream, text)), "missing Black move");
@@ -79,7 +87,7 @@ struct Replay {
     for (int j = 0; j < moves.count; j++) {
       auto m = moves.items[j];
       auto child = visit(play(p, m), depth + 1);
-      check(child.size <= std::numeric_limits<uint64_t>::max() - result.size,
+      check(child.size <= std::numeric_limits<TreeSize>::max() - result.size,
             "size overflow");
       result.size += child.size;
       result.height = std::max(result.height, 1 + child.height);
