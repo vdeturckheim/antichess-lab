@@ -1,15 +1,15 @@
 # Rook offers after 18...b2
 
-From the [17...Nxa6 position](../), suppose White chooses one of the two remaining knight moves and Black answers 18...b2. White must offer the rook on a1 or c1 to have any chance of winning. After 18.Nh3, **only 19.Ra1 remains**. The certificates cover 29 of the 32 White replies across the two positions.
+From the [17...Nxa6 position](../), suppose White chooses 18.Ne2 or 18.Nh3 and Black answers 18...b2. The certificates cover 30 of the 32 White replies across the two positions. Every reply after 18.Nh3 loses. A White win after 18.Ne2 would have to offer the rook on a1 or c1.
 
 | Route from 17...Nxa6 | Legal White replies | Proven Black wins | Unresolved here |
 |---|---:|---:|---|
 | 18.Ne2 b2 | 18 | 16 | 19.Ra1, 19.Rc1 |
-| 18.Nh3 b2 | 14 | 13 | 19.Ra1 |
+| 18.Nh3 b2 | 14 | 14 | None |
 
-The three unresolved choices might still lose. The results establish necessary conditions for a White win, with no claim of sufficiency.
+The two unresolved choices might still lose. The results establish necessary conditions for a White win, with no claim of sufficiency.
 
-The largest strategy begins 18.Nh3 b2 19.Rc1 bxc1=N. It covers all White replies, including 20.Ng1 Bd7 21.h4. Its 24,597 Black choices yield 48,259 distinct states and 28,599,840 expanded nodes. Black wins within 90 plies from the position after 19.Rc1, with at most 40 consecutive quiet plies. These figures describe the submitted strategy.
+The largest strategy begins 18.Nh3 b2 19.Ra1 bxa1=N. Its 92,215 Black choices yield 178,086 distinct states and 43,600,535,651 expanded nodes. Black wins within 132 plies from the position after 19.Ra1, with at most 48 consecutive quiet plies. These figures describe the submitted strategy.
 
 ## Verify
 

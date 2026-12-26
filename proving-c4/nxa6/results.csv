@@ -1,5 +1,5 @@
 white_move,black_reply,result,expanded,states,choices,max_plies,max_quiet_plies
-g1h3,,unknown,,,,,
+g1h3,b3b2,black-win,44363468259,186418,96232,134,48
 g1e2,,unknown,,,,,
 g1f3,e6e5,black-win,13,13,6,12,1
 g2g3,b3b2,black-win,80696,16778,7838,80,38
