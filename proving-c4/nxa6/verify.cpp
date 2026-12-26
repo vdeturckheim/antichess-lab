@@ -296,7 +296,7 @@ int main(int argc, char **argv) try {
   for (int i = 0; i < replies.count; ++i) {
     auto m = replies.items[i];
     auto u = code(m);
-    if (u == "g1e2" || u == "g1h3" || u == "h2h4") {
+    if (u == "g1e2" || u == "g1h3") {
       std::cout << u << ",,unknown,,,,,\n";
       continue;
     }

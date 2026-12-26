@@ -35,4 +35,4 @@ The [paper](../papers/c4.md) explains the search budgets, negative results and p
 
 [After 17.Ba6](captures/), the bishop capture loses to a forced stalemate. The rook and knight captures remain under investigation.
 
-After [17...Nxa6](nxa6/), five White moves lose. Only 18.Ne2, 18.Nh3 and 18.h4 survive these particular tests.
+After [17...Nxa6](nxa6/), six White moves lose. Only 18.Ne2 and 18.Nh3 survive these particular tests.

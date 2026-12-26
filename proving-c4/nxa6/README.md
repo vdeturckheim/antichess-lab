@@ -1,6 +1,6 @@
-# Five Black refutations after 17...Nxa6
+# Six Black refutations after 17...Nxa6
 
-The following position has eight legal White moves in antichess. The strategies in this directory prove that five lose by force. **18.Nh3, 18.Ne2 and 18.h4 are unresolved here.** No conclusion follows about the value of 17...Nxa6, 12...a5 or 1.c4.
+The following position has eight legal White moves in antichess. The strategies in this directory prove that six lose by force. **18.Nh3 and 18.Ne2 are unresolved here.** No conclusion follows about the value of 17...Nxa6, 12...a5 or 1.c4.
 
 ```
 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5
@@ -17,6 +17,7 @@ r1b5/8/np2p3/8/4P3/1p6/6PP/6NR w - - 0 18
 | 18.g3 | b2 | 16,778 | 80 |
 | 18.g4 | b2 | 4,177 | 42 |
 | 18.h3 | b2 | 18,387 | 44 |
+| 18.h4 | Nc7 | 127,703 | 94 |
 | 18.e5 | Nc7 | 13,899 | 56 |
 
 Both 18.g3 b2 19.h4 and 18.h3 b2 19.Rh2 allow Black to win by promoting to a knight. These replies are sufficient for the submitted strategies. No uniqueness or optimality is claimed.
