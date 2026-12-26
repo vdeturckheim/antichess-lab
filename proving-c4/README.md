@@ -9,6 +9,7 @@
 | Is 3.Qa4 Nf6 a way through? | [White wins with 4.Qxa7 Rxa7 5.b6](../bench/c4root/later/). | Black can choose another third move. |
 | What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | The [5...Qxa2 proof](qxa2/) closes one more of the four captures. Investigate 5...Qxb5 and 5...Qxd2. |
 | What narrows the line after 5...Qxd2? | [29 exclusions after 14...Kxc6](q29/), seven relying on table probes. | Test 15.g3, the only remaining White candidate at that node. |
+| Can White play 12.e4 instead of 12.a7 after 11...g5? | [20 of 21 Black replies covered](e20/). Seventeen proofs reach terminal outcomes without tables. | Resolve 12...f6. |
 
 ## White wins after 5...Qxa2
 
