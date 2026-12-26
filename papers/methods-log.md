@@ -32,3 +32,9 @@ The two seeds share 15 paths across the full seven-opening suite. The six compar
 ## 2026-12-25 · Learned WDL for move ordering
 
 **Keep neural ordering experimental.** The [DFPN comparison](../bench/guidance/) used two work limits and 166 endgames with a known Black win. The neural network trained on smaller material. At 150,000 arcs, ordering after clock resets recovered one extra five-piece proof and lost two six-piece proofs. The same differences persisted at 1.5 million arcs. A second plain permutation also recovered the extra proof at the smaller limit. The model added inference time. Use independent replay for every candidate and keep the model out of leaf adjudication. Test a different objective, such as cost to find a certificate, before using prediction in the opening campaign.
+
+## Does scheduling help when every reply matters?
+
+The [complete-parent experiment](../bench/learn-parent/) required a verified Black response to every legal White move. Over 15 paired trials of 2.5 seconds per arm including setup, the learned order completed 41 distinct parents and offer-first completed 30. The median first completion took 461 ms with learning and 125 ms with offer-first. One material fold contributed 29 of the 34 extra completions counting repeats. Test a cached model on other openings before changing defaults.
+
+[Adding neural features](../bench/cost-wdl/) to a separate individual-job scheduler increased distinct verified coverage by 30 positions over two seeds at equal work. Both runs took longer even before counting scoring. All three studies, including the [draw weighting test](../bench/neural-draw/), preserve the exact rules for accepting a proof.
