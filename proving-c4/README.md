@@ -10,7 +10,7 @@
 | What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | The [5...Qxa2 proof](qxa2/) closes one more of the four captures. Investigate 5...Qxb5 and 5...Qxd2. |
 | What narrows the line after 5...Qxd2? | [29 exclusions after 14...Kxc6](q29/), seven relying on table probes. | Test 15.g3, the only remaining White candidate at that node. |
 | How close is 12.e3 after 11...g5? | [20 Black replies covered and one partial strategy](reduce4/). | Four move-19 positions remain under 12...Kd8. |
-| Can White play 12.e4 instead of 12.a7 after 11...g5? | [20 of 21 Black replies covered](e20/). Seventeen proofs reach terminal outcomes without tables. | Resolve 12...f6. |
+| Can White win after 11...g5? | **Yes, with [12.e4](e4win/)**. All 21 replies are covered, including 12...f6. Four depend on strict White wins in the public tables. | Check other Black choices after 11.bxa6. The alternative 12.e3 is no longer needed here. |
 
 ## White wins after 5...Qxa2
 

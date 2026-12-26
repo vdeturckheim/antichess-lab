@@ -38,7 +38,7 @@ Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose 
 
 ### 5...Qxd2
 
-The [third Swiss checkpoint](../bench/knight/third/) verifies 7,634 paths, including a complete White strategy against 15...e4 via 16.Rc2. It accounts for every Black reply after 17.Rxc5 with 298,473 distinct positions in the composite proof from 15...e4. An earlier [king sacrifice](../bench/knight/ke4/) made a different branch tractable. White has exactly one winning move there, 26.Ke4. These results leave 11...g5 open.
+The [third Swiss checkpoint](../bench/knight/third/) verifies 7,634 paths, including a complete White strategy against 15...e4 via 16.Rc2. It accounts for every Black reply after 17.Rxc5 with 298,473 distinct positions in the composite proof from 15...e4. An earlier [king sacrifice](../bench/knight/ke4/) made a different branch tractable. White has exactly one winning move there, 26.Ke4. A later [12.e4 certificate](../proving-c4/e4win/) covers all 21 replies after 11...g5, conditional on public table values. The earlier 12.e3 and 12.f4 lines are no longer required to win this position.
 
 ## What helped the search?
 

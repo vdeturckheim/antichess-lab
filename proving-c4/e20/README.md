@@ -1,5 +1,7 @@
 # 12.e4 leaves 12...f6 to check
 
+**Update.** The [full 12.e4 proof](../e4win/) now covers 12...f6 as well. This earlier snapshot records the first 20 replies.
+
 For 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxd2 6.Kxd2 Ne7 7.Qxc7 Nd7 8.Qxa7 Rxa7 9.b4 Rxa2 10.Rxa2 Ba6 11.bxa6 g5 12.e4, these strategies demonstrate White wins against 20 of 21 legal Black replies, conditional on the WDL probes below. **12...f6 is unclassified here.** No claim follows about the opening or the value of 12.e4 itself.
 
 ```text
