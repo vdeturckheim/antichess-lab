@@ -11,8 +11,8 @@
 | What narrows the line after 5...Qxd2? | [29 exclusions after 14...Kxc6](q29/), seven relying on table probes. | Test 15.g3, the only remaining White candidate at that node. |
 | How close is 12.e3 after 11...g5? | [20 Black replies covered and one partial strategy](reduce4/). | Four move-19 positions remain under 12...Kd8. |
 | Can White win after 11...g5? | **Yes, with [12.e4](e4win/)**. All 21 replies are covered, including 12...f6. Four depend on strict White wins in the public tables. | Check other Black choices after 11.bxa6. The alternative 12.e3 is no longer needed here. |
-| Does 11...g6 hold? | **No. [12.e4 covers all 20 replies](g6/)** under the table assumptions. The alternative 12.e3 also has a [shortcut](shortcuts/) if Black replies ...g5. | 11...f5 and 11...Kd8 remain open in the campaign. |
-| Does 12.a7 work after 11...f5? | [18 of 19 Black replies covered](f5/) without table lookups. | 12...f4, where 13.a8=K needs ...f3 and ...Nf6. |
+| Does 11...g6 hold? | **No. [12.e4 covers all 20 replies](g6/)** under the table assumptions. The alternative 12.e3 also has a [shortcut](shortcuts/) if Black replies ...g5. | Only 11...Kd8 remains after 11.bxa6 (19 of 20 covered). |
+| Does 12.a7 work after 11...f5? | **[All 19 replies covered](f5/)**, including 12...f4 13.a8=K. | Two continuations depend on table lookups. |
 | What about 11...Kd8? | [Twelve individual White wins](kd8/) in the 12.Kd1 plan. | Complete and replay a whole plan. |
 
 ## White wins after 5...Qxa2
