@@ -46,7 +46,7 @@ This was cGraph84 row 4. A 240M-slot White search left three continuations open.
 
 The two checks after 29...g3 in `lock.cpp` use no external proof stream. For the knight on g5 the checker tests all 39 choices and up to five further plies against promotion policy as above. The same stalemate test, now with White pawns on a and c, visits 449 partial configurations and finds zero candidates. The search below the 39 choices visits 309 interior nodes and 199 obstruction leaves. With the knight on g1 it tests 36 choices and visits 124 interior nodes and 34 obstruction leaves. These are visit counts and can include transpositions. Neither this result nor the earlier obstruction classifies its position as drawn.
 
-At move 26 this leaves **26.Ke4 as the only possible winning move**. The cBlack12 streams refute the 23 moves other than 26.g4 and 26.Ke4. This is a necessary condition. Whether 26.Ke4 wins is still unknown to us. The starting FEN for this exclusion is
+At move 26 this leaves **26.Ke4 as the only possible winning move**. The cBlack12 streams refute the 23 moves other than 26.g4 and 26.Ke4. This is a necessary condition. [Follow-up search](ke4/) independently verified that 26.Ke4 does win, establishing uniqueness. The starting FEN for this exclusion is
 
     6n1/P3k3/8/2P2p2/3K4/7N/6PR/5B2 w - f6 0 26
 

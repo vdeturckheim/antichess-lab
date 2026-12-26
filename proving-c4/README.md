@@ -44,3 +44,5 @@ The [10...Ba6 investigation](../bench/knight/BA6.md) covers a different branch a
 [Minimum stalemate material](geometry/) extends the opposite-bishop bound through 16 White units in the unrestricted placement model.
 
 The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black replies. The closest White counterexample is 3.a4 with five gaps.
+
+[26.Ke4 is uniquely winning](../bench/knight/ke4/) on the 11...g5 branch. The proof joins a verified king sacrifice to ordinary counterproofs and two geometric exclusions.
