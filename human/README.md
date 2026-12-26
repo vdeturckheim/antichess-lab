@@ -88,3 +88,9 @@ An instructive exception to the 16-capture pattern is **1.Na3 c5**. In the follo
 ```
 
 Run `bash human/all.sh` to reproduce both censuses, compare every row against the [400 starts](white.csv) and [20 starts](forced.csv), and independently replay all 11 wins. The last field of each White row lists the winning continuation in coordinate notation when found, or a longest attempted run otherwise. The alternate 1.e3 scripts in the CSV were found separately. Use `pair.sh` for the common script.
+
+## How much of the paired line must you remember?
+
+We found [29 shared scripts](scripts.csv) that remove all 16 White pieces in 16 Black captures. Both sides make identical coordinate moves in the two games. The paired search visits 8,014 nonterminal prefixes. Every matching forced Black reply captured on an occupied square. The program aborts if it encounters a matching quiet move or en passant. Each script replays separately against d5 and d6.
+
+The recommended script is the first row. It is one of 25 scripts requiring **14 White decisions** against either defense. The other four require 15. Reproduce the table with `bash human/scripts.sh | diff -u human/scripts.csv -`.
