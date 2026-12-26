@@ -34,6 +34,12 @@ bench/knight/pair-replay.sh
 
 For uniqueness, also run the [short exclusion check](../BA6.md#replay). The two archived reports use the same FEN and clock.
 
+## A small search reproduction
+
+Run `bench/knight/mini.sh` from the repository root for a separate, reduced experiment. It reads only the [preceding checkpoint](../ba6/), builds a 19-bit index using 535 checked White strategies below 26.Ke4, and starts fresh searches of the parent with and without the guard. The parent proof is absent from those inputs. This intentionally supplies related subproofs and does not measure a cold search.
+
+With 6,200,000 slots and order 593 the baseline exhausted its capacity. The guarded search used 5,742,788 slots, reported 8,399 geometric cuts and wrote `build/knight/mini-bounded.dag`. Replay counted 73,967,175,871 expanded nodes, 71,250 positions, 38,289 choices, height 126 and longest quiet run 59. Proof size and states visited can differ when the index changes.
+
 ## Recreate the searches
 
 Start with the [previous fresh search](../BA6.md#fresh-search), preserving its individual rows. The raw strategy table is host-native and is regenerated. The index tag identifies White explicitly. The scripts cache completed rows, so use a fresh output directory for new timings. These commands require GNU time, taskset and GNU xargs.
