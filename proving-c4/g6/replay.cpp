@@ -159,6 +159,7 @@ struct Replay {
   }
 };
 } // namespace cert
+#ifndef G6_LIBRARY
 int main()try{
  using namespace cert;
  std::string row;
@@ -184,3 +185,4 @@ int main()try{
  }
  check(paths.eof(),"paths");
 }catch(std::exception&e){std::cerr<<e.what()<<'\n';return 1;}
+#endif

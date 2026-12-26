@@ -54,8 +54,6 @@ int main(int argc, char **argv) try {
   auto after = p;
   int q = clock;
   for (string move : {"f5f4", "e8d8"}) {
-    if (used.contains(move))
-      continue;
     p = after;
     clock = q;
     step(move);

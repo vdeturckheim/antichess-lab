@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+src=$PWD
 tmp=$(mktemp -d)
 tmp=$(cd "$tmp" && pwd)
 trap 'rm -rf "$tmp"' EXIT
@@ -30,4 +31,5 @@ done <SHA256SUMS
 (cd "$tmp/tables";if command -v sha256sum >/dev/null;then sha256sum -c -;else shasum -a 256 -c -;fi)<SHA256SUMS
 CARGO_TARGET_DIR="$tmp/target" cargo run --locked --release --quiet -- "$tmp/tables" >"$tmp/wdl"
 diff -u wdl.tsv "$tmp/wdl"
+bash "$src/cover.sh"
 cat results.csv

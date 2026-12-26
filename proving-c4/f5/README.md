@@ -2,7 +2,7 @@
 
 The line begins 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxd2 6.Kxd2 Ne7 7.Qxc7 Nbd7 8.Qxa7 Rxa7 9.b4 Rxa2 10.Rxa2 Ba6 11.bxa6 f5 12.a7. It is White's task to cover every Black reply.
 
-**17 of 19 replies have complete finite White wins.** Twelve were in the earlier bGraphH39 archive. Replaying and extending that work added ...h6, ...Nb8, ...g5, ...Rg8 and ...g6. The last uses a king promotion. The two gaps are 12...f4 and 12...Kd8. After 13.a8=K, White has complete strategies against 15 of 20 and 19 of 20 replies respectively. Neither partial set proves its parent. Unknown means no proof in this checkpoint.
+**18 of 19 replies have complete finite White wins.** Twelve were in the earlier bGraphH39 archive. Replaying and extending that work added ...h6, ...Nb8, ...g5, ...Rg8 and ...g6. The last uses a king promotion. The 12...Kd8 branch now closes with 13.a8=K. Only 12...f4 remains. After 13.a8=K on that line, 18 of 20 replies have White strategies. The older partial breakdown after 12...Kd8 is retained for comparison, separate from its full proof.
 
 Run this directory's `verify.sh` from the repository root. The program plays the opening from the standard start with antichess legality, generates all defenses and replays each provided strategy using the independent array-board checker specialized for White. No tablebase, opening book or search engine is needed for verification. Filenames concatenate UCI moves from the position after 12.a7. Each successful row of `results.csv` lists the path, winning color, expanded nodes, distinct positions, White choices, height in plies and longest quiet span.
 
