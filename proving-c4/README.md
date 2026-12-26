@@ -46,3 +46,5 @@ The [10...Ba6 investigation](../bench/knight/BA6.md) covers a different branch a
 The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black replies. The closest White counterexample is 3.a4 with five gaps.
 
 [26.Ke4 is uniquely winning](../bench/knight/ke4/) on the 11...g5 branch. The proof joins a verified king sacrifice to ordinary counterproofs and two geometric exclusions.
+
+[19.Rc1](rc1/) collapses the five promotions into one position. After 20...Bd7, eight of nine White replies lose. Only 21.Ne2 remains open there.
