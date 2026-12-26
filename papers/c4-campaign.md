@@ -2,6 +2,8 @@
 
 **Campaign checkpoint, 25 December 2026.** The result of 1.c4 remains unknown here. The [Solution Explorer](https://antichess.onrender.com/#pgn=c4) also lists the move with a question mark. A partial database is not evidence of novelty. The contributions below are independently checkable additions to this repository. We have no priority claim for the positions.
 
+**Follow-up, 26 December.** The [11...Kd8 study](kd8.md) covers the new 12...Kc7 result, two unsuccessful White alternatives and the remaining gaps under 12.Kd1. The earlier checkpoint below preserves the original search state.
+
 ## Two proof directions
 
 A White strategy must cover every legal first reply. A Black strategy needs just one first reply, followed by coverage of every White defense. That distinction determines which results can be lifted toward the root.
@@ -15,6 +17,17 @@ A White strategy must cover every legal first reply. A Black strategy needs just
 ### 5...Qxa2
 
 **White wins with 6.Rxa2 under the public table assumptions.** The [combined replay](../proving-c4/qxa2/) covers all 28 Black replies. Against 6...Bc5, White chooses 7.Qxh7. The previously unresolved line reaches 12.Rxb2 a5 13.Qxe6. Black has two captures. Against 13...Bxe6 White wins with 14.Rb4. Against 13...fxe6 White wins with 14.e4. All twelve replies are covered, including 14...a4 15.e5. Of six winning strategies on move 15, 15.e5 has the fewest stored states at 5,461. This is a size comparison within our sample.
+
+```mermaid
+flowchart TD
+ A["14...a4 • White chooses"] --> B["15.e5"]
+ A --> C["15.Rb3 axb3"]
+ B --> D["White wins • 5,461 stored states"]
+ C --> E["16.b6 cxb6 17.Ba6 Nxa6"]
+ E --> F["Black wins after 15.Rb3"]
+```
+
+*Two of the 20 White choices. The right branch shows the critical continuation. Its linked proof also covers deviations by White. Both verdicts use the stated table assumptions.*
 
 #### Why the rook offer failed
 

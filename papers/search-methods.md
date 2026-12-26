@@ -44,6 +44,19 @@ For every input, follow the only legal move while it is a capture onto an occupi
 
 On all 5,792 inputs, this leaves **5,675 distinct jobs**. There are 5,600 singletons, 53 pairs, 11 triples, two groups of four and nine groups of five. Just 117 jobs disappear (2.02%). In the 64-position sample, three groups of five eliminate twelve copies. Those copies account for 35–38% of slots at the tested limits. All 108 matched duplicate runs had the same slot use and expansion count as their corresponding representative. The 72 successes had byte-identical choice streams, all independently replayed against the sibling FEN. The other 36 reached the budget without proof.
 
+```mermaid
+flowchart LR
+ B["Bishop on g8"] --> R["Black must play d8g8"]
+ K["King on g8"] --> R
+ N["Knight on g8"] --> R
+ Q["Queen on g8"] --> R
+ T["Rook on g8"] --> R
+ R --> P["One position after capture"]
+ P --> V["Replay from each of five roots"]
+```
+
+*The five promotions differ for one ply. The compulsory capture removes the promoted piece and resets the clock.*
+
 Consider IDs 42, 44, 46, 48 and 50. Their White piece on g8 can be a bishop, king, knight, queen or rook. Black must play **d8g8** in all five. Each separate attempt exhausted 1.5 million slots. We then gave the representative ID 42 the same aggregate allowance of 7.5 million slots in one process. This follow-up was chosen after inspecting the failures.
 
 | Move order | Slots to proof, *k* = 1 | *k* = 2 | *k* = 4 |

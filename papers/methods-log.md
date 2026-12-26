@@ -2,6 +2,10 @@
 
 This log records which decisions can be carried into a new antichess opening. The [opening results](c4-campaign.md) have a separate evidence trail.
 
+## 2026-12-26 · Engine suggestions
+
+[Paired move ordering](fairy.md) with a persistent Fairy-Stockfish process recovered the same 49 of 64 positions at each of three seeds as plain ordering. Hint time outweighed the reduction in arcs. Keep plain ordering as the control. For deeper searches, test a separate intervention by choosing candidate branches once and reusing their hints. Compare completed parent proofs under equal total time. The [12.Kd1 case study](kd8.md) records proof outcomes, without attributing them to the engine.
+
 ## How to extend the log
 
 Before changing the default, name the bottleneck, freeze inputs and choose a baseline. Change one setting per comparison. Record the revision, command, work budget, hardware, concurrent jobs, seed and whether tables or earlier proofs were available. Keep the tuned branch separate from other openings. Report failures, replay rejections, common wins, wins unique to each method, and time through verification. Include memory and energy if measured. Explain which result would reverse the decision.

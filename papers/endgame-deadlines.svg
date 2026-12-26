@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-labelledby="title desc">
+<title id="title">White wins before locally fastest policies work</title>
+<desc id="desc">NKK versus RK, White to move. The quiet limit is on the horizontal axis. The position draws through 111. Starting at 112, White wins in 186 plies. The optimal duration falls in two-ply steps to 176 by 134. Restricting White to locally fastest moves needs 152 plies with careful ties, or 162 with any ties.</desc>
+<rect width="820" height="380" rx="9" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#162d43">
+  <text x="24" y="29" font-size="17" font-weight="bold">Optimal duration of a White win (plies)</text>
+  <g stroke="#d3dee6" fill="none">
+    <path d="M66 66H762M66 94H762M66 122H762M66 150H762M66 178H762M66 206H762"/>
+    <path d="M114 54V310M378 54V310M594 54V310M714 54V310" stroke="#8299ad" stroke-dasharray="4 4"/>
+  </g>
+  <rect x="66" y="54" width="48" height="152" fill="#e2e8f0"/>
+  <text transform="translate(95 148) rotate(-90)" font-weight="bold">Draw</text>
+  <g text-anchor="end">
+    <text x="55" y="71">186</text><text x="55" y="99">184</text>
+    <text x="55" y="127">182</text><text x="55" y="155">180</text>
+    <text x="55" y="183">178</text><text x="55" y="211">176</text>
+  </g>
+  <path d="M114 66H162V94H210V122H282V150H330V178H378V206H762" stroke="#006e72" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <g fill="#006e72">
+    <circle cx="114" cy="66" r="5"/><circle cx="162" cy="94" r="5"/>
+    <circle cx="210" cy="122" r="5"/><circle cx="282" cy="150" r="5"/>
+    <circle cx="330" cy="178" r="5"/><circle cx="378" cy="206" r="5"/>
+  </g>
+  <g fill="#006e72" font-weight="bold" text-anchor="middle">
+    <text x="182" y="82">116</text><text x="232" y="110">120</text>
+    <text x="302" y="138">126</text><text x="351" y="166">130</text>
+  </g>
+  <text x="394" y="193" fill="#006e72">Unclocked optimum</text>
+  <g fill="#e2e8f0"><rect x="66" y="230" width="696" height="31"/><rect x="66" y="270" width="696" height="31"/></g>
+  <g fill="#335884"><rect x="594" y="230" width="168" height="31"/><rect x="714" y="270" width="48" height="31"/></g>
+  <text x="81" y="251">Locally fastest play, best tie-breaking</text>
+  <text x="81" y="291">Locally fastest play, arbitrary tie-breaking</text>
+  <g fill="white" font-weight="bold"><text x="605" y="251">Win</text><text x="722" y="291">Win</text></g>
+  <path d="M66 312H762M114 312v6M378 312v6M594 312v6M714 312v6" stroke="#476079"/>
+  <g text-anchor="middle" font-weight="bold">
+    <text x="114" y="335">112</text><text x="378" y="335">134</text>
+    <text x="594" y="335">152</text><text x="714" y="335">162</text>
+    <text x="414" y="364" font-size="16">Quiet limit L (plies)</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="356" viewBox="0 0 890 356" role="img"><title>Accuracy and draw recall on held-out antichess positions</title>
+<rect width="100%" height="100%" fill="#f7f9fa"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="34" y="40" font-size="25" font-weight="700" fill="#152e43" text-anchor="start">Draws become harder to recognize</text>
+<rect x="36" y="67" width="19" height="13" rx="0" fill="#007568"/>
+<text x="66" y="80" font-size="17" font-weight="400" fill="#152e43" text-anchor="start">All outcomes correct</text>
+<rect x="336" y="67" width="19" height="13" rx="0" fill="#ab422b"/>
+<text x="366" y="80" font-size="17" font-weight="400" fill="#152e43" text-anchor="start">Draws identified</text>
+<text x="34" y="131" font-size="18" font-weight="600" fill="#152e43" text-anchor="start">3 pieces</text>
+<rect x="144" y="108" width="603.54" height="14" rx="3" fill="#007568"/>
+<text x="758.54" y="121" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">86.22%</text>
+<rect x="144" y="128" width="409.71000000000004" height="14" rx="3" fill="#ab422b"/>
+<text x="564.71" y="141" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">58.53%</text>
+<text x="34" y="189" font-size="18" font-weight="600" fill="#152e43" text-anchor="start">4 pieces</text>
+<rect x="144" y="166" width="608.86" height="14" rx="3" fill="#007568"/>
+<text x="763.86" y="179" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">86.98%</text>
+<rect x="144" y="186" width="361.69" height="14" rx="3" fill="#ab422b"/>
+<text x="516.69" y="199" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">51.67%</text>
+<text x="34" y="247" font-size="18" font-weight="600" fill="#152e43" text-anchor="start">5 pieces</text>
+<rect x="144" y="224" width="572.46" height="14" rx="3" fill="#007568"/>
+<text x="727.46" y="237" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">81.78%</text>
+<rect x="144" y="244" width="224.49" height="14" rx="3" fill="#ab422b"/>
+<text x="379.49" y="257" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">32.07%</text>
+<text x="34" y="305" font-size="18" font-weight="600" fill="#152e43" text-anchor="start">6 pieces</text>
+<rect x="144" y="282" width="472.84999999999997" height="14" rx="3" fill="#007568"/>
+<text x="627.8499999999999" y="295" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">67.55%</text>
+<rect x="144" y="302" width="190.96" height="14" rx="3" fill="#ab422b"/>
+<text x="345.96000000000004" y="315" font-size="15" font-weight="400" fill="#152e43" text-anchor="start">27.28%</text>
+</g></svg>

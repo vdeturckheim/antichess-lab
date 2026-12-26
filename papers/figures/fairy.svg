@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 490" role="img" aria-labelledby="title desc">
+  <title id="title">Fewer DFPN arcs, more elapsed time</title>
+  <desc id="desc">Across 192 attempts per method all methods verified the same 147 trials. Plain used 88.345 million arcs in 18.83 seconds, Fairy 87.796 million in 20.72 seconds, and neural guidance 83.405 million in 39.94 seconds. Unresolved trials used exactly 67.5 million arcs per method.</desc>
+  <rect width="1240" height="490" rx="16" fill="#f7f8f5"/>
+  <g font-family="system-ui, sans-serif" fill="#142f41">
+    <text x="42" y="51" font-size="30" font-weight="700">Fewer search arcs, longer runs</text>
+    <text x="42" y="84" font-size="19">64 six-piece positions × 3 seeds per ordering. Each method verified the same 49 positions at every seed.</text>
+    <g font-size="17">
+      <rect x="42" y="110" width="20" height="16" fill="#a8bfcc"/>
+      <text x="72" y="124">45 unresolved attempts</text>
+      <rect x="312" y="110" width="20" height="16" fill="#006d65"/>
+      <text x="342" y="124">147 verified attempts</text>
+    </g>
+    <path d="M42 150H1198" stroke="#c3d0d5"/>
+    <g font-size="20" font-weight="650">
+      <text x="164" y="187">DFPN arcs · millions</text>
+      <text x="716" y="187">Sum of trial times · seconds</text>
+    </g>
+    <path d="M164 206V397 M299 206V397 M434 206V397 M569 206V397 M716 206V397 M851 206V397 M986 206V397 M1121 206V397" stroke="#c8d5da"/>
+    <g font-size="19" font-weight="600">
+      <text x="42" y="243">Plain</text>
+      <text x="42" y="308">Fairy</text>
+      <text x="42" y="373">Neural</text>
+    </g>
+    <!-- Horizontal units are 4.5 px per million arcs and 9 px per second. -->
+    <g fill="#a8bfcc">
+      <rect x="164" y="218" width="303.75" height="34"/>
+      <rect x="164" y="283" width="303.75" height="34"/>
+      <rect x="164" y="348" width="303.75" height="34"/>
+      <rect x="716" y="218" width="120.3543" height="34"/>
+      <rect x="716" y="283" width="127.591713" height="34"/>
+      <rect x="716" y="348" width="297.603045" height="34"/>
+    </g>
+    <g fill="#006d65">
+      <rect x="467.75" y="218" width="93.803166" height="34"/>
+      <rect x="467.75" y="283" width="91.331802" height="34"/>
+      <rect x="467.75" y="348" width="71.5740345" height="34"/>
+      <rect x="836.3543" y="218" width="49.121622" height="34"/>
+      <rect x="843.591713" y="283" width="58.922442" height="34"/>
+      <rect x="1013.603045" y="348" width="61.89831" height="34"/>
+    </g>
+    <g font-size="19" font-weight="650" style="font-variant-numeric:tabular-nums">
+      <text x="579" y="242">88.35</text>
+      <text x="579" y="307">87.80</text>
+      <text x="579" y="372">83.41</text>
+      <text x="1132" y="242">18.83</text>
+      <text x="1132" y="307">20.72</text>
+      <text x="1132" y="372">39.94</text>
+    </g>
+    <g font-size="16" fill="#476273" text-anchor="middle">
+      <text x="164" y="420">0</text><text x="299" y="420">30</text><text x="434" y="420">60</text><text x="569" y="420">90</text>
+      <text x="716" y="420">0</text><text x="851" y="420">15</text><text x="986" y="420">30</text><text x="1121" y="420">45</text>
+    </g>
+    <text x="42" y="462" font-size="17" fill="#365467">Each unresolved attempt used the full 1.5 million arcs. Timings include guidance and successful proof replay.</text>
+  </g>
+</svg>

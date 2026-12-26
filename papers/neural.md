@@ -2,6 +2,10 @@
 
 A small network trained on **331,776 three- and four-piece positions** predicted the correct side-to-move outcome on 81.78% of 52,224 unseen five-piece boards. Accuracy fell to 67.55% on a smaller, pawn-heavy six-piece test. Draws are especially difficult. These results support testing move ordering. They do not establish an improvement in time to proof.
 
+![Full-model accuracy and draw recall for three through six pieces. Draw recall drops from 58.53% to 27.28%.](figures/transfer.svg)
+
+*The six-piece sample is pawn-heavy. The [paired ordering study](fairy.md) measures whether predictions reduce time to a verified proof.*
+
 ## Held-out material
 
 Each row below uses material classes excluded from training. The prior always predicts the most frequent training outcome, a win. The material network sees piece counts and whether either side has just one piece. The full network also sees pawn progress, centrality, mobility, mandatory captures, promotion availability and approximate sacrifice targets. Both networks have the same shape, optimizer and seed. The material control sets the other 48 inputs to zero.

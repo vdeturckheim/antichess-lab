@@ -16,6 +16,10 @@ CUDA generated all 295 four-piece material classes in a sum of **6.93 s**
 against **23.60 s** for multicore Rust. Smaller comparisons through seven
 pieces retained an advantage after CPU verification and file output.
 
+![CPU DFPN and CUDA wavefront took 2.37 and 30.85 ms for 1.e4. CPU and CUDA table generation took 23.60 and 6.93 seconds.](figures/latency.svg)
+
+*The two panels use separate units and different algorithms. Sections 2 and 4 give the endpoints and controls.*
+
 ## 1. What counts as a result?
 
 [Watkins's solution of 1.e3](https://doi.org/10.3233/ICG-170017) provides

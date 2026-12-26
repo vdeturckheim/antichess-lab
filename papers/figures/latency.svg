@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="340" viewBox="0 0 890 340" role="img"><title>CUDA and CPU times for two different workloads</title>
+<rect width="100%" height="100%" fill="#f7f9fa"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="41" font-size="26" font-weight="700" fill="#152e43" text-anchor="start">The faster processor depends on the job</text>
+<text x="35" y="94" font-size="21" font-weight="700" fill="#152e43" text-anchor="start">One 1.e4 proof</text>
+<text x="35" y="134" font-size="17" font-weight="400" fill="#405e71" text-anchor="start">CPU DFPN</text>
+<rect x="35" y="145" width="19.974068071312804" height="22" rx="3" fill="#152e43"/>
+<text x="306" y="163" font-size="17" font-weight="600" fill="#152e43" text-anchor="start">2.37 ms</text>
+<text x="35" y="208" font-size="17" font-weight="400" fill="#405e71" text-anchor="start">CUDA wavefront</text>
+<rect x="35" y="219" width="260" height="22" rx="3" fill="#007568"/>
+<text x="306" y="237" font-size="17" font-weight="600" fill="#152e43" text-anchor="start">30.85 ms</text>
+<text x="463" y="94" font-size="21" font-weight="700" fill="#152e43" text-anchor="start">295 four-piece tables</text>
+<text x="463" y="134" font-size="17" font-weight="400" fill="#405e71" text-anchor="start">CPU Rust</text>
+<rect x="463" y="145" width="260" height="22" rx="3" fill="#152e43"/>
+<text x="734" y="163" font-size="17" font-weight="600" fill="#152e43" text-anchor="start">23.60 s</text>
+<text x="463" y="208" font-size="17" font-weight="400" fill="#405e71" text-anchor="start">CUDA</text>
+<rect x="463" y="219" width="76.34745762711864" height="22" rx="3" fill="#007568"/>
+<text x="734" y="237" font-size="17" font-weight="600" fill="#152e43" text-anchor="start">6.93 s</text>
+<text x="35" y="302" font-size="18" font-weight="400" fill="#405e71" text-anchor="start">Separate scales. Left, median verified time. Right, sum of class medians.</text>
+</g></svg>
