@@ -1,4 +1,4 @@
-// Pool Black strategies under multiple opening prefixes. Unknown roots
+// Pool strategies for one side under multiple opening prefixes. Unknown roots
 // cannot contribute a solved edge. A second, heuristic pass selects where
 // to spend another round of two-ply expansions.
 #define MERGE_LIBRARY
@@ -8,12 +8,13 @@
 #undef main
 #include <set>
 std::unordered_map<Id, std::pair<std::string, std::string>> paths;
+int targetSide = 1;
 Id remember(Position p) {
   auto [it, fresh] = indexOf.try_emplace(key(p), pool.size());
   if (fresh)
-    pool.push_back(State{p, bool(p.side)});
+    pool.push_back(State{p, (p.side == targetSide)});
   else
-    require(pool[it->second].win == bool(p.side));
+    require(pool[it->second].win == (p.side == targetSide));
   return it->second;
 }
 Id walk(std::string_view path, const std::string &text) {
@@ -34,8 +35,7 @@ Id walk(std::string_view path, const std::string &text) {
     prefix += uci(m);
     p = play(p, m);
     id = remember(p);
-    if (prefix.size() >= 80)
-      paths.try_emplace(id, prefix, fen(p, clock, number));
+    paths.try_emplace(id, prefix, fen(p, clock, number));
   }
   require(key(p) == key(parse(text)));
   return id;
@@ -91,8 +91,11 @@ int main(int argc, char **argv) try {
   std::string k, text, file;
   std::vector<Id> roots;
   std::ifstream input(argv[1]);
-  while (std::getline(input, k, '\t') && std::getline(input, text))
+  while (std::getline(input, k, '\t') && std::getline(input, text)) {
+    if (roots.empty()) targetSide = parse(text).side;
+    require(parse(text).side == targetSide);
     roots.push_back(walk(k, text));
+  }
   require(!roots.empty());
   std::set<std::string> read;
   while (std::getline(std::cin, k, '\t') &&
