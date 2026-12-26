@@ -1,0 +1,469 @@
+a3/16.dag	black	62	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 g7g5 d2d7
+a3/43.dag	black	45	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 g7g5 d2d7
+a3/6.dag	black	48	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 b7b5 d2d7
+a3line/1.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 a1b1
+a3line/10.dag	black	121	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 h1g1
+a3line/100.dag	black	32	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 h2h3
+a3line/101.dag	black	101	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 h2h4
+a3line/102.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 a3a4
+a3line/103.dag	black	3871	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 f3f4
+a3line/104.dag	black	34	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 b1c3
+a3line/106.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c1d2
+a3line/107.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c1e3
+a3line/108.dag	black	28	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c1f4
+a3line/109.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c1g5
+a3line/11.dag	black	99	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 b2b3
+a3line/111.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c1b2
+a3line/112.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 e1f2
+a3line/114.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 e1d1
+a3line/115.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 h1g1
+a3line/116.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c2c3
+a3line/117.dag	black	13019	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 c2c4
+a3line/118.dag	black	44	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 e2e3
+a3line/119.dag	black	81	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 e2e4
+a3line/12.dag	black	99	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 b2b4
+a3line/120.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 g2g3
+a3line/121.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 g2g4
+a3line/122.dag	black	260	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 h2h3
+a3line/123.dag	black	96	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 h2h4
+a3line/124.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 a3a4
+a3line/125.dag	black	402	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d5 d2d5 e6d5 f3f4
+a3line/13.dag	black	120	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 c2c3
+a3line/14.dag	black	31	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 c2c4
+a3line/15.dag	black	241	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 e2e3
+a3line/16.dag	black	23	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 e2e4
+a3line/17.dag	black	112	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 g2g3
+a3line/18.dag	black	90	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 g2g4
+a3line/19.dag	black	129	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 h2h3
+a3line/2.dag	black	102	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 c1d2
+a3line/20.dag	black	120	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 h2h4
+a3line/21.dag	black	896	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 a3b5
+a3line/22.dag	black	154	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 a3c4
+a3line/23.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 a3b1
+a3line/24.dag	black	272	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 f3f4
+a3line/25.dag	black	57	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 a1b1
+a3line/26.dag	black	91	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c1d2
+a3line/27.dag	black	28	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c1e3
+a3line/28.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c1f4
+a3line/29.dag	black	73	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c1g5
+a3line/31.dag	black	70	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 e1f2
+a3line/32.dag	black	48	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 e1d2
+a3line/33.dag	black	53	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 e1d1
+a3line/34.dag	black	69	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 h1g1
+a3line/35.dag	black	48	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 b2b3
+a3line/36.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 b2b4
+a3line/37.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c2c3
+a3line/38.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 c2c4
+a3line/39.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 e2e3
+a3line/4.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 c1f4
+a3line/40.dag	black	34	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 e2e4
+a3line/41.dag	black	49	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 g2g3
+a3line/42.dag	black	51	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 g2g4
+a3line/43.dag	black	363	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 h2h3
+a3line/44.dag	black	145	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 h2h4
+a3line/45.dag	black	51	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 a3b5
+a3line/47.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 a3b1
+a3line/48.dag	black	110	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d5 d2d5 e6d5 f3f4
+a3line/5.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 c1g5
+a3line/55.dag	black	2059	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 g7g5 d2g5 b7b5 a3b5
+a3line/56.dag	black	323	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 g7g5 d2g5 b7b5 g5g8
+a3line/69.dag	black	74	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 g7g5 d2g5 h7h6 g5g8
+a3line/7.dag	black	121	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 e1f2
+a3line/82.dag	black	89	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 b1c3
+a3line/84.dag	black	32	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c1d2
+a3line/86.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c1f4
+a3line/87.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c1g5
+a3line/89.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c1b2
+a3line/9.dag	black	120	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 d7d6 d2d6 c7d6 e1d1
+a3line/90.dag	black	32	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 e1f2
+a3line/92.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 e1d1
+a3line/93.dag	black	32	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 h1g1
+a3line/94.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c2c3
+a3line/95.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 c2c4
+a3line/96.dag	black	30	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 e2e3
+a3line/97.dag	black	27	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 e2e4
+a3line/98.dag	black	32	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 g2g3
+a3line/99.dag	black	25	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 d7d6 d2d6 c7d6 g2g4
+capture/11.dag	black	67	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 a3a7
+capture/2.dag	black	378	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 b1a3
+capture/3.dag	black	7029	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 b2a3
+capture/4.dag	black	171	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 d2d7
+capture/5.dag	black	57965	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5d2 b1d2
+capture/6.dag	black	429	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5d2 c1d2
+capture/8.dag	black	378755	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5d2 e1d2
+capture/9.dag	black	373353	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5d2 a3a7
+counter/10.json	white	167	g1h3 e7e6 h3g5 d8g5 b2b4 g5d2 d1d2
+counter/11.json	white	108	g1h3 e7e6 h3g5 d8g5 b2b4 g5d2 e1d2
+counter/12.json	white	193	g1h3 e7e6 h3g5 d8g5 b2b4 g5g2 f1g2
+counter/9.json	white	73	g1h3 e7e6 h3g5 d8g5 b2b4 g5d2 b1d2
+exchange/1.dag	black	3651	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1c3
+exchange/12.dag	black	29	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d2d3
+exchange/13.dag	black	45	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d2d4
+exchange/14.dag	black	32	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 e2e3
+exchange/15.dag	black	36	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 e2e4
+exchange/21.dag	black	463	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h4
+exchange/33.dag	black	1905	c2c4 b7b5 c4b5 b8a6 b5a6 c8a6 d2d3
+exchange/34.dag	black	2322	c2c4 b7b5 c4b5 b8a6 b5a6 c8a6 d2d4
+exchange/4.dag	black	1352	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1b3
+exchange/42.dag	black	4875	c2c4 b7b5 c4b5 b8a6 b5a6 c8a6 h2h4
+exchange/8.dag	black	8175	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a3
+exchangeW/10.json	white	16834	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 f7f6
+exchangeW/101.json	white	1721	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 a8c8
+exchangeW/105.json	white	2091	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 g8f6
+exchangeW/108.json	white	50	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 a6b4
+exchangeW/109.json	white	48	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 c7c6
+exchangeW/11.json	white	458	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 f7f5
+exchangeW/111.json	white	48	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 d7d6
+exchangeW/112.json	white	113	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 d7d5
+exchangeW/114.json	white	195	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 e7e5
+exchangeW/115.json	white	48	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 f7f6
+exchangeW/116.json	white	49	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 f7f5
+exchangeW/117.json	white	48	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 g7g6
+exchangeW/118.json	white	149	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 g7g5
+exchangeW/119.json	white	128	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 h7h6
+exchangeW/120.json	white	246	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 h7h5
+exchangeW/122.json	white	354	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 a8c8
+exchangeW/123.json	white	48	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 d8c8
+exchangeW/125.json	white	32	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 g8h6
+exchangeW/126.json	white	126	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 a2a4 g8f6
+exchangeW/13.json	white	623	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 g7g5
+exchangeW/133.json	white	1207	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 d7d5
+exchangeW/135.json	white	2586	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 e7e5
+exchangeW/137.json	white	69	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 f7f5
+exchangeW/139.json	white	6265	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 g7g5
+exchangeW/14.json	white	3264	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 h7h6
+exchangeW/141.json	white	660	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 h7h5
+exchangeW/142.json	white	103	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 a8b8
+exchangeW/146.json	white	394	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 g8h6
+exchangeW/147.json	white	394	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b2b3 g8f6
+exchangeW/15.json	white	779	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 h7h5
+exchangeW/157.json	white	1448	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f3 e7e5
+exchangeW/159.json	white	26297	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f3 f7f5
+exchangeW/16.json	white	1679	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 a8b8
+exchangeW/161.json	white	6265	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f3 g7g5
+exchangeW/17.json	white	2155	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 a8c8
+exchangeW/171.json	white	1655	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 a6c5
+exchangeW/176.json	white	751	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 d7d5
+exchangeW/177.json	white	147	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 e7e6
+exchangeW/180.json	white	68	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 f7f5
+exchangeW/181.json	white	91	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 g7g6
+exchangeW/184.json	white	569	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 h7h5
+exchangeW/186.json	white	7498	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 a8c8
+exchangeW/189.json	white	376	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 g8h6
+exchangeW/190.json	white	568	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 f2f4 g8f6
+exchangeW/197.json	white	701	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g3 d7d5
+exchangeW/20.json	white	834	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 g8h6
+exchangeW/201.json	white	69	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g3 f7f5
+exchangeW/203.json	white	17708	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g3 g7g5
+exchangeW/205.json	white	541	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g3 h7h5
+exchangeW/21.json	white	602	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 g8f6
+exchangeW/218.json	white	877	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 d7d5
+exchangeW/219.json	white	12312	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 e7e6
+exchangeW/220.json	white	2983	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 e7e5
+exchangeW/221.json	white	15547	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 f7f6
+exchangeW/224.json	white	52658	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 g7g5
+exchangeW/225.json	white	1041	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 h7h6
+exchangeW/227.json	white	6169	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 a8b8
+exchangeW/228.json	white	1135	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 a8c8
+exchangeW/231.json	white	198	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 g8h6
+exchangeW/232.json	white	198	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g2g4 g8f6
+exchangeW/239.json	white	1321	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 d7d5
+exchangeW/241.json	white	320	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 e7e5
+exchangeW/243.json	white	68	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 f7f5
+exchangeW/245.json	white	129	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 g7g5
+exchangeW/247.json	white	910	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 h7h5
+exchangeW/249.json	white	7204	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 a8c8
+exchangeW/253.json	white	12718	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 h2h3 g8f6
+exchangeW/26.json	white	1277	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 c7c5
+exchangeW/29.json	white	2420	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 e7e6
+exchangeW/30.json	white	357	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 e7e5
+exchangeW/31.json	white	1476	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 f7f6
+exchangeW/34.json	white	1387	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 g7g5
+exchangeW/4.json	white	167	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 c7c6
+exchangeW/41.json	white	9993	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1c2 g8h6
+exchangeW/44.json	white	1272	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1a4 a6c5
+exchangeW/49.json	white	165	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1a4 d7d5
+exchangeW/5.json	white	185	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 c7c5
+exchangeW/53.json	white	2105	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1a4 f7f5
+exchangeW/55.json	white	15392	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1a4 g7g5
+exchangeW/57.json	white	15085	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 d1a4 h7h5
+exchangeW/6.json	white	49613	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 d7d6
+exchangeW/7.json	white	371	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 d7d5
+exchangeW/70.json	white	2337	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 d7d5
+exchangeW/71.json	white	17105	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 e7e6
+exchangeW/72.json	white	34369	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 e7e5
+exchangeW/73.json	white	447	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 f7f6
+exchangeW/74.json	white	306	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 f7f5
+exchangeW/77.json	white	1753	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 h7h6
+exchangeW/78.json	white	269	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 h7h5
+exchangeW/79.json	white	916	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 a8b8
+exchangeW/80.json	white	1635	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1h3 a8c8
+exchangeW/89.json	white	123	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 c7c5
+exchangeW/9.json	white	26296	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 b1a3 e7e5
+exchangeW/90.json	white	1489	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 d7d6
+exchangeW/91.json	white	6994	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 d7d5
+exchangeW/92.json	white	16637	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 e7e6
+exchangeW/94.json	white	447	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 f7f6
+exchangeW/95.json	white	641	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 f7f5
+exchangeW/98.json	white	1753	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 h7h6
+exchangeW/99.json	white	1099	c2c4 b7b5 c4b5 c8a6 b5a6 b8a6 g1f3 h7h5
+forced/1.dag	black	44	g1h3 e7e6 h3g5 d8g5 b1c3
+forced/10.dag	black	41	g1h3 e7e6 h3g5 d8g5 d2d3
+forced/11.dag	black	244	g1h3 e7e6 h3g5 d8g5 d2d4
+forced/12.dag	black	33	g1h3 e7e6 h3g5 d8g5 e2e3
+forced/13.dag	black	3183	g1h3 e7e6 h3g5 d8g5 e2e4
+forced/15.dag	black	61	g1h3 e7e6 h3g5 d8g5 f2f4
+forced/18.dag	black	33	g1h3 e7e6 h3g5 d8g5 h2h3
+forced/19.dag	black	84	g1h3 e7e6 h3g5 d8g5 h2h4
+forced/2.dag	black	33	g1h3 e7e6 h3g5 d8g5 b1a3
+forced/22.dag	black	3198	g1h3 e7e6 b2b4 f8b4 c1b2
+forced/25.dag	black	98785	g1h3 e7e6 b2b4 f8b4 a2a3
+forced/5.dag	black	152	g1h3 e7e6 h3g5 d8g5 a2a4
+forced/6.dag	black	33	g1h3 e7e6 h3g5 d8g5 b2b3
+forced/8.dag	black	33	g1h3 e7e6 h3g5 d8g5 c2c3
+forced/9.dag	black	15723	g1h3 e7e6 h3g5 d8g5 c2c4
+knight/11.dag	black	34376	g1h3 e7e6 d2d4
+knight/15.dag	black	3662	g1h3 e7e6 f2f4
+queen/13.dag	black	118	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 b1a3
+queen/14.dag	black	175	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 b2a3
+queen/16.dag	black	729	g1h3 e7e6 h3g5 d8g5 b2b4 g5d2 c1d2
+queen/2.dag	black	623	g1h3 e7e6 h3g5 d8g5 h1g1 g5d2 c1d2
+queen/20.dag	black	245	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 b1c3
+queen/21.dag	black	33	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 b1a3
+queen/22.dag	black	1187	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 c1b2
+queen/23.dag	black	40	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 c1a3
+queen/25.dag	black	1195	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 a2a3
+queen/26.dag	black	2538	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 a2a4
+queen/27.dag	black	857	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 c2c3
+queen/28.dag	black	4177	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 c2c4
+queen/29.dag	black	663	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 d2d3
+queen/30.dag	black	976	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 d2d4
+queen/31.dag	black	489	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 e2e3
+queen/32.dag	black	3926	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 e2e4
+queen/34.dag	black	1093	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 f2f4
+queen/37.dag	black	1329	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 h2h3
+queen/38.dag	black	2334	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 h2h4
+queen/39.dag	black	12671	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 b1d2
+queen/40.dag	black	195	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 c1d2
+queen/44.dag	black	13136	g1h3 e7e6 h3g5 d8g5 g2g3 g5d2 b1d2
+queen/45.dag	black	967	g1h3 e7e6 h3g5 d8g5 g2g3 g5d2 c1d2
+queen/5.dag	black	141	g1h3 e7e6 h3g5 d8g5 h1g1 g5g2 f1g2
+queen/51.dag	black	206	g1h3 e7e6 h3g5 d8g5 g2g4 g5d2 c1d2
+queen/65.dag	black	314	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 d2d3
+queen/66.dag	black	322	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 d2d4
+queen/67.dag	black	36	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 e2e3
+queen/68.dag	black	104	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 e2e4
+queen/69.dag	black	34	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 f2f3
+queen/7.dag	black	66723	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 b1d2
+queen/70.dag	black	6314	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 f2f4
+queen/72.dag	black	55051	g1h3 e7e6 h3g5 d8g5 g2g4 g5g4 h2h4
+queen/8.dag	black	1198	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 c1d2
+queen2/3.dag	black	406750	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 e1d2
+queen2/8.dag	black	502172	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 e1d2
+queenF/15.dag	black	29	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2d7
+queenF/27.dag	black	695	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8b4 d2b4
+queenF/30.dag	black	175	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 d2d7
+queenFC/1.json	white	85	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 e6e5 d2d7
+queenFC/10.json	white	29	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 d7d5 d2d5
+queenFC/11.json	white	84	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f7f6 d2d7
+queenFC/12.json	white	88	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f7f5 d2d7
+queenFC/13.json	white	83	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g6 d2d7
+queenFC/15.json	white	31230	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 h7h6 d2h6
+queenFC/16.json	white	24976	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 h7h6 d2d7
+queenFC/17.json	white	82	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 h7h5 d2d7
+queenFC/18.json	white	557	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 b8c6 d2d7
+queenFC/19.json	white	557	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 b8a6 d2d7
+queenFC/2.json	white	151	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 a7a6 d2d7
+queenFC/20.json	white	83	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 e8d8 d2d7
+queenFC/22.json	white	83	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8e7 d2d7
+queenFC/24.json	white	83	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8c5 d2d7
+queenFC/25.json	white	110	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8b4 d2d7
+queenFC/28.json	white	29	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g8h6 d2h6
+queenFC/29.json	white	83	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g8h6 d2d7
+queenFC/30.json	white	116	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g8f6 d2d7
+queenFC/4.json	white	82	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 a7a5 d2a5
+queenFC/5.json	white	109	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 b7b6 d2d7
+queenFC/6.json	white	226	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 b7b5 d2d7
+queenFC/7.json	white	82	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 c7c6 d2d7
+queenFC/8.json	white	90	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 c7c5 d2d7
+queenFC/9.json	white	92897	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 d7d6 d2d6
+queenFC3/1.json	white	97	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 e6e5
+queenFC3/10.json	white	29	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f7f6
+queenFC3/11.json	white	29	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f7f5
+queenFC3/12.json	white	98	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 h7h6
+queenFC3/13.json	white	148	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 h7h5
+queenFC3/14.json	white	241	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 b8c6
+queenFC3/15.json	white	348	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 b8a6
+queenFC3/16.json	white	197	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 e8d8
+queenFC3/17.json	white	105	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 e8e7
+queenFC3/18.json	white	632	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f8e7
+queenFC3/19.json	white	443	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f8d6
+queenFC3/2.json	white	1117	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 a7a6
+queenFC3/20.json	white	112	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f8c5
+queenFC3/21.json	white	109	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 f8b4
+queenFC3/27.json	white	58	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 g8e7
+queenFC3/28.json	white	28	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 e8e7 d2d7 e7d7
+queenFC3/3.json	white	82	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 a7a5
+queenFC3/32.json	white	627	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 e6e5
+queenFC3/4.json	white	498	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 b7b6
+queenFC3/41.json	white	553	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b1a3 f7f6
+queenFC3/5.json	white	511	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 b7b5
+queenFC3/55.json	white	1112	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 f8a3 b2a3 e6e5
+queenFC3/6.json	white	98	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 c7c6
+queenFC3/7.json	white	30	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 c7c5
+queenFC3/8.json	white	101	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 d7d6
+queenFC3/9.json	white	30	g1h3 e7e6 h3g5 d8g5 f2f3 g5d2 d1d2 g7g5 d2g5 d7d5
+recapture/1.dag	black	128	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 b1d2 g5d2 c1d2
+recapture/10.dag	black	6083	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 e1d2 g5d2 b1d2
+recapture/11.dag	black	141	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 e1d2 g5d2 c1d2
+recapture/12.dag	black	182185	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 e1d2 g5d2 d1d2
+recapture/7.dag	black	1588	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 d1d2 g5d2 b1d2
+recapture/8.dag	black	29	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 d1d2 g5d2 c1d2
+rook/27.dag	black	158	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 g7g5 d2d7
+rook/57.dag	black	101	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b7b6 g2a8
+rook/59.dag	black	261	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b7b5 g2a8
+rook/6.dag	black	97	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 a7a5 d2a5
+rook/84.dag	black	27	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b8a6 a3a6
+rookcounter/17.json	white	26	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 d7d5 d2d5
+rookcounter/18.json	white	26	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 d7d5 a3a7
+rookcounter/21.json	white	14197	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 f7f5 d2d7
+rookcounter/22.json	white	14193	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 f7f5 a3a7
+rookcounter/49.json	white	64	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e6e5 g2b7
+rookcounter/5.json	white	252	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 a7a5 d2d7
+rookcounter/50.json	white	839	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e6e5 a3a7
+rookcounter/51.json	white	116	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 a7a6 g2b7
+rookcounter/53.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 a7a5 g2b7
+rookcounter/54.json	white	38	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 a7a5 a3a5
+rookcounter/55.json	white	33	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b7b6 a3a7
+rookcounter/56.json	white	31	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b7b5 a3a7
+rookcounter/59.json	white	67	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 c7c5 g2b7
+rookcounter/6.json	white	248	g1h3 e7e6 h3g5 d8g5 a2a3 g5d2 d1d2 f8a3 a1a3 a7a5 a3a5
+rookcounter/61.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 d7d6 g2b7
+rookcounter/62.json	white	177	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 d7d6 a3a7
+rookcounter/63.json	white	42	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 d7d5 g2d5
+rookcounter/64.json	white	42	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 d7d5 a3a7
+rookcounter/65.json	white	61	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 f7f6 g2b7
+rookcounter/66.json	white	653	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 f7f6 a3a7
+rookcounter/67.json	white	132	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 f7f5 g2b7
+rookcounter/68.json	white	231	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 f7f5 a3a7
+rookcounter/69.json	white	73	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g7g6 g2b7
+rookcounter/70.json	white	189	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g7g6 a3a7
+rookcounter/71.json	white	59	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g7g5 g2b7
+rookcounter/72.json	white	143	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g7g5 a3a7
+rookcounter/73.json	white	63	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 h7h6 g2b7
+rookcounter/75.json	white	341	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 h7h5 g2b7
+rookcounter/76.json	white	210	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 h7h5 a3a7
+rookcounter/79.json	white	50	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b8a6 g2b7
+rookcounter/80.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8f8 g2b7
+rookcounter/81.json	white	276	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8f8 a3a7
+rookcounter/82.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8d8 g2b7
+rookcounter/83.json	white	157	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8d8 a3a7
+rookcounter/84.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8e7 g2b7
+rookcounter/85.json	white	262	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 e8e7 a3a7
+rookcounter/86.json	white	65	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8h6 g2b7
+rookcounter/87.json	white	567	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8h6 a3a7
+rookcounter/88.json	white	232	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8f6 g2b7
+rookcounter/89.json	white	129	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8f6 a3a7
+rookcounter/90.json	white	62	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8e7 g2b7
+rookcounter/91.json	white	173	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 g8e7 a3a7
+rookexpand/3.json	white	14532	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 c7c6 g2c6 b8c6
+rookexpand/7.json	white	26	g1h3 e7e6 h3g5 d8g5 a2a3 f8a3 a1a3 g5g2 f1g2 b8c6 a3a7 c6a7
+triple/11.dag	black	15267	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 f2f3 b4d2 b1d2
+triple/12.dag	black	212	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 f2f3 b4d2 c1d2
+triple/2.dag	black	737	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 h1g1 b4d2 c1d2
+triple/21.dag	black	1465	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g3 b4d2 c1d2
+triple/3.dag	black	1380	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 h1g1 b4d2 d1d2
+triple/38.dag	black	1256	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 b1c3
+triple/39.dag	black	1127	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 b1a3
+triple/41.dag	black	4230	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 c1a3
+triple/45.dag	black	65832	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 a2a3
+triple/47.dag	black	55798	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 c2c3
+triple/48.dag	black	30144	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 c2c4
+triple/49.dag	black	359	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 d2d3
+triple/50.dag	black	376	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 d2d4
+triple/51.dag	black	93	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 e2e3
+triple/52.dag	black	219	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 e2e4
+triple/53.dag	black	1066	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 f2f3
+triple/54.dag	black	15325	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 f2f4
+triple/56.dag	black	18956	g1h3 e7e6 h3g5 d8g5 b2b4 f8b4 g2g4 g5g4 h2h4
+white/100.json	white	448	g1h3 e7e6 g2g4 d7d6
+white/101.json	white	2331	g1h3 e7e6 g2g4 d7d5
+white/102.json	white	3418	g1h3 e7e6 g2g4 f7f6
+white/103.json	white	930	g1h3 e7e6 g2g4 f7f5
+white/104.json	white	490	g1h3 e7e6 g2g4 g7g6
+white/105.json	white	6846	g1h3 e7e6 g2g4 g7g5
+white/106.json	white	1445	g1h3 e7e6 g2g4 h7h6
+white/107.json	white	665	g1h3 e7e6 g2g4 h7h5
+white/108.json	white	18015	g1h3 e7e6 g2g4 b8c6
+white/109.json	white	12074	g1h3 e7e6 g2g4 b8a6
+white/11.json	white	273	g1h3 e7e6 e2e3 d7d5
+white/110.json	white	7645	g1h3 e7e6 g2g4 d8e7
+white/115.json	white	311	g1h3 e7e6 g2g4 f8e7
+white/117.json	white	25922	g1h3 e7e6 g2g4 f8c5
+white/118.json	white	575	g1h3 e7e6 g2g4 f8b4
+white/12.json	white	461	g1h3 e7e6 e2e3 f7f6
+white/120.json	white	753	g1h3 e7e6 g2g4 g8h6
+white/121.json	white	753	g1h3 e7e6 g2g4 g8f6
+white/123.json	white	3327	g1h3 e7e6 c2c4 e6e5
+white/125.json	white	1847	g1h3 e7e6 c2c4 a7a5
+white/129.json	white	113	g1h3 e7e6 c2c4 c7c5
+white/13.json	white	1295	g1h3 e7e6 e2e3 f7f5
+white/130.json	white	8486	g1h3 e7e6 c2c4 d7d6
+white/131.json	white	12658	g1h3 e7e6 c2c4 d7d5
+white/132.json	white	1694	g1h3 e7e6 c2c4 f7f6
+white/133.json	white	2165	g1h3 e7e6 c2c4 f7f5
+white/134.json	white	1499	g1h3 e7e6 c2c4 g7g6
+white/136.json	white	1531	g1h3 e7e6 c2c4 h7h6
+white/137.json	white	1136	g1h3 e7e6 c2c4 h7h5
+white/138.json	white	4586	g1h3 e7e6 c2c4 b8c6
+white/14.json	white	58	g1h3 e7e6 e2e3 g7g6
+white/143.json	white	719	g1h3 e7e6 c2c4 d8h4
+white/146.json	white	31495	g1h3 e7e6 c2c4 f8d6
+white/150.json	white	9483	g1h3 e7e6 c2c4 g8h6
+white/151.json	white	1681	g1h3 e7e6 c2c4 g8f6
+white/16.json	white	2489	g1h3 e7e6 e2e3 h7h6
+white/17.json	white	266	g1h3 e7e6 e2e3 h7h5
+white/19.json	white	35134	g1h3 e7e6 e2e3 b8a6
+white/25.json	white	122	g1h3 e7e6 e2e3 f8e7
+white/26.json	white	9876	g1h3 e7e6 e2e3 f8d6
+white/27.json	white	59575	g1h3 e7e6 e2e3 f8c5
+white/28.json	white	239	g1h3 e7e6 e2e3 f8b4
+white/3.json	white	186	g1h3 e7e6 e2e3 e6e5
+white/31.json	white	94	g1h3 e7e6 e2e3 g8f6
+white/33.json	white	1502	g1h3 e7e6 d2d3 e6e5
+white/34.json	white	536	g1h3 e7e6 d2d3 a7a6
+white/35.json	white	9812	g1h3 e7e6 d2d3 a7a5
+white/36.json	white	664	g1h3 e7e6 d2d3 b7b6
+white/37.json	white	685	g1h3 e7e6 d2d3 b7b5
+white/38.json	white	581	g1h3 e7e6 d2d3 c7c6
+white/39.json	white	185	g1h3 e7e6 d2d3 c7c5
+white/41.json	white	624	g1h3 e7e6 d2d3 d7d5
+white/42.json	white	813	g1h3 e7e6 d2d3 f7f6
+white/43.json	white	1081	g1h3 e7e6 d2d3 f7f5
+white/44.json	white	7462	g1h3 e7e6 d2d3 g7g6
+white/46.json	white	5681	g1h3 e7e6 d2d3 h7h6
+white/47.json	white	329	g1h3 e7e6 d2d3 h7h5
+white/48.json	white	8936	g1h3 e7e6 d2d3 b8c6
+white/50.json	white	3597	g1h3 e7e6 d2d3 d8e7
+white/54.json	white	946	g1h3 e7e6 d2d3 e8e7
+white/55.json	white	204	g1h3 e7e6 d2d3 f8e7
+white/60.json	white	1222	g1h3 e7e6 d2d3 g8h6
+white/61.json	white	523	g1h3 e7e6 d2d3 g8f6
+white/62.json	white	1683	g1h3 e7e6 d2d3 g8e7
+white/63.json	white	119	g1h3 e7e6 b2b3 e6e5
+white/71.json	white	273	g1h3 e7e6 b2b3 d7d5
+white/72.json	white	104	g1h3 e7e6 b2b3 f7f6
+white/73.json	white	123	g1h3 e7e6 b2b3 f7f5
+white/76.json	white	1349	g1h3 e7e6 b2b3 h7h6
+white/77.json	white	784	g1h3 e7e6 b2b3 h7h5
+white/8.json	white	392	g1h3 e7e6 e2e3 c7c6
+white/85.json	white	141	g1h3 e7e6 b2b3 f8e7
+white/9.json	white	10702	g1h3 e7e6 e2e3 c7c5
+white/90.json	white	1530	g1h3 e7e6 b2b3 g8h6
+white/91.json	white	1530	g1h3 e7e6 b2b3 g8f6
+white/93.json	white	3146	g1h3 e7e6 g2g4 e6e5
+white/94.json	white	436	g1h3 e7e6 g2g4 a7a6
+white/95.json	white	3509	g1h3 e7e6 g2g4 a7a5
+white/97.json	white	5430	g1h3 e7e6 g2g4 b7b5
+white/99.json	white	185	g1h3 e7e6 g2g4 c7c5
+white2/3.json	white	104211	g1h3 e7e6 d2d3 d7d6
