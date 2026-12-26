@@ -223,7 +223,7 @@ struct Discount : Dag {
 #ifdef HARD_SEED
     if (!n.head && !n.pending && pool.head) {
       if (auto source = pool.find(b)) {
-        n = b.turn ? Vertex{0, infinity, source, graft::marker}
+        n = U(b.turn) == target ? Vertex{0, infinity, source, graft::marker}
                    : Vertex{infinity, 0, source, graft::marker};
         return;
       }
@@ -386,9 +386,7 @@ int main(int argc, char **argv) try {
   d.k = k;
 #ifdef HARD_SEED
   if (auto path = getenv("POOL")) {
-    if (target != 1)
-      throw std::runtime_error("Black pools only");
-    d.pool.open(path);
+    d.pool.open(path, target == 1);
   }
 #endif
 #ifdef HARD_CLOSED

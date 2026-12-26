@@ -9,7 +9,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-// Disposable, host-native staging format for exact Black strategies.
+// Disposable, host-native staging format for exact strategies for one color.
 // These files are built locally from replayed JSON, never distributed.
 namespace graft {
 using namespace anti;
@@ -28,6 +28,7 @@ struct Edge {
   uint16_t count, move;
 };
 constexpr uint64_t tag = 0x48535046444e3031ULL;
+constexpr uint64_t whiteTag = 0x48535046444e5731ULL;
 inline Id address(const Board &b, Id bits) {
   Bits k = b.side[0] ^ (b.side[1] * 0x9e3779b97f4a7c15ULL);
   for (int i = 1; i <= 6; i++)
@@ -41,7 +42,7 @@ struct View {
   size_t length = 0, hits = 0;
   View() = default;
   View(const View &) = delete;
-  void open(const char *path) {
+  void open(const char *path, bool black = true) {
     struct stat st{};
     int fd = ::open(path, O_RDONLY);
     if (fd < 0)
@@ -56,7 +57,7 @@ struct View {
     if (p == MAP_FAILED)
       throw std::runtime_error("cannot map pool");
     head = static_cast<const Header *>(p);
-    if (head->magic != tag || head->bits < 1 || head->bits > 26 ||
+    if (head->magic != (black ? tag : whiteTag) || head->bits < 1 || head->bits > 26 ||
         length != sizeof(Header) + (1ull << head->bits) * sizeof(Entry) +
                       size_t(head->count) * sizeof(Edge))
       throw std::runtime_error("pool size mismatch");

@@ -1,4 +1,4 @@
-// Ingest exact Black-winning trees. Regenerate all legal replies and
+// Ingest exact winning trees for one side. Regenerate all legal replies and
 // validate every outcome before writing the read-only mapped pool.
 #include "../../src/fen.hpp"
 #include "seed.hpp"
@@ -19,6 +19,7 @@ void require(bool ok) {
     throw std::runtime_error("invalid certificate or manifest");
 }
 struct Builder {
+  bool black = true;
   unsigned bits;
   size_t files = 0, occupied = 0;
   std::vector<Entry> table;
@@ -32,7 +33,7 @@ struct Builder {
   }
   Id visit(Position p, Id id, int clock) {
     require(history.size() <= 512);
-    take(p.side ? R"({"outcome":"win","children":[)"
+    take(p.side == black ? R"({"outcome":"win","children":[)"
                 : R"({"outcome":"loss","children":[)");
     auto moves = legal(p);
     bool enemy = false;
@@ -41,14 +42,14 @@ struct Builder {
         enemy = true;
     bool terminal = !enemy || moves.count == 0;
     if (terminal)
-      require(bool(p.side) == enemy);
+      require((p.side == black) == enemy);
     else {
       require(clock < 99);
       for (const auto &q : history)
         require(q.side != p.side || std::memcmp(q.squares, p.squares, 64));
     }
     history.push_back(p);
-    unsigned count = terminal ? 0 : p.side ? 1 : moves.count;
+    unsigned count = terminal ? 0 : p.side == black ? 1 : moves.count;
     require(nodes.size() + count < 4000000000ull);
     Id first = nodes.size();
     nodes[id].count = count;
@@ -91,11 +92,12 @@ struct Builder {
   }
 };
 int main(int argc, char **argv) try {
-  if (argc != 3)
-    throw std::runtime_error("import bits output.bin < manifest.tsv");
+  if (argc != 3 && !(argc == 4 && std::string_view(argv[3]) == "white"))
+    throw std::runtime_error("import bits output.bin [white] < manifest.tsv");
   unsigned bits = std::stoul(argv[1]);
   require(bits >= 1 && bits <= 26);
   Builder builder(bits);
+  builder.black = argc == 3;
   std::string line, json;
   while (std::getline(std::cin, line)) {
     auto split = line.find('\t');
@@ -116,7 +118,7 @@ int main(int argc, char **argv) try {
     ++builder.files;
   }
   require(builder.files > 0);
-  Header h{tag, bits, Id(builder.nodes.size())};
+  Header h{builder.black ? tag : whiteTag, bits, Id(builder.nodes.size())};
   std::ofstream file(argv[2], std::ios::binary);
   file.write(reinterpret_cast<const char *>(&h), sizeof h);
   file.write(reinterpret_cast<const char *>(builder.table.data()),
