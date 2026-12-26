@@ -1,0 +1,4 @@
+verified 9602 joins 1 paths 15174 FENs 13308 active 1078
+verified 9613 joins 1 paths 15174 FENs 13308 active 1075
+verified 9887 joins 0 paths 15174 FENs 13308 active 994
+verified 9919 joins 0 paths 15174 FENs 13308 active 988

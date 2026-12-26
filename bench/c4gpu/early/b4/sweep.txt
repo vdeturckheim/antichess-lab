@@ -1,0 +1,6 @@
+verified 1088 joins 23 paths 2144 FENs 1929 active 158
+verified 1102 joins 19 paths 2144 FENs 1929 active 158
+verified 1179 joins 8 paths 2144 FENs 1929 active 151
+verified 1189 joins 5 paths 2144 FENs 1929 active 151
+verified 1199 joins 5 paths 2144 FENs 1929 active 150
+verified 1212 joins 0 paths 2144 FENs 1929 active 147
