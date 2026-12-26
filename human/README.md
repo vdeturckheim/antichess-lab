@@ -63,3 +63,28 @@ The longest runs are five forced White moves after 1.d3 or 1.e4. After 1.c4 or 1
 c++ -O3 -std=c++23 human/forced.cpp -o build/forced
 build/forced | diff -u human/forced.csv -
 ```
+
+## How often can White use a completely forced script?
+
+Exactly **11 of the 400** legal positions after one move by each side admit a White win that gives Black exactly one legal move on every subsequent turn. This counts positions by opening sequence. It excludes wins where Black can choose between two equally bad captures. The search stops at the first example in each positive case. The other 389 cases exhaust the single-reply tree. All forced responses were captures.
+
+| White's first move | Black replies permitting this kind of win |
+|---|---|
+| e3 | d5, d6 |
+| Na3 | c5 |
+| a3, Nc3, a4, e4, g4 | d6 |
+| d3, b4 | e5 |
+| Nh3 | f5 |
+
+Only **1.e3** covers two Black first replies this way. The two-for-one script above also gives both sides exactly the same moves after move one. **1.c4 has no such script.** This rules out a particular way of winning and leaves the value of 1.c4 open.
+
+An instructive exception to the 16-capture pattern is **1.Na3 c5**. In the following line White wins by stalemate in 15 more turns. Black's pawn on a3 blocks White's last pawn on a2.
+
+```text
+ 2.b4 cxb4    3.Bb2 bxa3  4.Bxg7 Bxg7   5.Qb1 Bxa1
+ 6.Qxb7 Bxb7  7.g3 Bxh1   8.Bg2 Bxg2    9.Kf1 Bxf1
+10.Nf3 Bxe2  11.Nd4 Bxd4 12.h3 Bxf2    13.c3 Bxg3
+14.d3 Bxd3   15.h4 Bxh4  16.c4 Bxc4
+```
+
+Run `bash human/all.sh` to reproduce both censuses, compare every row against the [400 starts](white.csv) and [20 starts](forced.csv), and independently replay all 11 wins. The last field of each White row lists the winning continuation in coordinate notation when found, or a longest attempted run otherwise. The alternate 1.e3 scripts in the CSV were found separately. Use `pair.sh` for the common script.
