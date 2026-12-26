@@ -1,6 +1,9 @@
 // Material-grouped cross-validation. Fit only on verified wins.
 // Unresolved jobs consume work in scheduler simulation but never get labels.
 #include "../../src/fen.hpp"
+#ifdef COST_WDL
+#include "../cost-wdl/augment.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -73,6 +76,9 @@ vector<int> features(const Position &p, const Moves &m) {
     x.insert(x.end(), count.begin() + 1, count.end());
   }
   x.push_back(closest);
+#ifdef COST_WDL
+  appendWdl(x, p, m);
+#endif
   return x;
 }
 void require(bool ok) {

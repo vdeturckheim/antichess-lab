@@ -11,8 +11,14 @@ c++ -O3 -std=c++23 -DHARD_SEED -DHARD_CLOSED -DHARD_FREEZE bench/hard-search/dis
 c++ -O3 -std=c++23 bench/hard-search/check-dag.cpp -o "$out/check"
 c++ -O3 -std=c++23 "$d/learn.cpp" -o "$out/learn"
 "$out/learn" "$d/first.csv" "$out/scores" <"$out/tasks" >"$out/metrics"
+if [[ ${COMPARE_WDL:-0} == 1 ]];then
+  c++ -O3 -std=c++23 -DCOST_WDL "$d/learn.cpp" -o "$out/augmented"
+  "$out/augmented" "$d/first.csv" "$out/extra" <"$out/tasks" >"$out/extra-metrics"
+  awk -F, 'NR==FNR{score[$1]=$4;fold[$1]=$2;next} !($1 in score)||fold[$1]!=$2{exit 1} {print $1","$2","$3","$4","(FNR==1?"augmented_log10_slots":score[$1])}' "$out/extra" "$out/scores" >"$out/merged"
+  mv "$out/merged" "$out/scores"
+fi
 export TARGET_COLOR=black RESET_LAYER=1 REPACK=1 DAG_ONLY=1 CLOSED_BITS=16
-export BLACK_DEPTH=23 MOVE_ORDER=89 DISCOUNT=2 LC_ALL=C
+export BLACK_DEPTH=23 MOVE_ORDER=${SEARCH_SEED:-89} DISCOUNT=2 LC_ALL=C
 unset POOL
 echo fold,arm,id,cap,slots,proof_states >"$out/live.csv"
 echo fold,arm,start_ns,stop_ns >"$out/timing.csv"
@@ -22,6 +28,7 @@ for fold in 0 1 2 3 4;do
  for col in "${arms[@]}";do
    arm=learned
    if (( col==5 ));then arm=offer;fi
+   if [[ $col == 5 && ${COMPARE_WDL:-0} == 1 ]];then arm=augmented;fi
    start=$(date +%s%N)
    dir="$out/$fold-$arm"
    mkdir "$dir"

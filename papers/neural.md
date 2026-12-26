@@ -42,3 +42,9 @@ A [separate cost model](../bench/learn-cost/) chose which six-piece positions to
 [Equal-time CPU scheduling](../bench/learn-time/) counted only proofs replayed before the deadline. With fresh training included, the learned queue led in 14 of 15 paired trials at 2.5 seconds. The offer rule led in aggregate at 0.5 seconds. On a separate [CUDA retry workload](../bench/c4gpu/early/retry/), a simple ranking by prior proof number outperformed a learned frequency table. The models, positions and budgets differ across these experiments.
 
 [Training on six-piece positions](../bench/neural-six/) improved accuracy from 78.56% to 78.94% against a matched training control on 21 new material classes. The frozen model already reached 78.09% on this sample, so the earlier 71.04% result on different boards cannot serve as its baseline. Calibration improved and draw recall declined. These measurements leave the proof search defaults unchanged.
+
+## Draw recognition and proof scheduling
+
+On the same 688,128 boards, [weighting draws](../bench/neural-draw/) in training improved draw recall from 20.65% to 67.40%. Two thirds of its draw calls were false alarms. A cheaper change to the decision threshold nearly matched that recall. Correcting the weighted probabilities before choosing a label gave the best overall accuracy, 79.25%, with much lower draw recall at 22.63%.
+
+In a separate [live proof-cost test](../bench/cost-wdl/), adding five estimates from the smaller-board predictor covered 30 more distinct roots over two move orders. Dispatch through replay took slightly longer even with scoring time excluded. Retain the original scheduler and keep every neural estimate outside the proof checker.

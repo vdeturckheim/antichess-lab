@@ -30,7 +30,7 @@ int main(int argc, char **argv) try {
     string arm;
     cert::check(bool(s >> fold >> arm >> id >> cap >> used >> states),
                 "ledger");
-    cert::check(fold >= 0 && fold < 5 && (arm == "learned" || arm == "offer"),
+    cert::check(fold >= 0 && fold < 5 && (arm == "learned" || arm == "offer" || arm == "augmented"),
                 "arm");
     auto p = tasks.at(id);
     cert::check(p.side && legal(p).count >= 2 && seen[arm].insert(id).second,
@@ -53,7 +53,7 @@ int main(int argc, char **argv) try {
     cert::check(replay.states.size() == size_t(states), "position count");
     success[arm].insert(id);
   }
-  cert::check(work.size() == 10 && !getline(cin, line),
+  cert::check(seen.size() == 2 && seen.contains("learned") && work.size() == 10 && !getline(cin, line),
               "missing fold or extra choices");
   for (auto &[arm, ids] : seen) {
     long long sum = 0;
