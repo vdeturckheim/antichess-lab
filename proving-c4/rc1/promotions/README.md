@@ -28,3 +28,9 @@ REBUILD=0 bash proving-c4/rc1/promotions/run.sh racefull 21
 ```
 
 Use IDs 1–30 to select other [starts](starts.tsv). Each key starts with 2, identifying the second six-piece input in the local experiment, followed by the moves from 27.hxg5. The search requires Linux with GNU utilities and C++23. Neither replay nor the search commands require a tablebase.
+
+## What happened in the six failed king searches?
+
+The public [BNPPvKP giveaway table](https://tablebase.lichess.ovh/tables/antichess/6-giveaway/) reports **Black wins on all six boards**. Each probe occurs immediately after promotion, with a zero halfmove clock. The solver failed to generate a strategy even though the external oracle has a decisive result. This makes the positions useful regression tests for the cost of producing a certificate.
+
+Run `bash proving-c4/rc1/conditional/kings.sh` to replay the positions and check those six WDL entries with locked Rust dependencies. The script downloads the file and checks its SHA-256 digest. Use KING_TABLE to point to a local copy. These six probes are separate from the 24 self-contained proofs.

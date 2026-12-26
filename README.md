@@ -11,7 +11,7 @@ An open research project on **finding and checking winning strategies in antiche
 | Where does CUDA help? | On a GX10, CPU search finished first on six solved single-position tests. CUDA generated all 295 pawnless four-piece tables in 6.93 s versus 23.60 s on CPU, summing per-class medians. | [CPU, CUDA and hybrid search](papers/architectures.md) |
 | How much does a draw clock change? | A fresh 100-ply clock turns 56,285,028 decisive five-piece positions into draws. Most of those positions can still reach a favorable first capture in time. | [Endgame distances and clock safety](papers/endgames.md) |
 | Can any subset of ten promotion captures win? | Yes. With a lone Black pawn and two to six White non-pawns, every one of the 1,024 patterns occurs. Exactly six White men are necessary for 196 patterns. | [Minimum examples](bench/pawn/captures/ordered.csv) · [Proof](bench/pawn/captures/MIXED.md) |
-| Is 1.c4 solved? | **Still open in this project.** White has checked strategies against four of 20 Black replies. The proposed Black defense 1…b5 2.cxb5 d6 covers 12 of 22 White moves. | [Proving 1.c4](proving-c4/) · [Opening research](papers/c4.md) · [Direct coverage](bench/c4root/README.md) |
+| Is 1.c4 solved? | **Still open in this project.** White has checked strategies against four of 20 Black replies. The proposed Black defense 1…b5 2.cxb5 d6 covers 12 of 22 White moves. | [Proving 1.c4](proving-c4/) · [Campaign report](papers/c4-campaign.md) · [Opening research](papers/c4.md) · [Direct coverage](bench/c4root/README.md) |
 
 These are results under stated rules and budgets. The opening work builds on
 [Watkins's proof that 1.e3 wins](https://doi.org/10.3233/ICG-170017)
