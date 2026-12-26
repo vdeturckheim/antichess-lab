@@ -19,6 +19,8 @@ Follow the proposed line below. The branches are research choices unless explici
 12.Rxb2 a5 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3
 ```
 
+After 12.Rxb2, [12 of the 13 Black replies](a6/) have replayable White wins. Only 12...a5 remains open here. In particular, the 12...a6 strategy covers 104,528 distinct states and finishes within 126 plies.
+
 Here a White win requires **16.b6 cxb6 17.Ba6**. The [23 exclusion proofs](../bench/c4root/bridge/) defeat every White deviation on moves 16 and 17. Black has exactly three legal captures on a6. A White strategy must cover all three. A single Black win there would defeat this particular White plan after 15...axb3.
 
 ## Reproduce

@@ -4,3 +4,4 @@ cd "$(dirname "$0")/.."
 bash tests/c4-evidence.sh
 bash bench/c4root/check-later.sh
 bash bench/c4root/bridge/replay.sh
+bash proving-c4/a6/verify.sh
