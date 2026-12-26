@@ -57,3 +57,24 @@ done <"$d/plans" |sort >"$d/actual"
 cmp "$d/checked.csv" "$d/actual"
 awk -F, '{s+=$3} END{if(NR!=55||s!=356487)exit 1;print NR,"Black wins after ...b2,",s,"expanded nodes"}' "$d/actual"
 sort "$d/open" |diff -u proving-c4/captures/open.txt -
+
+tar -xzf proving-c4/captures/e5.tar.gz -C "$d"
+p=$base
+advance a8a6
+rook=$p
+advance e4e5
+[[ $(head -1 "$d/e5fall.dag") == b3b2 ]]
+test "$("$d/check" "$(cut -f2 <<<"$p")" "$d/e5fall.dag")" = win,286396868,172929,86889,108,47
+advance b3b2
+advance h2h4
+advance b6b5
+common=$(cut -f2 <<<"$p")
+p=$rook
+advance h2h4
+advance b3b2
+advance e4e5
+[[ $(head -1 "$d/trans.dag") == b6b5 ]]
+test "$("$d/check" "$(cut -f2 <<<"$p")" "$d/trans.dag")" = win,286365248,164927,82980,106,47
+advance b6b5
+test "$(cut -f2 <<<"$p")" = "$common"
+echo '18.e5 and 18.h4 b2 19.e5 both lose'
