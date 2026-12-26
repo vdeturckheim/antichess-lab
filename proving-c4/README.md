@@ -48,3 +48,7 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 [26.Ke4 is uniquely winning](../bench/knight/ke4/) on the 11...g5 branch. The proof joins a verified king sacrifice to ordinary counterproofs and two geometric exclusions.
 
 [19.Rc1](rc1/) collapses the five promotions into one position. After 20...Bd7, eight of nine White replies lose. Only 21.Ne2 remains open there.
+
+[19.Ra1](nxa6/rook/ra1/) has a conditional Black win with two explicitly identified tablebase leaves. The offline replay checks the reduction up to those leaves.
+
+[Two king promotions](king/) on the 5...Qxd2 branch have fully independent Black proofs. The larger strategy needed a graph minimization pass to fit the verifier's counter.
