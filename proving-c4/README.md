@@ -13,7 +13,7 @@
 | Can White win after 11...g5? | **Yes, with [12.e4](e4win/)**. All 21 replies are covered, including 12...f6. Four depend on strict White wins in the public tables. | Check other Black choices after 11.bxa6. The alternative 12.e3 is no longer needed here. |
 | Does 11...g6 hold? | **No. [12.e4 covers all 20 replies](g6/)** under the table assumptions. The alternative 12.e3 also has a [shortcut](shortcuts/) if Black replies ...g5. | Only 11...Kd8 remains after 11.bxa6 (19 of 20 covered). |
 | Does 12.a7 work after 11...f5? | **[All 19 replies covered](f5/)**, including 12...f4 13.a8=K. | Two continuations depend on table lookups. |
-| What about 11...Kd8? | [Twelve individual White wins](kd8/) in the 12.Kd1 plan. | Complete and replay a whole plan. |
+| What about 11...Kd8? | [12.e4 Nc5](kd8/e4/) lets Black avoid losing under the table assumptions. [12.Kc2 g5](kd8/kc2/) wins for Black. | Extend [twelve White wins](kd8/) under 12.Kd1 or find another winning move. |
 
 ## White wins after 5...Qxa2
 
