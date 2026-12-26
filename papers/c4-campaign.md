@@ -14,15 +14,23 @@ A White strategy must cover every legal first reply. A Black strategy needs just
 
 ### 5...Qxa2
 
-Follow the [full prefix](../proving-c4/) through 12.Rxb2. White wins against 12 of the 13 Black moves. The remaining candidate 12...a5 led us to 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3. Here a White win requires 16.b6 cxb6 17.Ba6. Black has three captures. The bishop loses, and the rook and knight remain open.
+Follow the [full prefix](../proving-c4/) through 12.Rxb2. White wins against 12 of the 13 Black moves. The remaining candidate 12...a5 led us to 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3. Here a White win requires 16.b6 cxb6 17.Ba6. Black has three captures. The bishop loses for Black. The knight wins under the table assumptions below. The rook remains open here.
 
 After 17...Nxa6 seven of eight White moves lose. The surviving 18.Ne2 meets 18...b2. Now **17 of 18 replies lose**, including [19.Ra1](../proving-c4/nxa6/rook/). The latter strategy has 1,359,661 distinct states and lasts at most 152 plies. Two provisional tablebase leaves were replaced with explicit subproofs. The C++ replay needs no external data.
 
-**Black can avoid losing after 15...axb3**, assuming the published giveaway table values. After 19.Rc1, every promotion forces 20.Nxc1. The [direct proof](../proving-c4/rc1/direct/) gives a draw after 20...e5 with 21.g4. Black covers all White replies with 123 distinct table positions. White needs five to hold against that specific move. The exact value before 20...e5 remains open.
+**15.Rb3 loses to 15...axb3 under the public giveaway table values.** After 19.Rc1 each promotion forces 20.Nxc1. The [earlier 20...e5 strategy](../proving-c4/rc1/direct/) draws with 21.g4. The [winning strategy](../proving-c4/rc1/) plays 20...Bd7. After 21.Ne2 Rc8, nine White moves lose by direct replay and two require the new certificates.
 
-A [second strategy](../proving-c4/rc1/) uses 20...Bd7 21.Ne2 Rc8. Black can avoid losing in both surviving knight lines. The first reaches 22.Ng1 Ba4 23.h4 Rf8 24.h5 Rf1, a conditional draw. In the second, 22.Ng3 Rf8, [23.Nh1 loses](../proving-c4/rc1/nh1/) and both [23.e5](../proving-c4/rc1/e5/) and [23.h4](../proving-c4/rc1/h4/) admit Black non-loss strategies. These results do not prove a Black win.
+| White defense | Winning continuation | Strategy states | Strict winning table entries |
+|---|---|---:|---:|
+| 22.Ng1 | Ba4 23.h4 Rf8 24.h5 [Rc8](../proving-c4/rc1/h5/rc8/) | 8,761 | 1,587 |
+| 22.Ng3 Rf8 23.e5 | [Ba4](../proving-c4/rc1/e5/ba4/) | 6,632 | 597 |
+| 22.Ng3 Rf8 23.h4 | [Ba4](../proving-c4/rc1/h4/) | 23,101 | 4,109 |
 
-Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose without tables. Excluding 15.Rb3 conditionally leaves ten candidates for a White win. An alternative at move 15 can bypass the entire knight ending.
+The counts start after the last Black move shown. Every other White deviation is covered by a terminal proof, including [23.Nh1](../proving-c4/rc1/nh1/). The three sets overlap. Deduplicating by the exact frontier FEN gives 5,792 positions. The two pawn move orders can transpose after ...Rd8. Each winning strategy rejects cycles and requires strict wins at fresh table entries.
+
+**Why 23...Ba4 matters.** Of 25 replies to 23.h4, 14 lose by explicit strategies. Ten draw under the public table values. Only 23...Ba4 wins. Replay covers all seven White defenses and checks 4,109 distinct fresh table entries for strict Black wins. The largest branch follows 24.h5 Rc8. The 55-ply bound stops at a table lookup or terminal, so it cannot be used as a distance to victory.
+
+Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose without tables. The proofs of 15.Rb3 and [15.Re2 a3](../proving-c4/fifteen/re2/) leave nine candidates under the tables. An alternative at move 15 can bypass the entire knight ending.
 
 ### 5...Qxd2
 
@@ -53,4 +61,4 @@ bash bench/knight/replay.sh bench/knight/third
 
 The optional [conditional check](../proving-c4/rc1/conditional/check.sh) and [king-promotion probes](../proving-c4/rc1/conditional/kings.sh) download external tables. Explicit strategy counts, conditional reductions and public WDL labels are separate categories. Do not sum nested proof sizes or use branch fractions to estimate completion time.
 
-For the two Black non-loss strategies, run `bash proving-c4/rc1/direct/verify.sh` and `bash proving-c4/rc1/coverage.sh`. These require Cargo and public table files. See the [cache instructions](../proving-c4/rc1/).
+For the earlier draw and the stronger Black win, run `bash proving-c4/rc1/direct/verify.sh` and `bash proving-c4/rc1/coverage.sh`. For 15.Re2 run `bash proving-c4/fifteen/re2/verify.sh`. These require Cargo and public table files. See the [cache instructions](../proving-c4/rc1/).

@@ -1,4 +1,4 @@
-# Eight candidates after 23.e5
+# Black wins after 23.e5 under the public tables
 
 From [20.Nxc1](../), play 20...Bd7 21.Ne2 Rc8 22.Ng3 Rf8 23.e5. The Black rook can be offered to the knight or a pawn, but three apparently forcing sacrifices allow White to hold.
 
@@ -12,7 +12,7 @@ From [20.Nxc1](../), play 20...Bd7 21.Ne2 Rc8 22.Ng3 Rf8 23.e5. The Black rook c
 | Rf1, Rf3, Rf6 | At least a draw assuming the public endgame tables |
 | Nb8, Nc7, Nc5, Nb4, b5, Bc8, Ba4, Rf7 | Black can force at least a draw under the tables |
 
-**The position after 23.e5 is open.** The eight candidates are the remaining possibilities for a Black win under the table assumptions. Each of the eight has a [Black strategy](black/table.list) that rules out a White win. Even one such strategy suffices to rule out a forced White win after 23.e5. Whether Black can force a win or White can hold remains open.
+**[23...Ba4 wins](ba4/)** under the public table values. The earlier eight non-loss strategies below establish weaker bounds. Run `bash proving-c4/rc1/e5/ba4/verify.sh` to replay the strict win.
 
 ## Verification
 

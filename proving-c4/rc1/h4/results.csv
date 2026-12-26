@@ -14,7 +14,7 @@ d7c8,white,nonloss-if-wdl,11,11,5,5,1,3,0
 d7c8,black,nonloss-if-wdl,142,129,57,14,2,30,0
 d7c6,white,win,14,11,5,8,1,0,0
 d7b5,white,win,3083961,40921,17462,66,18,0,0
-d7a4,black,nonloss-if-wdl,112,106,48,11,2,27,0
+d7a4,black,win-if-wdl,115594,23101,10704,55,29,4109,0
 f8g8,white,win,7,7,3,6,1,0,0
 f8h8,white,win,9,9,4,8,1,0,0
 f8e8,white,win,9,9,4,8,1,0,0

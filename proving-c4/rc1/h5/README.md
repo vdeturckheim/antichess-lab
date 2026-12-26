@@ -6,13 +6,14 @@ After [20.Nxc1](../), follow 20...Bd7 21.Ne2 Rc8 22.Ng1 Ba4 23.h4 Rf8 24.h5. Bla
 5r2/8/np2p3/7P/b3P3/8/6P1/6N1 b - - 0 24
 ```
 
-**Twelve Black moves remain candidates for a forced win.** This count relies on the public giveaway tables. Without table assumptions, nine replies are excluded by explicit White wins.
+**[24...Rc8 wins](rc8/)** under the public giveaway table values. The earlier screening below excluded 15 of 27 moves.
 
 | Evidence for White | Black replies |
 |---|---|
 | Complete winning strategy | Bb5, Bc6, Be8, Bc2, Bd1, Nc5, Rg8, Rh8, Rf4 |
 | At least a draw, conditional on tables | Bd7, Nc7, Nb4, Rf5, Rf2, Rf1 |
-| Unresolved | Bb3, Nb8, b5, e5, Re8, Rd8, Rc8, Rb8, Ra8, Rf7, Rf6, Rf3 |
+| Black wins under the tables | Rc8 |
+| Unresolved | Bb3, Nb8, b5, e5, Re8, Rd8, Rb8, Ra8, Rf7, Rf6, Rf3 |
 
 A useful example is 24...Rf5 25.exf5 exf5 26.g4 fxg4. The resulting six-piece board is a table draw. This suffices to exclude a forced Black win by that move. It doesn't establish the exact value after 24...Rf5.
 
@@ -39,7 +40,7 @@ The [table results](table.csv) list the continuation from 24.h5, White-winning p
 
 ## A matching Black strategy
 
-After **24...Rf1**, White can hold with 25.g3. The [Black strategy](black/table.csv) also guarantees at least a draw, reaching 25 distinct table positions. Thus 24...Rf1 draws under the table values. The remaining twelve candidates may still contain a Black win. Run both commands from this directory to check the opposing bounds.
+After **24...Rf1**, White can hold with 25.g3. The [Black strategy](black/table.csv) also guarantees at least a draw, reaching 25 distinct table positions. Thus 24...Rf1 draws under the table values. The stronger move 24...Rc8 wins. Run both commands from this directory to check the opposing bounds.
 
 ```sh
 bash tables.sh

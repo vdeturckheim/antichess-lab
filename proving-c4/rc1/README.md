@@ -7,7 +7,7 @@ r1b5/8/np2p3/8/4P3/8/6PP/2N5 b - - 0 20
 ```
 
 * **20...Bb7 loses** to 21.Ne2 Bxe4 22.h3 Bxg2 23.Nc3 Bxh3 24.Nd5 exd5. Every Black capture in the continuation is forced. White has no pieces left.
-* **20...Bd7 guarantees Black at least a draw given the public tables.** Eight of nine White replies lose, leaving 21.Ne2 as the only candidate for a White win. Black wins against both 21.h4 and 21.g3 by 21...Rc8. The two orders 22.g3 Rxc1 and 22.h4 Rxc1 meet in the same pawn ending. Both complete strategies pass independent replay.
+* **20...Bd7 wins given the public tables.** Eight of nine White replies lose, leaving 21.Ne2 as the only candidate for a White win. Black wins against both 21.h4 and 21.g3 by 21...Rc8. The two orders 22.g3 Rxc1 and 22.h4 Rxc1 meet in the same pawn ending. Both complete strategies pass independent replay.
 
 The [replay table](replay.csv) gives one row per certified Black win. The largest by state count is 21.h4, with 25,342 unique states and 2,667,059,744 nodes when shared continuations are unfolded. These figures count strategy size, not work performed during search. The [verifier](verify.cpp) checks the prefix from the initial board, all promotions, the forced line against Bb7, the benchmark positions and the submitted Black strategies.
 
@@ -49,7 +49,7 @@ After 20...Bd7 21.Ne2 Rc8, nine of eleven White moves lose. The two remaining mo
 | 22.Ng1 Ba4 23.h4 Rf8 | 6/7 | 24.h5 |
 | 22.Ng3 Rf8 | 6/8 | 23.e5, 23.h4 |
 
-The [43 strategies](proofs.list) start after the listed UCI moves from the diagram. Each is an independent local result. The [combined proof after 22.Ng3 Rf8 23.Nh1](nh1/) establishes another Black win without relying on table values. The exact values of the two pawn moves remain open. Black can avoid losing against each under the public table values.
+The [43 strategies](proofs.list) start after the listed UCI moves from the diagram. Each is an independent local result. The [combined proof after 22.Ng3 Rf8 23.Nh1](nh1/) establishes another Black win without relying on table values. Both pawn moves lose to 23...Ba4 under the public table values.
 
 After 23.Nh1 Bb5, six of seven White moves lose by direct replay. After 24.Nf2 Rxf2, two replies lose by direct replay and the others lead to 25...Rxg2. Black then offers the rook on g4, g5 or g6 so that White must take it. Six resulting paths reach [four distinct six-piece positions](conditional/leaves.txt) after a capture. The [probe](conditional/probe.rs) checks coverage and requires full Black wins in the [Lichess giveaway table](https://tablebase.lichess.ovh/tables/antichess/6-giveaway/). These leaves have a fresh clock. That probe was the original conditional result. Offline replay now covers all four leaves.
 
@@ -74,22 +74,11 @@ Run `bash proving-c4/rc1/waves.sh rcretry 2` to reproduce a single job, replacin
 
 [The promotion study](promotions/) follows the 23.Nh1 branch beyond a tablebase leaf.
 
-[Testing 24.h5](h5/) leaves twelve candidate Black winning moves under the public table assumptions.
+## Winning with 20...Bd7
 
-[Testing 23.e5](e5/) leaves eight candidate Black winning moves given the public table values.
+The [earlier 20...e5 draw](direct/) sufficed to exclude a White win. Black can do better. After 20...Bd7 21.Ne2 Rc8 the two remaining knight moves both lose under the public table values.
 
-## Two ways to avoid losing
+* Against 22.Ng1, play 22...Ba4. Only 23.h4 survives the offline proofs. After 23...Rf8, only 24.h5 survives. [24...Rc8 wins](h5/rc8/) against all seven replies.
+* Against 22.Ng3, play 22...Rf8. Six replies lose without tables. [23.e5](e5/ba4/) and [23.h4](h4/) both lose to 23...Ba4. Black meets 24.h4 in the first line and 24.e5 in the second with 24...Rd8, reaching the same position.
 
-[20...e5 draws](direct/) under the public table values. This is the shortest route we checked to exclude a White win after 15...axb3.
-
-A second strategy starts **20...Bd7 21.Ne2 Rc8**. The nine direct losses leave two knight moves.
-
-* Against 22.Ng1, play 22...Ba4. Only 23.h4 survives. After 23...Rf8, only 24.h5 survives. The [24...Rf1 strategy](h5/black/table.list) guarantees Black at least a draw.
-* Against 22.Ng3, play 22...Rf8. Six replies lose. Black holds against [23.e5 via Ba4](e5/) and [23.h4 via Nb4](h4/).
-
-Run the following scripts separately from the repository root. The first checks the move-15 bound via 20...e5. The second verifies the longer 20...Bd7 route from 20.Nxc1 and checks legal move coverage at each White decision. Both require public tables. For a populated flat cache, set TABLES and ANTICHESS_TABLES to its absolute path. Otherwise allow downloads.
-
-```sh
-bash proving-c4/rc1/direct/verify.sh
-bash proving-c4/rc1/coverage.sh
-```
+Run `bash proving-c4/rc1/coverage.sh` from the repository root on Linux with C++23, Cargo, Bash, GNU coreutils, curl, tar, gzip and xz. Set ANTICHESS_TABLES to the absolute path of a flat cache or allow downloads. The script checks White alternatives from move 16, all five promotions, the 43 local strategies, the Nh1 proof and the three winning table reductions. It then matches the remaining White replies at every junction. This proves 15.Rb3 loses to 15...axb3 conditional on the table values. The [earlier replay](direct/) remains available separately.

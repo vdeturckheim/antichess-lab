@@ -5,8 +5,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LC_ALL=C
 "${CXX:-c++}" -O3 -std=c++23 replay.cpp -o "$tmp/replay"
-"$tmp/replay" >"$tmp/results" 2>"$tmp/leaves"
+"$tmp/replay" "$tmp/ba4" >"$tmp/results" 2>"$tmp/leaves"
 diff -u results.csv "$tmp/results"
+diff -u ba4.csv "$tmp/ba4"
 sort -u "$tmp/leaves" |diff -u frontier.tsv -
 mkdir "$tmp/tables"
 while read -r sum name;do

@@ -8,7 +8,7 @@ rnb5/2p5/4p3/1P6/p3P3/8/1R4PP/5BNR w - - 0 15
 
 Nine moves lose outright. The [replay log](results.csv) lists the first winning Black reply in each submitted strategy. For example, 15.Rc2 a3 wins within ten further plies counted from 15.Rc2, including Black's first reply. The largest of the nine strategies has 92 distinct states. A blank row means no terminal proof is supplied here.
 
-A tenth move, 15.Rb3, cannot force a White win under [the listed table values](../rc1/direct/). Ten potential White wins remain. Neither a timeout nor a missing strategy determines the value of a move.
+Two more moves lose under the public table values. [15.Rb3 axb3](../rc1/) and [15.Re2 a3](re2/) leave **nine** potential White wins among the original 20. A missing proof gives no game value.
 
 ## Replay
 

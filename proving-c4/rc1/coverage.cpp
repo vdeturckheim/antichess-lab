@@ -26,24 +26,18 @@ int main() try {
   remaining(base+" e2g3 c8f8",8,{"e4e5","g3h1","h2h4"});
   remaining(base+" e2g1 d7a4",8,{"h2h4"});
   remaining(base+" e2g1 d7a4 h2h4 c8f8",7,{"h4h5"});
-  // nh1/verify.sh checks g3h1. Require at least one Black strategy
-  // after each pawn move in the manifests checked by the table scripts.
-  std::string row;
-  std::ifstream e("e5/black/table.list");
-  bool found=false;
-  while(std::getline(e,row)) {
-    auto path=row.substr(row.find(' ')+1);
-    if(path==base+" e2g3 c8f8 e4e5 d7a4") found=true;
-  }
-  check(found,"missing 23.e5 Ba4");
-  std::ifstream h("h4/results.csv");
-  found=false;
-  while(std::getline(h,row))
-    if(row.starts_with("a6b4,black,nonloss-if-wdl,")) found=true;
-  check(found,"missing 23.h4 Nb4");
-  std::ifstream g("h5/black/table.list");
-  check(std::getline(g,row) && row=="root.txt "+base+" e2g1 d7a4 h2h4 c8f8 h4h5","missing 24.h5");
-  std::cout<<"20...Bd7 excludes a forced White win under the checked table values\n";
+  // nh1/verify.sh checks g3h1. The three pawn continuations must
+  // each have a strict Black win, never just a non-loss.
+  auto strict = [](std::string file, std::string move) {
+    std::ifstream in(file);
+    for (std::string row; std::getline(in,row);)
+      if (row.starts_with(move+",black,win-if-wdl,")) return;
+    throw std::runtime_error("missing strict win in "+file);
+  };
+  strict("e5/ba4/results.csv","d7a4");
+  strict("h4/results.csv","d7a4");
+  strict("h5/rc8/results.csv","f8c8");
+  std::cout<<"20...Bd7 wins under the checked table values\n";
 } catch(const std::exception &e) {
   std::cerr<<e.what()<<'\n';
   return 1;

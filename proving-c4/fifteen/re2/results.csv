@@ -1,0 +1,2 @@
+white_move,bound,type,expanded,states,choices,max_plies,max_quiet,frontier,backedges
+b2e2,black,win-if-wdl,65979,36799,16210,54,8,3075,0

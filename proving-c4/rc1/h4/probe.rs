@@ -10,7 +10,7 @@ fn main() {
     for row in data.lines() {
         let (side, fen) = row.split_once('\t').unwrap();
         let color = match side {
-            "black" => Color::Black,
+            "black" | "mustwin" => Color::Black,
             "white" => Color::White,
             _ => panic!("bad color"),
         };
@@ -26,6 +26,7 @@ fn main() {
             value = -value;
         }
         assert!(value != Wdl::Loss, "losing leaf {row}");
+        if side=="mustwin" {assert_eq!(value,Wdl::Win,"expected a win {row}");}
         println!("{value:?}\t{row}");
     }
 }

@@ -23,7 +23,7 @@ After 12.Rxb2, [12 of the 13 Black replies](a6/) have replayable White wins. Onl
 
 Here a White win requires **16.b6 cxb6 17.Ba6**. The [23 exclusion proofs](../bench/c4root/bridge/) defeat every White deviation on moves 16 and 17. Black has exactly three legal captures on a6. A White strategy must cover all three. A single Black win there would defeat this particular White plan after 15...axb3.
 
-[At move 15](fifteen/), nine of 20 choices lose by terminal replay. A separate [conditional proof](rc1/direct/) rules out a forced White win by 15.Rb3. Ten candidates remain.
+[At move 15](fifteen/), nine of 20 choices lose by terminal replay. [15.Rb3](rc1/) and [15.Re2](fifteen/re2/) lose under the public giveaway tables. Nine candidates remain.
 
 ## Reproduce
 
@@ -49,7 +49,7 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 
 [26.Ke4 is uniquely winning](../bench/knight/ke4/) on the 11...g5 branch. The proof joins a verified king sacrifice to ordinary counterproofs and two geometric exclusions.
 
-[19.Rc1](rc1/) collapses the five promotions into one position. After 20...Bd7, eight of nine White replies lose. Only 21.Ne2 remains open there.
+[19.Rc1](rc1/) collapses the five promotions into one position. After 20...Bd7, eight of nine White replies lose. The table-assisted proof closes 21.Ne2 as well.
 
 [19.Ra1](nxa6/rook/) loses to 19...bxa1=N. The final proof replaces both leaves of the [earlier tablebase reduction](nxa6/rook/ra1/) with explicit strategies. Replay covers 1,359,661 states. Across the two knight moves, 31 of 32 replies to ...b2 now lose.
 
@@ -61,6 +61,6 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 
 [23.Nh1 loses to 23...Bb5](rc1/nh1/) after 22.Ng3 Rf8. All four six-piece endgames now replay without tables. Both pawn moves admit Black non-loss strategies under the public tables.
 
-[23.e5](rc1/e5/) cannot force a White win under the public giveaway tables. Eight Black replies guarantee at least a draw, and the exact outcome remains open.
+[23.e5 loses](rc1/e5/ba4/) to 23...Ba4 under the public tables. The two lines 23.e5 Ba4 24.h4 Rd8 and 23.h4 Ba4 24.e5 Rd8 converge.
 
-**15.Rb3 cannot force a White win**, conditional on the giveaway tables. [The direct replay](rc1/direct/) combines all earlier exclusions with the draw after 20...e5. [A second route](rc1/) uses 20...Bd7. After [23.h4](rc1/h4/), 14 of 25 Black replies lose outright, ten draw under the tables and only 23...Ba4 might win.
+**15.Rb3 loses to 15...axb3**, conditional on the giveaway tables. [The direct replay](rc1/direct/) combines all earlier exclusions with the draw after 20...e5. [The winning strategy](rc1/) uses 20...Bd7. After [23.h4](rc1/h4/), 14 of 25 Black replies lose outright, ten draw under the tables and **23...Ba4 is the only Black win** under those assumptions.
