@@ -9,3 +9,4 @@ bash proving-c4/captures/verify.sh
 bash proving-c4/nxa6/verify.sh
 bash proving-c4/mixed-tt/verify.sh
 bash proving-c4/nxa6/rook/verify.sh
+bash proving-c4/geometry/verify.sh

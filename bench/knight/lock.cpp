@@ -223,6 +223,7 @@ void families() {
   check(!solutions,"pawnless candidate");
   std::cout << "pawnless through 16 units, " << visits << " visits, no candidates\n";
 }
+#ifndef LOCK_LIBRARY
 int main(int argc,char** argv) try {
   for (int p=0;p<64;++p) {
     if ((p/8+p%8)&1) light |= 1ULL<<p;
@@ -257,3 +258,4 @@ int main(int argc,char** argv) try {
   std::cerr << e.what() << '\n';
   return 1;
 }
+#endif

@@ -40,3 +40,5 @@ After [17...Nxa6](nxa6/), six White moves lose. Only 18.Ne2 and 18.Nh3 survive t
 The [transposition table experiment](mixed-tt/) tests whether changing the index helps recover proofs with moving White pawns.
 
 The [10...Ba6 investigation](../bench/knight/BA6.md) covers a different branch after 5...Qxd2. It led to [a stalemate exclusion for opposite-colored bishops](../bench/knight/OPPOSITE.md).
+
+[Minimum stalemate material](geometry/) extends the opposite-bishop bound through 16 White units in the unrestricted placement model.
