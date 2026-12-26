@@ -1,0 +1,10 @@
+start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1'
+root="c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5a2 a1a2 f8c5"
+rook="$root a2a7 a8a7"
+queen="$root c2h7 c5f2"
+s=bench/bishop
+d=build/bishop
+wave=$d/white-wave
+kids(){ "$d/paths" moves "$start" $1|while read -r m;do echo "$1 $m";done; }
+ply(){ while read -r p;do kids "$p";done; }
+pair(){ printf '%s\n' "$queen" "$rook"; }
