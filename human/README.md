@@ -50,3 +50,16 @@ bash human/rank.sh | diff -u human/ranking.csv -
 For d4, d3 and e4 we varied DFPN's internal move order across 4,096 seeds per opening. We selected by distinct decisions, then maximum decisions, tree nodes and seed. The d4 baseline had 50 decisions in 208 nodes. The selected strategy uses 30 in 209 nodes. Reducing tree size alone misses this improvement. For the other four openings we scored existing certificates without retuning.
 
 Run `bash human/portfolio.sh` to repeat the search. The script uses a temporary source copy. The [successful trials](results.csv.gz) give opening row in [the input](../tests/openings.fen), seed, reply, nodes, distinct decisions, maximum decisions and maximum plies. Library shuffle implementations may vary. The [selected certificates](proofs/) replay without recreating the search.
+
+## Can Black force the whole game from the first reply?
+
+**No, if “force” means leaving White exactly one legal move every turn.** We enumerated all 20 White starts. From each one, try every legal Black reply and keep going only if White has a single legal response. A terminal Black win would count as success. All 265 visited prefixes, including the 20 roots, ran out of qualifying continuations before any such win. Every forced White move was a capture. No repetition or clock cutoff was needed.
+
+The longest runs are five forced White moves after 1.d3 or 1.e4. After 1.c4 or 1.d4 the upper bound is two. This limits the length of a completely scripted start. A single winning strategy can still handle several defenses by transposition or by following a common rule.
+
+[Results and example lines](forced.csv) are reproducible with two move generators. The [enumerator](forced.cpp) checks the square-array and bitboard move sets at every visited board. Its safety guard aborts the run if exceeded.
+
+```sh
+c++ -O3 -std=c++23 human/forced.cpp -o build/forced
+build/forced | diff -u human/forced.csv -
+```
