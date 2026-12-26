@@ -36,3 +36,12 @@ The [55 offline results](replay.csv) give winner, moves from 23.h4, unfolded nod
 The [Rust search](search.rs) uses iterative deepening with a transposition cache. It treats a missing table as an unsuccessful search. The [separate replay](check.rs) reads White choices in depth-first order, regenerates every Black reply in sorted UCI order and rejects repeats. Both Rust programs use Shakmaty and the same Syzygy reader, so this checks the strategy coverage, not the underlying table values. Probes require a fresh clock. Only full wins and draws for White are accepted.
 
 The [table results](table.csv) list the continuation from 24.h5, White-winning paths, drawing paths and distinct table positions. The ten strategies touch 2,096 different table positions in total. Restricting discovery to the pinned files changes two strategies compared with the broader exploratory cache while preserving the ten bounds. SEARCH=1 regenerates all ten streams from [these positions](research.tsv) and compares them byte for byte.
+
+## A matching Black strategy
+
+After **24...Rf1**, White can hold with 25.g3. The [Black strategy](black/table.csv) also guarantees at least a draw, reaching 25 distinct table positions. Thus 24...Rf1 draws under the table values. The remaining twelve candidates may still contain a Black win. Run both commands from this directory to check the opposing bounds.
+
+```sh
+bash tables.sh
+BRANCH=h5 bash ../e5/tables.sh
+```

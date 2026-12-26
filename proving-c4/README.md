@@ -23,6 +23,8 @@ After 12.Rxb2, [12 of the 13 Black replies](a6/) have replayable White wins. Onl
 
 Here a White win requires **16.b6 cxb6 17.Ba6**. The [23 exclusion proofs](../bench/c4root/bridge/) defeat every White deviation on moves 16 and 17. Black has exactly three legal captures on a6. A White strategy must cover all three. A single Black win there would defeat this particular White plan after 15...axb3.
 
+[At move 15](fifteen/), nine of 20 choices lose by terminal replay. A separate [conditional proof](rc1/direct/) rules out a forced White win by 15.Rb3. Ten candidates remain.
+
 ## Reproduce
 
 From the repository root on a system with Bash, a C++23 compiler, gzip and tar, run the following.
@@ -57,4 +59,8 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 
 [The 24.h5 search](rc1/h5/) excludes nine Black replies by explicit wins and another six using tablebase bounds.
 
-[23.Nh1 loses to 23...Bb5](rc1/nh1/) after 22.Ng3 Rf8. All four six-piece endgames now replay without tables. The remaining White candidates there are 23.e5 and 23.h4.
+[23.Nh1 loses to 23...Bb5](rc1/nh1/) after 22.Ng3 Rf8. All four six-piece endgames now replay without tables. Both pawn moves admit Black non-loss strategies under the public tables.
+
+[23.e5](rc1/e5/) cannot force a White win under the public giveaway tables. Eight Black replies guarantee at least a draw, and the exact outcome remains open.
+
+**15.Rb3 cannot force a White win**, conditional on the giveaway tables. [The direct replay](rc1/direct/) combines all earlier exclusions with the draw after 20...e5. [A second route](rc1/) uses 20...Bd7. After [23.h4](rc1/h4/), 14 of 25 Black replies lose outright, ten draw under the tables and only 23...Ba4 might win.

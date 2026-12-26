@@ -17,3 +17,5 @@ bash proving-c4/nxa6/rook/ra1/replay.sh
 bash proving-c4/king/verify.sh
 bash proving-c4/rc1/h5/verify.sh
 bash proving-c4/rc1/nh1/verify.sh
+bash proving-c4/rc1/e5/verify.sh
+bash proving-c4/fifteen/verify.sh

@@ -18,7 +18,11 @@ Follow the [full prefix](../proving-c4/) through 12.Rxb2. White wins against 12 
 
 After 17...Nxa6 seven of eight White moves lose. The surviving 18.Ne2 meets 18...b2. Now **17 of 18 replies lose**, including [19.Ra1](../proving-c4/nxa6/rook/). The latter strategy has 1,359,661 distinct states and lasts at most 152 plies. Two provisional tablebase leaves were replaced with explicit subproofs. The C++ replay needs no external data.
 
-**19.Rc1 is the only remaining candidate.** Each promotion forces 20.Nxc1. After 20...Bd7, eight of nine White replies lose. After 21.Ne2 Rc8, nine of eleven lose. The [continuation report](../proving-c4/rc1/) gives both remaining branches. The priorities are 22.Ng1 Ba4 23.h4 Rf8 24.h5 and 22.Ng3 Rf8 23.e5 or 23.h4. The [23.Nh1 proof](../proving-c4/rc1/nh1/) now closes all four six-piece endings without external table assumptions. Even a full Black proof at 19.Rc1 would leave earlier choices for White.
+**Black can avoid losing after 15...axb3**, assuming the published giveaway table values. After 19.Rc1, every promotion forces 20.Nxc1. The [direct proof](../proving-c4/rc1/direct/) gives a draw after 20...e5 with 21.g4. Black covers all White replies with 123 distinct table positions. White needs five to hold against that specific move. The exact value before 20...e5 remains open.
+
+A [second strategy](../proving-c4/rc1/) uses 20...Bd7 21.Ne2 Rc8. Black can avoid losing in both surviving knight lines. The first reaches 22.Ng1 Ba4 23.h4 Rf8 24.h5 Rf1, a conditional draw. In the second, 22.Ng3 Rf8, [23.Nh1 loses](../proving-c4/rc1/nh1/) and both [23.e5](../proving-c4/rc1/e5/) and [23.h4](../proving-c4/rc1/h4/) admit Black non-loss strategies. These results do not prove a Black win.
+
+Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose without tables. Excluding 15.Rb3 conditionally leaves ten candidates for a White win. An alternative at move 15 can bypass the entire knight ending.
 
 ### 5...Qxd2
 
@@ -48,3 +52,5 @@ bash bench/knight/replay.sh bench/knight/third
 ```
 
 The optional [conditional check](../proving-c4/rc1/conditional/check.sh) and [king-promotion probes](../proving-c4/rc1/conditional/kings.sh) download external tables. Explicit strategy counts, conditional reductions and public WDL labels are separate categories. Do not sum nested proof sizes or use branch fractions to estimate completion time.
+
+For the two Black non-loss strategies, run `bash proving-c4/rc1/direct/verify.sh` and `bash proving-c4/rc1/coverage.sh`. These require Cargo and public table files. See the [cache instructions](../proving-c4/rc1/).

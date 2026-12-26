@@ -1,6 +1,6 @@
 # Seven Black refutations after 17...Nxa6
 
-The following position has eight legal White moves in antichess. The strategies in this directory prove that seven lose by force. **Only 18.Ne2 is unresolved here.** No conclusion follows about the value of 17...Nxa6, 12...a5 or 1.c4.
+The following position has eight legal White moves in antichess. The strategies in this directory prove that seven lose by force. **Only 18.Ne2 is unresolved by these seven proofs.** The [later tablebase result](../rc1/direct/) excludes a forced White win there too.
 
 ```
 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5

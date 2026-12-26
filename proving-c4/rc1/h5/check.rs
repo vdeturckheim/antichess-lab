@@ -3,6 +3,7 @@ use shakmaty_syzygy::{Tablebase, Wdl};
 use std::{collections::HashSet, env, fs};
 
 struct Replay<'a> {
+    target: Color,
     tb: &'a Tablebase<Antichess>,
     choices: std::str::SplitWhitespace<'a>,
     path: HashSet<Antichess>,
@@ -16,22 +17,22 @@ impl Replay<'_> {
         assert!(self.path.len() < 80 && p.halfmoves() < 100 && self.path.insert(p.clone()));
         let mut moves = p.legal_moves();
         if moves.is_empty() {
-            assert_eq!(p.turn(), Color::White);
+            assert_eq!(p.turn(), self.target);
             self.wins += 1;
         } else if p.board().occupied().count() == 6 {
             assert_eq!(p.halfmoves(), 0);
             let w = self.tb.probe_wdl_after_zeroing(&p).unwrap();
-            let white = if p.turn() == Color::White { w } else { -w };
-            match white {
+            let outcome = if p.turn() == self.target { w } else { -w };
+            match outcome {
                 Wdl::Win => self.wins += 1,
                 Wdl::Draw => self.draws += 1,
-                _ => panic!("unsupported outcome {white:?}"),
+                _ => panic!("unsupported outcome {outcome:?}"),
             }
             self.leaves.insert(p.clone());
         } else {
             assert!(p.board().occupied().count() > 6);
-            if p.turn() == Color::White {
-                let u = self.choices.next().expect("missing White move");
+            if p.turn() == self.target {
+                let u = self.choices.next().expect("missing strategy move");
                 moves.retain(|m| m.to_uci(CastlingMode::Standard).to_string() == u);
                 assert_eq!(moves.len(), 1);
             } else {
@@ -47,7 +48,19 @@ impl Replay<'_> {
 
 fn main() {
     let mut tb = Tablebase::<Antichess>::new();
-    for dir in env::args().skip(1) {
+    let flag = env::args().nth(1);
+    let full = matches!(flag.as_deref(), Some("--from-nxc1" | "--black-from-nxc1"));
+    let target = if flag.as_deref() == Some("--black-from-nxc1") {
+        Color::Black
+    } else {
+        Color::White
+    };
+    let prefix = if full {
+        ""
+    } else {
+        "c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 h4h5"
+    };
+    for dir in env::args().skip(if full { 2 } else { 1 }) {
         tb.add_directory(dir).unwrap();
     }
     let start: Antichess = "r1b5/8/np2p3/8/4P3/8/6PP/2N5 b - - 0 20"
@@ -59,10 +72,7 @@ fn main() {
     for row in fs::read_to_string("table.list").unwrap().lines() {
         let (file, line) = row.split_once(' ').unwrap();
         let mut p = start.clone();
-        for u in "c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 h4h5"
-            .split_whitespace()
-            .chain(line.split_whitespace())
-        {
+        for u in prefix.split_whitespace().chain(line.split_whitespace()) {
             let m = p
                 .legal_moves()
                 .into_iter()
@@ -72,6 +82,7 @@ fn main() {
         }
         let stream = fs::read_to_string(file).unwrap();
         let mut r = Replay {
+            target,
             tb: &tb,
             choices: stream.split_whitespace(),
             path: HashSet::new(),
