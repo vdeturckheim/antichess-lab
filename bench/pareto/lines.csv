@@ -1,0 +1,653 @@
+san,train,test_close,white_wins,draws
+e3,228124,26890,13048,540
+e3 b5,228124,26890,13048,540
+e3 b5 Bxb5,227638,26864,13048,540
+e3 b5 Bxb5 Ba6,24078,3166,1526,74
+e3 b5 Bxb5 Ba6 Bxa6,5517,811,398,21
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6,5515,811,398,21
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 Qg4,327,51,25,3
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 Qh5,487,81,36,1
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 a4,255,29,18,1
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4,4006,579,292,14
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4,4006,579,292,14
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Ba3,212,22,8,0
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qf3,465,60,26,4
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qf3 Nxa2,385,52,21,4
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qg4,401,71,38,1
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qg4 Nxa2,331,57,28,1
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qh5,599,118,69,3
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qh5 Nxa2,484,96,59,3
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 a3,1012,140,70,3
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 a3 Nxc2,1010,140,70,3
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 a4,684,74,43,2
+e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 a4 Nxc2,684,74,43,2
+e3 b5 Bxb5 Ba6 Bxd7,18547,2354,1128,53
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7,1063,145,73,4
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7 Qe2,375,64,33,1
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7 Qe2 Bxe2,375,64,33,1
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7 Qe2 Bxe2 Kxe2,230,30,14,0
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7 c4,447,51,31,2
+e3 b5 Bxb5 Ba6 Bxd7 Kxd7 c4 Bxc4,445,51,31,2
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7,5760,594,285,13
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Kf1,221,16,6,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Kf1 Bxf1,221,16,6,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Kf1 Bxf1 Qxf1,221,16,6,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Ne2,263,20,9,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Ne2 Bxe2,263,20,9,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Qe2,1308,157,60,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Qe2 Bxe2,1306,157,60,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Qe2 Bxe2 Kxe2,645,71,24,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 Qe2 Bxe2 Nxe2,660,86,36,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4,2637,261,136,11
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4,2637,261,136,11
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qa4,1153,110,58,6
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qa4 Bxa2,1152,110,58,6
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qb3,259,24,10,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qb3 Bxb3,259,24,10,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qf3,260,17,8,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qf3 Bxa2,260,17,8,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qg4,306,35,20,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 Qg4 Bxa2,306,35,20,1
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 b3,230,29,14,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 c4 Bxc4 b3 Bxb3,230,29,14,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 d3,920,97,51,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 d3 Bxd3,920,97,51,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 d3 Bxd3 Qxd3,802,83,41,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 d3 Bxd3 Qxd3 Rb8,223,12,7,0
+e3 b5 Bxb5 Ba6 Bxd7 Nxd7 d3 Bxd3 Qxd3 h6,207,20,9,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7,11708,1615,770,36
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Kf1,643,91,36,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Kf1 Bxf1,427,56,12,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Kf1 Bxf1 Qxf1,427,56,12,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Kf1 Bxf1 Qxf1 Qxd2,427,56,12,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Kf1 Qxd2,215,35,24,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Ne2,201,25,6,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2,2944,429,225,4
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Bxe2,1881,271,146,3
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Bxe2 Kxe2,1003,134,68,3
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Bxe2 Kxe2 Qxd2,1003,134,68,3
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Bxe2 Nxe2,877,137,78,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Bxe2 Nxe2 Qxd2,876,137,78,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2,1062,158,79,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2 Bxd2,257,42,24,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2 Bxd2 Bxe2,257,42,24,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2 Kxd2,415,61,32,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2 Kxd2 Bxe2,414,61,32,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qe2 Qxd2 Qxa6,252,47,18,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4,1698,268,127,7
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4 Qxd2,1419,212,97,6
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4 Qxd2 Qxg7,1039,146,70,4
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4 Qxd2 Qxg7 Bxg7,280,37,18,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4 Qxd2 Qxg7 Qxc2,339,43,17,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qg4 Qxg4,279,56,30,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qh5,376,60,32,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 Qh5 Qxd2,376,60,32,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4,4419,558,265,13
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4,3257,441,214,12
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qa4,1146,101,49,3
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qa4 Bxa2,612,54,30,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qa4 Qxa4,447,36,13,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qb3,246,42,13,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qf3,492,63,29,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qf3 Bxa2,320,53,25,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qg4,495,81,49,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 Qg4 Bxa2,313,48,30,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 b3,217,54,32,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Bxc4 d3,283,40,13,2
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2,1158,115,49,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Bxd2,241,17,9,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Bxd2 Bxc4,240,17,9,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Kxd2,208,22,5,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Kxd2 Bxc4,208,22,5,0
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Qxd2,695,75,35,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 c4 Qxd2 Qxd2 Bxc4,695,75,35,1
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 d3,913,93,41,5
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 d3 Bxd3,623,70,34,5
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 d3 Bxd3 cxd3,437,38,20,4
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 d3 Bxd3 cxd3 Qxd3,437,38,20,4
+e3 b5 Bxb5 Ba6 Bxd7 Qxd7 d3 Qxd3,290,23,7,0
+e3 b5 Bxb5 Bb7,46457,5282,2192,99
+e3 b5 Bxb5 Bb7 Bxd7,46372,5279,2192,99
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2,46145,5258,2179,99
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8,46078,5255,2178,99
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Bxh1,36432,4360,1776,86
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Bxh1 Bxf7,36386,4357,1776,86
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Bxh1 Bxf7 Qxd2,36368,4356,1775,86
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2,9582,889,397,12
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Bxd2,753,56,28,0
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Bxd2 Bxh1,753,56,28,0
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Bxf7,5356,545,225,7
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Bxf7 Bxh1,4287,404,167,5
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Bxf7 Qxc2,858,106,35,2
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Kxd2,2903,225,124,5
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Kxd2 Bxh1,2901,225,124,5
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Qxd2,505,55,19,0
+e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Qxd2 Qxd2 Bxh1,505,55,19,0
+e3 b5 Bxb5 Na6,5135,713,368,10
+e3 b5 Bxb5 Na6 Bxa6,1678,272,122,6
+e3 b5 Bxb5 Na6 Bxa6 Bxa6,1677,272,122,6
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 Qe2,631,110,45,2
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 Qe2 Bxe2,631,110,45,2
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 Qe2 Bxe2 Kxe2,374,72,30,0
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 Qe2 Bxe2 Nxe2,257,38,15,2
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 c4,751,119,59,3
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 c4 Bxc4,750,119,59,3
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 c4 Bxc4 Qb3,202,47,21,0
+e3 b5 Bxb5 Na6 Bxa6 Bxa6 c4 Bxc4 Qb3 Bxb3,201,47,21,0
+e3 b5 Bxb5 Na6 Bxd7,3453,441,246,4
+e3 b5 Bxb5 Na6 Bxd7 Bxd7,857,93,50,2
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 Qg4,476,57,29,1
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 Qg4 Bxg4,475,57,29,1
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 Qg4 Bxg4 Kd1,334,31,21,1
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 Qg4 Bxg4 Kd1 Bxd1,273,19,13,1
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 b4,260,25,16,1
+e3 b5 Bxb5 Na6 Bxd7 Bxd7 b4 Nxb4,259,25,16,1
+e3 b5 Bxb5 Na6 Bxd7 Kxd7,884,107,65,2
+e3 b5 Bxb5 Na6 Bxd7 Kxd7 b4,522,58,36,2
+e3 b5 Bxb5 Na6 Bxd7 Kxd7 b4 Nxb4,522,58,36,2
+e3 b5 Bxb5 Na6 Bxd7 Qxd7,1706,241,131,0
+e3 b5 Bxb5 Na6 Bxd7 Qxd7 Qg4,831,127,82,0
+e3 b5 Bxb5 Na6 Bxd7 Qxd7 Qg4 Qxd2,612,113,76,0
+e3 b5 Bxb5 Na6 Bxd7 Qxd7 Qg4 Qxg4,219,14,6,0
+e3 b5 Bxb5 Na6 Bxd7 Qxd7 b4,510,70,31,0
+e3 b5 Bxb5 Na6 Bxd7 Qxd7 b4 Qxd2,350,52,25,0
+e3 b5 Bxb5 Nc6,13638,2363,1271,28
+e3 b5 Bxb5 Nc6 Bxc6,13627,2361,1271,28
+e3 b5 Bxb5 Nc6 Bxc6 dxc6,13613,2359,1269,28
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Nc3,350,55,20,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Nc3 Qxd2,349,55,20,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qf3,460,104,38,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qf3 Qxd2,458,103,38,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qf3 Qxd2 Qxf7,308,67,22,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4,8377,1364,893,14
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4,2789,424,290,4
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4 Kd1,2108,294,241,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4 Kd1 Bxd1,1380,211,176,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4 Kd1 Qxd2,703,80,62,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4 Nf3,342,63,26,2
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Bxg4 Nf3 Bxf3,254,40,14,2
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2,5554,938,601,10
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Bxd2,2229,329,229,5
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Bxd2 Bxg4,2212,323,223,5
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Kxd2,2083,348,258,2
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Kxd2 Bxg4,2069,344,254,2
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Qxc8,390,73,25,2
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qg4 Qxd2 Qxg7,709,158,68,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5,2329,468,202,11
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5 Qxd2,2323,467,201,11
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5 Qxd2 Qxf7,1257,254,112,5
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5 Qxd2 Qxf7 Kxf7,717,141,59,3
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5 Qxd2 Qxh7,692,135,58,5
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 Qh5 Qxd2 Qxh7 Rxh7,372,72,29,3
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d3,269,46,12,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d3 Qxd3,268,46,12,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d4,530,83,18,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d4 Qxd4,530,83,18,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d4 Qxd4 Qxd4,320,51,11,1
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 d4 Qxd4 exd4,210,32,7,0
+e3 b5 Bxb5 Nc6 Bxc6 dxc6 g4,224,37,22,0
+e3 b5 Bxb5 Nf6,1441,104,57,2
+e3 b5 Bxb5 Nf6 Bxd7,1440,104,57,2
+e3 b5 Bxb5 Nf6 Bxd7 Nbxd7,201,7,5,0
+e3 b5 Bxb5 Nf6 Bxd7 Nfxd7,531,47,24,1
+e3 b5 Bxb5 Nf6 Bxd7 Qxd7,596,43,23,0
+e3 b5 Bxb5 Nf6 Bxd7 Qxd7 Qg4,225,20,9,0
+e3 b5 Bxb5 Nh6,17214,1683,769,45
+e3 b5 Bxb5 Nh6 Bxd7,17209,1683,769,45
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7,5944,652,303,18
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4,1857,155,47,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4 Nxg4,1834,153,45,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4 Nxg4 Nh3,470,45,14,2
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4 Nxg4 Nh3 Nxe3,265,30,11,1
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4 Nxg4 h3,590,52,15,3
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qg4 Nxg4 h3 Nxe3,484,48,14,3
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 Qh5,551,55,30,2
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 g4,2372,313,160,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 g4 Bxg4,2331,311,158,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 g4 Bxg4 Qxg4,2330,311,158,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 g4 Bxg4 Qxg4 Nxg4,2326,311,158,7
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 h3,703,72,46,0
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 h3 Bxh3,703,72,46,0
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 h3 Bxh3 Rxh3,692,71,46,0
+e3 b5 Bxb5 Nh6 Bxd7 Bxd7 h3 Bxh3 Rxh3 Qxd2,691,71,46,0
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7,1114,83,39,1
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 Qg4,384,14,5,1
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 Qg4 Nxg4,384,14,5,1
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 g4,380,31,12,0
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 g4 Nxg4,380,31,12,0
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 g4 Nxg4 Qxg4,380,31,12,0
+e3 b5 Bxb5 Nh6 Bxd7 Kxd7 g4 Nxg4 Qxg4 g5,256,27,10,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7,8311,757,338,22
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Nc3,846,58,24,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Nc3 Ng4,594,38,14,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Nc3 Ng4 Qxg4,594,38,14,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Nc3 Ng4 Qxg4 g5,262,23,8,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Nc3 Ng4 Qxg4 g6,297,13,5,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Ne2,911,99,55,2
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Ne2 Ng4,374,42,21,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Ne2 Ng4 Rg1,283,26,15,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4,2021,94,52,4
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4,2021,93,51,4
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4 b3,370,41,26,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4 b3 Nxh2,207,22,13,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4 c4,204,9,4,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4 h3,447,7,3,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qg4 Nxg4 h3 Nxf2,304,2,0,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qh5,873,83,34,4
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qh5 Ng4,266,20,7,0
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 Qh5 Rb8,310,36,14,3
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 b3,227,47,21,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 c4,812,98,37,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 c4 Ng4,605,72,27,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 c4 Ng4 Qxg4,605,72,27,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 c4 Ng4 Qxg4 g5,456,46,16,1
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 e4,247,48,19,3
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4,2073,200,83,6
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4 Nxg4,2073,200,83,6
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4 Nxg4 Qxg4,2071,200,83,6
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4 Nxg4 Qxg4 Rb8,538,35,8,2
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4 Nxg4 Qxg4 g5,1163,92,43,2
+e3 b5 Bxb5 Nh6 Bxd7 Nxd7 g4 Nxg4 Qxg4 g6,356,61,24,2
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7,1835,191,89,4
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 Qg4,515,46,22,0
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 Qg4 Nxg4,375,32,14,0
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 Qh5,290,31,20,0
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 Qh5 Qxd2,290,31,20,0
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 g4,752,73,32,2
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 g4 Qxg4,514,47,21,2
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 g4 Qxg4 Qxg4,514,47,21,2
+e3 b5 Bxb5 Nh6 Bxd7 Qxd7 g4 Qxg4 Qxg4 Nxg4,514,47,21,2
+e3 b5 Bxb5 a6,2178,310,175,2
+e3 b5 Bxb5 a6 Bxa6,727,125,61,1
+e3 b5 Bxb5 a6 Bxa6 Rxa6,568,106,50,1
+e3 b5 Bxb5 a6 Bxa6 Rxa6 Na3,241,54,26,0
+e3 b5 Bxb5 a6 Bxa6 Rxa6 Na3 Rxa3,241,54,26,0
+e3 b5 Bxb5 a6 Bxa6 Rxa6 Na3 Rxa3 bxa3,241,54,26,0
+e3 b5 Bxb5 a6 Bxd7,1450,184,114,1
+e3 b5 Bxb5 a6 Bxd7 Bxd7,265,28,22,0
+e3 b5 Bxb5 a6 Bxd7 Kxd7,397,57,34,0
+e3 b5 Bxb5 a6 Bxd7 Qxd7,626,70,39,1
+e3 b5 Bxb5 a6 Bxd7 Qxd7 Qg4,409,39,26,1
+e3 b5 Bxb5 a6 Bxd7 Qxd7 Qg4 Qxd2,312,35,22,1
+e3 b5 Bxb5 c5,1189,166,101,0
+e3 b5 Bxb5 c5 Bxd7,1189,166,101,0
+e3 b5 Bxb5 c5 Bxd7 Kxd7,817,125,79,0
+e3 b5 Bxb5 c5 Bxd7 Kxd7 b4,513,87,54,0
+e3 b5 Bxb5 c5 Bxd7 Kxd7 b4 cxb4,513,87,54,0
+e3 b5 Bxb5 c5 Bxd7 Kxd7 b4 cxb4 Ba3,202,40,26,0
+e3 b5 Bxb5 c5 Bxd7 Kxd7 b4 cxb4 Ba3 bxa3,202,40,26,0
+e3 b5 Bxb5 c5 Bxd7 Nxd7,223,30,17,0
+e3 b5 Bxb5 c6,18544,2051,1059,42
+e3 b5 Bxb5 c6 Bxc6,18532,2051,1059,42
+e3 b5 Bxb5 c6 Bxc6 Nxc6,16040,1723,849,36
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qf3,411,35,11,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qf3 Nd4,295,29,6,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qg4,1395,181,80,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qg4 Nb4,201,15,6,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qg4 Nd4,961,130,54,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qg4 Nd4 Qxd4,331,39,17,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qg4 Nd4 Qxg7,331,48,22,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qh5,649,76,31,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qh5 Nd4,474,54,19,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qh5 Nd4 Qxf7,256,26,9,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 Qh5 Nd4 Qxf7 Kxf7,237,23,8,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4,11422,1171,613,30
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4,11419,1171,613,30
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Ba3,487,71,35,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Ba3 Nxa2,342,45,23,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Bb2,215,31,14,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qf3,3460,260,146,8
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qf3 Nxa2,1205,80,53,2
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qf3 Nxc2,2255,180,93,6
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qg4,1568,178,73,3
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qg4 Nxa2,1117,133,50,2
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qg4 Nxc2,451,45,23,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qh5,697,111,52,5
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 Qh5 Nxa2,583,87,39,3
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 a3,2035,253,134,7
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 a3 Nxc2,2034,253,134,7
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 a4,2250,215,138,5
+e3 b5 Bxb5 c6 Bxc6 Nxc6 b4 Nxb4 a4 Nxc2,2248,215,138,5
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4,1570,199,86,3
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4 Nxd4,1570,199,86,3
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4 Nxd4 Qxd4,1425,176,80,2
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4 Nxd4 Qxd4 Qa5,201,28,11,0
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4 Nxd4 Qxd4 Qb6,230,45,19,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 d4 Nxd4 Qxd4 g6,452,56,24,1
+e3 b5 Bxb5 c6 Bxc6 Nxc6 e4,207,27,17,0
+e3 b5 Bxb5 c6 Bxc6 dxc6,2486,328,210,6
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4,1590,195,144,4
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Bxg4,569,65,50,0
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Bxg4 Kd1,452,50,43,0
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Bxg4 Kd1 Bxd1,337,36,31,0
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Qxd2,1016,129,93,4
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Qxd2 Bxd2,474,52,43,3
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Qxd2 Bxd2 Bxg4,471,52,43,3
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Qxd2 Kxd2,405,43,34,1
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qg4 Qxd2 Kxd2 Bxg4,400,43,34,1
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qh5,349,53,26,1
+e3 b5 Bxb5 c6 Bxc6 dxc6 Qh5 Qxd2,338,52,26,1
+e3 b5 Bxb5 d5,1577,223,126,4
+e3 b5 Bxb5 d5 Bxe8,1573,223,126,4
+e3 b5 Bxb5 d5 Bxe8 Qxe8,1573,223,126,4
+e3 b5 Bxb5 d5 Bxe8 Qxe8 Qg4,703,70,57,0
+e3 b5 Bxb5 d5 Bxe8 Qxe8 Qg4 Bxg4,699,70,57,0
+e3 b5 Bxb5 d5 Bxe8 Qxe8 Qg4 Bxg4 Kd1,588,58,51,0
+e3 b5 Bxb5 d5 Bxe8 Qxe8 Qg4 Bxg4 Kd1 Bxd1,579,58,51,0
+e3 b5 Bxb5 d5 Bxe8 Qxe8 e4,545,97,43,3
+e3 b5 Bxb5 d5 Bxe8 Qxe8 e4 dxe4,543,97,43,3
+e3 b5 Bxb5 d5 Bxe8 Qxe8 e4 dxe4 Qf3,273,46,21,1
+e3 b5 Bxb5 d5 Bxe8 Qxe8 e4 dxe4 Qf3 exf3,272,46,21,1
+e3 b5 Bxb5 d6,4077,563,353,6
+e3 b5 Bxb5 d6 Bxe8,4070,563,353,6
+e3 b5 Bxb5 d6 Bxe8 Qxe8,4051,562,352,6
+e3 b5 Bxb5 d6 Bxe8 Qxe8 Qg4,2747,333,266,3
+e3 b5 Bxb5 d6 Bxe8 Qxe8 Qg4 Bxg4,2691,331,264,3
+e3 b5 Bxb5 d6 Bxe8 Qxe8 Qg4 Bxg4 Kd1,2307,264,239,3
+e3 b5 Bxb5 d6 Bxe8 Qxe8 Qg4 Bxg4 Kd1 Bxd1,2207,255,230,3
+e3 b5 Bxb5 d6 Bxe8 Qxe8 Qh5,449,94,42,0
+e3 b5 Bxb5 d6 Bxe8 Qxe8 a4,271,50,19,0
+e3 b5 Bxb5 d6 Bxe8 Qxe8 a4 Qxa4,270,50,19,0
+e3 b5 Bxb5 d6 Bxe8 Qxe8 a4 Qxa4 Rxa4,270,50,19,0
+e3 b5 Bxb5 e5,5864,629,289,10
+e3 b5 Bxb5 e5 Bxd7,5863,628,289,10
+e3 b5 Bxb5 e5 Bxd7 Kxd7,3650,463,212,9
+e3 b5 Bxb5 e5 Bxd7 Kxd7 Qg4,295,29,16,1
+e3 b5 Bxb5 e5 Bxd7 Kxd7 Qh5,269,47,21,0
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4,2594,337,147,7
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4,2594,337,147,7
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 Qg4,811,115,55,2
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 Qg4 Bxd2,811,115,55,2
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 Qh5,622,70,33,2
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 Qh5 Bxd2,622,70,33,2
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 c4,273,53,20,2
+e3 b5 Bxb5 e5 Bxd7 Kxd7 b4 Bxb4 c4 Bxd2,273,53,20,2
+e3 b5 Bxb5 e5 Bxd7 Nxd7,1698,123,58,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4,1140,86,43,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4 Bxb4,1139,86,43,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4 Bxb4 Qg4,262,21,7,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4 Bxb4 Qg4 Bxd2,262,21,7,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4 Bxb4 c4,401,24,12,0
+e3 b5 Bxb5 e5 Bxd7 Nxd7 b4 Bxb4 c4 Bxd2,401,24,12,0
+e3 b5 Bxb5 e5 Bxd7 Qxd7,390,36,17,1
+e3 b5 Bxb5 e6,54150,5965,2953,120
+e3 b5 Bxb5 e6 Bxd7,54132,5964,2952,120
+e3 b5 Bxb5 e6 Bxd7 Bxd7,28428,2866,1431,63
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3,5660,500,265,12
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3,5658,500,265,12
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3,5658,500,265,12
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3 Ba4,204,24,13,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3 Bc8,2146,167,89,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3 Nc6,396,53,32,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3 Qh4,561,50,20,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Na3 Bxa3 bxa3 c6,2006,180,95,6
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Ne2,316,18,5,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Ne2 Ba3,224,13,5,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Nh3,1130,92,60,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Nh3 Ba3,643,63,42,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Nh3 Ba3 bxa3,631,62,42,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qf3,375,31,11,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qf3 Ba3,283,23,10,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4,2090,294,134,4
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3,1310,212,106,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3 Qxe6,382,16,7,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3 Qxe6 Bxe6,302,11,4,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3 Qxg7,477,160,83,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3 Qxg7 Bxb2,477,160,83,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Ba3 bxa3,306,24,11,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Qf6,232,18,6,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Qg5,238,31,9,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5,1272,67,27,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3,965,49,20,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3 Qxf7,469,15,7,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3 Qxf7 Kxf7,418,13,7,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3 Qxh7,226,14,4,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3 Qxh7 Rxh7,204,11,2,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 Qh5 Ba3 bxa3,207,14,6,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 a4,1149,67,26,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 a4 Bxa4,1148,67,26,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 a4 Bxa4 Rxa4,1148,67,26,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 a4 Bxa4 Rxa4 Qxd2,1147,67,26,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4,15541,1751,890,43
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4,15534,1751,890,43
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Nc3,825,82,36,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Nc3 Bxc3,825,82,36,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Ne2,589,57,32,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Ne2 Bxd2,589,57,32,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Nh3,1060,120,73,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Nh3 Bxd2,1060,120,73,1
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qe2,251,31,17,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qe2 Bxd2,251,31,17,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qf3,1085,111,61,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qf3 Bxd2,1085,111,61,2
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qg4,5007,542,250,13
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qg4 Bxd2,5003,542,250,13
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qh5,1410,201,110,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 Qh5 Bxd2,1410,201,110,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 a4,2152,265,135,10
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 a4 Bxa4,642,78,43,3
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 a4 Bxd2,1510,187,92,7
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 c3,1837,247,137,9
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 c3 Bxc3,1837,247,137,9
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 d3,542,25,13,0
+e3 b5 Bxb5 e6 Bxd7 Bxd7 b4 Bxb4 d3 Bxe1,541,25,13,0
+e3 b5 Bxb5 e6 Bxd7 Kxd7,10353,1219,610,30
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Na3,347,40,16,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Na3 Bxa3,346,40,16,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Na3 Bxa3 bxa3,346,40,16,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Qg4,861,101,52,4
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Qg4 Ba3,458,61,29,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Qh5,644,44,22,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 Qh5 Ba3,365,28,15,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4,7599,970,499,23
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4,7599,970,499,23
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Nc3,350,30,15,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Nc3 Bxc3,350,30,15,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Ne2,265,30,19,2
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Ne2 Bxd2,265,30,19,2
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Nh3,526,59,30,0
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Nh3 Bxd2,526,59,30,0
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qe2,368,52,31,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qe2 Bxd2,368,52,31,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qf3,589,75,27,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qf3 Bxd2,589,75,27,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qg4,2861,398,215,9
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qg4 Bxd2,2861,398,215,9
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qh5,779,95,49,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 Qh5 Bxd2,779,95,49,3
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 c3,848,110,57,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 c3 Bxc3,848,110,57,1
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 c4,505,78,39,0
+e3 b5 Bxb5 e6 Bxd7 Kxd7 b4 Bxb4 c4 Bxd2,505,78,39,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7,5999,582,304,13
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Na3,211,16,9,1
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Na3 Bxa3,211,16,9,1
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Na3 Bxa3 bxa3,211,16,9,1
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Qg4,339,54,22,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Qg4 Ba3,245,28,9,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Qh5,291,9,3,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 Qh5 Ba3,225,6,2,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4,4594,459,250,10
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4,4594,459,250,10
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Nh3,230,23,14,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Nh3 Bxd2,230,23,14,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qf3,227,19,9,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qf3 Bxd2,227,19,9,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qg4,1220,123,54,2
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qg4 Bxd2,1220,123,54,2
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qh5,257,30,15,1
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 Qh5 Bxd2,257,30,15,1
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 c3,386,36,22,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 c3 Bxc3,386,36,22,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 c4,1125,138,78,4
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 c4 Bxd2,1125,138,78,4
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 e4,513,46,32,0
+e3 b5 Bxb5 e6 Bxd7 Nxd7 b4 Bxb4 e4 Bxd2,513,46,32,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7,9346,1296,606,14
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Na3,287,34,18,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qf3,258,32,14,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qf3 Qxd2,258,32,14,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4,1413,252,117,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2,1411,252,117,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2 Kxd2,228,39,17,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2 Qxe6,376,62,23,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2 Qxe6 Bxe6,267,44,16,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2 Qxg7,583,96,54,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qg4 Qxd2 Qxg7 Qxc2,288,58,33,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qh5,889,91,31,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qh5 Qxd2,889,91,31,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qh5 Qxd2 Qxf7,445,44,15,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qh5 Qxd2 Qxf7 Kxf7,363,35,13,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 Qh5 Qxd2 Qxh7,224,17,5,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4,5592,755,377,8
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4,3568,474,257,5
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Nc3,352,48,25,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Nc3 Bxc3,220,33,17,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qe2,518,39,32,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qe2 Bxd2,443,33,27,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qf3,213,37,24,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qg4,1096,152,67,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qg4 Bxd2,971,139,60,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qh5,290,40,24,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 Qh5 Bxd2,244,34,21,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 c3,425,69,36,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Bxb4 c3 Bxc3,327,51,24,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2,2023,281,120,3
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Kxd2,696,115,52,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Kxd2 Bxb4,695,115,52,2
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Nxd2,969,105,47,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Nxd2 Bxb4,968,105,47,1
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Qxd2,297,53,21,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 b4 Qxd2 Qxd2 Bxb4,297,53,21,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 d4,254,28,8,0
+e3 b5 Bxb5 e6 Bxd7 Qxd7 d4 Qxd4,254,28,8,0
+e3 b5 Bxb5 f6,1810,205,107,3
+e3 b5 Bxb5 f6 Bxd7,1810,205,107,3
+e3 b5 Bxb5 f6 Bxd7 Kxd7,1530,168,82,2
+e3 b5 Bxb5 f6 Bxd7 Kxd7 Nf3,262,32,14,0
+e3 b5 Bxb5 f6 Bxd7 Kxd7 Qg4,519,68,32,1
+e3 b5 Bxb5 f6 Bxd7 Kxd7 Qh5,247,21,11,0
+e3 b5 Bxb5 g5,15733,1729,857,43
+e3 b5 Bxb5 g5 Bxd7,15722,1729,857,43
+e3 b5 Bxb5 g5 Bxd7 Kxd7,11952,1430,722,38
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Nc3,239,51,31,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Ne2,1171,187,89,3
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Ne2 Ba6,238,28,18,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Ne2 Nh6,220,25,9,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qe2,312,21,13,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qf3,288,38,13,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qg4,1387,153,80,3
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qg4 Nh6,210,38,14,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qg4 f5,422,35,19,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qg4 f5 Qxf5,323,26,16,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5,5427,625,325,19
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bg7,417,43,17,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bg7 Qxh7,301,30,15,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bg7 Qxh7 Bxb2,298,30,15,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6,2131,233,118,10
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxf7,884,94,45,4
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxf7 Bg7,380,37,18,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxf7 g4,320,25,11,3
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxg5,667,85,50,2
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxg5 Bxg5,667,85,50,2
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxh6,580,54,23,4
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Bh6 Qxh6 Nxh6,580,54,23,4
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nf6,260,14,10,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nh6,1627,239,128,3
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nh6 Qxf7,808,109,61,2
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nh6 Qxf7 Nxf7,808,109,61,2
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nh6 Qxh6,770,121,61,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Nh6 Qxh6 Bxh6,770,121,61,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 Qh5 Qe8,205,12,5,1
+e3 b5 Bxb5 g5 Bxd7 Kxd7 c4,408,94,54,3
+e3 b5 Bxb5 g5 Bxd7 Kxd7 f4,319,11,3,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 f4 gxf4,319,11,3,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 f4 gxf4 exf4,319,11,3,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 f4 gxf4 exf4 e5,312,10,3,0
+e3 b5 Bxb5 g5 Bxd7 Kxd7 h4,1659,128,55,5
+e3 b5 Bxb5 g5 Bxd7 Kxd7 h4 gxh4,1658,128,55,5
+e3 b5 Bxb5 g5 Bxd7 Kxd7 h4 gxh4 Rxh4,1657,128,55,5
+e3 b5 Bxb5 g5 Bxd7 Kxd7 h4 gxh4 Rxh4 Nh6,417,38,22,2
+e3 b5 Bxb5 g5 Bxd7 Kxd7 h4 gxh4 Rxh4 h5,1062,79,27,3
+e3 b5 Bxb5 g5 Bxd7 Nxd7,3412,276,124,5
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Ne2,373,30,13,0
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qg4,247,25,11,0
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5,1591,135,66,3
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Bh6,335,34,14,1
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Nh6,628,53,27,2
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Nh6 Qxf7,263,22,12,0
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Nh6 Qxf7 Kxf7,252,21,11,0
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Nh6 Qxh6,355,30,15,2
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Nh6 Qxh6 Bxh6,355,30,15,2
+e3 b5 Bxb5 g5 Bxd7 Nxd7 Qh5 Rb8,240,13,7,0
+e3 b5 Bxb5 g5 Bxd7 Nxd7 c4,322,33,8,1
+e3 b5 Bxb5 g5 Bxd7 Nxd7 h4,494,25,12,1
+e3 b5 Bxb5 g5 Bxd7 Nxd7 h4 gxh4,494,25,12,1
+e3 b5 Bxb5 g5 Bxd7 Nxd7 h4 gxh4 Rxh4,494,25,12,1
+e3 b5 Bxb5 g5 Bxd7 Nxd7 h4 gxh4 Rxh4 Nh6,206,6,3,0
+e3 b5 Bxb5 g5 Bxd7 Qxd7,305,19,9,0
+e3 b5 Bxb5 g6,839,92,57,2
+e3 b5 Bxb5 g6 Bxd7,838,92,57,2
+e3 b5 Bxb5 g6 Bxd7 Kxd7,375,37,23,0
+e3 b5 Bxb5 g6 Bxd7 Kxd7 Qh5,300,27,17,0
+e3 b5 Bxb5 g6 Bxd7 Kxd7 Qh5 gxh5,299,27,17,0
+e3 b5 Bxb5 g6 Bxd7 Kxd7 Qh5 gxh5 g4,291,27,17,0
+e3 b5 Bxb5 g6 Bxd7 Kxd7 Qh5 gxh5 g4 hxg4,290,27,17,0
+e3 b5 Bxb5 g6 Bxd7 Qxd7,319,37,24,1
+e3 b5 Bxb5 h5,12605,1512,723,45
+e3 b5 Bxb5 h5 Bxd7,11154,1332,636,36
+e3 b5 Bxb5 h5 Bxd7 Bxd7,341,46,26,0
+e3 b5 Bxb5 h5 Bxd7 Bxd7 Qxh5,340,46,26,0
+e3 b5 Bxb5 h5 Bxd7 Bxd7 Qxh5 Rxh5,339,46,26,0
+e3 b5 Bxb5 h5 Bxd7 Kxd7,5501,610,284,17
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5,5501,610,284,17
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5,5498,609,284,17
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Na3,417,66,34,1
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Na3 Rxh2,417,66,34,1
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Nc3,464,37,21,2
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Nc3 Rxh2,464,37,21,2
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Ne2,382,70,31,0
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Ne2 Rxh2,382,70,31,0
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Nh3,1219,150,42,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 Nh3 Rxh3,1219,150,42,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 a4,401,43,21,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 a4 Rxh2,401,43,21,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 b3,376,34,19,1
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 b3 Rxh2,375,34,19,1
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 c4,728,47,33,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 c4 Rxh2,728,47,33,3
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 d3,210,32,19,0
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 d3 Rxh2,210,32,19,0
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 h4,596,54,27,2
+e3 b5 Bxb5 h5 Bxd7 Kxd7 Qxh5 Rxh5 h4 Rxh4,596,54,27,2
+e3 b5 Bxb5 h5 Bxd7 Nxd7,906,99,47,2
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5,903,99,47,2
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5 Rxh5,903,99,47,2
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5 Rxh5 Nh3,246,39,12,0
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5 Rxh5 Nh3 Rxh3,246,39,12,0
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5 Rxh5 c4,201,8,6,0
+e3 b5 Bxb5 h5 Bxd7 Nxd7 Qxh5 Rxh5 c4 Rxh2,201,8,6,0
+e3 b5 Bxb5 h5 Bxd7 Qxd7,4402,577,279,17
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5,4396,575,279,17
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Qxd2,984,115,59,4
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Qxd2 Bxd2,321,36,21,2
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Qxd2 Bxd2 Rxh5,321,36,21,2
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Qxd2 Kxd2,377,44,19,2
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Qxd2 Kxd2 Rxh5,377,44,19,2
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5,3412,460,220,13
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 Na3,200,24,17,1
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 Nh3,666,105,41,3
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 Nh3 Rxh3,447,67,24,3
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 g4,1773,208,118,4
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 g4 Qxg4,1643,193,110,4
+e3 b5 Bxb5 h5 Bxd7 Qxd7 Qxh5 Rxh5 h3,236,25,7,2
+e3 b5 Bxb5 h5 Qxh5,1449,179,87,9
+e3 b5 Bxb5 h5 Qxh5 Rxh5,1448,179,87,9
+e3 b5 Bxb5 h5 Qxh5 Rxh5 Bxd7,1445,179,87,9
+e3 b5 Bxb5 h5 Qxh5 Rxh5 Bxd7 Kxd7,657,65,30,5
+e3 b5 Bxb5 h5 Qxh5 Rxh5 Bxd7 Qxd7,328,53,26,2
+e3 b5 Bxb5 h5 Qxh5 Rxh5 Bxd7 Rxh2,309,35,19,2
+e3 b5 Bxb5 h5 Qxh5 Rxh5 Bxd7 Rxh2 Rxh2,256,28,17,2
+e3 b5 Bxb5 h6,528,66,40,2
+e3 b5 Bxb5 h6 Bxd7,528,66,40,2
+e3 b5 Bxb5 h6 Bxd7 Nxd7,301,30,14,1

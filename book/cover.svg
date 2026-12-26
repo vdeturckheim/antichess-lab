@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2400" viewBox="0 0 1600 2400">
+<title>How to Statistically Win at Antichess</title>
+<defs>
+<pattern id="squares" width="360" height="360" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><rect width="360" height="360" fill="#00746a"/><path fill="#0b8579" d="M0 0h180v180H0zM180 180h180v180H180z"/></pattern>
+<clipPath id="art"><rect x="0" y="1030" width="1600" height="1040"/></clipPath>
+</defs>
+<rect width="1600" height="2400" fill="#102c3b"/>
+<g font-family="DejaVu Sans" fill="#faf4df">
+<path d="M110 118H1490" stroke="#6da497" stroke-width="4"/>
+<text x="110" y="210" font-weight="bold" font-size="46" fill="#fdc461" letter-spacing="9">ANTICHESS LAB</text>
+<text x="1490" y="210" text-anchor="end" font-size="42" letter-spacing="6">FIELD GUIDE  /  01</text>
+<g font-family="DejaVu Serif" font-weight="bold" font-size="166">
+<text x="100" y="452">How to</text>
+<text x="100" y="663" fill="#fdc461">Statistically</text>
+<text x="100" y="873" font-size="150">Win at Antichess</text>
+</g>
+<g clip-path="url(#art)">
+<rect x="0" y="1030" width="1600" height="1040" fill="url(#squares)"/>
+<circle cx="798" cy="1550" r="449" fill="#ffcb70"/>
+<g transform="translate(818 1555) rotate(162)">
+<path fill="#102c3b" d="M-227 287Q-173 220 -168 99L-354 -234 -136 -86 -188 -328 -48 -97 0 -374 68 -103 191 -334 141 -70 355 -234 172 99Q171 206 234 287Z"/>
+<g fill="#102c3b"><circle cx="-353" cy="-237" r="38"/><circle cx="-188" cy="-325" r="38"/><circle cy="-369" r="38"/><circle cx="190" cy="-325" r="38"/><circle cx="352" cy="-237" r="38"/><rect x="-278" y="308" width="556" height="77" rx="33"/></g>
+<path d="M-204 221Q0 183 204 221M-168 113Q0 74 168 113" stroke="#ffcb70" stroke-width="19" fill="none"/>
+</g>
+<path d="M0 1970L327 1643M1273 1457L1600 1130" fill="none" stroke="#f8f5e6" stroke-width="18"/>
+<path d="M345 1740L345 1625 230 1625M1255 1360L1255 1475 1370 1475" stroke="#f8f5e6" stroke-width="18" fill="none"/>
+</g>
+<text x="110" y="2212" font-size="60" font-weight="bold">What to study first</text>
+<text x="110" y="2302" font-size="52">Opening data, forced wins and practical drills</text>
+</g></svg>

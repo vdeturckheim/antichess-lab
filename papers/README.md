@@ -6,6 +6,7 @@ These papers report experiments and proofs from this repository. They have not b
 
 | Paper | Main result | Evidence |
 |---|---|---|
+| [How to Statistically Win at Antichess](how-to-statistically-win-at-antichess.md) | Four cards reached 83.0% of games after 1.e3 and 72.5% of White starts in a month held out for testing. | [Ebook](../book/) · [Lichess analysis](../bench/pareto/) |
 | [What can a human memorize?](scripts.md) | White can force every subsequent Black move after 11 of 400 opening pairs. One script works against both 1.e3 d5 and 1.e3 d6. | [Census and drills](../human/) |
 | [Last queens and bishop draws](geometry.md) | Four squares guarantee an immediate queen offer under pawnless conditions. Bishop promotion saves a separate family of positions. | [Queen census](../bench/lastman/) · [183 draws](../bench/fortress/) |
 | [What would settle 1.c4?](c4.md) | White has verified strategies against four of 20 first replies. The opening remains unresolved here. | [First replies](../bench/c4root/plus/) |

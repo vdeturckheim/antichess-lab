@@ -1,0 +1,7 @@
+practice1 1n1qkbnr/1pp1pppp/8/3p4/8/r2PPb2/7P/8 h2
+practice2 rnb1kbnr/pppp1ppp/8/4P1q1/8/8/PPP1PPPP/RNBQKBNR g5
+queen rnbqkbnr/ppp1pppp/8/3p4/6Q1/4P3/PPPP1PPP/RNB1KBNR g4 c8
+fork rn1qkbnr/p1pppppp/b7/1B6/8/4P3/PPPP1PPP/RNBQK1NR b5
+four rnbqkbnr/p1pB1ppp/4p3/8/8/4P3/PPPP1PPP/RNBQK1NR d7
+five rn3bnr/p1p1pBpp/8/8/8/4P3/PPPq1P1P/RNBQK1Nb d2
+offer rnbqkbnr/pppp1ppp/B3p3/8/8/4P3/PPPP1PPP/RNBQK1NR a6

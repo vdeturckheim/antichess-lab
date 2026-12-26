@@ -6,6 +6,7 @@ For the original four-piece benchmark, see [CPU and CUDA across 295 material cla
 
 | Question | Experiment | Supporting material |
 |---|---|---|
+| What should a player study first? | [Opening frequency and wins](../papers/how-to-statistically-win-at-antichess.md) | [Lichess holdout](pareto/) · [Field guide](../book/) |
 | What is proved after 1.c4? | [All 20 first replies](c4root/) | [Certificates and trials](c4root/plus/) |
 | Can 1...b5 refute 1.c4? | [Swiss opening](openhunt/) and [5.Qc2](qc/) | [Qxa2 branch](swiss/), [Qxd2 branch](qxd2/), [alternative defenses](swiss-white/) |
 | Which deeper lines are covered? | [Knight sacrifice](knight/) and [bishop line](bishop/) | [Knight results](knight/results/) and [bishop manifest](bishop/certificates.tsv) |
