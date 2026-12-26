@@ -24,7 +24,23 @@ fen=$(build/paths fen "$start" $root)
 {
   awk -v d="$d/" -v b="$base" '$1!="?"{f=$1;sub(/^[^ ]+ /,"");print d f,b,$0}' "$d/prev"
   cat "$d"/k*/*.row
-} |awk -v p="$root " '($1~/\.json$/||$1~/kGraph[^/]*\/.*\.dag$/){file=$1;sub(/^[^ ]+ /,"");if(index($0,p)==1)print file,substr($0,length(p)+1)}' |
+  if (( ${BA6:-0} >= 1 ));then
+    candidates=("$d"/bGraph*/*.row)
+    if [[ ${BA6:-0} == 2 ]];then
+      candidates+=("$d"/cGraph*/*.row)
+      candidates+=("$d"/{b,c}Black*/*.row)
+    fi
+    if compgen -G "$d/*.alias" >/dev/null;then
+      awk -F'\t' 'FILENAME~/\.alias$/ {b[$1,++n[$1]]=$2;next}
+        FILENAME~/Black/{sub(/^[^ ]+ /,"! " )}
+        NF{print;f=$0;sub(/ .*/,"",f);p=substr($0,length(f)+2);
+           q=p;while(length(q)){if(q in n)for(i=1;i<=n[q];i++)print f" "b[q,i]substr(p,length(q)+1)
+             if(!sub(/ [^ ]+$/,"",q))break}}' "$d"/*.alias "${candidates[@]}"
+    else
+      cat "${candidates[@]}"
+    fi
+  fi
+} |awk -v p="$root " '($1=="!"||$1~/\.json$/||$1~/[kbc]Graph[^/]*\/.*\.dag$/){file=$1;sub(/^[^ ]+ /,"");if(index($0,p)==1)print file,substr($0,length(p)+1)}' |
   "$d/white" select "$fen" >"$d/plan"
 rm -f "$d/joined.dag"
 if grep '^?' "$d/plan";then exit 0;fi

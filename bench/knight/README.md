@@ -16,6 +16,8 @@ After 8.Qxc8 Rxc8 9.b6, White wins after 9...Rxc1 (79 nodes).
 The other two captures, 9...axb6 and 9...Nxb6, remain open in our search.
 Neither branch establishes the result of 6.Kxd2 or 1.c4.
 
+The [follow-up on 10...Ba6](BA6.md) includes further White wins, counterproofs and [geometric bounds against a lone bishop](OPPOSITE.md).
+
 The first checkpoint contains **1,641 independently checked certificates**
 (1,533 White and 108 Black), including overlapping subproblems. In 2,617
 recorded trials on 2,528 UCI prefixes, search workers expanded 19,643,477,687
