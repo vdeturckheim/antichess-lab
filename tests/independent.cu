@@ -56,6 +56,7 @@ int replay(const Node *tree, int size, Position p) {
   return tree[0].proof ? -1 : 1;
 }
 } // namespace anti
+#ifndef ANTICHESS_INDEPENDENT_KERNELS_ONLY
 int main(int argc, char **argv) {
   int pieces = argc > 1 ? std::stoi(argv[1]) : 3;
   if (pieces != 3 && pieces != 4)
@@ -161,3 +162,4 @@ int main(int argc, char **argv) {
   cudaFree(lookup);
   cudaFree(states);
 }
+#endif
