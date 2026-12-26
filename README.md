@@ -2,7 +2,7 @@
 
 An open research project on **finding and checking winning strategies in antichess**. The C++ and CUDA engines search from a position. The Rust tools probe endgame tables and check results against independent data.
 
-[Research papers](papers/README.md) · [Experiments and raw data](bench/README.md) · [Solver reference](papers/reference.md) · [Contributing](CONTRIBUTING.md)
+[Practice proven openings](human/) · [Research papers](papers/README.md) · [Experiments and raw data](bench/README.md) · [Solver reference](papers/reference.md) · [Contributing](CONTRIBUTING.md)
 
 ## What have we learned?
 

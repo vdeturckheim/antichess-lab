@@ -10,6 +10,9 @@ struct Replay {
   std::string_view json;
   std::vector<Position> path;
   size_t nodes = 0;
+#ifdef HUMAN_STUDY
+  Study study;
+#endif
   bool take(std::string_view token) {
     if (!json.starts_with(token))
       return false;
@@ -65,6 +68,9 @@ struct Replay {
       if (j == choices.count)
         throw std::runtime_error("illegal or duplicate move");
       Move m = choices.items[j];
+#ifdef HUMAN_STUDY
+      study.visit(p, uci(m), win, choices.count, path.size());
+#endif
       choices.items[j] = choices.items[--choices.count];
       json.remove_prefix(len);
       expect(R"(","proof":)");
@@ -74,6 +80,7 @@ struct Replay {
         throw std::runtime_error("child result mismatch");
       expect("}");
     }
+
     path.pop_back();
     expect("]}");
     return win;
@@ -95,7 +102,12 @@ int main(int argc, char **argv) try {
   bool win = r.check(parse(argv[1]), clock);
   if (!r.json.empty())
     throw std::runtime_error("trailing input");
+#ifdef HUMAN_STUDY
+  if (!win) throw std::runtime_error("expected a winning root");
+  r.study.report(r.nodes);
+#else
   std::cout << (win ? "win" : "loss") << "," << r.nodes << '\n';
+#endif
   return 0;
 } catch (const std::exception &e) {
   std::cerr << e.what() << '\n';

@@ -1,0 +1,16 @@
+d1g4 c8g4
+e1d1 g4d1
+a2a4 d1c2
+b1a3 c2a4
+b2b3 a4b3
+a3c2 b3c2
+a1a7 a8a7
+f1d3 c2d3
+g1e2 d3e2
+h1f1 e2f1
+f2f3 f1g2
+d2d3 g2f3
+c1a3 a7a3
+h2h3 a3d3
+h3h4 d3e3
+h4h5 f3h5
