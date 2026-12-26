@@ -6,6 +6,9 @@
 #include "../guidance/order.hpp"
 #endif
 #undef main
+#ifdef FAIRY_ORDER
+#include "../fairy/hints.hpp"
+#endif
 #ifdef HARD_SEED
 #include "seed.hpp"
 #define MERGE_LIBRARY
@@ -203,8 +206,12 @@ struct Discount : Dag {
     return Dag::find(b, depth, pn, dn);
   }
   void permute(const Board &b, MoveBuffer<MaxMoves> &moves, [[maybe_unused]] U layer) const {
-    if (!order)
+    if (!order) {
+#ifdef FAIRY_ORDER
+      fairy::rank(b, moves);
+#endif
       return;
+    }
     U state = (graft::address(b, 31) ^ order) | 1;
     for (int i = moves.count - 1; i > 0; --i) {
       state ^= state << 13;
@@ -214,6 +221,9 @@ struct Discount : Dag {
     }
 #ifdef GUIDED_ORDER
     guidance::rank(b, moves, layer);
+#endif
+#ifdef FAIRY_ORDER
+    fairy::rank(b, moves);
 #endif
   }
 #endif
@@ -405,7 +415,13 @@ int main(int argc, char **argv) try {
   if (auto seed = getenv("MOVE_ORDER"))
     d.order = std::stoul(seed);
 #endif
+#ifdef FAIRY_ORDER
+  if (auto path = getenv("FAIRY_PV")) fairy::load(p, path);
+#endif
   d.search(1, Board(p), infinity, infinity, 0, 0);
+#ifdef FAIRY_ORDER
+  std::cerr << "#fairy " << fairy::hits << "\n";
+#endif
 #ifdef GUIDED_ORDER
   std::cerr << "#guidance " << guidance::ranked << " " << guidance::evaluated << "\n";
 #endif

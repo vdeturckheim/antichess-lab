@@ -1,0 +1,38 @@
+info string classical evaluation enabled
+info depth 1 seldepth 1 multipv 1 score cp 69 nodes 8 nps 8000 tbhits 0 time 1 pv f6e7 d8e7
+info depth 1 seldepth 1 multipv 2 score cp -1000 nodes 8 nps 8000 tbhits 0 time 1 pv f6g7
+info depth 2 seldepth 3 multipv 1 score cp 69 nodes 24 nps 24000 tbhits 0 time 1 pv f6e7 d8e7 f2f3
+info depth 2 seldepth 2 multipv 2 score cp -669 nodes 24 nps 24000 tbhits 0 time 1 pv f6g7 e6e5 g7h8
+info depth 3 seldepth 4 multipv 1 score cp 76 nodes 78 nps 78000 tbhits 0 time 1 pv f6e7 d8e7 g2g3 h7h5
+info depth 3 seldepth 3 multipv 2 score cp -546 nodes 78 nps 78000 tbhits 0 time 1 pv f6g7 e6e5 g7e5
+info depth 4 seldepth 5 multipv 1 score cp -92 nodes 308 nps 308000 tbhits 0 time 1 pv f6e7 d8e7 g2g3 g7h6 h2h3
+info depth 4 seldepth 6 multipv 2 score cp -327 nodes 308 nps 308000 tbhits 0 time 1 pv f6g7 e6e5 g7e5
+info depth 5 seldepth 6 multipv 1 score cp 99 nodes 432 nps 432000 tbhits 0 time 1 pv f6e7 d8e7
+info depth 5 seldepth 5 multipv 2 score cp -92 nodes 432 nps 432000 tbhits 0 time 1 pv f6g7 e6e5 g7e5
+info depth 6 seldepth 9 multipv 1 score cp 169 nodes 859 nps 429500 tbhits 0 time 2 pv f6e7 d8e7 a2b2 g7b2 d1c1 b2c1 f2f3 e6e5
+info depth 6 seldepth 8 multipv 2 score cp 7 nodes 859 nps 429500 tbhits 0 time 2 pv f6g7 e6e5 g7h8 f7f6 h8f6
+info depth 7 seldepth 10 multipv 1 score cp 330 nodes 1176 nps 588000 tbhits 0 time 2 pv f6e7 d8e7 a2b2 g7b2 d1c1 b2c1 f2f3 f7f6
+info depth 7 seldepth 10 multipv 2 score cp -469 nodes 1176 nps 588000 tbhits 0 time 2 pv f6g7 e6e5 g7e5 d8d7 e5h8 d7c7 a6a7 f7f6
+info depth 8 seldepth 16 multipv 1 score cp 192 nodes 3585 nps 896250 tbhits 0 time 4 pv f6e7 d8e7 e2e4 g7a1 a2a1 e7d7 d1d2 d7d6 a6a7
+info depth 8 seldepth 14 multipv 2 score mate -7 nodes 3585 nps 896250 tbhits 0 time 4 pv f6g7 d8c7 g7h8 e6e5 h8e5 c7d6 e5d6 h7h5 d6e7 h5h4 e7h4 f7f6 h4f6
+info depth 9 seldepth 15 multipv 1 score cp 231 nodes 10174 nps 1017400 tbhits 0 time 10 pv f6e7 d8e7 e2e4 g7b2 a2b2 h8f8 g1h3 f8e8
+info depth 9 seldepth 14 multipv 2 score mate -7 nodes 10174 nps 1017400 tbhits 0 time 10 pv f6g7 d8c7 g7h8 e6e5 h8e5 c7d6 e5d6 h7h5 d6e7 h5h4 e7h4 f7f6 h4f6
+info depth 10 seldepth 15 multipv 1 score cp 258 nodes 13993 nps 1076384 tbhits 0 time 13 pv f6e7 d8e7 e2e4 g7b2 a2b2 e7d7 b2a2 d7c6 f1b5 c6b5 a2d2 b5a6 g1h3
+info depth 10 seldepth 14 multipv 2 score mate -7 nodes 13993 nps 1076384 tbhits 0 time 13 pv f6g7 d8c7 g7h8 e6e5 h8e5 c7d6 e5d6 h7h5 d6e7 h5h4 e7h4 f7f6 h4f6
+info depth 11 seldepth 19 multipv 1 score cp 313 nodes 28247 nps 1086423 tbhits 0 time 26 pv f6e7 d8e7 b4b5 g7h6 a2d2 h6d2 d1d2 h8e8 b5b6 e7d7 e2e3
+info depth 11 seldepth 14 multipv 2 score mate -6 nodes 28247 nps 1086423 tbhits 0 time 26 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 12 seldepth 19 multipv 1 score cp 368 nodes 46092 nps 1124195 tbhits 0 time 41 pv f6e7 d8e7 b4b5 e7d7 b5b6 g7a1 a2a1 e6e5 d1c2
+info depth 12 seldepth 12 multipv 2 score mate -6 nodes 46092 nps 1124195 tbhits 0 time 41 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 13 seldepth 24 multipv 1 score cp 430 nodes 144261 nps 1127039 tbhits 0 time 128 pv f6e7 d8e7 b4b5 g7f6 e2e4 f6e5 g1h3 e5h2 h1h2 h8e8 b5b6 e7d7 b6b7 e8c8 b7c8k
+info depth 13 seldepth 12 multipv 2 score mate -6 nodes 144261 nps 1127039 tbhits 0 time 128 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 14 seldepth 29 multipv 1 score cp 425 nodes 322593 nps 1124017 tbhits 0 time 287 pv f6e7 d8e7 b4b5 g7f6 b5b6 e7d6 e2e4 f6a1 a2a1 e6e5 h2h4 f7f5 e4f5 e5e4 f1d3 e4d3 d1c2 d3c2 a1d1
+info depth 14 seldepth 12 multipv 2 score mate -6 nodes 322593 nps 1124017 tbhits 0 time 287 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 15 seldepth 28 multipv 1 score cp 438 nodes 558878 nps 1133626 tbhits 0 time 493 pv f6e7 d8e7 b4b5 g7f6 b5b6 e7d6 e2e4 f6b2 a2b2 e6e5 b6b7 f7f5 e4f5 h8a8 b7a8k e5e4 f1d3
+info depth 15 seldepth 12 multipv 2 score mate -6 nodes 558878 nps 1133626 tbhits 0 time 493 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 16 seldepth 24 multipv 1 score cp 492 nodes 844821 nps 1289803 tbhits 0 time 655 pv f6e7 d8e7 b4b5 g7f6 b5b6 e7d6 e2e4 d6d5 e4d5 e6d5 a2b2 f6b2 g1h3 b2c1 d1c1 d5d4 h3f4 d4d3 f4d3 h7h6
+info depth 16 seldepth 12 multipv 2 score mate -6 nodes 844821 nps 1289803 tbhits 0 time 655 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 17 seldepth 36 multipv 1 score cp 566 nodes 2151532 nps 1643645 hashfull 166 tbhits 0 time 1309 pv f6e7 d8e7 b4b5 g7f6 b5b6 f6g5 a2d2 g5d2 d1d2 h8f8 e2e3 e7d7 h2h3 f8e8 h3h4 e8d8 e3e4 d8f8 h1h3 h7h5
+info depth 17 seldepth 12 multipv 2 score mate -6 nodes 2151532 nps 1643645 hashfull 166 tbhits 0 time 1309 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+info depth 18 seldepth 32 multipv 1 score cp 550 nodes 3000198 nps 1735221 hashfull 232 tbhits 0 time 1729 pv f6e7 d8e7
+info depth 17 seldepth 12 multipv 2 score mate -6 nodes 3000198 nps 1735221 hashfull 232 tbhits 0 time 1729 pv f6g7 e7f5 g7h8 e6e5 h8e5 f7f6 e5f6 h7h5 f6d8 f5h4 d8h4
+bestmove f6e7 ponder d8e7

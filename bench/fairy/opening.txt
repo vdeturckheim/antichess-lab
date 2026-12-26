@@ -1,0 +1,7 @@
+root 3k1b1r/3nnppp/P3p3/8/1P6/8/R2KPPPP/2B2BNR w - - 1 12
+kc2 3k1b1r/3nnppp/P3p3/8/1P6/8/R1K1PPPP/2B2BNR b - - 2 12
+e4 3k1b1r/3nnppp/P3p3/8/1P2P3/8/R2K1PPP/2B2BNR b - e3 0 12
+kd1 3k1b1r/3nnppp/P3p3/8/1P6/8/R3PPPP/2BK1BNR b - - 2 12
+xd2d1d7c5	3k1b1r/4nppp/P3p3/2n5/1P6/8/R3PPPP/2BK1BNR w - - 3 13
+xd2d1g7g5	3k1b1r/3nnp1p/P3p3/6p1/1P6/8/R3PPPP/2BK1BNR w - g6 0 13
+xd2d1d8c7	5b1r/2knnppp/P3p3/8/1P6/8/R3PPPP/2BK1BNR w - - 3 13
