@@ -1,0 +1,32 @@
+# Proving 1.c4 in antichess
+
+**Open.** This is a map of the proof obligations and the evidence we can replay. Every count below is local to a position. Adding the counts or interpreting them as a percentage of the search completed would be misleading.
+
+| Question | Evidence | What remains |
+|---|---|---|
+| Can White win after 1.c4? | [Four winning strategies](../bench/c4root/plus/) against b6, d6, e5 and f5. [Smaller f5 proof](../bench/c4root/later/). | Win against each of 16 remaining first replies. |
+| Can Black win by 1...b5 2.cxb5 d6? | The capture is forced. [12 of 22 White moves lose](../bench/c4root/check-d6.sh), including [3.f3 Bg4](../bench/c4root/f3.json.gz). | Na3, Qc2, Qa4, a3, a4, b3, b4, f4, g4 and b6. A White win on even one would rule out this defense. |
+| Is 3.Qa4 Nf6 a way through? | [White wins with 4.Qxa7 Rxa7 5.b6](../bench/c4root/later/). | Black can choose another third move. |
+| What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | Evaluate each of Black's four queen captures. |
+
+## Why the a-pawn matters
+
+Follow the proposed line below. The branches are research choices unless explicitly identified as compulsory.
+
+```text
+1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxa2 6.Rxa2 Bc5
+7.Qxh7 Bxf2 8.Qxg7 Bxe1 9.Qxh8 Bxd2 10.Qxg8 Bxc1 11.Qxe8 Bxb2
+12.Rxb2 a5 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3
+```
+
+Here a White win requires **16.b6 cxb6 17.Ba6**. The [23 exclusion proofs](../bench/c4root/bridge/) defeat every White deviation on moves 16 and 17. Black has exactly three legal captures on a6. A White strategy must cover all three. A single Black win there would defeat this particular White plan after 15...axb3.
+
+## Reproduce
+
+From the repository root on a system with Bash, a C++23 compiler, gzip and tar, run the following.
+
+```sh
+bash proving-c4/verify.sh
+```
+
+The [paper](../papers/c4.md) explains the search budgets, negative results and prior work. The [experiment log](../bench/c4root/) contains the underlying measurements. A timeout never establishes a draw. A refutation deep in this tree does not settle 1.c4.

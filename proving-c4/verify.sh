@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bash tests/c4-evidence.sh
+bash bench/c4root/check-later.sh
+bash bench/c4root/bridge/replay.sh

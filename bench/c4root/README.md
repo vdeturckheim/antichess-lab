@@ -45,3 +45,9 @@ The six-ply pass solved 696 of 1,593 subsearches. Even 950 million slots each fa
 From the [Bc5 gap](../swiss), 7.Qxh7 Bxf2 8.Rxa7 Rxa7 9.Qxg7 Bxg1 10.Rxg1 Rxh2 11.Qxg8 Rxg2 12.Qxe8 Rxg1 13.Qxc8 Rxf1 14.Qxb8 Rxe1 15.Qxa7 Rxc1 16.Qxc7 Rxc7 leads to four White pawns against a rook and two pawns. After **17.b6**, seven of fourteen replies have checked White strategies. The other seven remain open. Use `bash bench/c4root/rook.sh` to reconstruct this line, solve six short cases with bounded minimax and replay the [63,617-node DFPN certificate](f6.json.gz) for 17...f6. The bounded search stores a winning depth and an unsuccessful depth per board. A depth limit never proves a loss.
 
 For the larger trials run `bash bench/c4root/follow.sh` separately with arguments `rook`, `pair` and `steer` after the preceding stages. Those command sequences were run in stages on the research host. To export just the completed runs included here use `EXTRA='shared six b6 hold sharp pair' bash bench/c4root/export.sh`. The iterative pair and steer waves are excluded from this snapshot.
+
+### Testing a Black win after 2...d6
+
+The [1.c4 paper](../../papers/c4.md) explains why a complete strategy after 1.c4 b5 2.cxb5 d6 would refute the entire first move. The [11 deeper trials](d6.csv) added [3.f3 Bg4](f3.json.gz) to the earlier set. Run `bash tests/c4-evidence.sh` to audit the paper's search totals and regenerate both reply sets. It also replays the four White first-reply strategies and 12 Black strategies under 2...d6. Use `bash bench/c4root/black.sh` for a new search on ARM64 after building build/replay with the screen script.
+
+Follow the [1.c4 proof map](../../proving-c4/) for the next branches and the combined verification command.
