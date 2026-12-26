@@ -159,6 +159,7 @@ struct Replay {
   }
 };
 } // namespace cert
+#ifndef E4_LIBRARY
 int main(int argc,char**argv)try{
  using namespace cert;
  if (argc==2) {detail.open(argv[1]);check(bool(detail),"cannot write detail");detail<<"white_move,black_reply,expanded,max_plies\n";}
@@ -194,3 +195,4 @@ int main(int argc,char**argv)try{
   }
  }
 }catch(std::exception&e){std::cerr<<e.what()<<"\n";return 1;}
+#endif
