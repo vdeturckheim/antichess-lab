@@ -1,0 +1,528 @@
+qxAttack/11.dag	black	169	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 g5f6
+qxAttack/12.dag	black	33	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7h7
+qxAttack/13.dag	black	51	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f8
+qxAttack/14.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7e8
+qxAttack/15.dag	black	152	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7e6
+qxAttack/4.dag	black	200	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 g5f6
+qxAttack/5.dag	black	106	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 f7h7
+qxAttack/6.dag	black	57	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 f7f8
+qxAttack/7.dag	black	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 f7e8
+qxAttack/8.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 f7e6
+qxAttack/9.dag	black	109	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2e2 f7f6
+qxBack/1.json	white	125	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e6e5
+qxBack/10.json	white	961	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 f7f5
+qxBack/11.json	white	25386	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 g7g6
+qxBack/12.json	white	164	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 g7g5
+qxBack/13.json	white	19615	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 h7h6
+qxBack/14.json	white	6489	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 h7h5
+qxBack/15.json	white	4795	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a8b8
+qxBack/16.json	white	339	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 c8b7
+qxBack/18.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 c8d7
+qxBack/19.json	white	143	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 g8h6
+qxBack/20.json	white	146	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 g8f6
+qxBack/21.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e6e5
+qxBack/22.json	white	285	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 a7a6
+qxBack/23.json	white	159	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 a7a5
+qxBack/24.json	white	237	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 c7c6
+qxBack/25.json	white	237	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 c7c5
+qxBack/26.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7g8
+qxBack/27.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7g6
+qxBack/28.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7f5
+qxBack/29.json	white	604	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7d5
+qxBack/31.json	white	104	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 f7f6
+qxBack/32.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 f7f5
+qxBack/33.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 g7g6
+qxBack/34.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 g7g5
+qxBack/36.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h5
+qxBack/37.json	white	1876	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 a8b8
+qxBack/38.json	white	102	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 c8b7
+qxBack/39.json	white	67	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 c8a6
+qxBack/4.json	white	164	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e7e8
+qxBack/40.json	white	67	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 c8d7
+qxBack/41.json	white	57	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h8g8
+qxBack/42.json	white	316	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e6e5
+qxBack/43.json	white	7335	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 a7a6
+qxBack/44.json	white	8140	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 a7a5
+qxBack/45.json	white	164	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e7g8
+qxBack/46.json	white	147	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e7g6
+qxBack/47.json	white	115	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e7f5
+qxBack/48.json	white	128	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e7d5
+qxBack/49.json	white	120	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e7c6
+qxBack/5.json	white	134	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e7d8
+qxBack/50.json	white	5374	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 f7f6
+qxBack/51.json	white	201	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 f7f5
+qxBack/52.json	white	13788	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 g7g6
+qxBack/53.json	white	110	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 g7g5
+qxBack/55.json	white	430	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 h7h5
+qxBack/57.json	white	22372	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 c8b7
+qxBack/59.json	white	2049	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 c8d7
+qxBack/6.json	white	241	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e7d7
+qxBack/60.json	white	24310	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e8d8
+qxBack/61.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 e8d7
+qxBack/63.json	white	37	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 e6e5
+qxBack/64.json	white	128	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 a7a6
+qxBack/65.json	white	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 a7a5
+qxBack/66.json	white	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 f7f6
+qxBack/68.json	white	57	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 g7g6
+qxBack/7.json	white	9091	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e7d6
+qxBack/71.json	white	187	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 h7h5
+qxBack/73.json	white	45	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 b8c6
+qxBack/74.json	white	68	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 b8a6
+qxBack/77.json	white	308	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 e8e7
+qxBack/79.json	white	80	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 f8d6
+qxBack/8.json	white	182	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 e7f6
+qxBack/80.json	white	82	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 f8c5
+qxBack/81.json	white	91	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 f8b4
+qxBack/82.json	white	25	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 f8a3
+qxBack/84.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2a2 a1a2 g8f6
+qxBack/9.json	white	16388	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 f7f6
+qxBack/91.json	white	37	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7b8 b2a2 b8a7 a2a1
+qxBishop/3.dag	black	4676	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 c7b8
+qxBishop/4.dag	black	45	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 c7a7
+qxBrick/5.json	white	10029	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e7c6
+qxBrick/6.json	white	432	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 a8b8
+qxCheck/1.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 e6e5
+qxCheck/10.json	white	674	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 h7h6
+qxCheck/11.json	white	72	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 h7h5
+qxCheck/14.json	white	190	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8a6
+qxCheck/15.json	white	56	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8d7
+qxCheck/16.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 e8d8
+qxCheck/17.json	white	128	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 e8d7
+qxCheck/18.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 e8e7
+qxCheck/19.json	white	210	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8e7
+qxCheck/2.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6g8
+qxCheck/21.json	white	128	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8c5
+qxCheck/22.json	white	52	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8b4
+qxCheck/23.json	white	1014	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8a3
+qxCheck/24.json	white	210	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8g7
+qxCheck/25.json	white	56	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8h6
+qxCheck/26.json	white	105	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 h8g8
+qxCheck/27.json	white	28	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 f6d7
+qxCheck/28.json	white	27	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 b8d7
+qxCheck/3.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6h5
+qxCheck/4.json	white	271	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6g4
+qxCheck/5.json	white	225	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6e4
+qxCheck/6.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6d5
+qxCheck/7.json	white	108	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f6d7
+qxCheck/8.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a7a6
+qxCheck/9.json	white	118	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a7a5
+qxCross/1.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e6e5
+qxCross/10.json	white	185	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 h7h6
+qxCross/11.json	white	99	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 h7h5
+qxCross/12.json	white	190	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8d7
+qxCross/14.json	white	117	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8a6
+qxCross/15.json	white	133	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8b7
+qxCross/16.json	white	50	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8a6
+qxCross/18.json	white	233	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d8
+qxCross/2.json	white	210	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6g8
+qxCross/20.json	white	146	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8e7
+qxCross/21.json	white	72	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8e7
+qxCross/22.json	white	206	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8d6
+qxCross/23.json	white	1318	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8c5
+qxCross/24.json	white	281	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8b4
+qxCross/25.json	white	114	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8a3
+qxCross/26.json	white	72	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8g7
+qxCross/27.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f8h6
+qxCross/28.json	white	494	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 h8g8
+qxCross/3.json	white	222	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6h5
+qxCross/4.json	white	146	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6g4
+qxCross/5.json	white	56	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6e4
+qxCross/6.json	white	245	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6d5
+qxCross/7.json	white	245	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 f6d7
+qxCross/8.json	white	166	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 a7a6
+qxCross/9.json	white	152	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 a7a5
+qxCut/1.json	white	414	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g5g4
+qxCut/10.json	white	571	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 b8c6
+qxCut/11.json	white	75	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 b8a6
+qxCut/12.json	white	356	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 c8b7
+qxCut/13.json	white	77	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 c8a6
+qxCut/14.json	white	105	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 c8d7
+qxCut/15.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 e8d8
+qxCut/16.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 e8d7
+qxCut/17.json	white	5475	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 e8e7
+qxCut/18.json	white	329	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8e7
+qxCut/19.json	white	74	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8d6
+qxCut/2.json	white	74	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 e6e5
+qxCut/20.json	white	6829	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8c5
+qxCut/21.json	white	42	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8b4
+qxCut/22.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8a3
+qxCut/23.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8g7
+qxCut/24.json	white	329	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f8h6
+qxCut/25.json	white	5630	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8h6
+qxCut/28.json	white	505	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 e6e5
+qxCut/29.json	white	187	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 a7a6
+qxCut/3.json	white	187	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 a7a6
+qxCut/30.json	white	599	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 a7a5
+qxCut/31.json	white	412	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 c7c6
+qxCut/32.json	white	412	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 c7c5
+qxCut/33.json	white	281	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f7f6
+qxCut/34.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f7f5
+qxCut/35.json	white	1239	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 h7h6
+qxCut/37.json	white	176	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 b8d7
+qxCut/39.json	white	267	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 b8a6
+qxCut/4.json	white	357	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 a7a5
+qxCut/40.json	white	356	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 c8b7
+qxCut/41.json	white	77	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 c8a6
+qxCut/42.json	white	105	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 c8d7
+qxCut/43.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 e8d8
+qxCut/44.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 e8d7
+qxCut/45.json	white	1021	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 e8e7
+qxCut/46.json	white	329	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8e7
+qxCut/47.json	white	323	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8d6
+qxCut/48.json	white	1936	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8c5
+qxCut/49.json	white	42	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8b4
+qxCut/5.json	white	213	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f7f6
+qxCut/50.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8a3
+qxCut/51.json	white	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8g7
+qxCut/52.json	white	140	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 f8h6
+qxCut/53.json	white	78	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 g8h6
+qxCut/55.json	white	885	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 g8e7
+qxCut/57.json	white	92	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e6e5
+qxCut/58.json	white	1825	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 a7a6
+qxCut/59.json	white	66	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 a7a5
+qxCut/6.json	white	626	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 f7f5
+qxCut/60.json	white	170	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e7g8
+qxCut/61.json	white	1880	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e7g6
+qxCut/62.json	white	100	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e7f5
+qxCut/63.json	white	105	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e7d5
+qxCut/64.json	white	157	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e7c6
+qxCut/65.json	white	64	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 f7f6
+qxCut/66.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 f7f5
+qxCut/67.json	white	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 g7g6
+qxCut/68.json	white	138	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 g7g5
+qxCut/69.json	white	83	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 h7h6
+qxCut/7.json	white	1239	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 h7h6
+qxCut/70.json	white	78	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 h7h5
+qxCut/72.json	white	157	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 b8c6
+qxCut/73.json	white	3363	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 b8a6
+qxCut/74.json	white	56	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 c8b7
+qxCut/75.json	white	61	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 c8a6
+qxCut/76.json	white	172	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 c8d7
+qxCut/77.json	white	64	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e8d8
+qxCut/78.json	white	64	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 e8d7
+qxCut/79.json	white	42	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 h8g8
+qxCut/8.json	white	581	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 h7h5
+qxCut2/11.json	white	61	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 c8b7
+qxCut2/12.json	white	98	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 c8a6
+qxCut2/13.json	white	98	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 c8d7
+qxCut2/14.json	white	65	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 e8d8
+qxCut2/15.json	white	65	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 e8d7
+qxCut2/16.json	white	5680	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 e8e7
+qxCut2/17.json	white	133	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f8e7
+qxCut2/18.json	white	268	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f8d6
+qxCut2/19.json	white	145	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f8c5
+qxCut2/2.json	white	158	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 a7a6
+qxCut2/20.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f8b4
+qxCut2/21.json	white	93	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f8a3
+qxCut2/22.json	white	88	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 g8h6
+qxCut2/23.json	white	157	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 g8f6
+qxCut2/25.json	white	2290	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e6e5
+qxCut2/26.json	white	126	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 a7a6
+qxCut2/27.json	white	57	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 a7a5
+qxCut2/28.json	white	36	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f7f6
+qxCut2/29.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f7f5
+qxCut2/30.json	white	58	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g7g6
+qxCut2/31.json	white	68	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g7g5
+qxCut2/32.json	white	571	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 h7h6
+qxCut2/33.json	white	72	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 h7h5
+qxCut2/34.json	white	796	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 a8b8
+qxCut2/35.json	white	106	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 c8b7
+qxCut2/36.json	white	77	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 c8a6
+qxCut2/37.json	white	77	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 c8d7
+qxCut2/38.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8d8
+qxCut2/39.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8d7
+qxCut2/4.json	white	88	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f7f6
+qxCut2/41.json	white	71	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f8e7
+qxCut2/42.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f8d6
+qxCut2/43.json	white	53	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f8c5
+qxCut2/44.json	white	57	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f8b4
+qxCut2/45.json	white	66	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 f8a3
+qxCut2/46.json	white	73	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8h6
+qxCut2/47.json	white	99	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8f6
+qxCut2/49.json	white	1105	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7c8 b2e2
+qxCut2/5.json	white	238	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 f7f5
+qxCut2/54.json	white	36	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7b8 b2e2
+qxCut2/55.json	white	599	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7b8 b2b5
+qxCut2/59.json	white	25	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c2c7 d2b2 c7b8 a8b8
+qxCut2/6.json	white	263	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 g7g6
+qxCut2/8.json	white	724	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 h7h6
+qxCut2/9.json	white	2115	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 h7h5
+qxDeep/10.dag	black	20	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 g5f6
+qxDeep/12.dag	black	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7c8
+qxDeep/13.dag	black	89	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7a7
+qxDeep/14.dag	black	73	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7d6
+qxDeep/2.dag	black	37	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 c7f7
+qxDeep/3.dag	black	22	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 c7c8
+qxDeep/4.dag	black	188	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 c7b8
+qxDeep/5.dag	black	33906	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 c7a7
+qxDeep/6.dag	black	476	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 g5f6
+qxDeep/7.dag	black	3110	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c6b7
+qxDeep/8.dag	black	198	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7f7
+qxExchange/1.dag	black	257	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 g5f6
+qxExchange/3.dag	black	27	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 h1h2
+qxExit/12.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8b4 b7b4
+qxExit/15.dag	black	194	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8a3 b7f7
+qxExit/4.dag	black	2152	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 g5f6
+qxExit/5.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7f7
+qxExit/6.dag	black	2575	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7b8
+qxFence/10.json	white	30827	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8c8 a8c8
+qxFence/12.json	white	516	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e6e5
+qxFence/13.json	white	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 h6h5
+qxFence/14.json	white	643	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 a7a6
+qxFence/15.json	white	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 a7a5
+qxFence/16.json	white	36	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 c7c6
+qxFence/17.json	white	36	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 c7c5
+qxFence/18.json	white	43	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e7g8
+qxFence/19.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e7g6
+qxFence/2.json	white	3279	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 c8a6
+qxFence/20.json	white	165	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e7f5
+qxFence/21.json	white	97	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 e7d5
+qxFence/23.json	white	36	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 g7g6
+qxFence/24.json	white	43	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 g7g5
+qxFence/26.json	white	2347	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 c8b7
+qxFence/27.json	white	175	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 c8a6
+qxFence/28.json	white	612	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 c8d7
+qxFence/29.json	white	32	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 h8g8
+qxFence/3.json	white	471	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 c7e7 a6b5
+qxFence/30.json	white	41	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 h7h6 e8f7 h8h7
+qxFence/4.json	white	214	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 c7e7 f8e7
+qxFence/6.json	white	26301	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 c7c8 a6b5
+qxFinal/1.json	white	48	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 a6a2
+qxFinal/2.json	white	118	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 f8e7
+qxFinal/3.json	white	315256	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7
+qxFirst/11.dag	black	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8e7 c7e7
+qxFirst/12.dag	black	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8e7 c7c8
+qxFirst/13.dag	black	25	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8e7 c7b8
+qxFirst/14.dag	black	45	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8e7 c7a7
+qxFirst/16.dag	black	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 b8c6 c2h7
+qxFirst/18.dag	black	61	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 b8c6 b5c6
+qxFirst/19.dag	black	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 g8f6 c2h7
+qxFirst/2.dag	black	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 b8d7 c7d7
+qxFirst/21.dag	black	890	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 d2g5 g8f6 g5f6
+qxFirst/3.dag	black	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 b8d7 c7c8
+qxFirst/30.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 d2d3
+qxFirst/31.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 d2c3
+qxFirst/32.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 d2c2
+qxFirst/33.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 d2d1
+qxFirst/34.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 d2e1
+qxFirst/36.dag	black	34068	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 e2e4
+qxFirst/38.dag	black	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2h7 h8h7 f2f4
+qxFirst/4.dag	black	143	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 b8d7 c7a7
+qxFirst/6.dag	black	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 c7f7
+qxFirst/7.dag	black	1445	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 c7c8
+qxFirst/8.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 c7b8
+qxFirst/9.dag	black	91	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 c7a7
+qxFocus/3.json	white	4687	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 e7d6
+qxFocus/4.json	white	10048	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 g7g6
+qxFocus/5.json	white	24432	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 g7g5
+qxFocus/9.json	white	34067	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 c8e6 f7e6
+qxFork/11.json	white	2108	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 h7h6
+qxFork/12.json	white	3393	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 h7h5
+qxFork/13.json	white	101	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 g8h6
+qxFork/14.json	white	48	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 g8f6
+qxFork/15.json	white	460	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 c8f8 a2b2
+qxFork/16.json	white	1216	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 c8f8 a2a1
+qxFork/18.json	white	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 c8e6 a2b2
+qxFork/2.json	white	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 e7e8
+qxFork/3.json	white	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 e7d8
+qxFork/6.json	white	48	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 e7f6
+qxFork/7.json	white	59	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 f7f6
+qxFork/8.json	white	39	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7c8 a6a2 a1a2 f7f5
+qxKing/1.dag	black	70	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2f2 e1f2
+qxKing/11.dag	black	160	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2e1 a1e1
+qxKing/12.dag	black	198	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2e1 f6h8
+qxKing/13.dag	black	1501	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2e1 e8f8
+qxKing/14.dag	black	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2e1 e8e6
+qxKing/17.dag	black	328	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2e2 e1e2
+qxKing/18.dag	black	592	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2e2 f1e2
+qxKing/19.dag	black	337	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2e2 g1e2
+qxKing/20.dag	black	634	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2e2 f6h8
+qxKing/22.dag	black	210	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2e2 e8e6
+qxKing/25.dag	black	178	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2a1 f6a1
+qxKing/28.dag	black	781	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e8 a2a1 e8f7
+qxKing/29.dag	black	16	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 h1h2
+qxKing/3.dag	black	1189	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2f2 e8f8
+qxKing/31.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 a1b1
+qxKing/32.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 a1c1
+qxKing/33.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 a1d1
+qxKing/34.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 e1f2
+qxKing/35.dag	black	64	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 e1d2
+qxKing/36.dag	black	76	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 e1d1
+qxKing/37.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1h3
+qxKing/39.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 a2a3
+qxKing/4.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2f2 e8e6
+qxKing/40.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 a2a4
+qxKing/41.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 b2b3
+qxKing/42.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 b2b4
+qxKing/43.dag	black	15	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 e2e3
+qxKing/44.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 e2e4
+qxKing/45.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g2g3
+qxKing/46.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g2g4
+qxKing/47.dag	black	374	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 h2h3
+qxKing/48.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 h2h4
+qxKing/49.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 c6c7
+qxKing/6.dag	black	318	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2a2 a1a2
+qxKing/7.dag	black	634	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2a2 f6h8
+qxKing/8.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2a2 e8f8
+qxKing/9.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e8 e2a2 e8e6
+qxKnight/1.json	white	25	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 b8d7 c7d7 c8d7
+qxKnight/3.json	white	102	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 g8e7 c2c7 b8d7 c7c8 e7c8
+qxMeet/10.dag	black	47	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 c7a7
+qxMeet/11.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 g5f6
+qxMeet/13.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7c8
+qxMeet/14.dag	black	1724	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7b8
+qxMeet/15.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7a7
+qxMeet/2.dag	black	530	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 g5f6
+qxMeet/3.dag	black	97630	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 c7f7
+qxMeet/4.dag	black	47	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 c7c8
+qxMeet/5.dag	black	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 c7a7
+qxMeet/6.dag	black	656	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 c7c6
+qxMeet/8.dag	black	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 c7d7
+qxMeet/9.dag	black	1532	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 c7b8
+qxMinor/10.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 b8a6
+qxMinor/11.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f8e7
+qxMinor/12.json	white	53	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f8d6
+qxMinor/13.json	white	268	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f8c5
+qxMinor/14.json	white	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f8b4
+qxMinor/17.json	white	192	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f8h6
+qxMinor/19.json	white	34	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 a7a6
+qxMinor/2.json	white	28	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 a7a6
+qxMinor/20.json	white	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 a7a5
+qxMinor/22.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f7f5
+qxMinor/23.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 h7h6
+qxMinor/24.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 h7h5
+qxMinor/25.json	white	32	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 b8d7
+qxMinor/26.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 b8c6
+qxMinor/27.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 b8a6
+qxMinor/28.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f8e7
+qxMinor/29.json	white	154	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f8d6
+qxMinor/3.json	white	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 a7a5
+qxMinor/30.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f8c5
+qxMinor/31.json	white	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f8b4
+qxMinor/34.json	white	154	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 g1e2 f8h6
+qxMinor/5.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 f7f5
+qxMinor/6.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 h7h6
+qxMinor/7.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 h7h5
+qxMinor/8.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 b8d7
+qxMinor/9.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 e1e2 b8c6
+qxPair/1.json	white	27	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 e6e5
+qxPair/10.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 a7a5
+qxPair/13.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 a8b8
+qxPair/15.json	white	83	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 c8a6
+qxPair/20.json	white	142	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 h8d8
+qxPair/21.json	white	67	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 e6e5
+qxPair/26.json	white	2277	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 f6e5
+qxPair/27.json	white	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 f6f5
+qxPair/28.json	white	21	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 f6g5
+qxPair/30.json	white	749	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 a7a5
+qxPair/33.json	white	54	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 a8b8
+qxPair/35.json	white	49	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 c8a6
+qxPair/37.json	white	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f4 d6f4 g1f3 f4h2 f3h2 h8g8
+qxPair/6.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 f6e5
+qxPair/7.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 f6f5
+qxPair/8.json	white	23	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1f3 d6h2 f3h2 f6g5
+qxPressure/10.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2a1 f6e6
+qxPressure/11.dag	black	11	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2a1 f6a1
+qxPressure/15.dag	black	11	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 b2e2 f6h8
+qxPressure/17.dag	black	11	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 b2a2 f6h8
+qxPressure/19.dag	black	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 f7f6 a1c1
+qxPressure/2.dag	black	20	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2e2 e1e2
+qxPressure/20.dag	black	44	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 f7f6 a1d1
+qxPressure/23.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 f7f6 g1h3
+qxPressure/24.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 f7f6 g1f3
+qxPressure/3.dag	black	20	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2e2 f1e2
+qxPressure/34.dag	black	13	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 e8f7 g5f6 f7f6 h2h4
+qxPressure/4.dag	black	30	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2e2 g1e2
+qxPressure/5.dag	black	43	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2e2 f6h8
+qxPressure/7.dag	black	37	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2e2 f6e6
+qxPressure/8.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8b8 b7a7 b8b2 a7f7 b2a2 f7f6 a2a1 f6h8
+qxQueen/1.json	white	52	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 e6e5
+qxQueen/10.json	white	207	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 h7h6
+qxQueen/11.json	white	76	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 h7h5
+qxQueen/13.json	white	29	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8c8
+qxQueen/14.json	white	139	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a8d8
+qxQueen/15.json	white	142	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 e8d8
+qxQueen/16.json	white	89	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 e8d7
+qxQueen/17.json	white	42	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 e8e7
+qxQueen/18.json	white	104	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8e7
+qxQueen/19.json	white	92	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8d6
+qxQueen/2.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f6g8
+qxQueen/20.json	white	3432	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8c5
+qxQueen/23.json	white	104	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8g7
+qxQueen/24.json	white	84	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f8h6
+qxQueen/25.json	white	160	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 h8g8
+qxQueen/3.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f6h5
+qxQueen/5.json	white	936	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f6e4
+qxQueen/6.json	white	149	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f6d5
+qxQueen/7.json	white	658	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 f6d7
+qxQueen/8.json	white	38	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a7a6
+qxQueen/9.json	white	108	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 c8b7 c7b7 a7a5
+qxReply/12.dag	black	284	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7c6 e8f8
+qxReply/14.dag	black	2781	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7c6 e8c6
+qxReply/15.dag	black	43	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7c6 e8e6
+qxReply/26.dag	black	6647	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6c7 a8b8 c7b8
+qxRook/1.dag	black	2497	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 e1e2
+qxRook/10.dag	black	81	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 c8e6
+qxRook/12.dag	black	178	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 d6h2 f6h8
+qxRook/13.dag	black	22	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 a1b1
+qxRook/14.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 a1c1
+qxRook/15.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 a1d1
+qxRook/16.dag	black	28	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 e1d2
+qxRook/17.dag	black	42	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 e1d1
+qxRook/18.dag	black	40	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g1h3
+qxRook/2.dag	black	108	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 f1e2
+qxRook/20.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 a2a3
+qxRook/21.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 a2a4
+qxRook/22.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 b2b3
+qxRook/23.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 b2b4
+qxRook/24.dag	black	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 e2e3
+qxRook/25.dag	black	15	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 e2e4
+qxRook/26.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 f2f3
+qxRook/28.dag	black	152	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g2g3
+qxRook/29.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 g2g4
+qxRook/3.dag	black	212	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 g1e2
+qxRook/30.dag	black	3021	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 h2h3
+qxRook/31.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 h2h4
+qxRook/32.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 e8f7 g5f6 f7f6 c6c7
+qxRook/34.dag	black	15	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 e8d7 c7d7 c8d7 g5f6 d7b5 f6h8 b5e2 f1e2
+qxRook/4.dag	black	248	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 f6h8
+qxRook/6.dag	black	15	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2e2 c8e6
+qxRook/7.dag	black	203	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 a1a2
+qxRook/8.dag	black	1318	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7c8 b2a2 f6h8
+qxSpot/10.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2c3
+qxSpot/11.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2c2
+qxSpot/12.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2d1
+qxSpot/13.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2e1
+qxSpot/14.dag	black	32	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 e2e3
+qxSpot/15.dag	black	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 e2e4
+qxSpot/16.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 f2f3
+qxSpot/17.dag	black	20	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 f2f4
+qxSpot/18.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 g2g3
+qxSpot/19.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 g2g4
+qxSpot/2.dag	black	24	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 g1h3
+qxSpot/20.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 h2h3
+qxSpot/21.dag	black	41	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 h2h4
+qxSpot/3.dag	black	20	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 g1f3
+qxSpot/4.dag	black	3881	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 a2a3
+qxSpot/5.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 a2a4
+qxSpot/6.dag	black	31	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 b2b3
+qxSpot/7.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 b2b4
+qxSpot/8.dag	black	19	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2e3
+qxSpot/9.dag	black	17	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a6 b5a6 a8a6 c7e7 g8e7 d2d3
+qxTactics/1.dag	black	1235	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 f6h8
+qxTactics/16.dag	black	89	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 f6h8 b5e2 f1e2
+qxTactics/19.dag	black	4674	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 f6h8 b5e2 c7b8
+qxTactics/2.dag	black	199	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 f6b2
+qxTactics/20.dag	black	47	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 f6h8 b5e2 c7a7
+qxTactics/22.dag	black	15	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 c7f7 b5e2 f1e2
+qxTactics/25.dag	black	47	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 c7f7 b5e2 f7h7
+qxTactics/28.dag	black	101	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 c8d7 g5f6 d7b5 c7f7 b5e2 f7a7
+qxTactics/3.dag	black	35	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7f7
+qxTactics/5.dag	black	571	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 a8b8 g5f6 b8b2 c7a7
+qxTactics/8.dag	black	26	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 d6h2 f7h7
+qxTactics/9.dag	black	37	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 g7g5 c2c7 g8f6 d2g5 b8c6 b5c6 f8d6 c7f7 d6h2 f7e8
+qxThreat/1.json	white	2401	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 c1d2 b8c6 c2c6 a8b8
+qxWall/2.json	white	10123	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 a7a5
+qxWall/3.json	white	17100	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 e8e7 c6c7 c8a6
+qxWall/4.json	white	13929	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6 g8e7 c6e8 e7c6
+nc6.json	white	468587	c2c4 b7b5 c4b5 e7e6 b1c3 d7d5 c3d5 d8d5 d1c2 d5d2 e1d2 b8c6 c2c6

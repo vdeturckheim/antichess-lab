@@ -1,0 +1,50 @@
+? g8e7 c2c7 b8d7
+results/nc6.json b8c6 c2c6
+results/qxCut/57.json g8e7 c2c7 e6e5
+results/qxCut/58.json g8e7 c2c7 a7a6
+results/qxCut/59.json g8e7 c2c7 a7a5
+results/qxCut/60.json g8e7 c2c7 e7g8
+results/qxCut/61.json g8e7 c2c7 e7g6
+results/qxCut/62.json g8e7 c2c7 e7f5
+results/qxCut/63.json g8e7 c2c7 e7d5
+results/qxCut/64.json g8e7 c2c7 e7c6
+results/qxCut/65.json g8e7 c2c7 f7f6
+results/qxCut/66.json g8e7 c2c7 f7f5
+results/qxCut/67.json g8e7 c2c7 g7g6
+results/qxCut/68.json g8e7 c2c7 g7g5
+results/qxCut/69.json g8e7 c2c7 h7h6
+results/qxCut/70.json g8e7 c2c7 h7h5
+results/qxCut/72.json g8e7 c2c7 b8c6
+results/qxCut/73.json g8e7 c2c7 b8a6
+results/qxCut/74.json g8e7 c2c7 c8b7
+results/qxCut/75.json g8e7 c2c7 c8a6
+results/qxCut/76.json g8e7 c2c7 c8d7
+results/qxCut/77.json g8e7 c2c7 e8d8
+results/qxCut/78.json g8e7 c2c7 e8d7
+results/qxCut/79.json g8e7 c2c7 h8g8
+results0/q5block/101.json e8e7 c2c7
+results0/q5block/102.json f8e7 c2h7
+results0/q5block/104.json f8d6 c2h7
+results0/q5block/106.json f8c5 c2h7
+results0/q5block/109.json f8b4 c2c7
+results0/q5block/111.json f8a3 c2c7
+results0/q5block/112.json g8h6 c2h7
+results0/q5block/114.json g8f6 c2h7
+results0/q5block/60.json e6e5 c2h7
+results0/q5block/63.json a7a6 c2c7
+results0/q5block/65.json a7a5 c2h7
+results0/q5block/69.json c7c6 b5c6
+results0/q5block/71.json c7c5 c2c5
+results0/q5block/73.json f7f6 c2h7
+results0/q5block/75.json f7f5 c2f5
+results0/q5block/77.json g7g6 c2g6
+results0/q5block/79.json g7g5 c2h7
+results0/q5block/81.json h7h6 c2c7
+results0/q5block/82.json h7h5 c2c7
+results0/q5block/83.json b8d7 c2h7
+results0/q5block/87.json b8a6 c2c7
+results0/q5block/90.json c8b7 c2c7
+results0/q5block/93.json c8a6 b5a6
+results0/q5block/94.json c8d7 c2h7
+results0/q5block/97.json e8d8 c2c7
+results0/q5block/99.json e8d7 c2c7
