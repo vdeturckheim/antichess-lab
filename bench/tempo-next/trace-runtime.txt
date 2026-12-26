@@ -1,0 +1,2 @@
+NBKvNK pass=4 rows=46833326 graph_bytes=3206722384 residual=40360840 prep_s=1.35408 gpu_and_copy_s=1.82172 verify_s=3.46178 elapsed_s=7.44698
+NBKvNK pass=5 rows=235180746 graph_bytes=16190084244 residual=114367680 prep_s=6.03737 gpu_and_copy_s=11.8152 verify_s=18.8369 elapsed_s=44.1577
