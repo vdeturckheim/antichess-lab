@@ -10,9 +10,13 @@ A White strategy must cover every legal first reply. A Black strategy needs just
 |---|---|---|
 | White wins after 1.c4? | [Four of 20 first replies](../proving-c4/) lose for Black. | Resolve another first reply completely. |
 | Black wins with 1...b5 2.cxb5 d6? | Twelve of 22 White moves lose. The [countersearch](../proving-c4/priority/) eliminates 22 of 27 Black replies to 3.a4. | Close the five gaps after 3.a4 or identify a winning Black defense. |
-| What happens after 2...e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2? | Two queen captures led to tractable subproblems below. | Resolve all responses to one complete line before promoting a result. |
+| What happens after 2...e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2? | [5...Qxa2 loses for Black](../proving-c4/qxa2/) under public table values. | Close 5...Qxb5 or 5...Qxd2. |
 
 ### 5...Qxa2
+
+**White wins with 6.Rxa2 under the public table assumptions.** The [combined replay](../proving-c4/qxa2/) covers all 28 Black replies. Against 6...Bc5, White chooses 7.Qxh7. The previously unresolved line reaches 12.Rxb2 a5 13.Qxe6. Black has two captures. Against 13...Bxe6 White wins with 14.Rb4. Against 13...fxe6 White wins with 14.e4. All twelve replies are covered, including 14...a4 15.e5. Of six winning strategies on move 15, 15.e5 has the fewest stored states at 5,461. This is a size comparison within our sample.
+
+#### Why the rook offer failed
 
 Follow the [full prefix](../proving-c4/) through 12.Rxb2. White wins against 12 of the 13 Black moves. The remaining candidate 12...a5 led us to 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3. Here a White win requires 16.b6 cxb6 17.Ba6. Black has three captures. The bishop loses for Black. The knight wins under the table assumptions below. The rook remains open here.
 
@@ -30,7 +34,7 @@ The counts start after the last Black move shown. Every other White deviation is
 
 **Why 23...Ba4 matters.** Of 25 replies to 23.h4, 14 lose by explicit strategies. Ten draw under the public table values. Only 23...Ba4 wins. Replay covers all seven White defenses and checks 4,109 distinct fresh table entries for strict Black wins. The largest branch follows 24.h5 Rc8. The 55-ply bound stops at a table lookup or terminal, so it cannot be used as a distance to victory.
 
-Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose without tables. The proofs of 15.Rb3 and [15.Re2 a3](../proving-c4/fifteen/re2/) leave nine candidates under the tables. An alternative at move 15 can bypass the entire knight ending.
+Moving back to [14...a4](../proving-c4/fifteen/), nine of 20 White choices lose without tables. The proofs of 15.Rb3 and [15.Re2 a3](../proving-c4/fifteen/re2/) leave nine candidates under the tables. [Six of these win](../proving-c4/fifteen/white/), bypassing the knight ending.
 
 ### 5...Qxd2
 

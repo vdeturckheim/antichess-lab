@@ -1,5 +1,7 @@
 # Testing the Swiss opening
 
+**Later result.** [The combined replay](../../proving-c4/qxa2/) proves a White win after 5...Qxa2 under the public giveaway tables. The original checkpoint follows.
+
 After **1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxa2 6.Rxa2**, White has verified wins against 27 of 28 legal Black replies. **6...Bc5** is outstanding. A single winning Black reply would defeat this White move.
 
 The new certificate [nc6.json](nc6.json) proves a White win after **6...Nc6** via **7.Qxc6**, with 4,259 expanded nodes. From the repository root on Linux with a C++23 compiler, run

@@ -1,5 +1,7 @@
 # Twelve replies to 12.Rxb2
 
+**Later result.** [The combined replay](../qxa2/) proves a White win after 5...Qxa2 under the public giveaway tables. The original checkpoint follows.
+
 White can force a win after 12...a6 in the following antichess line. The package also proves White wins against ten other replies and 12...e5. **12...a5 remains unproved here.** None of these certificates establishes the value of 12.Rxb2 or 1.c4.
 
 ```

@@ -1,0 +1,7 @@
+white_move,bound,type,expanded,states,choices,max_plies,max_quiet,frontier,backedges
+f1e2,white,win-if-wdl,11413399,17195,7785,87,40,2746,0
+f1d3,white,win-if-wdl,2084666,14885,6747,99,76,2354,0
+g2g3,white,win-if-wdl,1011079,21998,10030,65,30,3411,0
+g2g4,white,win-if-wdl,612684,16648,7627,73,44,2453,0
+h2h4,white,win-if-wdl,709439,14284,6293,109,30,2666,0
+e4e5,white,win-if-wdl,107191,5461,2471,81,64,829,0

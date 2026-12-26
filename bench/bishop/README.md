@@ -1,5 +1,7 @@
 # Sharing White strategies below 6...Bc5
 
+**Later result.** [The combined replay](../../proving-c4/qxa2/) proves a White win after 5...Qxa2 under the public giveaway tables. The original checkpoint follows.
+
 The [Swiss opening search](../swiss/) left **6...Bc5** unresolved.
 This checkpoint proves two White wins below that move. It leaves 6...Bc5 open.
 

@@ -7,7 +7,11 @@
 | Can White win after 1.c4? | [Four winning strategies](../bench/c4root/plus/) against b6, d6, e5 and f5. [Smaller f5 proof](../bench/c4root/later/). | Win against each of 16 remaining first replies. |
 | Can Black win by 1...b5 2.cxb5 d6? | The capture is forced. [12 of 22 White moves lose](../bench/c4root/check-d6.sh), including [3.f3 Bg4](../bench/c4root/f3.json.gz). | Na3, Qc2, Qa4, a3, a4, b3, b4, f4, g4 and b6. A White win on even one would rule out this defense. |
 | Is 3.Qa4 Nf6 a way through? | [White wins with 4.Qxa7 Rxa7 5.b6](../bench/c4root/later/). | Black can choose another third move. |
-| What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | Evaluate each of Black's four queen captures. |
+| What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | The [5...Qxa2 proof](qxa2/) closes one more of the four captures. Investigate 5...Qxb5 and 5...Qxd2. |
+
+## White wins after 5...Qxa2
+
+[The composite proof](qxa2/) checks all 28 legal Black replies to 6.Rxa2, assuming the public giveaway tables. After 6...Bc5 the main strategy uses 7.Qxh7. The key decision on move 15 is to advance the e-pawn. The rook offer studied below loses.
 
 ## Why the a-pawn matters
 
@@ -19,11 +23,11 @@ Follow the proposed line below. The branches are research choices unless explici
 12.Rxb2 a5 13.Qxe6 fxe6 14.e4 a4 15.Rb3 axb3
 ```
 
-After 12.Rxb2, [12 of the 13 Black replies](a6/) have replayable White wins. Only 12...a5 remains open here. In particular, the 12...a6 strategy covers 104,528 distinct states and finishes within 126 plies.
+After 12.Rxb2, [12 of the 13 Black replies](a6/) have replayable White wins. The [13.Qxe6 strategy](fourteen/) and [move-15 continuations](fifteen/white/) cover 12...a5 with tables. In particular, the 12...a6 strategy covers 104,528 distinct states and finishes within 126 plies.
 
 Here a White win requires **16.b6 cxb6 17.Ba6**. The [23 exclusion proofs](../bench/c4root/bridge/) defeat every White deviation on moves 16 and 17. Black has exactly three legal captures on a6. A White strategy must cover all three. A single Black win there would defeat this particular White plan after 15...axb3.
 
-[At move 15](fifteen/), nine of 20 choices lose by terminal replay. [15.Rb3](rc1/) and [15.Re2](fifteen/re2/) lose under the public giveaway tables. Nine candidates remain.
+[At move 15](fifteen/), nine of 20 choices lose by terminal replay. [15.Rb3](rc1/) and [15.Re2](fifteen/re2/) lose under the public giveaway tables. [Six choices win](fifteen/white/) under the same assumptions. Three remain unclassified.
 
 ## Reproduce
 

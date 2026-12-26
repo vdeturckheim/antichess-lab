@@ -84,7 +84,7 @@ struct Replay {
     if(partial && text=="*"){
       check(fresh,"not a reset");
       frontier.insert(identity(p));
-      std::cerr<<(requireWin?"mustwin":cert::target?"black":"white")<<"\t"<<show(p)<<"\n";
+      std::cerr<<(requireWin?(cert::target?"mustwin":"whitewin"):cert::target?"black":"white")<<"\t"<<show(p)<<"\n";
       return entry=result;
     }
     if(p.side==cert::target){

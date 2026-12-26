@@ -11,7 +11,7 @@ fn main() {
         let (side, fen) = row.split_once('\t').unwrap();
         let color = match side {
             "black" | "mustwin" => Color::Black,
-            "white" => Color::White,
+            "white" | "whitewin" => Color::White,
             _ => panic!("bad color"),
         };
         let pos: Antichess = fen
@@ -26,7 +26,7 @@ fn main() {
             value = -value;
         }
         assert!(value != Wdl::Loss, "losing leaf {row}");
-        if side=="mustwin" {assert_eq!(value,Wdl::Win,"expected a win {row}");}
+        if matches!(side,"mustwin" | "whitewin") {assert_eq!(value,Wdl::Win,"expected a win {row}");}
         println!("{value:?}\t{row}");
     }
 }
