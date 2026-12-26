@@ -13,4 +13,5 @@ sed -e 's/enemy == bool(p.side)/enemy == !bool(p.side)/' \
 cp "$s/discount.cpp" "$d/discount.cpp"
 flags=(-std=c++23 -O3 -mcpu=native -I"$s")
 c++ "${flags[@]}" "$d/check-dag.cpp" -o "$d/check"
+if [[ ${CHECK_ONLY:-0} == 1 ]]; then exit 0; fi
 c++ "${flags[@]}" -DHARD_SEED -DHARD_CLOSED -DHARD_FREEZE -DGUIDED_ORDER -DFAIRY_ORDER "$d/discount.cpp" -o "$d/solve"

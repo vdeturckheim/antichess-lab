@@ -2,7 +2,7 @@
 set -euo pipefail
 export LC_ALL=C
 src=$(cd "$(dirname "$0")" && pwd)
-c++ -std=c++23 -O3 "$src/study.cpp" -o study
+c++ -std=c++23 -O3 "$src/depth.cpp" -o study
 sha256sum -c "$src/SHA256SUMS" >&2
 {
   for m in 09 10 11; do

@@ -103,3 +103,17 @@ For your next games, keep two tallies per color. How often did a position you st
 The [illustrated book](../book/) includes board exercises and solutions. The [proof study](scripts.md) explains how we searched and checked the strategies.
 
 We used the September–November 2026 rated antichess archives from the [Lichess database](https://database.lichess.org/#variant_games). We kept finished, standard-start games with at least two plies and no BOT accounts. The [selection counts](../bench/pareto/flow.csv) give 798,002 training games and 420,442 held-out games. To reproduce the analysis, put the three compressed files listed in [SHA256SUMS](../bench/pareto/SHA256SUMS) in a fresh directory and run [run.sh](../bench/pareto/run.sh) from that directory using its absolute path. The [C++ analysis](../bench/pareto/study.cpp) reports full script matches separately on standard error.
+
+## Follow-up for the second edition
+
+How long does a fixed list of exact lines stay useful? We ranked SAN sequences separately at each depth in September and October, then counted matches among closely rated November games that reached that depth.
+
+| Full moves played | Top 100 matches | Games reaching depth | Coverage |
+|---|---:|---:|---:|
+| 1 | 91,917 | 99,494 | 92.4% |
+| 2 | 61,164 | 98,902 | 61.8% |
+| 3 | 40,951 | 98,470 | 41.6% |
+| 4 | 26,402 | 98,099 | 26.9% |
+| 5 | 16,525 | 97,697 | 16.9% |
+
+At five moves each, 21,665 sequences counted by game were absent from training. This measures exact game histories across both players’ choices. A personal repertoire fixes some of those choices and can reuse identical boards reached in different orders. The [full counts](../bench/pareto/breadth.csv) and [next moves](../bench/pareto/branches.csv) are exploratory. The [second edition](../book/) uses these results to allocate practice between opening recall and calculation.

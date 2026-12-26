@@ -1,4 +1,4 @@
-"""Build the pocket edition. Run python book/build.py [--out DIR]."""
+"""Build the second edition. Run python book/build.py [--out DIR]."""
 from argparse import ArgumentParser
 from datetime import datetime, timezone
 from html import escape
@@ -24,7 +24,7 @@ TITLE = "How to Statistically Win at Antichess"
 AUTHOR = "Antichess Lab"
 NAVY, TEAL, GOLD, PAPER, GRAY = map(HexColor, (
     "#102c3b", "#006f64", "#e1a23a", "#fffaf0", "#49616a"))
-W, H, X = 360, 540, 30
+W, H, X = 420, 630, 36
 WIDTH = W - 2 * X
 PER_PAGE = 12
 TOKEN = re.compile(r"\*\*(.+?)\*\*|\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)|`([^`]+)`")
@@ -32,7 +32,7 @@ TOKEN = re.compile(r"\*\*(.+?)\*\*|\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)|`
 
 def parse(src):
     blocks, images, ids = [], {}, {}
-    for i, part in enumerate(re.split(r"(?m)^---[ \t]*$", src.strip()), 1):
+    for i, part in enumerate(re.split(r"(?m)(?=^# )", src.strip()), 1):
         if not part.strip():
             continue
         head, *lines = part.strip().splitlines()
@@ -124,9 +124,10 @@ def para(text, font, size, leading, color=NAVY, center=False):
 
 def layout(items, title, ids, scale, board):
     """Measure before painting. Only body copy and diagrams vary with density."""
-    y, paints, index = H - 55, [], 0
+    blocks, index = [], 0
     size = 12.8 * scale
     for kind, value in [("title", title)] + items:
+        y, paints = 0, []
         if kind != "li":
             index = 0
         if kind == "break":
@@ -141,6 +142,7 @@ def layout(items, title, ids, scale, board):
             y -= 4
             if not caption:
                 y -= 6
+                blocks.append((kind,-y,paints))
                 continue
             value = caption
         dx, inset, gap = 0, 0, size * .54
@@ -169,7 +171,33 @@ def layout(items, title, ids, scale, board):
             paints.append(("bar", X, y, 2.5, height))
         paints.append(("text", p, X+dx, y))
         y -= gap
-    return y+gap, paints
+        blocks.append((kind,-y,paints))
+    # Plan chapter breaks globally, keeping captions and paragraphs intact.
+    capacity = H-104
+    cost = {len(blocks):0}
+    stop = {}
+    for i in reversed(range(len(blocks))):
+        free = capacity
+        for j in range(i,len(blocks)):
+            kind, height, _ = blocks[j]
+            free -= height
+            if free < 0:
+                break
+            if kind in ("title","h2") or j+1 not in cost:
+                continue
+            penalty = free**2 * (.32 if j+1==len(blocks) else 1)
+            if free > .74*capacity:
+                penalty += capacity**2
+            score = penalty + cost[j+1]
+            if score < cost.get(i,float("inf")):
+                stop[i],cost[i] = j+1,score
+    if 0 not in cost:
+        raise ValueError(f"Oversize block in {title}")
+    pages, i = [], 0
+    while i < len(blocks):
+        pages.append(blocks[i:stop[i]])
+        i = stop[i]
+    return pages
 
 
 def pdf(path, chapters, ids):
@@ -183,14 +211,21 @@ def pdf(path, chapters, ids):
     c.showPage()
     count = (len(chapters)+PER_PAGE-1)//PER_PAGE
 
+    starts, plans, folio = {}, {}, count+2
+    for key,title,items in chapters:
+        starts[key] = folio
+        plans[key] = layout(items,title,ids,1,249)
+        folio += len(plans[key])
+
     def label(x, y, text, size=8, color=TEAL, right=False):
         c.setFillColor(color)
         c.setFont("LabelB", size)
         (c.drawRightString if right else c.drawString)(x, y, text)
 
     def page(key, title, legend):
-        c.bookmarkPage(key)
-        c.addOutlineEntry(title, key)
+        if key:
+            c.bookmarkPage(key)
+            c.addOutlineEntry(title, key)
         c.setFillColor(PAPER)
         c.rect(0,0,W,H,fill=1,stroke=0)
         c.setFillColor(GOLD)
@@ -204,15 +239,15 @@ def pdf(path, chapters, ids):
         label(W-X,18,str(c.getPageNumber()),10,NAVY,True)
 
     for j in range(count):
-        page(f"toc{j+1}", "Contents" if j==0 else f"Contents {j+1}", "POCKET EDITION")
+        page(f"toc{j+1}", "Contents" if j==0 else f"Contents {j+1}", "SECOND EDITION")
         label(X,H-78,"Contents",23,NAVY)
         if count>1:
             label(W-X,H-77,f"{j+1} / {count}",9,GRAY,True)
         for k,(key,title,_) in enumerate(chapters[j*PER_PAGE:(j+1)*PER_PAGE]):
             n = j*PER_PAGE + k + 1
-            y = H-99-k*32
+            y = H-99-k*38
             label(X,y-15,f"{n:02}",8)
-            label(W-X,y-15,str(n+count+1),9,GRAY,True)
+            label(W-X,y-15,str(starts[key]),9,GRAY,True)
             for fs in (12.5,11.5,10.5,9.5,8.5):
                 p=para(escape(title),"TextB",fs,fs+1)
                 _,ph=p.wrap(WIDTH-51,H)
@@ -228,27 +263,26 @@ def pdf(path, chapters, ids):
         c.showPage()
 
     for n,(key,title,items) in enumerate(chapters,1):
-        page(key,title,f"CHAPTER {n:02}")
-        for step in range(36):
-            scale = 1 - step*.008
-            board = max(140,225-step*3)
-            bottom, paints = layout(items,title,ids,scale,board)
-            if bottom>=49:
-                break
-        else:
-            raise ValueError(f"Shorten chapter {n} by about {49-bottom:.0f} pt: {title}")
-        for kind,*args in paints:
-            if kind=="img":
-                c.drawImage(str(args[0]),*args[1:],mask="auto")
-            elif kind=="text":
-                args[0].drawOn(c,*args[1:])
-            elif kind=="number":
-                label(args[1],args[2],str(args[0])+".",9)
-            else:
-                c.setFillColor(GOLD)
-                c.rect(*args,fill=1,stroke=0)
-        print(f"{n:02}  {12.8*scale:.1f}pt  bottom {bottom:.0f}pt  {title}")
-        c.showPage()
+        print(starts[key],len(plans[key]),title)
+        for i,blocks in enumerate(plans[key]):
+            page(None if i else key,title,f"CHAPTER {n:02}    /    {i+1} OF {len(plans[key])}")
+            y = H-55
+            for _,height,paints in blocks:
+                c.saveState()
+                c.translate(0,y)
+                for kind,*args in paints:
+                    if kind=="img":
+                        c.drawImage(str(args[0]),*args[1:],mask="auto")
+                    elif kind=="text":
+                        args[0].drawOn(c,*args[1:])
+                    elif kind=="number":
+                        label(args[1],args[2],str(args[0])+".",9)
+                    else:
+                        c.setFillColor(GOLD)
+                        c.rect(*args,fill=1,stroke=0)
+                c.restoreState()
+                y -= height
+            c.showPage()
     c.save()
 
 CSS = """
@@ -318,7 +352,7 @@ def epub(path, chapters, images, ids):
             nav.append(f'<a href="{chapters[i+1][0]}.xhtml">Next</a>')
         section(key,title,"".join(body)+'<footer>'+" · ".join(nav)+'</footer></section>')
     modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    uid = uuid.uuid5(uuid.NAMESPACE_DNS,TITLE+AUTHOR)
+    uid = uuid.uuid5(uuid.NAMESPACE_DNS,TITLE+AUTHOR+"-2")
     files["package.opf"] = f"""<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:{uid}</dc:identifier>
 <dc:title>{TITLE}</dc:title><dc:language>en</dc:language><dc:creator>{AUTHOR}</dc:creator>

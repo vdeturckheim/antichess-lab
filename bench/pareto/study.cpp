@@ -67,6 +67,9 @@ void accept(Game &g){
   if(g.result!="1-0"&&g.result!="0-1"&&g.result!="1/2-1/2"){stats["unfinished"]++;return;}
   if(!g.we||!g.be){stats["unrated"]++;return;}
   stats["eligible"]++;
+#ifdef DEPTH_STUDY
+  extra(g);
+#endif
   string a=g.moves[0],b=g.moves[1],c=g.moves.size()>2?g.moves[2]:"";
   int white=g.result=="1-0"?1:g.result=="0-1"?-1:0;
   bool close=abs(g.we-g.be)<=50;
@@ -193,9 +196,14 @@ int main(){
         if(m[0]=='(')throw runtime_error("variation");
         while(!m.empty()&&string("?!+#").find(m.back())!=string::npos)m.pop_back();
         g.moves.push_back(m);
+#ifndef DEPTH_STUDY
         if(g.moves.size()>=3&&(g.moves[0]!="e3"||(g.moves[2]!="Qg4"&&(g.moves[1]!="b5"||g.moves.size()>=10))))break;
+#endif
       }
     }
   }
   flush();finish();if(!testing)return 1;output();
+#ifdef DEPTH_STUDY
+  report_depth();
+#endif
 }

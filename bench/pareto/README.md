@@ -29,9 +29,15 @@ while read -r hash name; do
   curl -fSL --retry 3 "https://database.lichess.org/antichess/$name" -o "$name"
 done <"$src/SHA256SUMS"
 bash "$src/run.sh"
-for file in flow coverage rates paired lines progress; do
+for file in flow coverage rates paired lines progress breadth branches; do
   diff -u "$src/$file.csv" "$file.csv"
 done
 ```
 
 The [manifest](SHA256SUMS) pins the three archives using [Lichess checksums](https://database.lichess.org/antichess/sha256sums.txt). The runner verifies the files before streaming them in chronological order.
+
+## How long does opening recognition last?
+
+[depth.cpp](depth.cpp) reuses the original reader and emits the original six reports alongside two new ones. In [breadth.csv](breadth.csv), rank exact SAN sequences independently at each length by descending September–October game count, then by ascending text. Each November column counts close games that reached that length and matched the top k. The unseen column counts games whose sequence never appeared in training. A transposition by a different move order is a different sequence.
+
+[branches.csv](branches.csv) breaks down the next move at training prefixes with at least 300 opportunities. A blank prefix means the starting position. The count is conditional on the next move being recorded. Black wins equal nov_close minus wins_white minus draws. These are exploratory follow-ups on the same held-out month. No new intervention was tested.

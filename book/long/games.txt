@@ -1,0 +1,11 @@
+4WwGJMUo e3 e6 Ba6 Nxa6 b4 Bxb4 Qg4 Bxd2 Bxd2 Nb4 Bxb4 c5 Qxg7 cxb4 Qxf7 Kxf7 Nc3 bxc3 Kd2 cxd2 Re1 dxe1=Q Ne2 Qxe2 e4 Qxe4 Ra1 Qxc2 a3 Qxf2 a4 Qxg2 Ra3 Qxh2 Ra2 Qxa2 a5 Qaxa5# 1-0
+udpknRWV c4 b5 cxb5 Na6 bxa6 Bxa6 e3 Bxf1 Kxf1 e6 b4 Bxb4 Ba3 Bxd2 Nxd2 c5 Bxc5 Rc8 Bxa7 Qb6 Bxb6 Rc7 Bxc7 d6 Bxd6 e5 Bxe5 h5 Bxg7 h4 Bxh8 Nf6 Bxf6 Ke7 Bxe7 f6 Bxf6 h3 gxh3# 0-1
+z7NRRCjV e3 e6 Ba6 bxa6 b4 Bxb4 Ba3 Bxd2 Kxd2 c5 Bxc5 Qh4 Bxa7 Qxh2 Rxh2 Rxa7 Rxh7 Rxh7 Qh5 Rxh5 Nh3 Rxh3 gxh3 d6 Nc3 e5 Rf1 Bxh3 a3 Bxf1 Nb5 axb5 a4 bxa4 c4 Bxc4 Ke2 Bxe2 f3 Bxf3 e4 Bxe4# 1-0
+lY9L36vI g3 g6 b3 b6 Nh3 Bh6 Bb2 Bxd2 Bxh8 Bxe1 Qxd7 Bxf2 Nxf2 Kxd7 Bf6 exf6 Ng4 Ne7 Nxf6 Kd6 Nxh7 Bh3 Bxh3 g5 Nxg5 Qg8 Nxf7 Qxg3 Nxd6 cxd6 hxg3 Nd7 Bxd7 b5 Bxb5 Nc6 Bxc6 a5 Bxa8 d5 Bxd5 a4 bxa4# 0-1
+C3a6Awp0 b3 b6 g3 g6 e3 b5 Bxb5 Bg7 Bxd7 Bxa1 Bxe8 Qxd2 Bxf7 Qxf2 Bxg6 hxg6 Kxf2 Rxh2 Rxh2 Bb2 Bxb2 e5 Bxe5 a6 Bxc7 Ra7 Bxb8 Rc7 Bxc7 a5 Bxa5 Bg4 Qxg4 g5 Qxg5 Nh6 Rxh6# 0-1
+GDWs3IKO e3 d6 Qg4 Bxg4 Ba6 bxa6 Kd1 Bxd1 a3 Bxc2 Ra2 Bxb1 b3 Bxa2 a4 Bxb3 Ne2 Bxa4 Rd1 Bxd1 g4 Bxe2 h4 Bxg4 h5 Bxh5 f3 Bxf3 e4 Bxe4 d3 Bxd3 Bh6 gxh6# 1-0
+yqEveySb e3 b5 Bxb5 Ba6 Bxa6 Nxa6 b4 Nxb4 Qh5 Nxc2 Qxf7 Nxe1 Qxe8 Nxg2 Qxd7 Nxe3 fxe3 Qxd7 Ba3 Qxd2 Bxe7 Qxa2 Rxa2 Nxe7 Rxa7 Rxa7 Na3 Rxa3 Nh3 Rxe3 Rg1 Rxh3 Rxg7 Bxg7# 1-0
+wuWX5UQW e3 d5 Qg4 Bxg4 Ba6 bxa6 Kd1 Bxd1 a3 Bxc2 Ra2 Bxb1 Ne2 Bxa2 b3 Bxb3 a4 Bxa4 Rd1 Bxd1 h4 Bxe2 h5 Bxh5 g4 Bxg4 f3 Bxf3 e4 dxe4 d3 exd3 Bh6 gxh6# 1-0
+0WP5L7CK e3 b5 Bxb5 e6 Bxd7 Bxd7 Qg4 Qg5 Qxe6 Qxg2 Qxf7 Qxh1 Qxd7 Qxg1 Qxc7 Qxf2 Qxa7 Rxa7 Kxf2 Rxa2 Rxa2 Na6 Rxa6 Bd6 Rxd6 Kd8 Rxd8 Ne7 Rxh8 Ng6 Rxh7 Ne5 Rxg7 Nf3 Kxf3# 0-1
+7fEbMXLW e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Bxh1 Bxf7 Qxd2 Bxg8 Qxe3 fxe3 Rxg8 Qd6 exd6 e4 Bxe4 a3 Bxc2 Ra2 Bxb1 b3 Bxa2 a4 Bxb3 Kd1 Bxa4 Ne2 Bxd1 h4 Bxe2 h5 Bxh5 Bh6 gxh6# 1-0
+9q0Y0wY3 e3 b5 Bxb5 Bb7 Bxd7 Bxg2 Bxe8 Bxh1 Bxf7 Qxd2 Bxg8 Rxg8 Qxd2 Bf3 Nxf3 e5 Nxe5 Ba3 bxa3 Nc6 Nxc6 Rgd8 Nxd8 Rxd8 Qxd8 a5 Qxc7 h6 Qxg7 a4 Qxh6# 0-1

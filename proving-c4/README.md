@@ -15,6 +15,10 @@
 | Does 12.a7 work after 11...f5? | **[All 19 replies covered](f5/)**, including 12...f4 13.a8=K. | Two continuations depend on table lookups. |
 | What about 11...Kd8? | [12.e4 Nc5](kd8/e4/) lets Black avoid losing under the table assumptions. [12.Kc2 g5](kd8/kc2/) wins for Black. | [12.Kd1 Kc7 13.Bg5](kd8/kc7/) brings the campaign to 20/22 under the table assumptions. Resolve ...Nc5 and ...g5. |
 
+## A separate test after 2...Na6
+
+After 1.c4 b5 2.cxb5 Na6 3.bxa6 Bxa6 4.e3 Bxf1 5.Kxf1 e6 6.b4 Bxb4, Black wins against 7.Na3, 7.Bb2, 7.Ba3, 7.d4 and 7.e4. The [game study and replay files](../book/long/) leave the other 23 seventh moves unclassified. The [annotated game](../book/long/c4.md) includes both recaptures after 7.Ba3 Bxd2. This changes no first-reply counts.
+
 ## White wins after 5...Qxa2
 
 [The composite proof](qxa2/) checks all 28 legal Black replies to 6.Rxa2, assuming the public giveaway tables. After 6...Bc5 the main strategy uses 7.Qxh7. The key decision on move 15 is to advance the e-pawn. The rook offer studied below loses.

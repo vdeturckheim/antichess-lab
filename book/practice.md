@@ -1,4 +1,14 @@
-# Give the bishop directions
+# When to memorize a whole game
+
+![After 1.e3 d5 2.Qg4, only the bishop on c8 can capture.](figures/queen.png)
+
+After **1.e3**, the replies **1...d5** and **1...d6** together appeared just 6,297 times in 184,100 November games. Learn this rare line for its lesson in timing.
+
+In 562 games White played 2.Qg4. Only 18 followed our exact script through 4.a4. None matched the full sequence. A game can end early or continue with a different winning line.
+
+> Set the pieces back. You’re about to make Black take every one of them.
+
+## Give the bishop directions
 
 Set up the pieces and play **1.e3 d5**. Trace the diagonal from c8 through d7, e6 and f5 to g4. Black has just opened a road for a bishop. Your job is to put every White piece you can in its way.
 
@@ -10,8 +20,7 @@ Play **4.a4 Bxc2 5.Na3 Bxa4 6.b3 Bxb3 7.Nc2 Bxc2**. Pause here. The bishop has v
 
 > Try this again with **1...d6**. Ask yourself which square the d-pawn had to leave for the trick to work.
 
----
-# Borrow a rook
+## Borrow a rook
 
 The a-file is clear. The pawn went to a4 and the knight stepped off a3. White has exactly one legal move, **8.Rxa7**. Black must play **8...Rxa7**. Remember that Black rook. You will need it on the third rank in a moment.
 
@@ -25,8 +34,7 @@ Finish with **14.Ba3 Rxa3**. The rook you borrowed on move eight has come down t
 
 > Leave the board set up. You have three pawns and a surprisingly important choice.
 
----
-# One square or two?
+## One square or two?
 
 ![White to move after 14...Rxa3. Can you keep every capture forced?](figures/practice1.png)
 
@@ -39,8 +47,7 @@ White’s h-pawn could take a double step. The Black bishop stands on f3 and can
 
 > Which version lets Black choose? Write down both choices before turning the page.
 
----
-# Spend a turn to save a choice
+## Spend a turn to save a choice
 
 After **15.h4 Rxd3 16.h5**, Black can play **16...Bxh5** or **16...Rxe3**. You have given your opponent a choice. That alone tells you nothing about whether White still wins. It does mean you need to calculate two continuations.
 
@@ -56,68 +63,42 @@ Reset the board and play **1.e3 d6**. The same sequence works all the way throug
 
 > Against another first move, check the board afresh before offering the queen.
 
----
-# Two ways to take
+## Two players who took the scenic route
 
-![White to move after 2...Qg5. Find both captures.](figures/practice2.png)
+It is tempting to reject an opening script when almost no one in the database plays it to the end. Watch what two strong players actually did. They discovered many of the same offers. They got to them in a different order. Try to identify the moment each player allowed the opponent a decision.
 
-This time you are Black. You played **1.d4 e5 2.dxe5 Qg5**. White had to take your e-pawn. Now your queen is hanging, and you might expect White to take it immediately.
+Play [GDWs3IKO](https://lichess.org/GDWs3IKO). **1.e3 d6 2.Qg4 Bxg4 3.Ba6 bxa6 4.Kd1 Bxd1 5.a3 Bxc2 6.Ra2 Bxb1 7.b3 Bxa2 8.a4 Bxb3 9.Ne2 Bxa4 10.Rd1 Bxd1.**
 
-## Take White’s seat
+At move three Black could already have played **3...Nxa6**. The first difference from our script appears before the king has even moved. Once the pawn took, the route of the bishop on g4 was beautifully controlled. Start on d1, take on c2 and continue to b1. Then go through a2, b3 and a4. Which White piece got out of its way by standing on e2? It was the g1 knight. Vacating g1 let the h1 rook slide as far as d1. The knight itself now waits one step up the diagonal from d1.
 
-Find the White bishop that can take the queen. Then look straight up the file that the White d-pawn left behind. What else can White take?
+**11.g4 Bxe2 12.h4 Bxg4 13.h5 Bxh5 14.f3 Bxf3 15.e4.**
 
-> Name both White captures. For each, choose a Black reply before you look at the next page. Remember that your king can help.
+![Black to play in the d6 game. Trace both diagonals that end on e4.](figures/bishoproute.png)
 
----
-# Three answers for Black
+Only the bishop can take. **15...Bxe4 16.d3 Bxd3 17.Bh6 gxh6**, 1–0. Black had another capture at the very end. The knight on g8 could also have taken the bishop. No harm done. Both moves remove the last white piece.
 
-White can play **3.Qxd7** or **3.Bxg5**. Here is a way to remember the first few turns of a verified strategy. Match the White move to your answer.
+Now play [wuWX5UQW](https://lichess.org/wuWX5UQW). **1.e3 d5 2.Qg4 Bxg4 3.Ba6 bxa6 4.Kd1 Bxd1 5.a3 Bxc2 6.Ra2 Bxb1 7.Ne2 Bxa2 8.b3 Bxb3 9.a4 Bxa4 10.Rd1 Bxd1.**
 
-1. When the queen takes on d7, take it with the c8 bishop.
-2. When the bishop takes on g5, offer your king on d8.
-3. When the bishop takes on d8, bring the b8 knight to c6.
+Compare the position after **10...Bxd1** with the first game. White moved the knight to e2 two turns earlier. All those turns have been absorbed into an identical arrangement of White pieces. Only Black’s d-pawn has changed squares.
 
-## Play the captures in different orders
+**11.h4 Bxe2 12.h5 Bxh5 13.g4 Bxg4 14.f3 Bxf3 15.e4.** A second change of order. This time the h-pawn went before the g-pawn. Both disappeared. The Black bishop arrived on f3 just as it did before.
 
-**3.Qxd7 Bxd7 4.Bxg5 Kd8 5.Bxd8 Nc6**.
+![The d5 game. Cover the d-pawn with a coin, count the captures and lift the coin.](figures/dfile.png)
 
-**3.Bxg5 Kd8 4.Qxd7 Bxd7 5.Bxd8 Nc6**.
+**15...dxe4 16.d3 exd3 17.Bh6 gxh6**, 1–0. Follow the Black pawn that took twice. When it left d5 and White played d3, the Black queen could also take on d3. So Black had two choices at move fifteen, two in the position reached at sixteen and two more at seventeen. A recital of the moves played would hide all three decisions.
 
-Compare the two boards. Every piece is in the same place. You can practice the next position once for both routes.
+## Check the alternatives yourself
 
-Now play **3.Bxg5 Kd8 4.Bxd8 Nc6**. The queen is still on d1. White can play **5.Qxd7** or **5.Bxc7**.
+Return to **15.e4** in the second diagram. If **15...Bxe4**, play **16.d3**. The pawn on d5 blocks the queen’s access to d3 and cannot take forward. The bishop takes on d3. If **15...dxe4 16.d3 Qxd3** instead, the queen is now on d3. In either case White has only the bishop on c1. Check the line through d2, e3, f4 and g5 to h6. Is anything in the way? Does the bishop have a compulsory capture elsewhere? There is no target on either diagonal. **17.Bh6** gives Black the task of taking the last piece.
 
-> These answers get you started. The complete strategy has 30 distinct Black decisions. You will face at most 13 in one game if you follow it.
+This is a small example of reducing the number of things you need to remember. You can learn three strings of moves. Or you can remember to check that the bishop is free, that it has no capture, and that h6 is still available. The second method is particularly valuable if your opponent takes with a piece you weren’t expecting.
 
----
-# Switch wings
+The September and October rankings did not pick these two games. We selected them by hand for comparison. In the close November games after either d-pawn move and **2.Qg4 Bxg4**, White won 70 of 76 games with **3.Kd1** and 15 of 20 with **3.Ba6**. Six more wins or losses would change the second percentage by a great deal. The strongest argument for learning Kd1 first is the complete control you can obtain from it.
 
-Two more Black replies are easy to mix up. Use the direction of White’s first bishop move to tell them apart. Each time, move the pieces on a fresh board.
+## Build the script from three landmarks
 
-## Meet 1.d3 on the kingside
+1. Forget the move numbers. Starting at g4, give the Black bishop a route that visits c2 twice. Explain what the a-pawn and knight must do to let the rook out.
+2. Starting from the resulting open a-file, arrange for the black rook to arrive on a7. Explain why White cannot play Bd3 first at that point.
+3. Put the rook on a3 and the bishop on f3. Finish in three single steps. Then demonstrate the difference between giving Black a choice too early and giving Black a choice of two takers on the very last turn.
 
-Play **1.d3 g5 2.Bxg5 Bg7 3.Bxe7 Bxb2 4.Bxd8 Bxa1**. Your bishop goes to g7 as soon as White takes the pawn. Its long diagonal leads to the rook on a1.
-
-## Meet 1.e4 on the queenside
-
-Play **1.e4 b5 2.Bxb5 Nf6 3.Bxd7 Nxe4 4.Bxe8 Nxf2**. This time you send a knight. It takes two pawns in succession.
-
-## Cover the lines and answer
-
-1. After 1.d3, which pawn do you offer, and how does your bishop reach a1?
-2. After 1.e4, which knight moves first? If White changes the fourth move to **4.Bxc8**, can you still use the same reply?
-3. Which of the two lines leaves White a choice on move four?
-
----
-# Check your answers
-
-1. **1.d3 g5** offers the g-pawn. Once the White bishop takes it, your bishop travels from f8 to g7, then takes on b2 and a1.
-2. **1.e4 b5** offers the b-pawn. The g8 knight goes to f6 and takes on e4. After either bishop capture on move four, play **4...Nxf2**.
-3. **The e4 line** gives White both captures. From d7 the bishop can take either the king on e8 or the bishop on c8. In the d3 line White must take the queen on d8.
-
-## Make your own practice cards
-
-Save the position just before each decision you missed. On the back, write the move and every legal reply. If you missed a second capture, circle the piece you overlooked.
-
-> Use the [practice files](https://github.com/vdeturckheim/antichess-lab/tree/main/human) to play through the complete strategies. The trainer checks one verified answer. A different move may also win.
+You can check your reconstruction in the [practice files](https://github.com/vdeturckheim/antichess-lab/tree/main/human). When the trainer rejects a legal move it means you have left the stored strategy. To find out whether your move also wins, set the position aside for analysis.

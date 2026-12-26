@@ -1,0 +1,15 @@
+qfive r1bqk1nr/pppp1ppp/n3p3/8/6Q1/4P3/P1Pb1PPP/RNB1K1NR d2 g7 e6
+queenless r1bq2nr/pp1p1k1p/4p3/8/8/4P3/P1Pp1PPP/4R1NR d2 e1
+elevator r1bq2nr/pp1p1k1p/4p3/8/P7/R7/7q/8 a3 h2 a4
+turn r2qk1nr/p1pp1ppp/4p3/8/1b6/B3P3/P2P1PPP/RN1Q1KNR a3 d2
+early 4k1nr/5pp1/8/4B2p/8/4P3/P2N1PPP/R2Q1KNR h5 g7
+late 8/4kp2/5B2/8/7p/4P3/P2N1PPP/R2Q1KNR e7 h4
+double rnb1k1nr/B2p1ppp/p3p3/8/8/4P3/P1PK1PPq/RN1Q2NR h2 b8
+twin 1n2k1n1/r4pp1/p2p4/1N2p3/8/P3P3/2PK1P2/5b2 a6 f1 b5
+fthree 1n2k1n1/r4pp1/3p4/4p3/p7/4P3/4bP2/8 f2 e3 e2
+flanks rnbqkbnr/p1pppp1p/1p4p1/8/8/1P4P1/P1PPPP1P/RNBQKBNR b3 b6 g3 g6
+hook rn6/p1p1nN2/1p1k4/8/8/1P4qB/P1P1P2P/RN5R g3 f7 d6
+spiral rnb3n1/p1p1p3/6p1/8/8/1P2P1P1/PbP2K1R/1NBQ2N1 b2 h2
+forkend 6n1/8/6p1/B7/6Q1/1P2P1P1/P1P2K1R/1N4N1 g8 g6
+bishoproute rn1qkbnr/p1p1pppp/p2p4/8/4P3/5b2/3P4/2B5 e4 d6
+dfile rn1qkbnr/p1p1pppp/p7/3p4/4P3/5b2/3P4/2B5 e4 d5
