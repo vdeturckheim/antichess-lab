@@ -77,6 +77,25 @@ struct Dag {
     nodes[1] = {1, 1, 0, 0};
   }
   U find(const Board &b, U depth, U pn, U dn) {
+#ifdef ANTICHESS_MIXED_TT
+    // Mix occupancy independently of piece type. Otherwise white pawns
+    // cancel between side[0] and pieces[Pawn] before the first multiply.
+    auto mix = [](Bits x) {
+      x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+      x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+      return x ^ (x >> 31);
+    };
+    Bits k = mix(b.side[0] + 0x9e3779b97f4a7c15ULL) ^
+             mix(b.side[1] + 0x517cc1b727220a95ULL);
+#ifdef TRANSFER
+    constexpr U layer = 0; // Preserve cross-layer lookup below.
+#else
+    U layer = depth;
+#endif
+    k ^= mix(Bits(layer * 256u + U(b.turn) * 128u + U(b.ep + 1)));
+    for (int i = 1; i <= 6; ++i)
+      k ^= mix(b.pieces[i] + 0xd6e8feb86659fd93ULL * i);
+#else
     Bits k = b.side[0] ^ (b.side[1] * 0x9e3779b97f4a7c15ULL) ^ depth;
 #ifdef TRANSFER
     k ^= depth;
@@ -84,6 +103,7 @@ struct Dag {
 #endif
     for (int i = 1; i <= 6; i++)
       k = (k ^ b.pieces[i]) * 0x517cc1b727220a95ULL;
+#endif
     auto &e = tt[k >> (64 - bits)];
 #ifdef TRANSFER
     // Completed strategies no longer depend on remaining search budget.

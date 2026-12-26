@@ -36,3 +36,5 @@ The [paper](../papers/c4.md) explains the search budgets, negative results and p
 [After 17.Ba6](captures/), the bishop capture loses to a forced stalemate. The rook and knight captures remain under investigation.
 
 After [17...Nxa6](nxa6/), six White moves lose. Only 18.Ne2 and 18.Nh3 survive these particular tests.
+
+The [transposition table experiment](mixed-tt/) tests whether changing the index helps recover proofs with moving White pawns.
