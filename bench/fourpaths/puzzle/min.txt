@@ -1,0 +1,1 @@
+budget=23 minimum=23 strategies=4 calls=19379
