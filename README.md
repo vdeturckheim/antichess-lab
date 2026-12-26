@@ -8,6 +8,8 @@ use tablebases and compact DAGs with independent replay.
 
 ## Research campaign
 
+**[Six opening searches, a last-queen theorem and five-man records](bench/ROUND3.md)** · [Try the unique rook sacrifice](bench/fourpaths/puzzle/README.md)
+
 [Practical sacrifice rules and 76 opening drills](bench/minimum/PLAY.md) · [Follow-up research report](bench/ROUND2.md)
 
 **[Every subset of ten capture promotions can win](bench/pawn/captures/MIXED.md).**
