@@ -8,6 +8,7 @@
 | Can Black win by 1...b5 2.cxb5 d6? | The capture is forced. [12 of 22 White moves lose](../bench/c4root/check-d6.sh), including [3.f3 Bg4](../bench/c4root/f3.json.gz). | Na3, Qc2, Qa4, a3, a4, b3, b4, f4, g4 and b6. A White win on even one would rule out this defense. |
 | Is 3.Qa4 Nf6 a way through? | [White wins with 4.Qxa7 Rxa7 5.b6](../bench/c4root/later/). | Black can choose another third move. |
 | What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | The [5...Qxa2 proof](qxa2/) closes one more of the four captures. Investigate 5...Qxb5 and 5...Qxd2. |
+| What narrows the line after 5...Qxd2? | [29 exclusions after 14...Kxc6](q29/), seven relying on table probes. | Test 15.g3, the only remaining White candidate at that node. |
 
 ## White wins after 5...Qxa2
 

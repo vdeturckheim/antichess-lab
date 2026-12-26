@@ -50,3 +50,14 @@ Could changing the move order alone recover the one extra win? After seeing the 
 PERMUTATION=58 CONTROL_ONLY=1 INPUT=build/guidance/five.txt bash bench/guidance/run.sh
 PERMUTATION=58 CONTROL_ONLY=1 bash bench/guidance/run.sh
 ```
+
+## Retraining with five-piece examples
+
+The [updated network](../neural-next/) improved classification. It still missed one plain success with reset ordering at both [150,000](new-150000.csv) and [1,500,000](new-1500000.csv) arcs on the same 64 six-piece jobs. Plain, root and reset verified 43/42/42 and 44/44/43 respectively. At the higher cap the three runs took 8.68, 8.46 and 17.55 seconds. Root-only ordering recovered the same proofs as plain at the higher cap. One shared-machine measurement cannot establish a speedup. We excluded the earlier five-piece test because its material was used for training.
+
+```sh
+for cap in 150000 1500000;do
+  MODEL=bench/neural-next/model.txt CAP=$cap bash bench/guidance/run.sh >"build/new-$cap.csv"
+  awk -f bench/guidance/report.awk "build/new-$cap.csv"
+done
+```

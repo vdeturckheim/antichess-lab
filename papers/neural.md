@@ -34,3 +34,9 @@ In the [matched search experiment](../bench/guidance/), ordering moves by predic
 A [separate cost model](../bench/learn-cost/) chose which six-piece positions to attempt first. It produced 1,426 independently checked strategies in 15.27 seconds against 617 in 10.83 seconds for a hand-written rule, using almost identical search budgets. These are positions from one opening. The next test should measure time to finish a whole parent, including training and scoring. A single difficult defense can keep the parent open even after every easy job succeeds.
 
 [Native code, model and reproduction instructions](../bench/neural/)
+
+## Follow-up experiments
+
+[Adding five-piece training](../bench/neural-next/) raised six-piece accuracy to 71.04% and draw recall to 44.07%. [Ordering by the new predictions](../bench/guidance/#retraining-with-five-piece-examples) still failed to beat ordinary search on verified coverage.
+
+[Equal-time CPU scheduling](../bench/learn-time/) counted only proofs replayed before the deadline. With fresh training included, the learned queue led in 14 of 15 paired trials at 2.5 seconds. The offer rule led in aggregate at 0.5 seconds. On a separate [CUDA retry workload](../bench/c4gpu/early/retry/), a simple ranking by prior proof number outperformed a learned frequency table. The models, positions and budgets differ across these experiments.

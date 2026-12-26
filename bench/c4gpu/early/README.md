@@ -26,13 +26,15 @@ After 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxb5 6.Qxh7 Rxh7 7.b4, Black 
 - 7...Qxb4 8.h3 Rxh3 9.Rxh3 Qxd2 10.Kxd2
 - 7...Rxh2 8.Rxh2 Qxb4 9.Rh3 Qxd2 10.Kxd2
 
-All four exits before this position have White certificates. Black has 26 legal replies here. The [coverage snapshot](b4/h3/coverage.tsv) includes 13 verified White wins and 13 gaps. Replaying all three approaches gives 82 paths including the four exits. A complete White strategy here that replays under each history would suffice for 7.b4.
+All four exits before this position have White certificates. Black has 26 legal replies here. The [coverage snapshot](b4/h3/coverage.tsv) includes 14 verified White wins and 12 gaps. Replaying all three approaches gives 82 paths including the four exits. A complete White strategy here that replays under each history would suffice for 7.b4.
 
 ## A promotion transposition after 15.e5
 
 In the separate [15.e5 sample](coverage.tsv), White wins after 11 of 13 Black replies following 15...Nc6 16.bxc6 Bd7 17.cxd7. The two gaps are 17...Rb8 and 17...Re8. One more tree covers 15...Nc6 16.bxc6 Bb7 17.cxb7 Rc8. In either bishop line, after 17...Rc8 White captures on c8 and promotes to a rook. Both archived trees have 609 nodes including the White choice. Coverage here concerns this snapshot alone.
 
 ## CUDA experiment
+
+The [retry study](retry/) compares how well early search estimates predict later success. The updated h3 archive includes a 5,094-node joined strategy against 10...Ne7 obtained after the initial sweeps.
 
 The two 7.b4 sweeps used separate, overlapping GPU jobs on a GB10. The kernel comes from [batch.cu](../../../tests/batch.cu). The [build script](build.sh) adds host-side output and blocking synchronization. The first sweep expands all legal paths up to five plies after 7.b4. The second expands up to three plies after the h3 transposition. Each sweep deduplicates full FENs and runs material128 then negamax128 at each increasing budget. The unit of budget is allocated search nodes per target. A previous direct proof removes the target from subsequent passes.
 
