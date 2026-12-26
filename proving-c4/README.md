@@ -42,3 +42,5 @@ The [transposition table experiment](mixed-tt/) tests whether changing the index
 The [10...Ba6 investigation](../bench/knight/BA6.md) covers a different branch after 5...Qxd2. It led to [a stalemate exclusion for opposite-colored bishops](../bench/knight/OPPOSITE.md).
 
 [Minimum stalemate material](geometry/) extends the opposite-bishop bound through 16 White units in the unrestricted placement model.
+
+The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black replies. The closest White counterexample is 3.a4 with five gaps.
