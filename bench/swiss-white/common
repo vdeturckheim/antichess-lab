@@ -1,0 +1,7 @@
+start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1'
+base='c2c4 b7b5 c4b5 e7e6 b1c3'
+queen="$base d8g5"
+bishop="$base f8a3 b2a3"
+wave=bench/openhunt/wave.sh
+d=build/hunt
+kids(){ build/paths moves "$start" $1|while read -r m;do echo "$1 $m";done; }
