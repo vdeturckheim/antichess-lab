@@ -6,8 +6,7 @@ d=build/knight
 s=bench/hard-search
 start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1'
 [[ -f "$d/strategy.hpp" ]] || bench/knight/white-dag.sh
-[[ ! -f "$s/fuse.cpp" ]] || cp "$s/fuse.cpp" "$d/fuse.cpp"
-sed 's/bool(n.pos.side)/!bool(n.pos.side)/;s/bool(q.side)/!bool(q.side)/;s/bool(p.side)/!bool(p.side)/' "$d/fuse.cpp" >"$d/pack-white.cpp"
+sed 's/graft::tag/graft::whiteTag/;s/bool(n.pos.side)/!bool(n.pos.side)/;s/bool(q.side)/!bool(q.side)/;s/bool(p.side)/!bool(p.side)/' "$s/fuse.cpp" >"$d/pack-white.cpp"
 c++ -O3 -std=c++23 "${ARCH_FLAGS:--mcpu=native}" -I"$s" "$d/pack-white.cpp" -o "$d/pack-white"
 {
   cat "$d"/kGraph*/*.row

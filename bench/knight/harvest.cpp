@@ -33,7 +33,7 @@ int main(int argc, char **argv) try {
   d.closed.reset(new CacheEntry[1u << bits]{});
   d.memo = true;
   if (auto path = getenv("WHITE_POOL"))
-    d.pool.open(path);
+    d.pool.open(path, false);
   setenv("DAG_ONLY","1",1);
   d.search(1, Board(p), infinity, infinity, 0, 0);
   std::cerr << "#search " << d.expanded << ' ' << d.used << ' '
