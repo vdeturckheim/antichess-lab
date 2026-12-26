@@ -127,6 +127,7 @@ void writeStrategy(std::ostream &out, Id root = 0) {
 using namespace cert;
 
 int tag;
+bool prefixes = false;
 void visit(Position p, std::istream& input) {
   auto [it, added] = indexOf.emplace(key(p), pool.size());
   if (added)
@@ -144,7 +145,11 @@ void visit(Position p, std::istream& input) {
     return;
   if (p.side) {
     std::string move;
-    require(bool(std::getline(input, move)));
+    // A snapshot can stop between any two bytes. Only consume full lines.
+    if (!std::getline(input, move) || (prefixes && input.eof())) {
+      require(prefixes && input.eof() && !input.bad());
+      return;
+    }
     for (int i = 0; i < moves.count; ++i)
       if (code(moves.items[i]) == move) {
         visit(play(p, moves.items[i]), input);
@@ -162,7 +167,8 @@ int main(int argc, char **argv) try {
   require(argc == 3);
   mode = argv[1];
   require(mode == "height" || mode == "quiet" || mode == "size");
-  if (std::string(argv[2]) != "--group") {
+  prefixes = std::string(argv[2]) == "--prefix-group";
+  if (!prefixes && std::string(argv[2]) != "--group") {
     ++tag;
     visit(parse(argv[2]), std::cin);
     require(std::cin.peek() == EOF);
@@ -182,7 +188,7 @@ int main(int argc, char **argv) try {
     require(input.peek() == EOF);
     roots.push_back(indexOf.at(key(p)));
   }
-  minimize();
+  minimize(prefixes);
   for (unsigned i = 0; i < roots.size(); ++i) {
     auto id = roots[i];
     if (pool[id].cost == inf) {

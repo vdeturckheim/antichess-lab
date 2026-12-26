@@ -56,3 +56,5 @@ The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black repl
 [The 15...e4 proof](../bench/knight/third/) on the 5...Qxd2 line covers every Black response to 16.Rc2, including all 16 replies after 16...Nc5 17.Rxc5. The archive includes 7,634 path certificates. Some are nested within others.
 
 [The 24.h5 search](rc1/h5/) excludes nine Black replies by explicit wins and another six using tablebase bounds.
+
+[23.Nh1 loses to 23...Bb5](rc1/nh1/) after 22.Ng3 Rf8. All four six-piece endgames now replay without tables. The remaining White candidates there are 23.e5 and 23.h4.

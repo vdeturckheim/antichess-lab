@@ -47,11 +47,11 @@ After 20...Bd7 21.Ne2 Rc8, nine of eleven White moves lose. The two remaining mo
 |---|---:|---|
 | 22.Ng1 Ba4 | 7/8 | 23.h4 |
 | 22.Ng1 Ba4 23.h4 Rf8 | 6/7 | 24.h5 |
-| 22.Ng3 Rf8 | 5/8 | 23.e5, 23.h4, 23.Nh1 |
+| 22.Ng3 Rf8 | 6/8 | 23.e5, 23.h4 |
 
-The [43 strategies](proofs.list) start after the listed UCI moves from the diagram. Each is an independent local result. The line after 22.Ng3 Rf8 23.Nh1 has a further **conditional Black win**. The other two White moves remain open even with this reduction.
+The [43 strategies](proofs.list) start after the listed UCI moves from the diagram. Each is an independent local result. The [combined proof after 22.Ng3 Rf8 23.Nh1](nh1/) establishes another Black win without relying on table values. The other two White moves remain open even with this reduction.
 
-After 23.Nh1 Bb5, six of seven White moves lose by direct replay. After 24.Nf2 Rxf2, two replies lose by direct replay and the others lead to 25...Rxg2. Black then offers the rook on g4, g5 or g6 so that White must take it. Six resulting paths reach [four distinct six-piece positions](conditional/leaves.txt) after a capture. The [probe](conditional/probe.rs) checks coverage and requires full Black wins in the [Lichess giveaway table](https://tablebase.lichess.ovh/tables/antichess/6-giveaway/). These leaves have a fresh clock. The table is an external assumption.
+After 23.Nh1 Bb5, six of seven White moves lose by direct replay. After 24.Nf2 Rxf2, two replies lose by direct replay and the others lead to 25...Rxg2. Black then offers the rook on g4, g5 or g6 so that White must take it. Six resulting paths reach [four distinct six-piece positions](conditional/leaves.txt) after a capture. The [probe](conditional/probe.rs) checks coverage and requires full Black wins in the [Lichess giveaway table](https://tablebase.lichess.ovh/tables/antichess/6-giveaway/). These leaves have a fresh clock. That probe was the original conditional result. Offline replay now covers all four leaves.
 
 ```sh
 bash proving-c4/rc1/conditional/check.sh
@@ -75,5 +75,3 @@ Run `bash proving-c4/rc1/waves.sh rcretry 2` to reproduce a single job, replacin
 [The promotion study](promotions/) follows the 23.Nh1 branch beyond a tablebase leaf.
 
 [Testing 24.h5](h5/) leaves twelve candidate Black winning moves under the public table assumptions.
-
-Two of the four table positions have independent proofs in [the g4 reduction](g4/) and [the g5 promotion study](promotions/). They account for four of the six paths.

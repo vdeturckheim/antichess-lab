@@ -44,3 +44,7 @@ A second pass started with a preloaded table directory. For individual extractio
 Row 5 in before.csv records the number of states and choices generated before reduction. Its candidate had a cycle and was rejected. There is no finite expanded count or path bound for that candidate. Rebuilding all legal edges between the same states and propagating from verified terminals found a different strategy which passed independent replay. Row 6 gives the complete strategy from the second pass before reduction. All six final streams were replayed after xz compression.
 
 For roots 5 and 6 we used a second group reduction. We retained candidates 1–4 from the initial pass and replaced candidates 5 and 6 with their second-pass versions. We reran the same height queue over all six and verified roots 5 and 6 independently. Root 5 is an example where a cyclic raw traversal still discovers enough states to construct a finite winning strategy.
+
+## Incomplete searches
+
+Run `bash test-prefix.sh` to exercise recovery from a truncated stream. Use a fresh working directory and replace `--group` with `--prefix-group` to include interrupted traversals. Only newline-terminated choices are read. An absent position supplies no evidence of a win. Missing White replies keep a parent unresolved. A Black move can be selected only when it reaches an already established win. No file is emitted for an unresolved root. Run the independent checker on each output before using it.
