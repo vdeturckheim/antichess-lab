@@ -1,0 +1,334 @@
+build/bishop/b434/1.dag a6b4 c1d3
+build/bishop/b434/5.dag a6b4 g2g3
+build/bishop/b434/7.dag a6b4 h2h3
+build/bishop/b434/8.dag a6b4 h2h4
+build/bishop/b434/10.dag b6b5 c1d3
+build/bishop/b434/12.dag b6b5 c1a2
+build/bishop/b434/13.dag b6b5 c1b3
+build/bishop/b434/14.dag b6b5 g2g3
+build/bishop/b434/15.dag b6b5 g2g4
+build/bishop/b434/19.dag e6e5 c1d3
+build/bishop/b434/21.dag e6e5 c1a2
+build/bishop/b434/22.dag e6e5 c1b3
+build/bishop/b434/25.dag e6e5 h2h3
+build/bishop/b434/26.dag e6e5 h2h4
+build/bishop/b434/27.dag a8a7 c1d3
+build/bishop/b434/29.dag a8a7 c1a2
+build/bishop/b434/30.dag a8a7 c1b3
+build/bishop/b434/35.dag a8a7 e4e5
+build/bishop/b434/36.dag c8d7 c1d3
+build/bishop/b434/38.dag c8d7 c1a2
+build/bishop/b434/39.dag c8d7 c1b3
+build/bishop/b434/41.dag c8d7 g2g4
+build/bishop/b434/42.dag c8d7 h2h3
+build/bishop/b434/44.dag c8d7 e4e5
+build/c4root/rcdeep/1.dag c8d7 g2g3 d7a4 c1d3
+build/c4root/rcdeep/5.dag c8d7 g2g3 d7a4 h2h3
+build/c4root/rcdeep/6.dag c8d7 g2g3 d7a4 h2h4
+build/c4root/rcdeep/7.dag c8d7 g2g3 d7a4 g3g4
+build/c4root/rcdeep/8.dag c8d7 g2g3 d7a4 e4e5
+build/c4root/rcdeep/9.dag c8d7 g2g3 a8c8 c1d3
+build/c4root/rcdeep/10.dag c8d7 g2g3 a8c8 c1e2
+build/c4root/rcdeep/11.dag c8d7 g2g3 a8c8 c1a2
+build/c4root/rcdeep/12.dag c8d7 g2g3 a8c8 c1b3
+build/c4root/rcdeep/16.dag c8d7 g2g3 a8c8 e4e5
+build/c4root/rcdeep/17.dag c8d7 h2h4 a8c8 c1d3
+build/c4root/rcdeep/18.dag c8d7 h2h4 a8c8 c1e2
+build/c4root/rcdeep/19.dag c8d7 h2h4 a8c8 c1a2
+build/c4root/rcdeep/20.dag c8d7 h2h4 a8c8 c1b3
+build/c4root/rcdeep/23.dag c8d7 h2h4 a8c8 e4e5
+build/c4root/rcdeep/25.dag c8d7 h2h4 a8f8 c1d3
+build/c4root/rcdeep/26.dag c8d7 h2h4 a8f8 c1e2
+build/c4root/rcdeep/28.dag c8d7 h2h4 a8f8 c1b3
+build/c4root/rcdeep/30.dag c8d7 h2h4 a8f8 g2g4
+build/c4root/rcdeep/31.dag c8d7 h2h4 a8f8 e4e5
+build/c4root/rcdeep/33.dag c8d7 h2h4 d7a4 c1d3
+build/c4root/rcdeep/35.dag c8d7 h2h4 d7a4 c1a2
+build/c4root/rcdeep/37.dag c8d7 h2h4 d7a4 g2g3
+build/c4root/rcdeep/38.dag c8d7 h2h4 d7a4 g2g4
+build/c4root/rcdeep/39.dag c8d7 h2h4 d7a4 e4e5
+build/c4root/rcdeep/40.dag c8d7 h2h4 d7a4 h4h5
+build/c4root/rcdeep/41.dag c8d7 g2g3 a8f8 c1d3
+build/c4root/rcdeep/43.dag c8d7 g2g3 a8f8 c1a2
+build/c4root/rcdeep/44.dag c8d7 g2g3 a8f8 c1b3
+build/c4root/rcdeep/47.dag c8d7 g2g3 a8f8 g3g4
+build/c4root/rcdeep/48.dag c8d7 g2g3 a8f8 e4e5
+build/c4root/rcdeep/49.dag c8d7 g2g3 a8d8 c1d3
+build/c4root/rcdeep/52.dag c8d7 g2g3 a8d8 c1b3
+build/c4root/rcdeep/56.dag c8d7 g2g3 a8d8 e4e5
+build/c4root/rcdeep/59.dag c8d7 g2g3 a6b4 c1a2
+build/c4root/rcdeep/60.dag c8d7 g2g3 a6b4 c1b3
+build/c4root/rcdeep/61.dag c8d7 g2g3 a6b4 h2h3
+build/c4root/rcdeep/62.dag c8d7 g2g3 a6b4 h2h4
+build/c4root/rcdeep/64.dag c8d7 g2g3 a6b4 e4e5
+build/c4root/rcdeep/68.dag c8d7 h2h4 a6b4 c1b3
+build/c4root/rcdeep/69.dag c8d7 h2h4 a6b4 g2g3
+build/c4root/rcdeep/72.dag c8d7 h2h4 a6b4 h4h5
+build/c4root/rcdeep/73.dag c8d7 g2g3 a6c7 c1d3
+build/c4root/rcdeep/76.dag c8d7 g2g3 a6c7 c1b3
+build/c4root/rcdeep/80.dag c8d7 g2g3 a6c7 e4e5
+build/c4root/rcdeep/81.dag c8d7 h2h4 a6c7 c1d3
+build/c4root/rcdeep/84.dag c8d7 h2h4 a6c7 c1b3
+build/c4root/rcdeep/89.dag c8d7 h2h4 b6b5 c1d3
+build/c4root/rcdeep/91.dag c8d7 h2h4 b6b5 c1a2
+build/c4root/rcdeep/92.dag c8d7 h2h4 b6b5 c1b3
+build/c4root/rcdeep/94.dag c8d7 h2h4 b6b5 g2g4
+build/c4root/rcdeep/95.dag c8d7 h2h4 b6b5 e4e5
+build/c4root/rcdeep/97.dag c8d7 c1e2 a8c8 e2f4
+build/c4root/rcdeep/102.dag c8d7 c1e2 a8c8 e2d4
+build/c4root/rcdeep/103.dag c8d7 c1e2 a8c8 g2g3
+build/c4root/rcdeep/104.dag c8d7 c1e2 a8c8 g2g4
+build/c4root/rcdeep/105.dag c8d7 c1e2 a8c8 h2h3
+build/c4root/rcdeep/106.dag c8d7 c1e2 a8c8 h2h4
+build/c4root/rcdeep/107.dag c8d7 c1e2 a8c8 e4e5
+build/c4root/rcdeep/108.dag c8d7 c1e2 a6b4 e2f4
+build/c4root/rcdeep/111.dag c8d7 c1e2 a6b4 e2c1
+build/c4root/rcdeep/112.dag c8d7 c1e2 a6b4 e2c3
+build/c4root/rcdeep/113.dag c8d7 c1e2 a6b4 e2d4
+build/c4root/rcdeep/119.dag c8d7 c1e2 d7a4 e2f4
+build/c4root/rcdeep/122.dag c8d7 c1e2 d7a4 e2c1
+build/c4root/rcdeep/123.dag c8d7 c1e2 d7a4 e2c3
+build/c4root/rcdeep/124.dag c8d7 c1e2 d7a4 e2d4
+build/c4root/rcdeep/130.dag c8d7 c1e2 a6c7 e2f4
+build/c4root/rcdeep/134.dag c8d7 c1e2 a6c7 e2c3
+build/c4root/rcdeep/135.dag c8d7 c1e2 a6c7 e2d4
+build/c4root/rcdeep/141.dag c8d7 c1e2 a8d8 e2f4
+build/c4root/rcdeep/145.dag c8d7 c1e2 a8d8 e2c3
+build/c4root/rcdeep/146.dag c8d7 c1e2 a8d8 e2d4
+build/c4root/rcdeep/152.dag c8d7 c1e2 a8b8 e2f4
+build/c4root/rcdeep/156.dag c8d7 c1e2 a8b8 e2c3
+build/c4root/rcdeep/157.dag c8d7 c1e2 a8b8 e2d4
+build/c4root/rcretry/1.dag c8d7 c1e2 a8c8 e2c1
+build/c4root/rcretry/2.dag c8d7 c1e2 a8c8 e2c3
+build/c4root/rcretry/3.dag c8d7 g2g3 a8c8 h2h3
+build/c4root/rcretry/5.dag c8d7 g2g3 a8c8 g3g4
+build/c4root/rcretry/7.dag c8d7 h2h4 a8c8 g2g4
+build/c4root/rcretry/9.dag c8d7 h2h4 d7a4 c1b3
+build/c4root/rcretry/10.dag c8d7 g2g3 d7a4 c1b3
+build/c4root/rcretry/11.dag c8d7 g2g3 a6b4 c1d3
+build/c4root/rcretry/13.dag c8d7 g2g3 a6c7 c1a2
+build/c4root/rcretry/15.dag c8d7 g2g3 a8d8 c1a2
+build/c4root/rcretry/16.dag c8d7 g2g3 d7a4 c1a2
+build/c4root/rcretry/17.dag c8d7 g2g3 a8d8 h2h3
+build/c4root/rcretry/19.dag c8d7 h2h4 a8f8 c1a2
+build/c4root/rcretry/20.dag c8d7 g2g3 a8d8 g3g4
+build/c4root/rcretry/21.dag c8d7 h2h4 a6b4 c1a2
+build/c4root/rcretry/25.dag c8d7 g2g3 a8f8 h2h3
+build/c4root/rcretry/26.dag c8d7 g2g3 a6c7 h2h3
+build/c4root/rcretry/28.dag c8d7 c1e2 a8d8 e2c1
+build/c4root/rcretry/29.dag c8d7 h2h4 a8f8 g2g3
+build/c4root/rcretry/30.dag c8d7 g2g3 a8f8 h2h4
+build/c4root/rcretry/31.dag c8d7 g2g3 a8d8 h2h4
+build/c4root/rcretry/32.dag c8d7 h2h4 b6b5 g2g3
+build/c4root/rcretry/33.dag c8d7 h2h4 a6b4 g2g4
+build/c4root/rcretry/47.dag c8d7 c1e2 a8b8 e2c1
+build/c4root/rcretry/52.dag c8d7 c1e2 a6c7 h2h4
+build/c4root/rcretry/53.dag c8d7 h2h4 a6c7 c1e2
+build/c4root/rcretry/54.dag c8d7 h2h4 b6b5 h4h5
+build/c4root/rcforce/2.dag c8d7 g2g3 a8c8 h2h4 c8c1 e4e5
+build/c4root/rcforce/3.dag c8d7 g2g3 a8c8 h2h4 c8c1 h4h5
+build/c4root/rcforce/4.dag c8d7 h2h4 a8c8 h4h5 c8c1 g2g3
+build/c4root/rcforce/6.dag c8d7 h2h4 a8c8 h4h5 c8c1 e4e5
+build/c4root/rcforce/7.dag c8d7 h2h4 a8c8 h4h5 c8c1 h5h6
+build/c4root/rcp1/3.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1f1
+build/c4root/rcp1/6.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1c2
+build/c4root/rcp1/7.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1c3
+build/c4root/rcp1/10.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1c6
+build/c4root/rcp1/11.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1c7
+build/c4root/rcp1/12.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 c1c8
+build/c4root/rcp1/16.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 a6c7
+build/c4root/rcp1/19.dag c8d7 g2g3 a8c8 h2h4 c8c1 g3g4 b6b5
+build/c4root/rcp1/37.dag c8d7 h2h4 a8c8 h4h5 c8c1 g2g4 c1c8
+build/c4root/rcp1/44.dag c8d7 h2h4 a8c8 h4h5 c8c1 g2g4 b6b5
+build/c4root/rctail/3.dag c8d7 h2h4 a8f8 h4h5 d7a4 c1d3
+build/c4root/rctail/4.dag c8d7 h2h4 a8f8 h4h5 d7a4 c1e2
+build/c4root/rctail/5.dag c8d7 h2h4 a8f8 h4h5 d7a4 c1a2
+build/c4root/rctail/7.dag c8d7 h2h4 a8f8 h4h5 d7a4 g2g3
+build/c4root/rctail/9.dag c8d7 h2h4 a8f8 h4h5 d7a4 e4e5
+build/c4root/rctail/11.dag c8d7 h2h4 a8f8 h4h5 f8c8 c1d3
+build/c4root/rctail/12.dag c8d7 h2h4 a8f8 h4h5 f8c8 c1e2
+build/c4root/rctail/13.dag c8d7 h2h4 a8f8 h4h5 f8c8 c1a2
+build/c4root/rctail/14.dag c8d7 h2h4 a8f8 h4h5 f8c8 c1b3
+build/c4root/rctail/15.dag c8d7 h2h4 a8f8 h4h5 f8c8 g2g3
+build/c4root/rctail/17.dag c8d7 h2h4 a8f8 h4h5 f8c8 e4e5
+build/c4root/rctail/19.dag c8d7 g2g3 d7a4 c1e2 a8d8 e2f4
+build/c4root/rctail/21.dag c8d7 g2g3 d7a4 c1e2 a8d8 e2c1
+build/c4root/rctail/22.dag c8d7 g2g3 d7a4 c1e2 a8d8 e2c3
+build/c4root/rctail/24.dag c8d7 g2g3 d7a4 c1e2 a8d8 h2h3
+build/c4root/rctail/25.dag c8d7 g2g3 d7a4 c1e2 a8d8 h2h4
+build/c4root/rctail/26.dag c8d7 g2g3 d7a4 c1e2 a8d8 g3g4
+build/c4root/rctail/27.dag c8d7 g2g3 d7a4 c1e2 a8d8 e4e5
+build/c4root/rctail/29.dag c8d7 g2g3 d7a4 c1e2 a8f8 e2g1
+build/c4root/rctail/30.dag c8d7 g2g3 d7a4 c1e2 a8f8 e2c1
+build/c4root/rctail/31.dag c8d7 g2g3 d7a4 c1e2 a8f8 e2c3
+build/c4root/rctail/32.dag c8d7 g2g3 d7a4 c1e2 a8f8 e2d4
+build/c4root/rctail/35.dag c8d7 g2g3 d7a4 c1e2 a8f8 g3g4
+build/c4root/rctail/37.dag c8d7 g2g3 d7a4 c1e2 a6b4 e2f4
+build/c4root/rctail/38.dag c8d7 g2g3 d7a4 c1e2 a6b4 e2g1
+build/c4root/rctail/39.dag c8d7 g2g3 d7a4 c1e2 a6b4 e2c1
+build/c4root/rctail/40.dag c8d7 g2g3 d7a4 c1e2 a6b4 e2c3
+build/c4root/rctail/41.dag c8d7 g2g3 d7a4 c1e2 a6b4 e2d4
+build/c4root/rctail/42.dag c8d7 g2g3 d7a4 c1e2 a6b4 h2h3
+build/c4root/rctail/43.dag c8d7 g2g3 d7a4 c1e2 a6b4 h2h4
+build/c4root/rctail/46.dag c8d7 g2g3 d7a4 c1e2 a6c7 e2f4
+build/c4root/rctail/47.dag c8d7 g2g3 d7a4 c1e2 a6c7 e2g1
+build/c4root/rctail/48.dag c8d7 g2g3 d7a4 c1e2 a6c7 e2c1
+build/c4root/rctail/49.dag c8d7 g2g3 d7a4 c1e2 a6c7 e2c3
+build/c4root/rctail/50.dag c8d7 g2g3 d7a4 c1e2 a6c7 e2d4
+build/c4root/rctail/51.dag c8d7 g2g3 d7a4 c1e2 a6c7 h2h3
+build/c4root/rctail/52.dag c8d7 g2g3 d7a4 c1e2 a6c7 h2h4
+build/c4root/rctail/55.dag c8d7 h2h4 d7a4 c1e2 a8c8 e2f4
+build/c4root/rctail/58.dag c8d7 h2h4 d7a4 c1e2 a8c8 e2c1
+build/c4root/rctail/60.dag c8d7 h2h4 d7a4 c1e2 a8c8 e2d4
+build/c4root/rctail/61.dag c8d7 h2h4 d7a4 c1e2 a8c8 g2g3
+build/c4root/rctail/62.dag c8d7 h2h4 d7a4 c1e2 a8c8 g2g4
+build/c4root/rctail/63.dag c8d7 h2h4 d7a4 c1e2 a8c8 e4e5
+build/c4root/rctail/64.dag c8d7 h2h4 d7a4 c1e2 a8c8 h4h5
+build/c4root/rctail/65.dag c8d7 h2h4 d7a4 c1e2 a6b4 e2f4
+build/c4root/rctail/67.dag c8d7 h2h4 d7a4 c1e2 a6b4 e2g1
+build/c4root/rctail/68.dag c8d7 h2h4 d7a4 c1e2 a6b4 e2c1
+build/c4root/rctail/69.dag c8d7 h2h4 d7a4 c1e2 a6b4 e2c3
+build/c4root/rctail/70.dag c8d7 h2h4 d7a4 c1e2 a6b4 e2d4
+build/c4root/rctail/71.dag c8d7 h2h4 d7a4 c1e2 a6b4 g2g3
+build/c4root/rctail/75.dag c8d7 c1e2 a8c8 e2g1 c8f8 g1h3
+build/c4root/rctail/76.dag c8d7 c1e2 a8c8 e2g1 c8f8 g1e2
+build/c4root/rctail/78.dag c8d7 c1e2 a8c8 e2g1 c8f8 g2g3
+build/c4root/rctail/83.dag c8d7 h2h4 d7a4 c1e2 a6c7 e2f4
+build/c4root/rctail/85.dag c8d7 h2h4 d7a4 c1e2 a6c7 e2g1
+build/c4root/rctail/86.dag c8d7 h2h4 d7a4 c1e2 a6c7 e2c1
+build/c4root/rctail/87.dag c8d7 h2h4 d7a4 c1e2 a6c7 e2c3
+build/c4root/rctail/88.dag c8d7 h2h4 d7a4 c1e2 a6c7 e2d4
+build/c4root/rctail/89.dag c8d7 h2h4 d7a4 c1e2 a6c7 g2g3
+build/c4root/rctail/96.dag c8d7 c1e2 a8c8 e2g3 e6e5 g3h1
+build/c4root/rctail/97.dag c8d7 c1e2 a8c8 e2g3 e6e5 g3f1
+build/c4root/rctail/98.dag c8d7 c1e2 a8c8 e2g3 e6e5 g3e2
+build/c4root/rctail/100.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1h3
+build/c4root/rctail/101.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1e2
+build/c4root/rctail/102.dag c8d7 c1e2 a8c8 e2g1 d7a4 g1f3
+build/c4root/rctail/104.dag c8d7 c1e2 a8c8 e2g1 d7a4 g2g4
+build/c4root/rctail/105.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h3
+build/c4root/rctail/108.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3
+build/c4root/rctail/110.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h5
+build/c4root/rctail/112.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3f1
+build/c4root/rctail/113.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3e2
+build/c4root/rctail/114.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3f5
+build/c4root/rctail/117.dag c8d7 c1e2 a8c8 e2g1 a6b4 g1e2
+build/c4root/rctail/118.dag c8d7 c1e2 a8c8 e2g1 a6b4 g1f3
+build/c4root/rctail/119.dag c8d7 c1e2 a8c8 e2g1 a6b4 g2g3
+build/c4root/rctail/123.dag c8d7 c1e2 a8c8 e2g1 a6b4 e4e5
+build/c4root/rctail/124.dag c8d7 c1e2 a8c8 e2g1 c8c7 g1h3
+build/c4root/rctail/125.dag c8d7 c1e2 a8c8 e2g1 c8c7 g1e2
+build/c4root/rctail/126.dag c8d7 c1e2 a8c8 e2g1 c8c7 g1f3
+build/c4root/rctail/129.dag c8d7 c1e2 a8c8 e2g1 c8c7 h2h3
+build/c4root/rctail/132.dag c8d7 h2h4 d7a4 c1e2 a4b3 e2f4
+build/c4root/rctail/135.dag c8d7 h2h4 d7a4 c1e2 a4b3 e2c1
+build/c4root/rctail/136.dag c8d7 h2h4 d7a4 c1e2 a4b3 e2c3
+build/c4root/rctail/137.dag c8d7 h2h4 d7a4 c1e2 a4b3 e2d4
+build/c4root/rctail/145.dag c8d7 c1e2 a8c8 e2g3 d7a4 g3h1
+build/c4root/rctail/147.dag c8d7 c1e2 a8c8 e2g3 d7a4 g3e2
+build/c4root/rctail/148.dag c8d7 c1e2 a8c8 e2g3 d7a4 g3f5
+build/c4root/g1fix/5.dag c8d7 c1e2 a8c8 e2g1 d7a4 g2g3
+build/c4root/g1fix/6.dag c8d7 c1e2 a8c8 e2g1 d7a4 g2g4
+build/c4root/g1fix/9.dag c8d7 c1e2 a8c8 e2g1 c8f8 g1f3
+build/c4root/g1fix/10.dag c8d7 c1e2 a8c8 e2g1 c8f8 g2g4
+build/c4root/rcmix16/1.dag c8d7 c1e2 a8c8 e2c1
+build/c4root/rcmix16/2.dag c8d7 c1e2 a8c8 e2c3
+build/c4root/rcmix16/3.dag c8d7 g2g3 a8c8 h2h3
+build/c4root/rcmix16/4.dag c8d7 g2g3 a8c8 h2h4
+build/c4root/rcmix16/6.dag c8d7 h2h4 a8c8 g2g3
+build/c4root/rcmix16/7.dag c8d7 h2h4 a8c8 g2g4
+build/c4root/rcmix16/8.dag c8d7 h2h4 a8c8 h4h5
+build/c4root/rcmix16/9.dag c8d7 h2h4 d7a4 c1b3
+build/c4root/rcmix16/10.dag c8d7 g2g3 d7a4 c1b3
+build/c4root/rcmix16/11.dag c8d7 g2g3 a6b4 c1d3
+build/c4root/rcmix16/13.dag c8d7 g2g3 a6c7 c1a2
+build/c4root/rcmix16/15.dag c8d7 g2g3 a8d8 c1a2
+build/c4root/rcmix16/16.dag c8d7 g2g3 d7a4 c1a2
+build/c4root/g3white/11.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 g3h5
+build/c4root/g3white/12.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 g3h1
+build/c4root/g3white/13.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 g3f1
+build/c4root/g3white/14.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 g3e2
+build/c4root/g3white/15.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 g3f5
+build/c4root/g3white/16.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 h3h4
+build/c4root/g3white/17.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 d7b5 e4e5
+build/c4root/g3white/19.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h1g3
+build/c4root/g3white/20.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 g2g3
+build/c4root/g3white/21.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 g2g4
+build/c4root/g3white/22.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h2h3
+build/c4root/g3white/23.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 h2h4
+build/c4root/g3white/24.dag c8d7 c1e2 a8c8 e2g3 c8f8 g3h1 d7b5 e4e5
+build/c4root/g3white/27.dag c8d7 c1e2 a8c8 e2g3 c8f8 e4e5 d7a4 g3h5
+build/c4root/g3white/29.dag c8d7 c1e2 a8c8 e2g3 c8f8 e4e5 d7a4 g3f1
+build/c4root/g3white/30.dag c8d7 c1e2 a8c8 e2g3 c8f8 e4e5 d7a4 g3e2
+build/c4root/g3white/31.dag c8d7 c1e2 a8c8 e2g3 c8f8 e4e5 d7a4 g3e4
+build/c4root/g3white/32.dag c8d7 c1e2 a8c8 e2g3 c8f8 e4e5 d7a4 g3f5
+build/c4root/g3white/47.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 e6e5 g3h5
+build/c4root/g3white/48.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 e6e5 g3h1
+build/c4root/g3white/49.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 e6e5 g3f1
+build/c4root/g3white/51.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h3 e6e5 g3f5
+build/c4root/g3white/102.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 d7a4 g3h5
+build/c4root/g3white/104.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 d7a4 g3f1
+build/c4root/g3white/105.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 d7a4 g3e2
+build/c4root/g3white/106.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 d7a4 g3f5
+build/c4root/g3white/144.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 a6b4 g3h5
+build/c4root/g3white/146.dag c8d7 c1e2 a8c8 e2g3 c8f8 h2h4 a6b4 g3f1
+build/c4root/g1finish/1.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 e4e5
+build/c4root/g1finish/4.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6b4 e4e5
+build/c4root/g1finish/8.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6c7 g2g4
+build/c4root/g1W/1.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6b4 g1h3
+build/c4root/g1W/2.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6b4 g1e2
+build/c4root/g1W/4.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6b4 g2g3
+build/c4root/g1W/5.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6b4 g2g4
+build/c4root/g1W/6.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6b4 h2h3
+build/c4root/g1W/8.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 g1h3
+build/c4root/g1W/9.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 g1e2
+build/c4root/g1W/10.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 g1f3
+build/c4root/g1W/11.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 g2g3
+build/c4root/g1W/12.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 g2g4
+build/c4root/g1W/13.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 h2h3
+build/c4root/g1W/14.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a6c7 h2h4
+build/c4root/g1W/15.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 g1h3
+build/c4root/g1W/16.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 g1e2
+build/c4root/g1W/17.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 g1f3
+build/c4root/g1W/18.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 g2g3
+build/c4root/g1W/19.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 g2g4
+build/c4root/g1W/20.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 h2h3
+build/c4root/g1W/21.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 b6b5 h2h4
+build/c4root/g1W/22.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a4c2 g1h3
+build/c4root/g1W/23.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a4c2 g1e2
+build/c4root/g1W/25.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a4c2 g2g3
+build/c4root/g1W/26.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 a4c2 g2g4
+build/c4root/g1W/29.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c4 g1h3
+build/c4root/g1W/30.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c4 g1e2
+build/c4root/g1W/31.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c4 g1f3
+build/c4root/g1W/36.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8f8 g1h3
+build/c4root/g1W/37.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8f8 g1e2
+build/c4root/g1W/38.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8f8 g1f3
+build/c4root/g1W/40.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8f8 g2g4
+build/c4root/g1W/43.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c6 g1h3
+build/c4root/g1W/44.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c6 g1e2
+build/c4root/g1W/45.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c6 g1f3
+build/c4root/g1W/48.dag c8d7 c1e2 a8c8 e2g1 d7a4 e4e5 c8c6 h2h3
+build/c4root/g1W/50.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1h3
+build/c4root/g1W/51.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1e2
+build/c4root/g1W/52.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g1f3
+build/c4root/g1W/53.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g2g3
+build/c4root/g1W/54.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8f8 g2g4
+build/c4root/g1W/58.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6b4 g1e2
+build/c4root/g1W/59.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6b4 g1f3
+build/c4root/g1W/60.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6b4 g2g3
+build/c4root/g1W/61.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6b4 g2g4
+build/c4root/g1W/65.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 e6e5 g1e2
+build/c4root/g1W/66.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 e6e5 g1f3
+build/c4root/g1W/72.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6c7 g1f3
+build/c4root/g1W/73.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6c7 g2g3
+build/c4root/g1W/75.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a6c7 e4e5
+build/c4root/g1W/78.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a4b3 g1e2
+build/c4root/g1W/79.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 a4b3 g1f3
+build/c4root/g1W/85.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8c7 g1e2
+build/c4root/g1W/86.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 c8c7 g1f3
+build/c4root/g1W/92.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 b6b5 g1e2
+build/c4root/g1W/93.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 b6b5 g1f3
+build/c4root/g1W/94.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 b6b5 g2g3
+build/c4root/g1W/95.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 b6b5 g2g4
+build/c4root/g1W/96.dag c8d7 c1e2 a8c8 e2g1 d7a4 h2h4 b6b5 e4e5

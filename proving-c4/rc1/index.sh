@@ -25,6 +25,7 @@ for file in fuse discount;do
 done
 "$d/discount" --test
 "${CXX:-c++}" -O3 -std=c++23 "$src/check-dag.cpp" -o "$d/check"
+if [[ ${BUILD_ONLY:-0} == 1 ]];then exit 0;fi
 tar xzf "$s/seed.tar.gz" -C "$d"
 export POOL="$d/index" TARGET_COLOR=black MOVE_ORDER=27 CLOSED_BITS=20 BLACK_DEPTH=21
 export RESET_LAYER=1 DISCOUNT=1 REPACK=1 DAG_ONLY=1

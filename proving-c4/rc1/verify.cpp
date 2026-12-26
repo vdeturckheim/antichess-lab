@@ -81,6 +81,7 @@ int main() try {
     ++verified;
   }
   check(verified > 0, "no certificates");
+  return 0;
 } catch (std::exception &e) {
   std::cerr << e.what() << '\n';
   return 1;

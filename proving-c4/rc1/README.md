@@ -58,3 +58,18 @@ bash proving-c4/rc1/conditional/check.sh
 ```
 
 This optional check requires Rust 1.95+, Cargo, curl and sha256sum. It downloads a 333 MB WDL file into ignored storage unless TABLE points to a local BNPPvPP.gtbw. The offline checker above validates the explicit strategies independently.
+
+## Search log
+
+[Four early batches](waves.csv) record the actual path suffix, FEN, search work, solver time and independent verification outcome. They account for 16,899,457,606 expansions and 7,646.63 summed solver seconds. This is a subset of the campaign. Searches ran concurrently. The same position can occur in multiple batches.
+
+| Batch | Work unit | Arc limit per job | Verified Black wins |
+|---|---|---:|---:|
+| rcholes | Three unanswered White moves after 20...Bd7 | 490 million | 0/3 |
+| rcleads | Black replies to those moves | 91 million | 0/57 |
+| rcdeep | All White defenses to 18 selected continuations | 120 million | 76/162 |
+| rcretry | All remaining defenses with altered weights and the frozen pool | 156 million | 27/86 |
+
+Run `bash proving-c4/rc1/waves.sh rcretry 2` to reproduce a single job, replacing the batch and ID as needed. The script prints expansion, arc, generation and hit counts, search seconds, then the independent result. A search run in DAG-only mode internally skips JSON export. Its raw status field is unsuitable for deciding proof validity. Only independent replay counts here.
+
+[The promotion study](promotions/) follows the 23.Nh1 branch beyond a tablebase leaf.

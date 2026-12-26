@@ -1,0 +1,30 @@
+# Why keep king promotions in the benchmark?
+
+In the [23.Nh1 reduction](../), follow 23...Bb5 24.Nf2 Rxf2 25.h4 Rxg2 26.e5 Rg5 27.hxg5. Black is to move here.
+
+```text
+8/8/np2p3/1b2P1P1/8/8/8/8 b - - 0 27
+```
+
+We tested 27...Bc6, Bd7, Ba4, Bc4, Be2 and Bf1. In each case the line continues 28.g6 b5 29.g7 b4. White's two advances are compulsory. Black's advances were selected for this experiment. All five promotions are legal. The [verifier](verify.cpp) checks the moves from 20.Nxc1 and reconstructs all 30 FENs.
+
+| Black proofs after 30.g8 | Knight | Bishop | Rook | Queen | King |
+|---|---:|---:|---:|---:|---:|
+| Cold | 5/6 | 6/6 | 6/6 | 6/6 | 0/6 |
+| With prior strategies | 6/6 | 6/6 | 6/6 | 6/6 | 0/6 |
+
+The [24 explicit certificates](replay.csv) show why skipping an unusual promotion can give a misleading impression of completion. **Every position still needs the king case for a self-contained proof.** The cold search also missed 27...Be2 30.g8=N (ID 21). In the pooled run a single lookup helped finish this job after three expansions. No budget exhaustion is counted as a draw.
+
+## Protocol
+
+The [measurements](results.csv) use a 126-million-arc limit, discount divisor 3, order 27, quiet layer limit 24, scale 6, slack 2 and a 21-bit mixed live table. Both runs used GB10 CPU cores. The pooled batch (`n10prom`) used 14 workers and the cold batch (`racefull`) used six. Throughput is not comparable across these runs. Search seconds exclude independent replay. The [pool](pool.list) contains 334 strategy streams from earlier branches and uses the modified index. Every stream is replayed before indexing. The sample was selected following public tablebase probes, and this is a small, correlated family.
+
+From the repository root, the following commands verify all supplied strategies and reproduce the paired trial for ID 21.
+
+```sh
+bash proving-c4/rc1/promotions/verify.sh
+bash proving-c4/rc1/promotions/run.sh n10prom 21
+REBUILD=0 bash proving-c4/rc1/promotions/run.sh racefull 21
+```
+
+Use IDs 1–30 to select other [starts](starts.tsv). Each key starts with 2, identifying the second six-piece input in the local experiment, followed by the moves from 27.hxg5. The search requires Linux with GNU utilities and C++23. Neither replay nor the search commands require a tablebase.
