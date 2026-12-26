@@ -2,6 +2,9 @@
 // DAG. Zero and infinity remain exclusively logical proof values.
 #define main dag_reference_main
 #include "../frontier/dag.cpp"
+#ifdef GUIDED_ORDER
+#include "../guidance/order.hpp"
+#endif
 #undef main
 #ifdef HARD_SEED
 #include "seed.hpp"
@@ -199,7 +202,7 @@ struct Discount : Dag {
     }
     return Dag::find(b, depth, pn, dn);
   }
-  void permute(const Board &b, MoveBuffer<MaxMoves> &moves) const {
+  void permute(const Board &b, MoveBuffer<MaxMoves> &moves, [[maybe_unused]] U layer) const {
     if (!order)
       return;
     U state = (graft::address(b, 31) ^ order) | 1;
@@ -209,6 +212,9 @@ struct Discount : Dag {
       state ^= state << 5;
       std::swap(moves.moves[i], moves.moves[state % U(i + 1)]);
     }
+#ifdef GUIDED_ORDER
+    guidance::rank(b, moves, layer);
+#endif
   }
 #endif
   size_t saturated = 0;
@@ -242,7 +248,7 @@ struct Discount : Dag {
     if (!n.head && !n.pending) {
       expand(b, tables, moves);
 #ifdef HARD_CLOSED
-      permute(b, moves);
+      permute(b, moves, layer);
 #endif
       ready = true;
       ++expanded;
@@ -303,7 +309,7 @@ struct Discount : Dag {
         if (!ready) {
           expand(b, tables, moves);
 #ifdef HARD_CLOSED
-          permute(b, moves);
+          permute(b, moves, layer);
 #endif
           ready = true;
         }
@@ -400,6 +406,9 @@ int main(int argc, char **argv) try {
     d.order = std::stoul(seed);
 #endif
   d.search(1, Board(p), infinity, infinity, 0, 0);
+#ifdef GUIDED_ORDER
+  std::cerr << "#guidance " << guidance::ranked << " " << guidance::evaluated << "\n";
+#endif
   auto end = Clock::now();
   auto &n = d.nodes[1];
   size_t checked = 0;

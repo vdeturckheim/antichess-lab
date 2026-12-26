@@ -28,3 +28,7 @@ Only promote a strategy after replay against all legal defenses from its claimed
 Excluding 1.c4 and counting each distinct three-ply path once leaves **229 paths across six other openings**. Divisor 1 proved 80 Black wins and divisor 3 proved 70. The first setting recovered every win from the second. Divisor 3 finished the whole suite sooner, including failures, while divisor 1 was faster on the common wins. No opening result follows from a sample of White's second moves.
 
 The two seeds share 15 paths across the full seven-opening suite. The six comparison openings have been studied before and are separate from the 1.c4 tuning line. The next test raises the cap to 1.4 million arcs. Revisit the decision if the discounted search finds complementary proofs or produces more wins per unit of elapsed time on the other openings.
+
+## 2026-12-25 · Learned WDL for move ordering
+
+**Keep neural ordering experimental.** The [DFPN comparison](../bench/guidance/) used two work limits and 166 endgames with a known Black win. The neural network trained on smaller material. At 150,000 arcs, ordering after clock resets recovered one extra five-piece proof and lost two six-piece proofs. The same differences persisted at 1.5 million arcs. A second plain permutation also recovered the extra proof at the smaller limit. The model added inference time. Use independent replay for every candidate and keep the model out of leaf adjudication. Test a different objective, such as cost to find a certificate, before using prediction in the opening campaign.

@@ -11,6 +11,7 @@ For the original four-piece benchmark, see [CPU and CUDA across 295 material cla
 | Which deeper lines are covered? | [Knight sacrifice](knight/) and [bishop line](bishop/) | [Knight results](knight/results/) and [bishop manifest](bishop/certificates.tsv) |
 | Which other openings are open? | [Survey and classification](OPEN-QUESTIONS.md) and [prior work](PRIOR-NEXT.md) | [Six opening searches](ROUND3.md) and [four additional openings](fourpaths/) |
 | Can we reuse proofs? | [Layered search](frontier/LAYERS.md), [splitting](frontier/ADAPTIVE.md) and [proof compression](hard-search/STRATEGY.md) | [Opening positions](frontier/), [stress tests](hard-search/) |
+| Can learning improve search? | [Endgame prediction](../papers/neural.md) | [Move ordering](guidance/), [proof scheduling](learn-cost/) |
 | Can we certify a draw? | [Bishop underpromotion](fortress/) | [Independent bounds](draw-study/) |
 | Can a short proof teach a tactic? | [Proof minimization](minimum/) and [last-queen theorem](lastman/) | [Playable study](minimum/study.html) and [lessons](minimum/PLAY.md) |
 

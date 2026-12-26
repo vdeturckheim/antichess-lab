@@ -1,0 +1,4 @@
+mode,tested,verified,gained,lost,total_us,common_us,evaluations
+plain,102,76,0,0,720804,434251,0
+root,102,76,0,0,740728,506163,589
+reset,102,77,1,0,954888,545390,673034

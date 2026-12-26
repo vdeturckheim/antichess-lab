@@ -1,0 +1,38 @@
+full epoch 1 0.158082 s
+full epoch 2 0.297369 s
+full epoch 3 0.455648 s
+full epoch 4 0.642834 s
+full epoch 5 0.818244 s
+full epoch 6 0.96439 s
+full epoch 7 1.11291 s
+full epoch 8 1.30051 s
+full epoch 9 1.4863 s
+full epoch 10 1.65389 s
+full epoch 11 1.79837 s
+full epoch 12 1.97043 s
+full epoch 13 2.15791 s
+full epoch 14 2.33323 s
+full epoch 15 2.47869 s
+full epoch 16 2.63274 s
+mean ns/prediction 229.554
+mean ns/prediction 228.396
+mean ns/prediction 230.612
+mean ns/prediction 230.942
+mean ns/prediction 234.048
+checksum 142445
+material epoch 1 0.152676 s
+material epoch 2 0.290508 s
+material epoch 3 0.40139 s
+material epoch 4 0.511505 s
+material epoch 5 0.631401 s
+material epoch 6 0.780499 s
+material epoch 7 0.92745 s
+material epoch 8 1.05249 s
+material epoch 9 1.161 s
+material epoch 10 1.2697 s
+material epoch 11 1.41704 s
+material epoch 12 1.5641 s
+material epoch 13 1.7037 s
+material epoch 14 1.81316 s
+material epoch 15 1.92041 s
+material epoch 16 2.04989 s
