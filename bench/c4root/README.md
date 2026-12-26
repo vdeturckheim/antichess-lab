@@ -33,3 +33,15 @@ bash bench/c4root/check.sh
 `bash bench/c4root/share.sh` builds a memory-mapped White strategy index. The file tag encodes the winner to prevent mixing White and Black pools. Tests import strategies for both colors, replay a direct hit, and reject both wrong-color combinations. It reruns the 59 gaps with the index. Worker counts differ, so wall times are unsuitable for a speed comparison.
 
 `bash bench/c4root/split.sh` subdivides twelve gaps, including 2...e6 and 2...d6 after 1.c4 b5 2.cxb5. These experiments depend on the previous build outputs.
+
+### What helped
+
+The shared run recorded 484,615 successful lookups. At 95 million slots per target it solved five of the same 59 positions, all already solved in the eight-win unseeded run. An early strategy can change which continuation DFPN searches next. These trials give no reason to enable this particular index by default.
+
+The six-ply pass solved 696 of 1,593 subsearches. Even 950 million slots each failed to settle the two selected positions after 1.c4 d5 2.cxd5 Qxd5 3.g4 Bxg4 and 1.c4 Nc6 2.b4 Nxb4 3.Qc2 Nxa2. Fifteen further retries below them also ran out of budget. For published opening guidance see [Andrejić, sections 2.6–2.23](https://perpetualcheck.com/antichess/openings.php). The d5 plan is attributed there to Taelman, with Francu credited for 1...f5 2.e4. The separate steer run follows the suggested moves against Na6, a5 and Nf6.
+
+### Seven-piece detour
+
+From the [Bc5 gap](../swiss), 7.Qxh7 Bxf2 8.Rxa7 Rxa7 9.Qxg7 Bxg1 10.Rxg1 Rxh2 11.Qxg8 Rxg2 12.Qxe8 Rxg1 13.Qxc8 Rxf1 14.Qxb8 Rxe1 15.Qxa7 Rxc1 16.Qxc7 Rxc7 leads to four White pawns against a rook and two pawns. After **17.b6**, seven of fourteen replies have checked White strategies. The other seven remain open. Use `bash bench/c4root/rook.sh` to reconstruct this line, solve six short cases with bounded minimax and replay the [63,617-node DFPN certificate](f6.json.gz) for 17...f6. The bounded search stores a winning depth and an unsuccessful depth per board. A depth limit never proves a loss.
+
+For the larger trials run `bash bench/c4root/follow.sh` separately with arguments `rook`, `pair` and `steer` after the preceding stages. Those command sequences were run in stages on the research host. To export just the completed runs included here use `EXTRA='shared six b6 hold sharp pair' bash bench/c4root/export.sh`. The iterative pair and steer waves are excluded from this snapshot.
