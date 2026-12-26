@@ -24,3 +24,5 @@ The [enumerator](minimum.cpp) tries increasing army sizes. It places one require
 The [cross-check](check.cpp) reuses the [seven-unit study's relaxed search](../../bench/knight/OPPOSITE.md) to rule out all smaller sizes, even allowing extra pawns and ignoring pawn attacks. Separately, the bitboard move generator verifies all 232 positive witness FENs, including their material, colors, turn and pawn-file restrictions. This checks the lower and upper bounds by different methods.
 
 Run `bash proving-c4/geometry/verify.sh` from the repository root. The [256-row table](results.csv) uses bit zero for a and bit seven for h. Zero in the minimum column means no witness through 16. Visits count recursive calls including repeats.
+
+[Accounting for promotions](../../bench/knight/material/) rules out 17 more masks. It raises the excluded count from 24 to 41 for armies that fit the initial piece inventory.
