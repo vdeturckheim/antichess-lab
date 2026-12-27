@@ -95,3 +95,5 @@ See [retries and idle GPU time](REVISIT.md) for paired retries and adaptive auxi
 See [memory-mapped replay](MAPPED.md) for the CPU journal reader benchmark and memory tradeoffs.
 
 See [auxiliary CUDA modes](AUXILIARY.md) for per-subtree comparisons during replay.
+
+See [faster proof replay and frontier reconstruction](perflift/README.md) for the four-worker comparison and resident graph experiments.

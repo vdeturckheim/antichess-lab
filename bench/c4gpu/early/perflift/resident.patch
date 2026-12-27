@@ -1,0 +1,223 @@
+--- lift-fast.cpp
++++ resident.cpp
+@@ -50,7 +50,7 @@
+     string id, fen, file;
+     int sign=0, depth=0;
+     int open=-1, degree=0;
+-    bool visited=false;
++    bool visited=false,expanded=false,initialized=false;
+     vector<Edge> edges;
+     vector<char> missing;
+     size_t cost=0;
+@@ -213,41 +213,93 @@
+     if(!(row>>part>>part>>part>>part>>q>>n))throw runtime_error("bad fen");
+     return {q,n};
+ }
+-int main(int argc,char** argv) {
+- if (argc!=4) throw runtime_error("lift proofs output-dir roots.tsv <all.tsv");
+- string key,f,dir=argv[1],out=argv[2];
+- fs::create_directories(out);
++#include <chrono>
++#include <ctime>
++#include <sys/resource.h>
++// Append-only graph experiment. Every iteration clears proof-dependent state,
++// rereads all graph records and rejects any change to the historical prefix.
++int main(int argc,char** argv) try {
++ if(argc!=4) throw runtime_error("session joined seed all.tsv <proof-directory-list");
++ string key,f,dir,out=argv[1];
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
++ vector<pair<const string*,Value*>> sequence;
++ vector<pair<string_view,Value*>> paths,priorRows;
++ vector<Value*> order;
++ size_t turn=0;
++ while(getline(cin,dir)){
++ if(dir.empty())throw runtime_error("missing proof directory");
++ auto startWall=chrono::steady_clock::now();
++ auto startCpu=clock();
++ size_t verified=0,joins=0,seen=0;
++ {
++ fs::create_directories(out);
++ if(turn){
++    for(auto& v:vertices){
++        v.file.clear();
++        v.sign=0;
++        v.open=-1;
++        v.visited=false;
++        v.cost=0;
++    }
++ }
+  loadJournal(dir);
+  // Single writer: the set of loose certificates can only shrink during lift.
+  unordered_set<string> loose;
+  for(const auto& entry:fs::directory_iterator(dir))
+     if(entry.path().extension()==".json")loose.emplace(entry.path().stem().string());
+- table.reserve(offsets.size()*2+1024);
+- idToFen.reserve(offsets.size()*2+1024);
+ #ifdef LIFT_MEMO
+  Memo memo(out);
+ #endif
+- size_t verified=0,joins=0;
+- while(getline(cin,key,'\t')&&getline(cin,f)){
++ if(!turn){
++    table.reserve(offsets.size()*2+1024);
++    idToFen.reserve(offsets.size()*2+1024);
++ }
++ const size_t existing=priorRows.size(),oldPaths=paths.size(),oldOrder=order.size();
++ Index added;
++ added.reserve(4096);
++ ifstream graph(argv[3]);
++ if(!graph)throw runtime_error("graph missing");
++ size_t row=0;
++ while(getline(graph,key,'\t')){
++    if(!getline(graph,f))throw runtime_error("incomplete graph row");
++    if(row++<existing){
++        const auto& [oldKey,old]=priorRows[row-1];
++        if(oldKey!=key||old->fen!=f)throw runtime_error("changed graph prefix");
++        continue;
++    }
+     if(!validKey(key))throw runtime_error("bad key");
+     if(auto previous=idToFen.lookup(key)){
+         if(previous->fen!=f)throw runtime_error("ambiguous key");
++        priorRows.emplace_back(aliases.emplace_back(key),previous);
+         continue;
+     }
+     Value* ptr=table.lookup(f);
+-    string_view path;
++    const string* path;
+     if(!ptr){
+         ptr=&vertices.emplace_back();
+         ptr->id=key;
+         ptr->fen=f;
+         table.append(ptr->fen,ptr);
+-        path=ptr->id;
++        order.push_back(ptr);
++        if(turn)added.append(ptr->fen,ptr);
++        path=&ptr->id;
+     }else{
+-        path=aliases.emplace_back(key);
++        path=&aliases.emplace_back(key);
+     }
+-    idToFen.append(path,ptr);
++    idToFen.append(*path,ptr);
++    sequence.emplace_back(path,ptr);
++    paths.emplace_back(*path,ptr);
++    priorRows.emplace_back(*path,ptr);
++ }
++ if(!graph.eof()||row<existing)throw runtime_error("truncated graph");
++ if(oldPaths!=paths.size()){
++    auto lessPath=[](auto a,auto b){return a.first<b.first;};
++    sort(paths.begin()+oldPaths,paths.end(),lessPath);
++    inplace_merge(paths.begin(),paths.begin()+oldPaths,paths.end(),lessPath);
++ }
++ for(auto [path,ptr]:sequence){
++    const auto& key=*path;
+     Value& v=*ptr;
+     string file;
+     if(loose.contains(key))file=dir+"/"+key+".json";
+@@ -263,12 +315,25 @@
+     saveJson(key,file);
+     v.file=move(file);v.sign=sign;++verified;
+  }
+- vector<Value*> order;
+- order.reserve(vertices.size());
+- for(auto& v:vertices)order.push_back(&v);
+  // All positions are now registered. Expansion writes only its own vertex.
+  exception_ptr failure;
+  auto expand=[&](Value& v){
++    if(v.expanded){
++        // A newly registered FEN can turn a previous frontier edge into a
++        // transposition. Process every unresolved target in move order.
++        // Lengths refer to the original, immutable missing-child buffer.
++        if(added.size()){
++            size_t pos=0;
++            for(auto& e:v.edges){
++                if(!e.target)e.target=added.lookup({v.missing.data()+pos,e.length});
++                pos+=e.length;
++            }
++        }
++        return;
++    }
++    if(v.initialized&&v.sign)return;
++    v.initialized=true;
++    v.expanded=!v.sign;
+     auto [quiet,num]=counters(v.fen);
+     auto p=parse(v.fen);v.depth=2*num+p.side;
+     auto moves=legal(p);
+@@ -296,7 +361,7 @@
+             auto child=buf[k].fen;
+             auto target=table.lookup(child,buf[k].hash);
+             if(!target)v.missing.insert(v.missing.end(),child.begin(),child.end());
+-            v.edges.push_back({moves.items[base+k],uint8_t(child.size()),target});
++            v.edges.push_back({moves.items[base+k],uint8_t(target?0:child.size()),target});
+         }
+     }
+  };
+@@ -312,7 +377,11 @@
+     }
+  }
+  if(failure)rethrow_exception(failure);
+- sort(order.begin(),order.end(),[](auto a,auto b){return a->depth>b->depth;});
++ if(oldOrder!=order.size()){
++    auto deeper=[](auto a,auto b){return a->depth>b->depth;};
++    sort(order.begin()+oldOrder,order.end(),deeper);
++    inplace_merge(order.begin(),order.begin()+oldOrder,order.end(),deeper);
++ }
+  for(auto ptr:order){
+     auto& v=*ptr;if(v.sign)continue;
+     const Edge* candidate=nullptr;
+@@ -343,12 +412,10 @@
+     ++joins;
+  }
+  Tsv records(out+"/status.tsv"),todo(out+"/todo.tsv"),newchild(out+"/children.tsv");
+- auto paths=move(idToFen).sorted();
+  for(auto& [id,ptr]:paths){
+     auto& v=*ptr;
+     records<<id<<'\t'<<v.sign<<'\t'<<v.open<<'\t'<<v.degree<<'\t'<<v.cost<<'\t'<<v.file<<'\t'<<v.fen<<'\n';
+  }
+- size_t seen=0;
+  auto visit=[&](auto&& self,string& id,Value& v)->void{
+     if(v.sign || v.visited)return;
+     v.visited=true;++seen;
+@@ -356,6 +423,7 @@
+     size_t offset=0;
+     for(auto& [m,length,target]:v.edges) {
+        if(target){
++          offset+=length;
+           if(target->sign||target->visited)continue;
+           auto n=id.size();
+           id+=Replay::uci(m);
+@@ -367,7 +435,7 @@
+        }
+     }
+  };
+- ifstream seeds(argv[3]);
++ ifstream seeds(argv[2]);
+  if(!seeds)throw runtime_error("seed file missing");
+  while(getline(seeds,key,'\t')&&getline(seeds,f)){
+     auto start=table.lookup(f);
+@@ -379,4 +447,24 @@
+  memo.finish();
+ #endif
+  cerr<<"verified "<<verified<<" joins "<<joins<<" paths "<<paths.size()<<" FENs "<<table.size()<<" active "<<seen<<'\n';
++ }
++    journal.close();
++    appendProof.close();
++    if(!appendProof)throw runtime_error("journal close");
++    offsets.clear();
++#ifdef LIFT_MAPPED
++    if(mappedJournal.bytes&&munmap(const_cast<char*>(mappedJournal.data),mappedJournal.bytes))
++        throw runtime_error("journal unmap");
++    mappedJournal=JournalView{};
++#endif
++ struct rusage usage{};
++ getrusage(RUSAGE_SELF,&usage);
++ cout<<++turn<<','<<chrono::duration<double>(chrono::steady_clock::now()-startWall).count()
++     <<','<<double(clock()-startCpu)/CLOCKS_PER_SEC<<','<<usage.ru_maxrss
++     <<','<<verified<<','<<joins<<','<<paths.size()<<','<<seen<<endl;
++ }
++ return 0;
++}catch(const exception& e){
++ cerr<<"session stopped: "<<e.what()<<'\n';
++ return 2;
+ }
