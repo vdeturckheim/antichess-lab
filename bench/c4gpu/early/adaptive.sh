@@ -69,7 +69,7 @@ batch(){
     # With a dedicated resident server the arena has already been reserved.
     # Keep safe() headroom checks before each launch and resume old splits.
     if [[ $jobs == */focus && -n ${RESIDENT_SLOTS:-} ]];then
-      case $RESIDENT_SLOTS in 480000000|960000000) ;; *) return 2;; esac
+      case $RESIDENT_SLOTS in 480000000|960000000|1800000000) ;; *) return 2;; esac
       rows=$((RESIDENT_SLOTS/budget))
       (( rows > 0 )) || return 2
       if (( rows > 480 ));then rows=480;fi

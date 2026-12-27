@@ -232,7 +232,9 @@ int main(int argc, char **argv) {
 #ifdef RESIDENT_CLUSTER
 #ifdef FRONTIER_SERVICE
   constexpr int capacity = 480;
-#ifdef FRONTIER_DOUBLE
+#ifdef FRONTIER_FULL
+  constexpr size_t arena = 1800000000;
+#elif defined(FRONTIER_DOUBLE)
   constexpr size_t arena = 960000000;
 #else
   constexpr size_t arena = 480000000;

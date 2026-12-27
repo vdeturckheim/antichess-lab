@@ -38,6 +38,24 @@ bash "$REPO/bench/cluster/critical/paired.sh" "$ID"
 
 For live use set `RESIDENT_SLOTS=960000000` on the adaptive loop only with the double server and sufficient memory. The ordinary service supports `480000000`. The setting applies to fresh deep splits. An existing split finishes at its original width. The worker still checks memory headroom before each launch. A lower available memory reading after allocating the arena used to shrink some 15-million-slot jobs to eight roots, leaving much of the reserved memory idle.
 
+## One launch for the 120 deep positions
+
+The next [paired trials](full.csv) compared 64+56 roots with all 120 together on the same 1.8-billion-slot service. The material128 search budget stayed at 15 million per root. The 480 input paths, order reversal, replay and timing boundaries follow the preceding experiment. All statuses matched the preceding study and each other. Each pass verified 240 results and left 240 unknown.
+
+| Worker | Two launches, seconds | One launch, seconds |
+|---|---:|---:|
+| A | 33.21 | 15.05 |
+| B | 14.66 | 14.56 |
+| C | 19.69 | 12.48 |
+| D | 19.92 | 11.36 |
+| Total | 87.49 | 53.45 |
+
+The measured speedup was **1.64×** through replay. This ratio applies to the paired workload. The 64-root timings changed between studies. Concurrent loads varied and the separate benchmark service temporarily pushed available memory below the live workers' launch threshold, so some background searches waited. Trial zero includes startup, and A's initial two-launch run was especially slow. Even excluding the first trial of each width on every machine, the one-launch trials used less total worker time.
+
+B was nearly tied. A [separate repeat](full-repeat.csv) with B starting at 64 instead of 120 took 31.15 seconds at 64 and 16.54 at 120, again with identical signs. This follow-up is excluded from the four-worker totals. To repeat B in this order, add B to the A|D case in paired.sh.
+
+To reproduce, export `FRONTIER_FULL=1` for both the service build and paired.sh, using the same inputs and a new directory. The full arena takes about 40.23 GiB for nodes and counters, an extra 18.78 GiB over the double arena. Budget separately for the index, proofs and concurrent jobs. For a live worker with the full binary set `RESIDENT_SLOTS=1800000000`. Keep the memory checks enabled. The 120-row limit here comes from the deep input list.
+
 ## Distributed queue
 
 [Timings](queue.csv) include coordinator replay. The first four runs used the same 3,050 distinct FENs, 192 roots per batch and one million slots per root. Each returned 779 mover wins and two losses. The fixed assignment averaged 3.09 seconds and the pull queue averaged 2.89. Each rank received four batches under both policies, so these two pairs alone do not demonstrate a load-balancing advantage.

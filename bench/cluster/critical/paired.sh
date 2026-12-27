@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Run inside a fresh worker with the double arena and a 120-row deep file.
+# Run inside a fresh worker with a double or full arena and a 120-row deep file.
 set -euo pipefail
 export LC_ALL=C OMP_NUM_THREADS=2
 id=$1
 [[ $(wc -l <deep) == 120 ]]
-case $id in A|D) order="32 64 64 32";;*) order="64 32 32 64";;esac
+small=32; large=64
+if [[ ${FRONTIER_FULL:-0} == 1 ]];then small=64; large=120;fi
+case $id in
+  A|D) order="$small $large $large $small";;
+  *) order="$large $small $small $large";;
+esac
 run=0
 for rows in $order;do
   d=trial.$run
