@@ -26,7 +26,11 @@ struct Mapping {
     ~Mapping(){munmap(data,n);}
 };
 struct Entry {uint32_t tag,len;uint64_t offset;};
+#ifdef COMPACT_REPLAY_INDEX
+constexpr size_t slots=1ull<<24;
+#else
 constexpr size_t slots=1ull<<29;
+#endif
 uint64_t fingerprint(const Position &p){
     return hash<string_view>{}({(const char*)p.squares,64}) ^
            (uint64_t(1+p.ep)*2+p.side)*0x9e3779b97f4a7c15ULL;

@@ -61,3 +61,33 @@ bash search.sh 100000 0 bands256 <tasks
 ```
 
 For plain runs invoke ./plain instead of bash search.sh. Use a new directory for every arm. To use [rank.sh](rank.sh) as rank.native, place selector beside it in an isolated adaptive worker and provide its fixed rank.jitter. The scheduler operates only on immutable snapshots during a call.
+
+## Sharing proof fragments across workers
+
+The [first bridge sample](bridge.csv) queries each active queue and its unregistered children against all four existing search journals over RDMA. The receiver replays each proposed fragment at the destination clock. For each key we retain a shortest accepted JSON and lift a private copy of the registered graph extended with the queried positions. There were 40,872 matched paths summed across lanes, including siblings beyond the current queue. Among previously open snapshot rows, 354 received direct results and 154 received joined results. The snapshots were taken while workers continued searching. These counts include possible concurrent rediscoveries and transpositions.
+
+A second stage builds a compact 256 MiB index of replayed subtrees. The [prefilter](prefilter.sh) uses [probe.cpp](probe.cpp) to check complete strategies before spending GPU time. In the sampled batches, 2,867 of 20,854 tasks (13.7%) bypassed CUDA. These are task counts, not wall-time savings. The two bishop workers additionally shared each other's snapshots. The [shared rook experiment](../../../proving-c4/kd8/ra3/shared/) then added a combined 1,454 certificate records including joins to their next index. Some may duplicate earlier records.
+
+For two workers starting after 16...Ba1 and 16...Bc3 respectively, write c1 and a3 respectively into their private shared.owner files. The rank wrapper reserves up to a fifth of each selection for the assigned rook destination and leaves the other destination to its peer. Every fourth wave is unrestricted. The offsets in rank.sh are specific to these UCI paths starting at xe8d8. The test on frozen inputs returned the same ordered 120 picks twice on each worker, including 24 on its assigned route.
+
+### Build and run privately
+
+From the repository root, generate the White DAG checker and test conversion of the previously published 17...Kd6 continuation. This recovers a known result. It prevents a worker from rediscovering it.
+
+```bash
+set -euo pipefail
+b=build/critical
+p=bench/cluster/critical
+CHECK_ONLY=1 bash bench/fairy/white.sh "$b/white"
+g++ -O3 -std=c++23 -I"$b/white" -Ibench/hard-search -I. "$p/unfold.cpp" -o "$b/unfold"
+"$b/unfold" '7r/5p1p/P2kp3/2P5/8/2R5/4PPPP/3K1BNR w - - 1 18' \
+  proving-c4/kd8/ra3/streams/g7c3a3c3e7d6.dag >"$b/kd6.json"
+flags=(-std=c++20 -O3 -mcpu=native -DCOMPACT_REPLAY_INDEX -I.)
+g++ "${flags[@]}" bench/cluster/cache/build.cpp -o "$b/build"
+g++ "${flags[@]}" "$p/probe.cpp" -o "$b/probe"
+g++ "${flags[@]}" bench/cluster/cache/exchange.cpp -pthread -lrdmacm -o "$b/exchange"
+```
+
+Run build with a path-to-FEN TSV and its append-only certificate journal inside a new private directory. Keep index.bin and certificates.tsv together and freeze this directory before pointing archive at it. Never pair a cursor or index with a different journal. In the worker, install prefilter.sh as search, search.sh as gpu, import.sh as lift and the original checker as lift.base. Provide probe, plain and search.db. Create incoming on the same filesystem as trees. The prefilter logs hit and task counts in reuse.log. Its GPU CSV describes only misses. The importer runs at the worker's normal lift boundary. It moves only pending, registered candidates from incoming, leaving replay and propagation to the worker. Other processes never write the active proof journal.
+
+For ongoing four-way exchange, put the compact build and exchange executables in each worker's private share directory. Run `bash share.sh RANK START END` there using ranks 0 through 3, common Unix epochs and HOSTS set to the four private RDMA addresses in rank order. The first round used 44,357 active paths and staged 51 candidate keys after within-worker deduplication. Subsequent rounds query active paths every 900 seconds until the deadline. The private network must be trusted. The initial one-hop benchmark used the larger existing indices and separate copies of the graphs. Its private inputs are excluded.

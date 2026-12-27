@@ -2,6 +2,8 @@
 
 **24 of 26 Black replies have terminal White strategies.** The two remaining defenses are **16...Ba1** and **16...Bc3**. Neither is assigned a result. The count is local to this position and gives no estimate of work left on 1.c4.
 
+The [shared rook study](shared/) checks 34 positions common to the two remaining defenses. It proves five local outcomes across four histories each.
+
 ## Reach the position
 
 1.c4 b5 2.cxb5 e6 3.Nc3 d5 4.Nxd5 Qxd5 5.Qc2 Qxd2 6.Kxd2 Ne7 7.Qxc7 Nbd7 8.Qxa7 Rxa7 9.b4 Rxa2 10.Rxa2 Ba6 11.bxa6 Kd8 12.Kd1 Nc5 13.bxc5 g5 14.Bxg5 Bg7 15.Bxe7 Kxe7 16.Ra3
