@@ -71,3 +71,5 @@ Keys start with `x` and concatenate UCI moves relative to the corresponding root
 An adaptive run periodically saves `snapshot.tar.zst` and marks finished batches with `.score` files. Preserve the build directory and the tmpfs directory. To resume the adaptive stage, reset `UNTIL`, export the original `WORK` path and run `bash adaptive.sh`. For h3 also export `WIDTH=29 SCOUT=1600 CAP=180000000 CHUNK=190 MAX_KB=1600000`. A missing tmpfs archive can be restored from a snapshot, with possible loss of results since that checkpoint. Resource guards stop work between batches. The deadline is approximate.
 
 See the [CPU refresh benchmark](MEMO.md) for the optional local replay cache and correctness tests.
+
+See the [overlapped CUDA search experiment](OVERLAP.md) for additional batches and two replayable parent strategies.
