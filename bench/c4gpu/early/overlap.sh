@@ -44,7 +44,11 @@ if (( available < 60000000 )); then width=64; fi
 # Snapshot before lift rewrites todo. The outer loop updates latest only on return.
 cp "$out/todo.tsv" "$run/todo"
 extra() {
-  ./spare "$run/todo" latest.tsv estimates spare-runs/tried "$width" > "$run/tasks"
+  local args=("$run/todo" latest.tsv estimates spare-runs/tried "$width")
+  if [[ ! -x ./spare.fast || -e fast.stop ]] ||
+     ! ./spare.fast "${args[@]}" >"$run/tasks";then
+    ./spare "${args[@]}" >"$run/tasks"
+  fi
   rm "$run/todo"
   [[ -s "$run/tasks" ]] || return 0
   mkdir "$run/raw" "$run/check"
@@ -76,8 +80,11 @@ trap - EXIT
 if [[ -f "$run/ok" ]];then
   # Only import registered, still-unsolved positions. The next regular refresh
   # rechecks these certificates and any joins before using them.
-  awk -F'\t' 'FILENAME==ARGV[1]{f[$1]=$2;next}
+  if [[ ! -x ./spare.fast || -e fast.stop ]] ||
+     ! ./spare.fast --open "$run/tasks" "$out/status.tsv" >"$run/open";then
+    awk -F'\t' 'FILENAME==ARGV[1]{f[$1]=$2;next}
      $2==0 && ($1 in f) && f[$1]==$7 {print $1}' "$run/tasks" "$out/status.tsv" >"$run/open"
+  fi
   touch "$run/imported"
   count=0
   while read -r k; do

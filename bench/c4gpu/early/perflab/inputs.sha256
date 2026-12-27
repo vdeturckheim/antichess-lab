@@ -1,0 +1,11 @@
+dd726b5095c1bc0d6a5d95d4dfd2726e52dfaa85195d44e43976f3f1bb573068  children.tsv
+4ed97ae780b56df0b2c1bcd4b9db85056cefb3c31c3c3871f46864a048cfbf84  todo.tsv
+bc83e11ff2fbc02ba33f9194954b1639ff5496947013b580bdcdfcfe51748f93  rank.jitter
+782397b576b5b6ab59612ca14529eac6f51e7f250a6b64337c1329573e52bfb8  estimates
+5a3e464f51663ec3006d817a90d966b8d2b399663600a365529853f8dbb25b89  spare-runs/tried
+# find waves -name '*.score' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
+# 8d8e0bbc499efc2d3980e56e5ee6821df4d5ec81d85fc247286d6ca85a3bea24
+# Deployed baseline rank.policy
+# 52978bd62a20733a49ad2d09afb2ccdc2fa2fa5e7ed7a81d0ffa7c2b585aefd5
+# Candidate compiled for the measurement
+# 513c77d00ab2f75f1fe6fc378bc405c7817345de35c26b776f55b5ddee9499eb
