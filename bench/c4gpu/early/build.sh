@@ -33,7 +33,9 @@ cat >scores.inc <<'CPP'
       }
 CPP
 cat >guard.inc <<'CPP'
+#ifndef RESIDENT_CLUSTER
   check(cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync));
+#endif
   if(argc!=4 || std::string(argv[2])!="0")
     throw std::runtime_error("use one GPU policy, zero repeats");
   std::string arg=argv[3];
@@ -49,6 +51,7 @@ sed -e '/^int main(int argc, char \*\*argv)/r guard.inc' \
 for phrase in 'keys.push_back' 'startNodes.data' 'cudaDeviceScheduleBlockingSync' 'failed to write proof';do
   grep -q "$phrase" batch.cu
 done
+if [[ ${GENERATE_ONLY:-0} == 1 ]]; then exit 0; fi
 "${NVCC:-/usr/local/cuda/bin/nvcc}" -std=c++20 -I"$repo/tests" -arch="${ARCH:-sm_121}" -O3 \
   -DBATCH_PROOF_CAP=131072 -Xcompiler=-mcpu=native,-fopenmp batch.cu -o search.new
 mv search.new search

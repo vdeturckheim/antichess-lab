@@ -56,3 +56,5 @@ g++ -std=c++20 -O2 pool.cpp -pthread -lrdmacm -o pool
 Set HOSTS to the same four space-separated fabric IPv4 addresses in rank order on every machine. Start `bash series.sh "$rank"` on ranks 0 through 3 together, starting rank 0 first. The optional second argument sets the base port. Allow the following 16 ports. Run `bash report.sh` on A after completion. It prints mean seconds, checked verdicts per second and speedup over the same-width solo run. Use only disposable working directories. The worker replaces its job directory on each batch and requires over 52,000,000 KiB of available memory before starting.
 
 The recorded runs used the deployed binaries from the [ticket](../c4gpu/early/TICKETS.md) and [replay](../c4gpu/early/perflift/README.md) experiments. The series script consolidates the launch commands and retains intermediate journals for inspection. Two shakedown measurements are excluded. A peer initially tried to connect for the next round before A had finished. The coordinator now releases peers after final replay.
+
+The [resident worker follow-up](RESIDENT.md) tests CUDA allocation reuse on a longer queue.

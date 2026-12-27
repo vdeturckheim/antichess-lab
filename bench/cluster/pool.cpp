@@ -34,10 +34,20 @@ string getmsg(int fd){
     transfer(fd,s.data(),n,false);
     return s;
 }
+#ifdef RESIDENT_CLUSTER
+int residentSearch();
+#endif
 vector<string> batches;
 string solve(int i){
     require(i>=0 && i<int(batches.size()));
     ofstream("batch")<<batches[i];
+#ifdef RESIDENT_CLUSTER
+    if(getenv("WARM")){
+        require(system("bash run.sh prepare")==0);
+        require(residentSearch()==0);
+        require(system("bash run.sh replay")==0);
+    } else
+#endif
     require(system("bash run.sh")==0);
     ifstream f("job/trees/certificates.tsv");
     require(f.good());
@@ -57,7 +67,7 @@ int main(int argc,char**argv){
         if(rows++%width==0)batches.emplace_back();
         batches.back()+=line+"\n";
     }
-    require(rows==768);
+    require(rows==768 || rows==2304);
     int fd[4]={};
     sockaddr_in addr[4]={};
     istringstream hosts(getenv("HOSTS"));
@@ -151,7 +161,7 @@ int main(int argc,char**argv){
         require(bool(row>>key>>sign));
         wins+=sign==1;losses+=sign==-1;seen++;
     }
-    require(seen==768);
+    require(seen==rows);
     cout<<argv[1]<<','<<mode<<','<<width<<','<<work<<','<<total<<','<<wins<<','<<losses<<','<<bytes;
     for(int v:jobs)cout<<','<<v;
     for(double v:finish)cout<<','<<v;

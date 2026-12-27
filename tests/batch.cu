@@ -165,7 +165,19 @@ __global__ void consume(const Board *input, State *states, Node *tree,
   }
 }
 } // namespace anti
+#ifdef RESIDENT_CLUSTER
+int residentSearch() {
+  static bool initialized = false;
+  if (!initialized) check(cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync));
+  std::ifstream batchInput("batch");
+  std::ofstream batchOutput("job/csv");
+  const char *argv[] = {"resident", "3000000", "0", "bands256"};
+  constexpr int argc = 4;
+#else
 int main(int argc, char **argv) {
+  auto &batchInput = std::cin;
+  auto &batchOutput = std::cout;
+#endif
   if (argc < 4)
     throw std::runtime_error(
         "budget repeats "
@@ -177,7 +189,7 @@ int main(int argc, char **argv) {
   std::vector<Board> boards;
   std::vector<int> clocks;
   std::string key, fen;
-  while (std::cin >> key && std::getline(std::cin, fen)) {
+  while (batchInput >> key && std::getline(batchInput, fen)) {
     pos.push_back(parse(fen));
     boards.emplace_back(pos.back());
     std::istringstream fields(fen);
@@ -204,12 +216,24 @@ int main(int argc, char **argv) {
       check(cudaMallocManaged(&claims, sizeof(unsigned)));
       break;
     }
+#ifdef RESIDENT_CLUSTER
+  static const int capacity = n;
+  if (n != capacity) throw std::runtime_error("batch width changed");
+  static Board *input;
+  static Tables *lookup;
+  static State *states;
+  static Node *tree, *packed;
+  static unsigned *pending, *sizes;
+  static Entry *table;
+  if (!initialized) {
+#else
   Board *input;
   Tables *lookup;
   State *states;
   Node *tree, *packed;
   unsigned *pending, *sizes;
   Entry *table;
+#endif
   check(cudaMalloc(&input, n * sizeof(Board)));
   check(cudaMalloc(&lookup, sizeof(Tables)));
   check(cudaMemcpy(lookup, &tables, sizeof(Tables), cudaMemcpyHostToDevice));
@@ -219,6 +243,10 @@ int main(int argc, char **argv) {
   check(cudaMalloc(&table, slots * sizeof(Entry)));
   check(cudaMalloc(&sizes, n * sizeof(unsigned)));
   check(cudaMalloc(&packed, size_t(n) * cap * sizeof(Node)));
+#ifdef RESIDENT_CLUSTER
+    initialized = true;
+  }
+#endif
   // Only allocate the optional large arenas requested on the command line.
   Node *mapped = nullptr, *deviceView = nullptr, *managed = nullptr;
   Node *compact = nullptr, *compactDevice = nullptr;
@@ -244,7 +272,7 @@ int main(int argc, char **argv) {
   std::vector<std::vector<Node>> proofs(n);
   omp_set_max_active_levels(1);
   using Clock = std::chrono::steady_clock;
-  std::cout << "budget,threads,trial,mode,verified,ms,expanded,cross_hits,"
+  batchOutput << "budget,threads,trial,mode,verified,ms,expanded,cross_hits,"
                "outcomes,gpu_roots\n";
   for (int trial = 0; trial <= repeats; trial++)
     for (int j = 0; j < argc - 3; j++) {
@@ -526,10 +554,11 @@ int main(int argc, char **argv) {
         }
         outcomes += results[i] ? (results[i] > 0 ? 'W' : 'L') : '?';
       }
-      std::cout << budget << "," << omp_get_max_threads() << "," << trial << ","
+      batchOutput << budget << "," << omp_get_max_threads() << "," << trial << ","
                 << mode << ","
                 << n - std::count(results.begin(), results.end(), 0) << ","
                 << ms << "," << work << "," << hits << "," << outcomes << ","
                 << gpuRoots << std::endl;
     }
+  return 0;
 }
