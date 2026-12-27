@@ -1,5 +1,7 @@
 # Experiments and evidence
 
+[1.c4 • Rebuilding White strategies after a piece moves](displacement/) compares exact reuse, piece relocation and forced paths to shared positions.
+
 For the original four-piece benchmark, see [CPU and CUDA across 295 material classes](FOUR.md). For the research summaries, start with the [papers](../papers/).
 
 ## Opening proofs
