@@ -62,3 +62,19 @@ END {for(i=1;i<=4;i++)print i,d[i],j[i],p[i]}' bench/c4gpu/early/day.csv
 ```
 
 The last window yielded 1.78 times the midday direct rate. Against 18:00 the direct rate rose 21.4% while net joined results per second fell 8.7%. Direct results count checked path records including imported certificates. Joins measure net changes in assembled proofs, which may later become direct results. Neither series measures unique positions across workers or progress toward the opening as a percentage. Frontiers, replay costs and active optimizations changed throughout the day. These are observations of production throughput, with no controlled estimate of time to prove the opening.
+
+## December 27 · Selecting work for a Black proof
+
+After [1.c4 b5 2.cxb5 d6](../proving-c4/d6/), the experiment reverses the usual objective. Black can choose a plan and must survive every White continuation. The [controller](../bench/cluster/critical/campaign/) measures changes to positions already open before a wave. A new leaf alone earns no credit. The separate replay of 92 shallow certificates rules out specific replies for Black.
+
+These are the [first ten complete feedback records on each worker](../bench/cluster/critical/campaign/initial.tsv). Each wave includes a scout and a deeper search. Times sum worker seconds. Counts include exact FEN deduplication within each wave only.
+
+| Policy | Waves | Seconds | Previously open positions resolved | Of those, assembled parents | Seeds resolved |
+|---|---:|---:|---:|---:|---:|
+| Original | 11 | 148 | 186 | 2 | 0 |
+| Attacker oriented | 15 | 227 | 65 | 38 | 0 |
+| Stronger ancestor weighting | 14 | 192 | 50 | 34 | 0 |
+
+The original selector had the most resolutions and the fewest parent assemblies. All three policies had zero changes at the seed or its immediate children. A parent may close using work from an earlier policy. The workers also start from different positions, alternate budgets and contend for shared services. A matched comparison needs frozen frontier inputs, history, index, per-position budgets and independent replay. These observations do not establish a causal speedup.
+
+For subsequent openings retain UCI paths, legal histories, clocks and replayable strategies. Keep policy scores separate from verified outcomes. Change the attacking side and seed width, reset local history and test transfer on held-out positions. The [partial sibling experiment](../bench/cluster/critical/priority48/) provides a controlled example of a position the scheduler could overlook.
