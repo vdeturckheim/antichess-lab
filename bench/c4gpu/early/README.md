@@ -85,3 +85,5 @@ See [which retries advance the proof](retries/README.md) for scheduling experime
 See [proof reuse](harvest/README.md) for exact-clock replay of nested strategies and four checked examples.
 
 See the [four-worker proof exchange](exchange/README.md) for the controlled comparison and 18 replayable joins.
+
+See [CUDA proof propagation on forced lines](TICKETS.md) for the controlled kernel comparisons and raw timings.

@@ -552,6 +552,12 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
             Cache cache = nullptr, unsigned offerLimit = 128) {
   unsigned lane = grid.thread_rank();
   unsigned path[128];
+#ifdef FAST_TICKETS
+  // Mark single-owner edges in the lane-local path when the arena has
+  // a spare bit. Shared-cache paths must retain plain indices.
+  const unsigned solo = std::is_same_v<Cache, std::nullptr_t> &&
+                        state->limit <= 0x80000000u ? 0x80000000u : 0u;
+#endif
   unsigned rank = lane, quota = width, id = anchor, depth = 0;
   Board board = root;
   bool active = lane < width;
@@ -572,7 +578,9 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         horizon = true;
         break;
       }
-      path[depth++] = id;
+      if (!solo && !rank)
+        pending[id] = 1;
+      path[depth++] = id | solo;
       id = n.first;
       board = board.after(child.move);
       continue;
@@ -599,16 +607,18 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
       break;
     }
     unsigned take = smaller(choices, quota);
-    if (!rank)
-      pending[id] = take;
 #ifdef FAST_TICKETS
     if (take == 1) {
-      path[depth++] = id;
+      if (!solo && !rank)
+        pending[id] = 1;
+      path[depth++] = id | solo;
       id = firstBest;
       board = board.after(tree[id].move);
       continue;
     }
 #endif
+    if (!rank)
+      pending[id] = take;
     // Partition exactly as wavefront does: the last children get the
     // remainder.
     unsigned share = quota / take, split = (take - quota % take) * share;
@@ -684,7 +694,9 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
     while (depth) {
       unsigned parent = path[--depth];
 #ifdef FAST_TICKETS
-      if (tree[parent].count != 1)
+      bool single = (parent & solo) != 0;
+      parent &= ~solo;
+      if (!single)
 #endif
       {
         cuda::atomic_ref<unsigned, cuda::thread_scope_device> count(
