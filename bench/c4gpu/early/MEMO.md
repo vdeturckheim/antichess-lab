@@ -41,3 +41,16 @@ The smoke test checks a forced capture, a joined proof, a truncated cache, a cha
 ```bash
 g++ -std=c++20 -O3 -mcpu=native -I. -DLIFT_MEMO bench/c4gpu/early/lift.cpp -l:libcrypto.so.3 -o lift
 ```
+
+## First live transitions
+
+For each worker, subtract the start timestamp of the last scout job from the start timestamp of the first focus job in the same wave. This includes the last scout, refresh and ranking. Times are whole seconds. The comparison is observational because workloads and search policies change between waves.
+
+| Worker | Six preceding transitions (s) | First warm wave | Transition (s) | Hits | Replays |
+|---|---|---:|---:|---:|---:|
+| A | 22 / 23 / 23 / 24 / 23 / 24 | 201 | 11 | 284503 | 1394 |
+| B | 23 / 24 / 25 / 22 / 22 / 22 | 240 | 14 | 289018 | 1136 |
+| C | 27 / 27 / 25 / 26 / 27 / 26 | 224 | 11 | 346472 | 1565 |
+| D | 15 / 14 / 15 / 15 / 16 / 16 | 197 | 10 | 223321 | 1294 |
+
+The four transitions together took 46 worker-seconds versus 88 in the immediately preceding waves. These counts include reused local results and cannot be added to measure unique positions or root coverage.
