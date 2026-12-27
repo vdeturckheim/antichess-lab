@@ -17,9 +17,17 @@ touch spare-runs/tried
 # then recover gradually when the main refresh hides the extra work.
 width=192
 if [[ -s spare-runs/timing ]]; then
-  read -r _ _ tail_ms _ previous _ < <(tail -1 spare-runs/timing)
-  if [[ ${previous:-} =~ ^(64|128|192)$ ]]; then
-    if (( tail_ms > 1000 )); then
+  read -r _ main_ms tail_ms _ previous extra_ms < <(tail -1 spare-runs/timing)
+  if [[ ${previous:-} =~ ^(64|128|192|384|576)$ ]]; then
+    if (( previous >= 192 )); then
+      # Add at most one serial chunk when the last replay left room.
+      width=$previous
+      if (( tail_ms > 750 || main_ms < extra_ms + 500 )); then
+        width=$((previous > 192 ? previous-192 : 128))
+      elif (( main_ms >= extra_ms + 3400 && previous < 576 )); then
+        width=$((previous+192))
+      fi
+    elif (( tail_ms > 1000 )); then
       width=$((previous > 64 ? previous-64 : 64))
     elif (( tail_ms > 500 )); then
       width=$previous
@@ -37,7 +45,13 @@ extra() {
   [[ -s "$run/tasks" ]] || return 0
   mkdir "$run/raw" "$run/check"
   export PROOFS="$run/raw" SCORES="$run/score"
-  ./search 3000000 0 bands128 <"$run/tasks" >"$run/result"
+  split -l 192 "$run/tasks" "$run/chunk."
+  for part in "$run"/chunk.??; do
+    (( $(awk '/MemAvailable/{print $2}' /proc/meminfo) >= 42000000 )) || return 1
+    SCORES="$part.scores" ./search 3000000 0 bands128 <"$part" >>"$run/result"
+    cat "$part.scores" >>"$run/score"
+    rm "$part" "$part.scores"
+  done
   # Stage hard links for a second replay. lift packs and removes its own links.
   for file in "$run"/raw/*.json;do
     [[ -f "$file" ]] || continue

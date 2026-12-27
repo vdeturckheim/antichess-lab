@@ -89,3 +89,5 @@ See the [four-worker proof exchange](exchange/README.md) for the controlled comp
 See [CUDA proof propagation on forced lines](TICKETS.md) for the controlled kernel comparisons and raw timings.
 
 See [CUDA threads per position](LANES.md) for the width experiments, saved positions and replay commands.
+
+See [retries and idle GPU time](REVISIT.md) for paired retries and adaptive auxiliary batches.

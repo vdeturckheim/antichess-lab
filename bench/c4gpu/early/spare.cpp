@@ -19,7 +19,7 @@ int main(int argc,char** argv) {
     unsigned limit=64;
     if(argc==6){
         char extra;
-        if(sscanf(argv[5],"%u%c",&limit,&extra)!=1 || limit<1 || limit>256) return 2;
+        if(sscanf(argv[5],"%u%c",&limit,&extra)!=1 || limit<1 || limit>576) return 2;
     }
     ifstream todo(argv[1]), status(argv[2]), estimates(argv[3]), tried(argv[4]);
     if(!todo || !status || !estimates || !tried) return 2;

@@ -15,6 +15,7 @@ printf 'x\t8/8/8/8/8/2p5/1P6/8 w - - 0 1\n' >seed
 printf 'x 5 2 400 0\n' >estimates
 cat >search <<'END'
 #!/usr/bin/env bash
+touch "$SCORES"
 printf '%s\n' '{"outcome":"loss","children":[{"move":"b2c3","proof":{"outcome":"win","children":[]}}]}' >"$PROOFS/x.json"
 if [[ -f bad ]];then echo invalid >"$PROOFS/x.json";fi
 END
@@ -27,7 +28,7 @@ run
 # A 192-position round with a long tail should lower the next cap.
 mkdir -p spare-runs
 echo "round 8000 1400 1 192 9200" >spare-runs/timing
-for bad_limit in 0 257 abc; do
+for bad_limit in 0 577 abc; do
   if ./spare out/todo.tsv latest.tsv estimates /dev/null "$bad_limit";then exit 1;fi
 done
 touch bad
@@ -44,3 +45,26 @@ test ! -s retry
 run
 grep -q $'^x\t-1\t' latest.tsv
 test ! -s out/todo.tsv
+
+# Simulate spare capacity and exercise three chunks through the real verifier.
+cp seed out/todo.tsv
+: >spare-runs/tried
+echo "round 12000 240 1 384 5800" >>spare-runs/timing
+cat >spare <<'END'
+#!/usr/bin/env bash
+test "$5" = 576 || exit 1
+i=0
+for move in {a..h}{1..8}{a..h}{1..8};do
+  [[ ${move:0:2} != ${move:2:2} ]] || continue
+  printf 'x%s\t8/8/8/8/8/2p5/1P6/8 w - - 0 1\n' "$move"
+  (( ++i == 385 )) && exit 0
+done
+END
+cat >search <<'END'
+#!/usr/bin/env bash
+wc -l >"$SCORES"
+END
+run
+last=$(tail -1 spare-runs/timing|cut -d' ' -f1)
+test "$(paste -sd, "$last/score")" = 192,192,1
+test "$(wc -l <spare-runs/tried)" -eq 385
