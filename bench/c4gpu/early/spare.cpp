@@ -15,7 +15,12 @@ struct Task {
     bool skip=false;
 };
 int main(int argc,char** argv) {
-    if(argc!=5) return 2;
+    if(argc!=5 && argc!=6) return 2;
+    unsigned limit=64;
+    if(argc==6){
+        char extra;
+        if(sscanf(argv[5],"%u%c",&limit,&extra)!=1 || limit<1 || limit>256) return 2;
+    }
     ifstream todo(argv[1]), status(argv[2]), estimates(argv[3]), tried(argv[4]);
     if(!todo || !status || !estimates || !tried) return 2;
     unordered_map<string,Task> tasks;
@@ -46,7 +51,7 @@ int main(int argc,char** argv) {
         ranked.emplace_back(t.score+0.35*log1p(open),k);
     }
     if(!status.eof() || !estimates.eof() || !tried.eof() || !todo.eof()) return 2;
-    auto n=min<size_t>(ranked.size(),64);
+    auto n=min<size_t>(ranked.size(),limit);
     partial_sort(ranked.begin(),ranked.begin()+n,ranked.end());
     for(size_t i=0;i<n;++i){
         auto& k=ranked[i].second;

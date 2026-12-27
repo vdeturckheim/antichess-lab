@@ -1,6 +1,6 @@
 # Searching during graph refresh
 
-Each CUDA worker used to wait for the CPU to rebuild the proof graph. The optional [wrapper](overlap.sh) takes 64 active paths from the previous snapshot and searches them concurrently with that rebuild. It uses the existing bands128 kernel with a three million node budget per position. The [selector](spare.cpp) uses low proof or disproof numbers, path length, side and remaining legal alternatives. It skips previously attempted extra paths and positions with a recorded search over 180,000 expansions. A small proof number is a scheduling hint only.
+Each CUDA worker used to wait for the CPU to rebuild the proof graph. The optional [wrapper](overlap.sh) originally took 64 active paths from the previous snapshot and now searches up to 192 of them concurrently with that rebuild. It uses the existing bands128 kernel with a three million node budget per position. The [selector](spare.cpp) uses low proof or disproof numbers, path length, side and remaining legal alternatives. It skips previously attempted extra paths and positions with a recorded search over 180,000 expansions. A small proof number is a scheduling hint only.
 
 ## Verification and failure handling
 
@@ -22,7 +22,7 @@ install -m755 "$p/overlap.sh" "$WORKER/lift"
 Resume the regular worker with its original settings. Create spare.stop in the worker directory to bypass extra jobs. From that directory after the next refresh, inspect the first batch.
 
 ```bash
-read -r run main_ms tail_ms imported <spare-runs/timing
+read -r run main_ms tail_ms imported width extra_ms <spare-runs/timing
 cat "$run/result" "$run/log"
 awk -F '\t' -f overlap-audit.awk "$run/imported" latest.tsv
 ```
@@ -51,3 +51,35 @@ gzip -dc "$p/overlap-white.json.gz" >"$tmp/white.json"
 ```
 
 On a separate 462,165-position snapshot, the first extra batch solved 28/64 with zero immediate joins. Two subsequent disjoint experiments tried prioritizing the last open move of a parent. Subtracting 4 from its ranking score or 2 for other predicted losses gave 0/64. Subtracting 3 only for last moves with a predicted mover win also gave 0/64. These were different samples, so they do not establish a general ranking comparison. We retained the original selector.
+
+## Adaptive batch size
+
+The worker starts at 192 roots with at least 60,000,000 KiB available and falls back to 64 below that threshold. A tail over one second lowers the next limit by 64, down to 64. A tail of at most half a second raises it by 64, up to 192. The timing log now appends the requested width and elapsed milliseconds through staged replay. The original four-column logs remain readable.
+
+Two runs on the same 192 positions compared one wide batch with three consecutive batches of 64. The position budget, bands128 policy, executable and GPU were identical. Both trials ran wide first on a shared GB10. Other searches were active, so these timings are illustrative. They include process startup.
+
+| Trial | Wide seconds | Three small batches in seconds | Proofs each way | Changed outcomes | Changed proof-number estimates | Changed expansion counts |
+|---|---:|---|---:|---:|---:|---:|
+| 1 | 3.75 | 2.52 + 5.49 + 3.67 | 67 | 0 | 23 | 25 |
+| 2 | 7.37 | 4.40 + 5.51 + 3.67 | 67 | 0 | 20 | 22 |
+
+The JSON files matched byte for byte within each trial and all 67 certificates passed replay. The estimates and expansion counts varied, so these runs establish neither deterministic search nor a fixed speedup. A separate deep-search trial combined three 13-root material128 jobs at 15 million nodes per position. It took 12.95 seconds versus about 15 seconds between historic launch timestamps. All 39 outcomes matched and 18 proofs passed. We left deep-search scheduling unchanged.
+
+From an idle worker with the same binaries, run the [comparison script](bench-width.sh) on a saved 192-row task file. The exact research frontier is transient. The script checks outcome equality, certificate equality and replay and reports any changes to the heuristic scores.
+
+```bash
+bash /path/to/bench/c4gpu/early/bench-width.sh spare-runs/round.EXAMPLE/tasks
+```
+
+### First adaptive refresh on each live worker
+
+Each worker took 192 positions. The comparison uses the immediately preceding 64-position batch on the same worker. Refresh times include the tail after the graph rebuild. The extra job time covers selection, search and staging through replay, which overlaps the graph rebuild.
+
+| Worker | Previous imports | Previous refresh ms | Wide imports | Wide refresh ms | Extra job ms | Wide tail ms | Wide expansions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 22 | 11028 | 64 | 11730 | 3945 | 232 | 56172963 |
+| B | 20 | 11358 | 34 | 12395 | 4043 | 327 | 53834311 |
+| C | 18 | 10319 | 69 | 10726 | 3864 | 195 | 59005085 |
+| D | 20 | 8737 | 67 | 8793 | 4156 | 213 | 50528574 |
+
+All 234 imports passed independent staged replay. Across the four workers, imports rose from 80 to 234 while aggregate refresh time rose from 41.442 to 43.644 worker-seconds. This is 2.78 times as many checked imports per worker-second during refresh. The selected positions differed between rounds. These counts do not measure unique positions across workers, parent closures, opening coverage or total time to proof.

@@ -4,18 +4,35 @@
 set -euo pipefail
 work=$1
 out=$2
+available=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
 if [[ ! -s latest.tsv || ! -s "$out/todo.tsv" || ! -x ./spare || -f spare.stop ]] ||
-   (( $(awk '/MemAvailable/{print $2}' /proc/meminfo) < 42000000 ||
+   (( available < 42000000 ||
       $(df -Pk . | awk 'END{print $4}') < 5000000 )); then
   exec ./lift.base "$@"
 fi
 mkdir -p spare-runs
 run=$(mktemp -d spare-runs/round.XXXXXXXX)
 touch spare-runs/tried
+# Keep the small batch on busy hosts. Step down after an overrun,
+# then recover gradually when the main refresh hides the extra work.
+width=192
+if [[ -s spare-runs/timing ]]; then
+  read -r _ _ tail_ms _ previous _ < <(tail -1 spare-runs/timing)
+  if [[ ${previous:-} =~ ^(64|128|192)$ ]]; then
+    if (( tail_ms > 1000 )); then
+      width=$((previous > 64 ? previous-64 : 64))
+    elif (( tail_ms > 500 )); then
+      width=$previous
+    else
+      width=$((previous < 192 ? previous+64 : 192))
+    fi
+  fi
+fi
+if (( available < 60000000 )); then width=64; fi
 # Snapshot before lift rewrites todo. The outer loop updates latest only on return.
 cp "$out/todo.tsv" "$run/todo"
 extra() {
-  ./spare "$run/todo" latest.tsv estimates spare-runs/tried > "$run/tasks"
+  ./spare "$run/todo" latest.tsv estimates spare-runs/tried "$width" > "$run/tasks"
   rm "$run/todo"
   [[ -s "$run/tasks" ]] || return 0
   mkdir "$run/raw" "$run/check"
@@ -27,7 +44,7 @@ extra() {
     ln "$file" "$run/check/"
   done
   ./lift.base "$run/check" "$run/checked" "$run/tasks" <"$run/tasks"
-  touch "$run/ok"
+  date +%s%3N >"$run/ok"
 }
 start=$(date +%s%3N)
 extra </dev/null >"$run/log" 2>&1 &
@@ -52,5 +69,5 @@ if [[ -f "$run/ok" ]];then
   done <"$run/open"
   cut -f1 "$run/tasks" >>spare-runs/tried
   rm -r "$run/raw" "$run/check" "$run/checked"
-  echo "$run $((main-start)) $(($(date +%s%3N)-main)) $count" >>spare-runs/timing
+  echo "$run $((main-start)) $(($(date +%s%3N)-main)) $count $width $(($(cat "$run/ok")-start))" >>spare-runs/timing
 fi
