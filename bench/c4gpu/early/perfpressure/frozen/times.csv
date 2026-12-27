@@ -1,0 +1,7 @@
+stage,wall_s,user_s,system_s,rss_kib
+baseline,47.53,46.73,0.73,10724736
+harvest,83.62,82.36,0.71,1179520
+rebuild,22.32,21.48,0.79,11254912
+select_missing,2.09,1.89,0.19,112640
+missing_harvest,82.96,82.03,0.67,800640
+missing_rebuild,19.43,18.56,0.85,11308416

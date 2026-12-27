@@ -1,0 +1,13 @@
+sample,identity,rows,memberships,unique,shared,redundant,AB,AC,AD,BC,BD,CD
+lanes,fen,5280,5051,5050,1,1,0,1,0,0,0,0
+lanes,clock,5280,5051,5049,2,2,0,1,0,0,1,0
+lanes,board,5280,4994,4989,5,5,0,4,0,0,1,0
+auxiliary,fen,3328,3328,3327,1,1,0,1,0,0,0,0
+auxiliary,clock,3328,3328,3327,1,1,0,1,0,0,0,0
+auxiliary,board,3328,3247,3246,1,1,0,1,0,0,0,0
+revisit,fen,416,416,416,0,0,0,0,0,0,0,0
+revisit,clock,416,416,416,0,0,0,0,0,0,0,0
+revisit,board,416,415,415,0,0,0,0,0,0,0,0
+all,fen,9024,8744,8739,5,5,0,4,0,1,0,0
+all,clock,9024,8744,8738,6,6,0,4,0,1,1,0
+all,board,9024,8594,8582,12,12,1,9,0,1,1,0

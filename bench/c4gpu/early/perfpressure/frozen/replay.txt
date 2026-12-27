@@ -1,0 +1,8 @@
+memo hits 0 replays 1213735
+verified 1213735 joins 4457 paths 2365365 FENs 2365365 active 1114936
+sources 1213737 nodes 121982114 targets 1114936 skipped 0 root 3115 nested-only 415 rejected 0
+memo hits 1213735 replays 3530
+verified 1217265 joins 4672 paths 2365365 FENs 2365365 active 1104551
+sources 1217267 nodes 127436561 targets 310035 skipped 0 root 1203 nested-only 1233 rejected 0
+memo hits 1217265 replays 2436
+verified 1219701 joins 5103 paths 2367801 FENs 2367313 active 1102438
