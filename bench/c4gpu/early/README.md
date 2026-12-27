@@ -83,3 +83,5 @@ See the [graph refresh comparison](GRAPH.md) for parallel expansion, certificate
 See [which retries advance the proof](retries/README.md) for scheduling experiments and 53 distinct replayable parent wins.
 
 See [proof reuse](harvest/README.md) for exact-clock replay of nested strategies and four checked examples.
+
+See the [four-worker proof exchange](exchange/README.md) for the controlled comparison and 18 replayable joins.
