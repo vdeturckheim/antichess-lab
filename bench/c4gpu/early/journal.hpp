@@ -1,7 +1,31 @@
 // A GB10 tmpfs consumes 64 KiB even for an eight-byte proof. Pack the
 // separately verified JSON lines into a single append-only TSV on tmpfs.
 // External consumers can extract an entry using the path in column one.
+#ifdef LIFT_MAPPED
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <unordered_map>
+struct JournalView {
+    const char* data=nullptr;
+    size_t bytes=0, valid=0;
+    ~JournalView(){ if(bytes) munmap(const_cast<char*>(data),bytes); }
+    void openFile(const std::string& name){
+        auto size=fs::file_size(name);
+        if(!size)return;
+        int fd=::open(name.c_str(),O_RDONLY);
+        if(fd<0)throw std::runtime_error("journal fd");
+        auto base=mmap(nullptr,size,PROT_READ,MAP_PRIVATE,fd,0);
+        ::close(fd);
+        if(base==MAP_FAILED)throw std::runtime_error("journal mmap");
+        data=static_cast<const char*>(base);
+        bytes=size;
+    }
+} mappedJournal;
+std::unordered_map<std::string,std::streamoff> offsets;
+#else
 std::map<std::string,std::streamoff> offsets;
+#endif
 std::ifstream journal;
 std::ofstream appendProof;
 std::string archiveName;
@@ -10,6 +34,21 @@ void loadJournal(const std::string& dir){
     std::ofstream(archiveName,std::ios::app).close();
     journal.open(archiveName);
     if(!journal)throw std::runtime_error("journal open");
+#ifdef LIFT_MAPPED
+    // Only the prefix complete at startup is mapped. Later appends use the stream.
+    auto& view=mappedJournal;
+    view.openFile(archiveName);
+    while(view.valid<view.bytes){
+        std::string_view row(view.data+view.valid,view.bytes-view.valid);
+        auto end=row.find('\n');
+        if(end==row.npos){fs::resize_file(archiveName,view.valid);break;}
+        row=row.substr(0,end);
+        auto tab=row.find('\t');
+        if(tab==row.npos)throw std::runtime_error("invalid record");
+        offsets[std::string(row.substr(0,tab))]=view.valid;
+        view.valid+=end+1;
+    }
+#else
     std::string line;
     for(;;){
         auto pos=journal.tellg();
@@ -26,6 +65,7 @@ void loadJournal(const std::string& dir){
         if(tab==std::string::npos)throw std::runtime_error("invalid record");
         offsets[line.substr(0,tab)]=pos;
     }
+#endif
     appendProof.open(archiveName,std::ios::app);
     if(!appendProof)throw std::runtime_error("journal append");
 }
@@ -33,6 +73,16 @@ std::string readJson(const std::string& path) {
     std::string line;
     if(path.starts_with(archiveName+"#")){
         auto k=path.substr(archiveName.size()+1);
+#ifdef LIFT_MAPPED
+        auto pos=static_cast<size_t>(offsets.at(k));
+        if(pos<mappedJournal.valid){
+            std::string_view row(mappedJournal.data+pos,mappedJournal.valid-pos);
+            auto end=row.find('\n');
+            if(end==row.npos || !row.starts_with(k+"\t"))
+                throw std::runtime_error("journal index");
+            return std::string(row.substr(k.size()+1,end-k.size()-1));
+        }
+#endif
         journal.clear();
         journal.seekg(offsets.at(k));
         if(!std::getline(journal,line)||!line.starts_with(k+"\t"))

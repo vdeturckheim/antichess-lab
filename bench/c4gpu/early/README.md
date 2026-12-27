@@ -91,3 +91,5 @@ See [CUDA proof propagation on forced lines](TICKETS.md) for the controlled kern
 See [CUDA threads per position](LANES.md) for the width experiments, saved positions and replay commands.
 
 See [retries and idle GPU time](REVISIT.md) for paired retries and adaptive auxiliary batches.
+
+See [memory-mapped replay](MAPPED.md) for the CPU journal reader benchmark and memory tradeoffs.
