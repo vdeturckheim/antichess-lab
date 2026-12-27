@@ -563,6 +563,22 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
       break;
     }
     constexpr unsigned cap = !hinted(Policy) ? infinity : 2 * infinity;
+#ifdef FAST_TICKETS
+    // A forced move preserves the entire lane interval. No pending counter
+    // is needed because exactly one descendant returns through this edge.
+    if (n.count == 1) {
+      const Node &child = tree[n.first];
+      if (child.solved() || priority<Policy>(child, depth + parity) >= cap) {
+        horizon = true;
+        break;
+      }
+      path[depth++] = id;
+      id = n.first;
+      board = board.after(child.move);
+      continue;
+    }
+    unsigned firstBest = n.first;
+#endif
     unsigned best = cap, choices = 0;
     for (unsigned j = n.first; j < n.first + n.count; ++j) {
       const Node &c = tree[j];
@@ -571,6 +587,9 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
       unsigned cost = priority<Policy>(c, depth + parity);
       if (cost < best) {
         best = cost;
+#ifdef FAST_TICKETS
+        firstBest = j;
+#endif
         choices = 0;
       }
       choices += cost == best;
@@ -582,6 +601,14 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
     unsigned take = smaller(choices, quota);
     if (!rank)
       pending[id] = take;
+#ifdef FAST_TICKETS
+    if (take == 1) {
+      path[depth++] = id;
+      id = firstBest;
+      board = board.after(tree[id].move);
+      continue;
+    }
+#endif
     // Partition exactly as wavefront does: the last children get the
     // remainder.
     unsigned share = quota / take, split = (take - quota % take) * share;
@@ -595,7 +622,11 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
       ++share;
     }
     quota = share;
+#ifdef FAST_TICKETS
+    unsigned next = firstBest;
+#else
     unsigned next = n.first;
+#endif
     for (; next < n.first + n.count; ++next) {
       const Node &c = tree[next];
       if (!c.solved() && priority<Policy>(c, depth + parity) == best &&
@@ -652,10 +683,15 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
     }
     while (depth) {
       unsigned parent = path[--depth];
-      cuda::atomic_ref<unsigned, cuda::thread_scope_device> count(
-          pending[parent]);
-      if (count.fetch_sub(1, cuda::memory_order_acq_rel) != 1)
-        break;
+#ifdef FAST_TICKETS
+      if (tree[parent].count != 1)
+#endif
+      {
+        cuda::atomic_ref<unsigned, cuda::thread_scope_device> count(
+            pending[parent]);
+        if (count.fetch_sub(1, cuda::memory_order_acq_rel) != 1)
+          break;
+      }
       propagate(tree, parent);
       if constexpr (!std::is_same_v<Cache, std::nullptr_t>) {
         if (cache.wants(tree[parent], depth)) {
