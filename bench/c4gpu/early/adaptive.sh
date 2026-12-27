@@ -35,6 +35,15 @@ snapshot(){
 }
 rank(){
   local source=$1 limit=$2
+  if [[ -x ./rank.native && -s rank.jitter && ! -f rank.stop ]]; then
+    if ./rank.native "${WIDTH:-5}" "$wave" "$limit" estimates "$source" rank.jitter >rank.pending; then
+      cat rank.pending
+      rm rank.pending
+      return
+    fi
+    rm -f rank.pending
+    echo "native ranking unavailable, using schedule.awk" >&2
+  fi
   awk -v width="${WIDTH:-5}" -v turn="$wave" -f schedule.awk estimates "$source" | sort -nk1,1 |
     awk -F'\t' '{print ++n[$2]"\t"$0}' | sort -k1,1n -k2,2n |
     awk -F'\t' -v lim="$limit" 'NR<=lim{print $4"\t"$5}'

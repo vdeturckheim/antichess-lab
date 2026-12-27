@@ -75,3 +75,5 @@ See the [CPU refresh benchmark](MEMO.md) for the optional local replay cache and
 See the [overlapped CUDA search experiment](OVERLAP.md) for additional batches and two replayable parent strategies.
 
 See [deep CUDA batching](FOCUS.md) for the paired search benchmarks and a replayable White win.
+
+See [native candidate ranking](RANK.md) for the scheduler benchmark and parity tests.
