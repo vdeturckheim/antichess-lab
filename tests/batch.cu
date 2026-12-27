@@ -165,7 +165,14 @@ __global__ void consume(const Board *input, State *states, Node *tree,
   }
 }
 } // namespace anti
-#ifdef RESIDENT_CLUSTER
+#ifdef FRONTIER_SERVICE
+int runFrontier(unsigned nodes, const std::string &policy, std::istream &batchInput,
+                std::ostream &batchOutput) {
+  static bool initialized = false;
+  constexpr int argc = 4;
+  auto budgetText = std::to_string(nodes);
+  const char *argv[] = {"service", budgetText.c_str(), "0", policy.c_str()};
+#elif defined(RESIDENT_CLUSTER)
 int residentSearch() {
   static bool initialized = false;
   if (!initialized) check(cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync));
@@ -184,7 +191,10 @@ int main(int argc, char **argv) {
         "cpu|counter|shared|negamax|even|odd|queue|queuePush|queueReserve ... "
         "(append block count for queues or thread count for other GPU modes)");
 #ifdef LEAF_CACHE
-  loadLeaves();
+#ifdef FRONTIER_SERVICE
+  if (!initialized)
+#endif
+    loadLeaves();
 #endif
   unsigned budget = std::stoul(argv[1]);
   int repeats = std::stoi(argv[2]);
@@ -220,8 +230,14 @@ int main(int argc, char **argv) {
       break;
     }
 #ifdef RESIDENT_CLUSTER
+#ifdef FRONTIER_SERVICE
+  constexpr int capacity = 480;
+  constexpr size_t arena = 480000000;
+  if (n > capacity || total > arena) return 1;
+#else
   static const int capacity = n;
   if (n != capacity) throw std::runtime_error("batch width changed");
+#endif
   static Board *input;
   static Tables *lookup;
   static State *states;
@@ -236,6 +252,11 @@ int main(int argc, char **argv) {
   Node *tree, *packed;
   unsigned *pending, *sizes;
   Entry *table;
+#endif
+#ifdef FRONTIER_SERVICE
+  // Allocate once at peak width, preserving actual dimensions for each launch.
+  int n = capacity;
+  size_t total = arena;
 #endif
   check(cudaMalloc(&input, n * sizeof(Board)));
   check(cudaMalloc(&lookup, sizeof(Tables)));
@@ -457,6 +478,10 @@ int main(int argc, char **argv) {
           check(cudaMemcpy(input, boards.data(), n * sizeof(Board),
                            cudaMemcpyHostToDevice));
           check(cudaMemset(states, 0, n * sizeof(State)));
+#ifdef FRONTIER_SERVICE
+          bool reuse = std::getenv("FRONTIER_TT") != nullptr;
+          if (reuse) check(cudaMemset(table, 0, slots * sizeof(Entry)));
+#endif
           if (name == "shared" || name == "estimate" || name == "mix")
             check(cudaMemset(table, 0, slots * sizeof(Entry)));
           auto kernel = batch<Backend::counter, false>;
@@ -480,6 +505,14 @@ int main(int argc, char **argv) {
             kernel = batch<Backend::negamax, false>;
           else if (name != "counter")
             throw std::runtime_error("unknown policy");
+#ifdef FRONTIER_SERVICE
+          if (reuse) {
+            if (name == "bands") kernel = batch<Backend::bands, true>;
+            if (name == "material") kernel = batch<Backend::material, true>;
+            if (name == "negamax") kernel = batch<Backend::negamax, true>;
+            if (name == "counter") kernel = batch<Backend::counter, true>;
+          }
+#endif
           kernel<<<roots, width>>>(input, states,
                                    unified  ? managed
                                    : direct ? deviceView
@@ -565,3 +598,7 @@ int main(int argc, char **argv) {
     }
   return 0;
 }
+
+#ifdef FRONTIER_SERVICE
+#include "service.hpp"
+#endif

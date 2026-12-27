@@ -1,0 +1,5 @@
+worker,open,baseline_solved,baseline_parents,chain_solved,chain_parents,capture_solved,capture_parents,depth1,depth2,depth3,depth4,depth3_ms,depth4_ms,new_registered_depth3,branching_depth3,extra_joins_depth3,live_depth3,live_pull_parents
+A,44338,170,0,0,0,96,0,136,162,205,213,6901,14497,198,192,0,273,0
+B,39114,159,1,1,0,67,1,125,133,229,233,4417,10539,212,205,0,287,3
+C,36641,227,0,3,0,299,0,232,262,290,290,6405,14874,284,262,4,334,0
+D,39272,216,0,5,1,229,1,187,202,233,238,5091,12245,227,197,2,279,0

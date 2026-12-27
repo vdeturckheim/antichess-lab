@@ -29,11 +29,28 @@ round(){
        sizes[$1]=length($4);f="stage/"$1".json";print $4>f;close(f)
     }}
     END{print length(signs),"checked candidates"}' hits?
-  find stage -type f -name '*.json' -exec mv -n -t ../../incoming/ {} +
+  # Publish complete files atomically. A queued copy may already exist.
+  if [[ -x ../boundary ]];then
+    ln -sf ../trees/certificates.tsv ../certificates.tsv.next
+    mv -Tf ../certificates.tsv.next ../certificates.tsv
+    # Resolve relative to the index directory. Use full replay before publication.
+    ../boundary .. "$(readlink -f ../../archive)" 3 <targets >found
+    awk -F'\t' '{f="stage/"$1".json";print $2>f;close(f)}' found
+    rm found
+  fi
+  shopt -s nullglob
+  for candidate in stage/*.json;do
+    target=../../incoming/${candidate##*/}
+    if ln "$candidate" "$target" 2>/dev/null || [[ -s $target ]];then
+      rm "$candidate"
+    else
+      return 1
+    fi
+  done
   # Keep counters, retain source proofs in the worker journal.
   rm -f hits{0,1,2,3} targets
 }
-for ((i=0,t=start;t+300<end;i++,t+=900));do
+for ((i=0,t=start;t+300<end;i++,t+=600));do
   [[ ! -e STOP ]] || break
   wait_for=$((t-$(date +%s)))
   if ((wait_for>0));then sleep "$wait_for";fi

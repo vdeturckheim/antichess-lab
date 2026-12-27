@@ -60,14 +60,22 @@ int main(int argc,char**argv){
     string mode=argv[4];
     int count=mode=="solo"?1:4;
     require(rank>=0 && rank<count && width>0 && 768%width==0);
-    ifstream in("tasks");
+    bool gather=getenv("FRONTIER_MERGE")!=nullptr;
+    if(gather)require(count==4 && getenv("FRONTIER_QUEUE"));
+    ifstream in(gather?"local":"tasks");
     string line;
     int rows=0;
-    while(getline(in,line)){
-        if(rows++%width==0)batches.emplace_back();
-        batches.back()+=line+"\n";
-    }
-    require(rows==768 || rows==2304);
+    auto load=[&](istream& input){
+        batches.clear();rows=0;
+        while(getline(input,line)){
+            if(rows++%width==0)batches.emplace_back();
+            batches.back()+=line+"\n";
+        }
+    };
+    load(in);
+    if (getenv("FRONTIER_QUEUE"))
+        require(rows>0 && rows<=65536 && (mode=="pool" || mode=="fixed"));
+    else require(rows==768 || rows==2304);
     int fd[4]={};
     sockaddr_in addr[4]={};
     istringstream hosts(getenv("HOSTS"));
@@ -86,11 +94,26 @@ int main(int argc,char**argv){
         require(s>=0);
         require(!(rd?rbind : ::bind)(s,(sockaddr*)&addr[rank],sizeof(sockaddr_in)));
         if(rank){
-            require(!(rd?rconnect:connect)(s,(sockaddr*)&addr[0],sizeof(sockaddr_in)));
+            for(int attempt=0;(rd?rconnect:connect)(s,(sockaddr*)&addr[0],sizeof(sockaddr_in));attempt++){
+                require(gather && attempt<45);
+                (rd?rclose:close)(s);
+                this_thread::sleep_for(chrono::seconds(1));
+                s=(rd?rsocket:socket)(AF_INET,SOCK_STREAM,0);
+                require(s>=0 && !(rd?rbind : ::bind)(s,(sockaddr*)&addr[rank],sizeof(sockaddr_in)));
+            }
             tune(s);
+            if(gather){
+                put(s,accumulate(batches.begin(),batches.end(),string{}));
+                auto text=getmsg(s);
+                istringstream input(text);load(input);
+                ofstream("tasks")<<text;
+            }
             while(true){
                 string m=getmsg(s);
-                if(m=="end")break;
+                if(m=="end"){
+                    if(gather)ofstream("merged/certificates.tsv")<<getmsg(s);
+                    break;
+                }
                 if(m=="ping")put(s,"pong");
                 else if(m=="bulk")put(s,string(8<<20,'a'));
                 else put(s,solve(stoi(m)));
@@ -115,20 +138,39 @@ int main(int argc,char**argv){
         vector<jthread> threads;
         for(int r=first;r<count;r++)threads.emplace_back(fn,r);
     };
+    if(gather){
+        string text;
+        set<string> seen;
+        map<string,string> keys;
+        for(int i=0;i<4;i++){
+            istringstream lines(i?getmsg(fd[i]):accumulate(batches.begin(),batches.end(),string{}));
+            while(getline(lines,line)){
+                auto tab=line.find('\t');
+                require(tab!=string::npos);
+                auto fen=line.substr(tab+1);
+                auto [it,added]=keys.emplace(line.substr(0,tab),fen);
+                require(added||it->second==fen);
+                if(seen.insert(fen).second)text+=line+"\n";
+            }
+        }
+        istringstream input(text);load(input);
+        ofstream("tasks")<<text;
+        parallel(1,[&](int r){put(fd[r],text);});
+    }
     double latency[4]={};
-    parallel(1,[&](int r){
+    if(!gather)parallel(1,[&](int r){
         put(fd[r],"ping");require(getmsg(fd[r])=="pong");
         auto t=Clock::now();
         for(int i=0;i<200;i++){put(fd[r],"ping");require(getmsg(fd[r])=="pong");}
         latency[r]=elapsed(t)*5000;
     });
     auto start=Clock::now();
-    parallel(1,[&](int r){
+    if(!gather)parallel(1,[&](int r){
         for(int i=0;i<4;i++){
             put(fd[r],"bulk");require(getmsg(fd[r]).size()==8<<20);
         }
     });
-    double rate=count==1?0:96*8.388608/elapsed(start)/1000;
+    double rate=(gather||count==1)?0:96*8.388608/elapsed(start)/1000;
     int n=batches.size();
     vector<string> results(n);
     atomic<int> next{0};
@@ -152,7 +194,17 @@ int main(int argc,char**argv){
     out.close();require(out.good());
     require(system("../lift.base merged verified tasks <tasks 2>check")==0);
     double total=elapsed(start);
-    parallel(1,[&](int r){put(fd[r],"end");(rd?rclose:close)(fd[r]);});
+    string payload;
+    if(gather){
+        payload.reserve(bytes);
+        for(auto &s:results)payload+=s;
+        require(payload.size()<=256u*1024*1024);
+    }
+    parallel(1,[&](int r){
+        put(fd[r],"end");
+        if(gather)put(fd[r],payload);
+        (rd?rclose:close)(fd[r]);
+    });
     ifstream status("verified/status.tsv");
     int wins=0,losses=0,seen=0;
     while(getline(status,line)){

@@ -689,7 +689,7 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
       }
       if constexpr (Policy == Backend::material || Policy == Backend::bands) {
         Node &n = tree[id];
-        if (n.count) {
+        if (n.count && !n.solved()) {
           unsigned a = shedCost(board.side[board.turn], 6),
                    d = shedCost(board.side[1 - board.turn], 6);
           n.proof = a;

@@ -1,5 +1,7 @@
 # Critical parents and GPU endgame reuse
 
+See [Persistent workers and dynamic scheduling](SERVICE.md) for four-worker results, independent replay and deployment commands.
+
 [Wider CUDA launches](FUSION.md) reduced summed time through independent replay by 58% on 2,400 tasks missed by the host archive.
 
 The metric is a verified change in a parent that matters to the [White strategy](../../../proving-c4/kd8/candidates/). A hint, a cache hit and a timeout cannot settle a position.
@@ -92,4 +94,4 @@ g++ "${flags[@]}" bench/cluster/cache/exchange.cpp -pthread -lrdmacm -o "$b/exch
 
 Run build with a path-to-FEN TSV and its append-only certificate journal inside a new private directory. Keep index.bin and certificates.tsv together and freeze this directory before pointing archive at it. Never pair a cursor or index with a different journal. In the worker, install prefilter.sh as search, search.sh as gpu, import.sh as lift and the original checker as lift.base. Provide probe, plain and search.db. Create incoming on the same filesystem as trees. The prefilter logs hit and task counts in reuse.log. Its GPU CSV describes only misses. The importer runs at the worker's normal lift boundary. It moves only pending, registered candidates from incoming, leaving replay and propagation to the worker. Other processes never write the active proof journal.
 
-For ongoing four-way exchange, put the compact build and exchange executables in each worker's private share directory. Run `bash share.sh RANK START END` there using ranks 0 through 3, common Unix epochs and HOSTS set to the four private RDMA addresses in rank order. The first round used 44,357 active paths and staged 51 candidate keys after within-worker deduplication. Subsequent rounds query active paths every 900 seconds until the deadline. The private network must be trusted. The initial one-hop benchmark used the larger existing indices and separate copies of the graphs. Its private inputs are excluded.
+For ongoing four-way exchange, put the compact build and exchange executables in each worker's private share directory. Run `bash share.sh RANK START END` there using ranks 0 through 3, common Unix epochs and HOSTS set to the four private RDMA addresses in rank order. The first round used 44,357 active paths and staged 51 candidate keys after within-worker deduplication. Subsequent rounds query active paths every 600 seconds until the deadline. The private network must be trusted. The initial one-hop benchmark used the larger existing indices and separate copies of the graphs. Its private inputs are excluded.
