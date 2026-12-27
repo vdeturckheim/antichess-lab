@@ -77,3 +77,5 @@ See the [overlapped CUDA search experiment](OVERLAP.md) for additional batches a
 See [deep CUDA batching](FOCUS.md) for the paired search benchmarks and a replayable White win.
 
 See [native candidate ranking](RANK.md) for the scheduler benchmark and parity tests.
+
+See the [graph refresh comparison](GRAPH.md) for parallel expansion, certificate replay and memory use.
