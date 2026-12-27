@@ -87,3 +87,5 @@ See [proof reuse](harvest/README.md) for exact-clock replay of nested strategies
 See the [four-worker proof exchange](exchange/README.md) for the controlled comparison and 18 replayable joins.
 
 See [CUDA proof propagation on forced lines](TICKETS.md) for the controlled kernel comparisons and raw timings.
+
+See [CUDA threads per position](LANES.md) for the width experiments, saved positions and replay commands.
