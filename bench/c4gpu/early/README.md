@@ -81,3 +81,5 @@ See [native candidate ranking](RANK.md) for the scheduler benchmark and parity t
 See the [graph refresh comparison](GRAPH.md) for parallel expansion, certificate replay and memory use.
 
 See [which retries advance the proof](retries/README.md) for scheduling experiments and 53 distinct replayable parent wins.
+
+See [proof reuse](harvest/README.md) for exact-clock replay of nested strategies and four checked examples.

@@ -30,7 +30,19 @@ struct Replay {
       v += " pnbrqk"[m.promotion];
     return v;
   }
+#ifdef REPLAY_SUBTREE
+  void (*visitSubtree)(const Position&, std::string_view, bool) = nullptr;
   bool check(Position p, int clock) {
+    auto before = json;
+    bool result = checkNode(p, clock);
+    if (visitSubtree)
+      visitSubtree(p, before.substr(0, before.size() - json.size()), path.empty());
+    return result;
+  }
+  bool checkNode(Position p, int clock) {
+#else
+  bool check(Position p, int clock) {
+#endif
     if (path.size() > 512)
       throw std::runtime_error("certificate too deep");
     ++nodes;
