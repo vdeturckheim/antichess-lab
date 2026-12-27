@@ -16,6 +16,10 @@ touch spare-runs/tried
 # Keep the small batch on busy hosts. Step down after an overrun,
 # then recover gradually when the main refresh hides the extra work.
 width=192
+mode=bands128
+if [[ -s spare.mode ]] && read -r candidate <spare.mode; then
+  case $candidate in bands256|counter256) mode=$candidate;; esac
+fi
 if [[ -s spare-runs/timing ]]; then
   read -r _ main_ms tail_ms _ previous extra_ms < <(tail -1 spare-runs/timing)
   if [[ ${previous:-} =~ ^(64|128|192|384|576)$ ]]; then
@@ -24,7 +28,7 @@ if [[ -s spare-runs/timing ]]; then
       width=$previous
       if (( tail_ms > 750 || main_ms < extra_ms + 500 )); then
         width=$((previous > 192 ? previous-192 : 128))
-      elif (( main_ms >= extra_ms + 3400 && previous < 576 )); then
+      elif (( main_ms >= extra_ms + extra_ms*192/previous + 250 && previous < 576 )); then
         width=$((previous+192))
       fi
     elif (( tail_ms > 1000 )); then
@@ -45,10 +49,11 @@ extra() {
   [[ -s "$run/tasks" ]] || return 0
   mkdir "$run/raw" "$run/check"
   export PROOFS="$run/raw" SCORES="$run/score"
+  echo "$mode" >"$run/mode"
   split -l 192 "$run/tasks" "$run/chunk."
   for part in "$run"/chunk.??; do
     (( $(awk '/MemAvailable/{print $2}' /proc/meminfo) >= 42000000 )) || return 1
-    SCORES="$part.scores" ./search 3000000 0 bands128 <"$part" >>"$run/result"
+    SCORES="$part.scores" ./search 3000000 0 "$mode" <"$part" >>"$run/result"
     cat "$part.scores" >>"$run/score"
     rm "$part" "$part.scores"
   done

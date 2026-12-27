@@ -62,8 +62,10 @@ done
 END
 cat >search <<'END'
 #!/usr/bin/env bash
+test "$3" = counter256 || exit 1
 wc -l >"$SCORES"
 END
+echo counter256 >spare.mode
 run
 last=$(tail -1 spare-runs/timing|cut -d' ' -f1)
 test "$(paste -sd, "$last/score")" = 192,192,1

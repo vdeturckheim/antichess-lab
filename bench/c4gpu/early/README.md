@@ -93,3 +93,5 @@ See [CUDA threads per position](LANES.md) for the width experiments, saved posit
 See [retries and idle GPU time](REVISIT.md) for paired retries and adaptive auxiliary batches.
 
 See [memory-mapped replay](MAPPED.md) for the CPU journal reader benchmark and memory tradeoffs.
+
+See [auxiliary CUDA modes](AUXILIARY.md) for per-subtree comparisons during replay.
