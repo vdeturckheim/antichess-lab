@@ -232,7 +232,11 @@ int main(int argc, char **argv) {
 #ifdef RESIDENT_CLUSTER
 #ifdef FRONTIER_SERVICE
   constexpr int capacity = 480;
+#ifdef FRONTIER_DOUBLE
+  constexpr size_t arena = 960000000;
+#else
   constexpr size_t arena = 480000000;
+#endif
   if (n > capacity || total > arena) return 1;
 #else
   static const int capacity = n;

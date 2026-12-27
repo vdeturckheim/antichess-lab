@@ -14,6 +14,30 @@ Using the [2,400 host archive misses](FUSION.md), each arm ran twice on each mac
 
 The persistent service used **36% less worker time** than fresh processes, with identical signs. This is a separate comparison from the wider-launch study. Do not multiply the ratios. The device transposition table offers a different trade-off. It shares solved strategies across roots within a launch, checks board equality and clears between launches. The material heuristic now leaves solved cache hits alone. All emitted certificates pass host replay, including histories at reused nodes. The table added seven successes across repetitions on four distinct paths. Its overhead motivated using it only in the supplemental queue. The all_hits column combines table hits with endgame hits. It cannot measure the table alone.
 
+## Doubling the resident arena for deep searches
+
+We measured 32 versus 64 roots per launch at **15 million slots per position**, with the same material128 kernel and endgame index. Each worker used its 120 deep rows from [the archive misses](unseen.tsv.gz), bypassing the host archive. Both arms used the same 960-million-slot service. This compares launch widths on the larger allocation. The extra 480 million slots cost about 10.73 GiB per GPU for 20-byte nodes and 4-byte counters.
+
+| Worker | 32 roots, seconds | 64 roots, seconds | Verified per pass |
+|---|---:|---:|---:|
+| A | 52.12 | 37.68 | 44 |
+| B | 62.66 | 36.35 | 60 |
+| C | 51.16 | 28.71 | 67 |
+| D | 31.51 | 15.30 | 69 |
+| Total | 197.45 | 118.04 | 240 |
+
+[Raw measurements](paired.csv) sum two trials per width, including independent CPU replay. A and D started narrow, B and C started wide, and each worker reversed order on the second pair. First use includes service startup. All 480 path outcomes matched across trials, including the 240 unknowns. The **1.67×** ratio measures summed worker time on this workload. Concurrent searches were active. The effect on time to a complete opening proof remains unknown.
+
+Build with `FRONTIER_DOUBLE=1 bash bench/cluster/critical/build-service.sh`. In an isolated service directory as described below, install the new server, request, search.db, gpu, plain and lift. Export the leaf paths and run the following with the repository root in REPO and the worker letter in ID.
+
+```bash
+gzip -dc "$REPO/bench/cluster/critical/unseen.tsv.gz" |
+  awk -F '\t' -v id="$ID" '$1==id && $2=="deep"' | cut -f3- >deep
+bash "$REPO/bench/cluster/critical/paired.sh" "$ID"
+```
+
+For live use set `RESIDENT_SLOTS=960000000` on the adaptive loop only with the double server and sufficient memory. The ordinary service supports `480000000`. The setting applies to fresh deep splits. An existing split finishes at its original width. The worker still checks memory headroom before each launch. A lower available memory reading after allocating the arena used to shrink some 15-million-slot jobs to eight roots, leaving much of the reserved memory idle.
+
 ## Distributed queue
 
 [Timings](queue.csv) include coordinator replay. The first four runs used the same 3,050 distinct FENs, 192 roots per batch and one million slots per root. Each returned 779 mover wins and two losses. The fixed assignment averaged 3.09 seconds and the pull queue averaged 2.89. Each rank received four batches under both policies, so these two pairs alone do not demonstrate a load-balancing advantage.

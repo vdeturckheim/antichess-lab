@@ -66,6 +66,14 @@ batch(){
       rows=$((4*rows < maxrows ? 4*rows : maxrows))
       (( rows > 0 )) || return 2
     fi
+    # With a dedicated resident server the arena has already been reserved.
+    # Keep safe() headroom checks before each launch and resume old splits.
+    if [[ $jobs == */focus && -n ${RESIDENT_SLOTS:-} ]];then
+      case $RESIDENT_SLOTS in 480000000|960000000) ;; *) return 2;; esac
+      rows=$((RESIDENT_SLOTS/budget))
+      (( rows > 0 )) || return 2
+      if (( rows > 480 ));then rows=480;fi
+    fi
     split -l "$rows" -d -a4 "$list" "$jobs/job"
     touch "$jobs/ready"
   fi
