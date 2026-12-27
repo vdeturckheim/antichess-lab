@@ -36,6 +36,10 @@ struct Worker {
   }
 };
 struct Dfpn {
+#ifdef LEAF_GUIDE
+  // Optional finite priors only. A table lookup cannot mark a node solved.
+  void (*guide)(const Board &, Node *, int) = nullptr;
+#endif
   std::unique_ptr<Node[]> storage;
   std::vector<Worker> workers;
   unsigned capacity = 0, limit = 0;
@@ -106,6 +110,10 @@ struct Dfpn {
       n.disproof = r.count;
       for (int i = 0; i < r.count; i++)
         storage[start + i] = Node{.move = r.moves[i]};
+#ifdef LEAF_GUIDE
+      if (guide && depth < 4 && r.count > 1)
+        guide(b, storage.get() + start, r.count);
+#endif
     }
     while (n.proof < phi && n.disproof < delta && !n.solved() &&
            !stopped.load(std::memory_order_relaxed)) {
@@ -162,6 +170,10 @@ struct Dfpn {
     n.count = r.count;
     for (int i = 0; i < r.count; i++)
       storage[1 + i] = Node{.move = r.moves[i]};
+#ifdef LEAF_GUIDE
+    if (guide && r.count > 1)
+      guide(root, storage.get() + 1, r.count);
+#endif
 #ifdef _OPENMP
     threads = std::min({threads, r.count, omp_get_max_threads()});
 #else

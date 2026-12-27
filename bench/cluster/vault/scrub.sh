@@ -22,3 +22,12 @@ for r in 0 1 2 3;do
 done
 [[ $(sqlite3 -readonly ../results.db 'PRAGMA integrity_check') == ok ]]
 echo 'SQLite integrity ok'
+if [[ -e leaves/complete ]];then
+    (cd leaves
+     sha256sum -c --quiet archives.sha256
+     for rank in 0 1 2 3;do
+         (cd "$rank"; sha256sum -c --quiet SHA256SUMS
+          [[ $(sqlite3 -readonly results.db 'PRAGMA integrity_check') == ok ]])
+     done)
+    echo 'Leaf replicas ok'
+fi
