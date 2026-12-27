@@ -14,7 +14,7 @@ namespace fs=std::filesystem;
 struct Value {
     string id, fen, file;
     int sign=0, depth=0;
-    int open=-1;
+    int open=-1, degree=0;
     vector<pair<string,string>> edges;
     size_t cost=0;
 };
@@ -32,11 +32,17 @@ int replay(Value& v, const string& s) {
     v.cost=test.nodes;
     return ok?1:-1;
 }
+#ifdef LIFT_MEMO
+#include "memo.hpp"
+#endif
 int main(int argc,char** argv) {
  if (argc!=4) throw runtime_error("lift proofs output-dir roots.tsv <all.tsv");
  string key,f,dir=argv[1],out=argv[2];
  fs::create_directories(out);
  loadJournal(dir);
+#ifdef LIFT_MEMO
+ Memo memo(out);
+#endif
  size_t verified=0,joins=0;
  while(getline(cin,key,'\t')&&getline(cin,f)){
     if(!key.starts_with("x")||key.find_first_not_of("xabcdefgh12345678nbrqk")!=string::npos) throw runtime_error("bad key");
@@ -47,7 +53,13 @@ int main(int argc,char** argv) {
     if(v.id.empty()){v.id=key; v.fen=f;}
     string file=dir+"/"+key+".json";
     if(!fs::exists(file)){if(!offsets.count(key))continue;file=archiveName+"#"+key;}
-    int sign;try{sign=replay(v,readJson(file));}catch(const exception& e){cerr<<key<<" "<<e.what()<<" "<<v.fen<<endl;return 2;}
+    int sign;try{
+#ifdef LIFT_MEMO
+        sign=memo.check(key,v,readJson(file));
+#else
+        sign=replay(v,readJson(file));
+#endif
+    }catch(const exception& e){cerr<<key<<" "<<e.what()<<" "<<v.fen<<endl;return 2;}
     if(v.sign && v.sign!=sign) throw runtime_error("outcome conflict");
     saveJson(key,file);
     v.file=file;v.sign=sign;++verified;
@@ -62,7 +74,9 @@ int main(int argc,char** argv) {
     auto moves=legal(p);
     bool opp=false;
     for(auto pc:p.squares) if(pc&&color(pc)!=p.side)opp=true;
-    if(opp)for(int j=0;j<moves.count;j++){
+    v.degree=opp?moves.count:0;
+    // Already solved nodes cannot be revisited by the frontier walk.
+    if(opp && !v.sign)for(int j=0;j<moves.count;j++){
         auto m=moves.items[j];
         int q=kind(p.squares[m.from])==Pawn||p.squares[m.to]?0:quiet+1;
         v.edges.emplace_back(Replay::uci(m),fen(play(p,m),q,num+p.side));
@@ -104,7 +118,7 @@ int main(int argc,char** argv) {
  ofstream records(out+"/status.tsv"),todo(out+"/todo.tsv"),newchild(out+"/children.tsv");
  for(auto& [id,fen]:idToFen){
     auto& v=table.at(fen);
-    records<<id<<'\t'<<v.sign<<'\t'<<v.open<<'\t'<<v.edges.size()<<'\t'<<v.cost<<'\t'<<v.file<<'\t'<<fen<<'\n';
+    records<<id<<'\t'<<v.sign<<'\t'<<v.open<<'\t'<<v.degree<<'\t'<<v.cost<<'\t'<<v.file<<'\t'<<fen<<'\n';
  }
  set<string> seen;
  auto visit=[&](auto&& self,const string& id,const string& f)->void{
@@ -119,5 +133,8 @@ int main(int argc,char** argv) {
  ifstream seeds(argv[3]);
  if(!seeds)throw runtime_error("seed file missing");
  while(getline(seeds,key,'\t')&&getline(seeds,f))visit(visit,key,f);
+#ifdef LIFT_MEMO
+ memo.finish();
+#endif
  cerr<<"verified "<<verified<<" joins "<<joins<<" paths "<<idToFen.size()<<" FENs "<<table.size()<<" active "<<seen.size()<<'\n';
 }
