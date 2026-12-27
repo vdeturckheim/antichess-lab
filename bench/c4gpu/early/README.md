@@ -73,3 +73,5 @@ An adaptive run periodically saves `snapshot.tar.zst` and marks finished batches
 See the [CPU refresh benchmark](MEMO.md) for the optional local replay cache and correctness tests.
 
 See the [overlapped CUDA search experiment](OVERLAP.md) for additional batches and two replayable parent strategies.
+
+See [deep CUDA batching](FOCUS.md) for the paired search benchmarks and a replayable White win.

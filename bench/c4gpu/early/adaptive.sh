@@ -50,6 +50,13 @@ batch(){
       [[ $SCOUT_CHUNK =~ ^[1-9][0-9]{0,2}$ ]] && (( SCOUT_CHUNK <= 570 )) || return 2
       rows=$SCOUT_CHUNK
     fi
+    # Scale only new deep splits. Preserve the per-position search budget.
+    if [[ $jobs == */focus && ${FOCUS_SCALE:-1} == 4 ]] &&
+       (( $(awk '/MemAvailable/{print $2}' /proc/meminfo) >= 65000000 )); then
+      local maxrows=$((820000000/budget))
+      rows=$((4*rows < maxrows ? 4*rows : maxrows))
+      (( rows > 0 )) || return 2
+    fi
     split -l "$rows" -d -a4 "$list" "$jobs/job"
     touch "$jobs/ready"
   fi
