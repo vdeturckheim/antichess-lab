@@ -1,5 +1,7 @@
 # Critical parents and GPU endgame reuse
 
+[Wider CUDA launches](FUSION.md) reduced summed time through independent replay by 58% on 2,400 tasks missed by the host archive.
+
 The metric is a verified change in a parent that matters to the [White strategy](../../../proving-c4/kd8/candidates/). A hint, a cache hit and a timeout cannot settle a position.
 
 ## Scheduling
