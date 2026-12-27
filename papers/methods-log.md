@@ -42,3 +42,23 @@ The two seeds share 15 paths across the full seven-opening suite. The six compar
 The [complete-parent experiment](../bench/learn-parent/) required a verified Black response to every legal White move. Over 15 paired trials of 2.5 seconds per arm including setup, the learned order completed 41 distinct parents and offer-first completed 30. The median first completion took 461 ms with learning and 125 ms with offer-first. One material fold contributed 29 of the 34 extra completions counting repeats. Test a cached model on other openings before changing defaults.
 
 [Adding neural features](../bench/cost-wdl/) to a separate individual-job scheduler increased distinct verified coverage by 30 positions over two seeds at equal work. Both runs took longer even before counting scoring. All three studies, including the [draw weighting test](../bench/neural-draw/), preserve the exact rules for accepting a proof.
+
+## December 26, 2026 — live 1.c4 throughput
+
+Do improvements in individual phases translate to more checked results per second during search? At revision 8a1efc3 we extracted [four windows](../bench/c4gpu/early/day.csv) from the running workers. For each Pacific time below, take the first scout job0000 starting at or after the indicated time and the corresponding start eight waves later. Use the last completed verified and joins counters before each boundary. Every window spans two rotations of the four deep modes and adds 19,200 registered paths per worker. Count elapsed wall time including scheduling, checks and any concurrent experiments.
+
+| Pacific start | Direct results/s | Net joined results/s | Registered paths/s |
+|---|---:|---:|---:|
+| 12:30 | 71.05 | 0.088 | 123.32 |
+| 16:30 | 45.11 | 0.064 | 78.75 |
+| 18:00 | 104.23 | 0.522 | 179.03 |
+| 18:34:30 | 126.52 | 0.476 | 212.47 |
+
+Sum the four workers' rates for each period using
+
+```sh
+awk -F, 'NR>1 {d[$2]+=$8/$7; j[$2]+=$9/$7; p[$2]+=$10/$7}
+END {for(i=1;i<=4;i++)print i,d[i],j[i],p[i]}' bench/c4gpu/early/day.csv
+```
+
+The last window yielded 1.78 times the midday direct rate. Against 18:00 the direct rate rose 21.4% while net joined results per second fell 8.7%. Direct results count checked path records including imported certificates. Joins measure net changes in assembled proofs, which may later become direct results. Neither series measures unique positions across workers or progress toward the opening as a percentage. Frontiers, replay costs and active optimizations changed throughout the day. These are observations of production throughput, with no controlled estimate of time to prove the opening.
