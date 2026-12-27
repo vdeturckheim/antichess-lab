@@ -31,10 +31,17 @@ struct Replay {
     return v;
   }
 #ifdef REPLAY_SUBTREE
+#ifdef OVERLAP_HISTORY
+  void (*inspect)(const Position&, std::string_view, int, const std::vector<Position>&, bool) = nullptr;
+#endif
   void (*visitSubtree)(const Position&, std::string_view, bool) = nullptr;
   bool check(Position p, int clock) {
     auto before = json;
     bool result = checkNode(p, clock);
+#ifdef OVERLAP_HISTORY
+    if (inspect)
+      inspect(p, before.substr(0, before.size() - json.size()), clock, path, result);
+#endif
     if (visitSubtree)
       visitSubtree(p, before.substr(0, before.size() - json.size()), path.empty());
     return result;
