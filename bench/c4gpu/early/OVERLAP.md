@@ -83,3 +83,28 @@ Each worker took 192 positions. The comparison uses the immediately preceding 64
 | D | 20 | 8737 | 67 | 8793 | 4156 | 213 | 50528574 |
 
 All 234 imports passed independent staged replay. Across the four workers, imports rose from 80 to 234 while aggregate refresh time rose from 41.442 to 43.644 worker-seconds. This is 2.78 times as many checked imports per worker-second during refresh. The selected positions differed between rounds. These counts do not measure unique positions across workers, parent closures, opening coverage or total time to proof.
+
+## Main scout search
+
+The regular scout round uses a separate setting from overlapping retries. With 2,400 inputs, increasing the number of roots per CUDA launch from 190 to 570 cuts the number of launches from 13 to 5. Each position still receives a one million node budget. The deep-search chunk size stays unchanged.
+
+Two full trials used the same saved 2,400-row 12.Kd1 frontier, material128, a GB10 with concurrent production load and two CPU threads. The timer covers the sequence of search processes and their verification and output writes. It excludes splitting, the subsequent independent replay, rebuilding the graph and the deep search.
+
+| Trial | 190 roots per launch | 570 roots per launch | Certificates per configuration |
+|---|---:|---:|---:|
+| 1 | 15.079 s | 8.899 s | 1,296 |
+| 2 | 14.765 s | 8.472 s | 1,296 |
+
+Both full trials ran the smaller batches first. Within each trial the proof files matched byte for byte and each configuration passed independent replay. The remaining 1,104 positions were unresolved in each run. In a separate test on the first 570 rows, running wide, narrow, narrow, wide took 1.367, 2.477, 3.898 and 1.953 seconds respectively. All four runs replayed 304 certificates.
+
+Across the two full trials, the scout step took 41.8% less elapsed time in aggregate. The sample is small and the positions are identical across trials. These timings cannot predict a date for a proof of 1.c4.
+
+### Reproduction
+
+From an idle worker directory containing search and lift.base, supply a saved 2,400-position task list to the [scout benchmark](bench-scout.sh). The exact transient frontier is not included.
+
+```bash
+bash /path/to/bench/c4gpu/early/bench-scout.sh waves/204/tasks
+```
+
+For the [adaptive driver](adaptive.sh), export SCOUT_CHUNK=570 before starting. This opt-in setting overrides CAP and CHUNK only when splitting a new one-million-node scout batch with at least 60,000,000 KiB available memory. A width of 570 permits up to 570 million node slots, so use it on a machine with sufficient CUDA-accessible memory. Existing checkpoint splits keep their original width. With the setting unset the original behavior is preserved.

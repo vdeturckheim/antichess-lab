@@ -43,7 +43,14 @@ batch(){
   local budget=$1 mode=$2 list=$3 jobs=$4
   mkdir -p "$jobs"
   if [[ ! -f $jobs/ready ]];then
-    split -l "$((CAP/budget > CHUNK ? CHUNK : CAP/budget))" -d -a4 "$list" "$jobs/job"
+    local rows=$((CAP/budget > CHUNK ? CHUNK : CAP/budget))
+    # Wider scout batches amortize CUDA startup. Keep existing splits on resume.
+    if [[ $jobs == */scout && $budget == 1000000 && -n ${SCOUT_CHUNK:-} ]] &&
+       (( $(awk '/MemAvailable/{print $2}' /proc/meminfo) >= 60000000 )); then
+      [[ $SCOUT_CHUNK =~ ^[1-9][0-9]{0,2}$ ]] && (( SCOUT_CHUNK <= 570 )) || return 2
+      rows=$SCOUT_CHUNK
+    fi
+    split -l "$rows" -d -a4 "$list" "$jobs/job"
     touch "$jobs/ready"
   fi
   local job
