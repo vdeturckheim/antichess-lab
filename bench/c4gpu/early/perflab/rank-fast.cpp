@@ -175,6 +175,7 @@ public:
         return true;
     }
 };
+#include "cascade.hpp"
 int main(int argc,char**argv)try{
     if(argc!=7 && argc!=9 && argc!=10)throw runtime_error("rank WIDTH TURN LIMIT estimates source jitter [waves spare-tried [balanced|parent|white]]");
 
@@ -182,6 +183,8 @@ int main(int argc,char**argv)try{
     if(!limit||!width)return 2;
     View policy=argc==10?argv[9]:"balanced";
     if(policy!="balanced" && policy!="parent" && policy!="white")return 2;
+    Cascade cascade;
+    if(auto path=getenv("CASCADE_STATUS"))cascade.load(path);
     auto tried=argc>=9?previous(argv[7],turn):unordered_set<string>{};
     unordered_set<string> spare;
     if(argc>=9){
@@ -250,7 +253,8 @@ int main(int argc,char**argv)try{
         double u;
         auto r=from_chars(sample.data(),sample.data()+sample.size(),u);
         if(r.ec!=errc{}||r.ptr!=sample.end()||!(u>=0 && u<1))throw runtime_error("jitter");
-        double w=(key.size()-stem.size())*0.40+e.visits*0.55+2*u;
+        double bonus=cascade.bonus(key,fen.find(" b ")!=View::npos,score);
+        double w=-bonus+(key.size()-stem.size())*0.40+e.visits*0.55+2*u;
         if(turn%3==0)w-=score*0.65;
         if(turn%3==1)w+=score*0.65;
         if(turn%3==2)w-=sqrt(score*score)*0.65;
@@ -258,7 +262,7 @@ int main(int argc,char**argv)try{
            !held.contains(key)){
             double penalty=e.loss?0.0:(policy=="balanced"?0.6:2.0);
             if(policy=="white" && !(e.loss && fen.find(" b ")!=View::npos))penalty+=1.4;
-            pool[stem].emplace_back(e.cost+penalty+0.025*key.size()+0.4*e.visits,line);
+            pool[stem].emplace_back(e.cost+penalty-bonus+0.025*key.size()+0.4*e.visits,line);
         }
         if(!current||lastStem!=stem){lastStem=stem;current=&groups[stem];}
         auto& heap=*current;

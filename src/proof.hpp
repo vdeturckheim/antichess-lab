@@ -154,6 +154,13 @@ struct Verifier {
     if (n.count && (n.first > tree.size() || n.count > tree.size() - n.first))
       throw std::runtime_error("invalid proof range");
     bool win = !n.proof;
+#ifdef LEAF_CACHE
+    if (!n.count && n.first) {
+      if (!n.solved() || !appendLeaf(n.first-1, p, clock, path, win, out))
+        throw DrawRisk{};
+      return;
+    }
+#endif
     auto list = legal(p);
     bool enemy = false;
     for (auto pc : p.squares)

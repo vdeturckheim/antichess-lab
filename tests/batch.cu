@@ -183,6 +183,9 @@ int main(int argc, char **argv) {
         "budget repeats "
         "cpu|counter|shared|negamax|even|odd|queue|queuePush|queueReserve ... "
         "(append block count for queues or thread count for other GPU modes)");
+#ifdef LEAF_CACHE
+  loadLeaves();
+#endif
   unsigned budget = std::stoul(argv[1]);
   int repeats = std::stoi(argv[2]);
   std::vector<Position> pos;

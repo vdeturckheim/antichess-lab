@@ -43,6 +43,9 @@ void gpu_expand(const Board *boards, Expansion *result, int n, bool follow) {
 }
 
 #include "tree.hpp"
+#ifdef LEAF_CACHE
+#include "leaf_cuda.cuh"
+#endif
 #include <cooperative_groups.h>
 #include <cuda/atomic>
 namespace anti {
@@ -560,6 +563,16 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
 #endif
   unsigned rank = lane, quota = width, id = anchor, depth = 0;
   Board board = root;
+#ifdef LEAF_CACHE
+  bool fresh = false;
+#endif
+  auto advance = [&](Move move) {
+#ifdef LEAF_CACHE
+    fresh = (board.pieces[Pawn] & bit(move.from)) ||
+            (board.side[1 - board.turn] & bit(move.to));
+#endif
+    board = board.after(move);
+  };
   bool active = lane < width;
   bool horizon = false;
   while (active && tree[id].count) {
@@ -582,7 +595,7 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         pending[id] = 1;
       path[depth++] = id | solo;
       id = n.first;
-      board = board.after(child.move);
+      advance(child.move);
       continue;
     }
     unsigned firstBest = n.first;
@@ -613,7 +626,7 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         pending[id] = 1;
       path[depth++] = id | solo;
       id = firstBest;
-      board = board.after(tree[id].move);
+      advance(tree[id].move);
       continue;
     }
 #endif
@@ -645,7 +658,7 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
     }
     path[depth++] = id;
     id = next;
-    board = board.after(tree[id].move);
+    advance(tree[id].move);
   }
   active = active && !rank;
   leaves += active;
@@ -660,13 +673,19 @@ ticketRound(Group grid, Board root, Node *tree, State *state,
         if constexpr (!std::is_same_v<Cache, std::nullptr_t>)
           if (cache.find(board, tree[id]))
             break;
+#ifdef LEAF_CACHE
+        if ((fresh || allowQuietLeaves) && findLeaf(board, tree[id])) {
+          atomicAdd(&state->hits, 1ULL);
+          break;
+        }
+#endif
         ++work;
         if (!grow(tree, state, id, board, *lookup) || tree[id].count != 1 ||
             length == 12)
           break;
         forced[length++] = id;
         id = tree[id].first;
-        board = board.after(tree[id].move);
+        advance(tree[id].move);
       }
       if constexpr (Policy == Backend::material || Policy == Backend::bands) {
         Node &n = tree[id];
