@@ -46,3 +46,11 @@ The app checks the identity header supplied by Tailscale Serve. Keep the listene
 ### Direct phone access without DNS
 
 When MagicDNS is unavailable, run `node dashboard/phone.mjs` on the Mac with the dashboard service and Tailscale running. Use `http://<Mac Tailscale IPv4>:48762/` in the phone browser. The HTTP connection travels inside Tailscale. The listener binds only the Tailscale address and checks the peer against the configured login with Tailscale whois. It rejects tagged peers. The script expects the CLI at /usr/local/bin/tailscale. Stop a session job named local.antichess.phone with `launchctl remove local.antichess.phone`.
+
+### Small HTTPS page on a Linux worker
+
+For a phone that cannot reach the Mac directly, the optional relay serves a cached HTML snapshot at / and the interactive dashboard at /full. It does not wait for a live SSH query or JavaScript to display the first page. The snapshot still depends on the Mac for fresh data. Check the UTC timestamp.
+
+Use an isolated private directory containing relay.cpp, refresh.sh, index.html and view.js. Put your own Tailscale login in a private owner file. Compile with `g++ -std=c++20 -O2 relay.cpp -o relay`. Run ./relay and, separately, `bash refresh.sh "$MAC_DASHBOARD_URL"` where the URL is the private phone.mjs origin without a trailing slash. The refresh job reads the Mac's dashboard approximately every 12 seconds, even with no viewer. It requires curl and jq.
+
+Keep the origin on loopback behind Tailscale Serve, since it trusts that proxy's identity header. On a worker with an unused HTTPS endpoint, use `tailscale serve --bg --https=443 http://127.0.0.1:48765`. Never use a public proxy. Stop the dedicated endpoint with `tailscale serve --https=443 off` and stop both relay processes. The relay stores its latest data and logs page request times and HTTP statuses locally. Do not publish those files.
