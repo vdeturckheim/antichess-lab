@@ -58,3 +58,7 @@ The alternative **5...axb6** forces 6.Rxa8. The last two rows cover all 20 Black
 After **4.Qc2 Qxb5**, White can play 5.axb5, 5.Qxc7 or 5.Qxh7. We tested eleven unresolved Black fifth moves across the three choices. The [first pass](queen.csv) found a [White win](queen.tsv.gz) after **5.Qxc7 Qxe2 6.Kxe2**, with 1,487 nodes checked. Black still has 5...Qxa4 and 5...Qxb2 after 5.Qxc7. Three further searches of the ten misses gave no additional results. This does not resolve 3...Qd7 after 3.a4.
 
 The [driver](../../bench/cluster/critical/campaign/queen.sh) runs as `bash "$d/queen.sh" NEW_DIRECTORY` in rank 0's d6-48 with the leaf environment and deadline from watch.sh. Each mode gets 120 million slots per target. Targets depend on the live frontier. Replay of the certificate is independent of it.
+
+## Learning from 1.e3
+
+A [paired move-selection test](../../bench/cluster/critical/campaign/motifs/) produced 57 distinct wins at White's fifth move. These deeper strategies are separate from the 100 third-reply exclusions above.

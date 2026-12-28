@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include <unordered_set>
+#include <unordered_map>
 #include <vector>
 using namespace std;
 string fen(const string& row) {
@@ -37,6 +38,17 @@ int main(int argc,char**argv) try {
         if(!open)return 4;
         // Prefer a different third-move pair per replacement, then fill
         // further slots from those branches. Rotate ties on each wave.
+        // Optional local archive of scored moves. Only order legal open
+        // rows already present in the live graph, even when scores age.
+        unordered_map<string,double> score,best;
+        ifstream ranks("motifs.tsv");
+        string parent,child;
+        double value;
+        int replies;
+        while(ranks>>parent>>child>>value>>replies){
+            if(!best.contains(parent)||best[parent]<value)best[parent]=value;
+            score[child]=value;
+        }
         vector<pair<size_t,string>> candidates;
         while(getline(open,row)){
             auto len=row.find('\t');
@@ -44,7 +56,15 @@ int main(int argc,char**argv) try {
             auto f=fen(row);
             if(chosen.contains(f)||recent.contains(f))continue;
             auto jitter=hash<string>{}(row+to_string(wave))%4096;
-            candidates.emplace_back(len*1024+jitter,row);
+            size_t priority=len*1024+jitter;
+            string key=row.substr(0,len);
+            if(score.contains(key) && len>=4){
+                // For these opening paths there are no promotions.
+                auto p=key.substr(0,len-4);
+                if(best.contains(p) && score[key]>=best[p]-0.5)
+                    priority-=min(priority,size_t(8192));
+            }
+            candidates.emplace_back(priority,row);
         }
         sort(candidates.begin(),candidates.end());
         unordered_set<string> branches;
