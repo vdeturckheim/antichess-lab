@@ -84,3 +84,9 @@ For subsequent openings retain UCI paths, legal histories, clocks and replayable
 The [mixed frontier comparison](../bench/cluster/critical/priority48/) yielded 631 versus 660 verified child results, but the same six parents. We kept the reserve at zero. The distributed queue recovered from an empty snapshot and added another five verified paths.
 
 On the independent [d6 line](../proving-c4/d6/), 39 shallow parents with several legal moves each lacked precisely one answer. Targeting those answers produced five White wins two levels higher. Every strategy begins with 4.b6. The two larger-budget retry passes on the residual cases produced no gains. Trial order and survivor bias preclude a ranking of the four search kernels. For the next opening, index unresolved siblings by exact FEN and rank search jobs by the number of shallow strategies they could complete. Verify each affected history separately.
+
+## December 27 · Count changes at the decision point
+
+We tested removing the six-second d6 pause at wave boundaries on workers A and C. Compare adjacent 113-second windows on those workers, summing increments in verified records and joins from the two lift logs per worker. The d6 lane rose from 1,945 to 2,739 verified records. The other concurrent lane rose from 3,894 to 4,190. Total joins stayed at 24, and no third move changed value. Different frontiers and shared service contention make this a scheduling pilot. B and D retain their pauses. See [setup](../bench/cluster/critical/campaign/README.md) for the split.
+
+The [4.b6 test](../proving-c4/d6/) repeats a successful move with fresh search under every legal response. A useful metric is the number of complete strategies gained per elapsed hour at a fixed depth. Track how many replies each strategy still lacks so a run with thousands of new records and zero completed strategies is visible.

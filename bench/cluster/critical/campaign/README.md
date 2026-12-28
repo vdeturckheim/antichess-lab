@@ -22,7 +22,7 @@ nohup bash watch.sh "$END" lane "$WIDTH" >watch.log 2>&1 </dev/null &
 (cd ../d6-48 && nohup bash "$d/library.sh" "$END" >library.log 2>&1 </dev/null &)
 ```
 
-The supervisor waits for the existing adaptive lock and resumes completed splits without replacing proof journals. It stops scheduling at the deadline or when storage guards or STOP48 intervene. A running batch can finish after the deadline. The loop48 variant raises the wave ceiling and snapshots every 100 waves. The d6 process sleeps six seconds between waves. The two searches share the same CUDA socket. If extending the existing RDMA queue, export the same private HOSTS on all ranks and run `bash "$d/extend.sh" "$RANK" "$START" "$END"` with a common START after the previous exchange stops. The supervisor cannot recover a powered-off machine.
+The supervisor waits for the existing adaptive lock and resumes completed splits without replacing proof journals. It stops scheduling at the deadline or when storage guards or STOP48 intervene. A running batch can finish after the deadline. The loop48 variant raises the wave ceiling and snapshots every 100 waves. The d6 process sleeps six seconds between waves when pace6 exists in its working directory. Fresh setup creates this flag for zero-based ranks 1 and 3. On older installations check the generated loop48 for an unconditional pause. The two searches share the same CUDA socket. If extending the existing RDMA queue, export the same private HOSTS on all ranks and run `bash "$d/extend.sh" "$RANK" "$START" "$END"` with a common START after the previous exchange stops. The supervisor cannot recover a powered-off machine.
 
 ## Reuse
 

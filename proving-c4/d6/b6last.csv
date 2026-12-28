@@ -1,0 +1,5 @@
+worker,budget,threads,trial,mode,verified,ms,expanded,cross_hits,outcomes,gpu_roots
+A,120000000,2,0,bands128,1,38727.5,38813561,2239,W??,3
+A,120000000,2,0,negamax128,0,25907.9,24347992,115,??,2
+C,120000000,2,0,bands128,0,37345.7,15526843,1193,?,1
+C,120000000,2,0,negamax128,0,17722.1,11834282,4,?,1

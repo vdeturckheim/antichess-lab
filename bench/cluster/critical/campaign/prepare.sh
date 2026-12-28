@@ -6,6 +6,7 @@ id=$2
 mkdir ../d6-48
 cd ../d6-48
 mkdir trees book
+case "$id" in 1|3) touch pace6;;esac
 for tool in .frontier server request cold plain gpu search.db archive search lift.base rank.jitter schedule.awk;do
   ln -s "../lane/$tool" .
 done
@@ -25,7 +26,7 @@ for dest in . ../d6-48;do
   sed -e 's/seq 1 1600/seq 1 50000/' \
       -e 's/wave%15==1/wave%100==1/' \
       -e '/^safe(){/a\  [[ ! -e STOP48 ]] || exit 0' \
-      -e '/^  touch "\$d\/complete"/a\  if [[ $PWD == */d6-48 ]];then sleep 6;fi' \
+      -e '/^  touch "\$d\/complete"/a\  if [[ $PWD == */d6-48 && -e pace6 ]];then sleep 6;fi' \
       loop120 >"$dest"/loop48
   bash -n "$dest"/loop48
 done
