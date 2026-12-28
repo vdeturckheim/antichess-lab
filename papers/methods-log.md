@@ -78,3 +78,9 @@ These are the [first ten complete feedback records on each worker](../bench/clus
 The original selector had the most resolutions and the fewest parent assemblies. All three policies had zero changes at the seed or its immediate children. A parent may close using work from an earlier policy. The workers also start from different positions, alternate budgets and contend for shared services. A matched comparison needs frozen frontier inputs, history, index, per-position budgets and independent replay. These observations do not establish a causal speedup.
 
 For subsequent openings retain UCI paths, legal histories, clocks and replayable strategies. Keep policy scores separate from verified outcomes. Change the attacking side and seed width, reset local history and test transfer on held-out positions. The [partial sibling experiment](../bench/cluster/critical/priority48/) provides a controlled example of a position the scheduler could overlook.
+
+## December 27 · Search the last missing reply
+
+The [mixed frontier comparison](../bench/cluster/critical/priority48/) yielded 631 versus 660 verified child results, but the same six parents. We kept the reserve at zero. The distributed queue recovered from an empty snapshot and added another five verified paths.
+
+On the independent [d6 line](../proving-c4/d6/), 39 shallow parents with several legal moves each lacked precisely one answer. Targeting those answers produced five White wins two levels higher. Every strategy begins with 4.b6. The two larger-budget retry passes on the residual cases produced no gains. Trial order and survivor bias preclude a ranking of the four search kernels. For the next opening, index unresolved siblings by exact FEN and rank search jobs by the number of shallow strategies they could complete. Verify each affected history separately.
