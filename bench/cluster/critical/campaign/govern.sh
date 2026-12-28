@@ -29,12 +29,12 @@ if [[ $5 == */children.tsv && ! -e $dir/$wave ]];then
     $1%4==wave%4{n[$2]++;cost[$2]+=$3;gain[$2]+=$4*0.02+$5+10*$6+100*$7;total++}
     END{
       best=-1
-      for(i=0;i<3;i++){
-        j=(i+offset+int(wave/4))%3
+      for(i=0;i<4;i++){
+        j=(i+offset+int(wave/4))%4
         s=n[j]?log(1+60*gain[j]/cost[j])+sqrt(2*log(1+total)/n[j]):1e6
         if(s>best){best=s;pick=j}
       }
-      if(int(wave/4)%6==0)pick=(int(wave/24)+offset)%3
+      if(int(wave/4)%6==0)pick=(int(wave/24)+offset)%4
       print pick+0
     }')
   awk -F'\t' '!$2{print $1}' latest.tsv >"$dir/open.tmp"
@@ -49,5 +49,6 @@ case $arm in
   0) exec ../rank "$@";;
   1) exec ./attack "$@";;
   2) PRESSURE=1 exec ./attack "$@";;
+  3) CLOSURE=1 exec ./attack "$@";;
   *) exit 2;;
 esac

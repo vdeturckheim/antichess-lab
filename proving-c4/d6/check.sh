@@ -17,3 +17,9 @@ gzip -dc proving-c4/d6/b6-deep.tsv.gz | "$tmp/audit" >"$tmp/deep"
 awk 'length($1)!=33 || substr($1,26,4)!="b5b6" || seen[$1]++ || $2!=1{bad=1}
      {n++;nodes+=$3} END{if(bad||n!=6||nodes!=49546)exit 1}' "$tmp/deep"
 echo '6 separate fourth-reply paths, 49546 replay nodes'
+gzip -dc proving-c4/d6/bishop.tsv.gz | "$tmp/audit" >"$tmp/bishop"
+awk -v p=xc2c4b7b5c4b5d7d6a2a4c8d7b5b6d7a4a1a4 '
+  $1!=p"c7b6" && !(index($1,p"a7b6a4a8")==1 && length($1)==49){bad=1}
+  seen[$1]++ || $2!=1{bad=1}
+  {n++;nodes+=$3} END{if(bad||!seen[p"c7b6"]||n!=5||nodes!=9406)exit 1}' "$tmp/bishop"
+echo '5 separate Bd7 paths, 9406 replay nodes'

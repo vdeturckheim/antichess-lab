@@ -44,3 +44,9 @@ Zero of 11,858 attempts succeeded across 121 targets. There were 11,846 illegal 
 Next we reused just **4.b6**, the common first move of six recent strategies. On active workers run `PLAN=b6 bash "$d/holes.sh" b6trial` with the same leaf environment. In 56 legal plans there were 132 replies. After filtering, 105 received counter128 and the 100 misses received material128. The [service logs](b6trial.csv) show 1,328,262,638 expansions. The [six deeper wins](b6-deep.tsv.gz) replay independently in 49,546 nodes. Every plan still had a defense left open.
 
 Four of the six wins left exactly one reply unverified. On A and C run `PLAN=b6 FOLLOW=b6trial bash "$d/holes.sh" b6last` to [retry those four](b6last.csv) with bands128 and then negamax128 on misses. The first pass resolved 4...axb6 after **3.a4 Bg4 4.b6**. This completed the strategy against all three captures. Independent replay checked 38,611 nodes from the position after 3...Bg4. This is reply 99 in the table. The deeper file overlaps it and is counted separately. The other three attempts remained unknown.
+
+## The missing capture after 3.a4 Bd7 4.b6
+
+On the active frontier the two pawn captures were covered. We investigated **4...Bxa4**. The first two [service rows](bishop.csv) cover this position, all four White captures and all eight immediate Black replies, followed by a retry on misses. After **5.Rxa4 cxb6**, White wins with 6.Rxa7. The 29-node strategy continues 6...Rxa7 7.Qa4 Rxa4 8.d4.
+
+The alternative **5...axb6** forces 6.Rxa8. The last two rows cover all 20 Black replies and a retry on the 16 misses. The [five certificates](bishop.tsv.gz) include the cxb6 strategy and wins against 6...d5, 6...f5, 6...h6 and 6...Na6. Replay checks 9,406 nodes. All 16 other replies were unresolved in this test. No additional third move has been ruled out by this experiment.
