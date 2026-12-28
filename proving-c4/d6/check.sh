@@ -23,3 +23,7 @@ awk -v p=xc2c4b7b5c4b5d7d6a2a4c8d7b5b6d7a4a1a4 '
   seen[$1]++ || $2!=1{bad=1}
   {n++;nodes+=$3} END{if(bad||!seen[p"c7b6"]||n!=5||nodes!=9406)exit 1}' "$tmp/bishop"
 echo '5 separate Bd7 paths, 9406 replay nodes'
+gzip -dc proving-c4/d6/queen.tsv.gz | "$tmp/audit" >"$tmp/queen"
+awk '$1!="xc2c4b7b5c4b5d7d6a2a4d8d7d1c2d7b5c2c7b5e2" || $2!=1 || $3!=1487{bad=1}
+     END{if(bad||NR!=1)exit 1}' "$tmp/queen"
+echo '1 separate Qd7 path, 1487 replay nodes'
