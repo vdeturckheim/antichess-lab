@@ -42,3 +42,7 @@ Stop that job with `launchctl remove local.antichess.observatory`. The job is se
 The server accepts an optional private build/dashboard-tailnet.json with two strings. Set `authority` to the Mac's exact MagicDNS hostname with port 8443 and `login` to your Tailscale account login. Restart the dashboard after changing this file. Keep it outside version control. With an unused HTTPS port, run `tailscale serve --bg --https=8443 http://127.0.0.1:48761`. Use the printed HTTPS link on a phone connected to the same tailnet under that login. The Mac must remain awake and connected.
 
 The app checks the identity header supplied by Tailscale Serve. Keep the listener bound to loopback and do not forward it using an untrusted proxy. To stop remote access, run `tailscale serve --https=8443 off`.
+
+### Direct phone access without DNS
+
+When MagicDNS is unavailable, run `node dashboard/phone.mjs` on the Mac with the dashboard service and Tailscale running. Use `http://<Mac Tailscale IPv4>:48762/` in the phone browser. The HTTP connection travels inside Tailscale. The listener binds only the Tailscale address and checks the peer against the configured login with Tailscale whois. It rejects tagged peers. The script expects the CLI at /usr/local/bin/tailscale. Stop a session job named local.antichess.phone with `launchctl remove local.antichess.phone`.
