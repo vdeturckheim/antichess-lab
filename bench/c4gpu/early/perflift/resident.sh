@@ -19,6 +19,9 @@ trap cleanup EXIT
 cd "$tmp"
 mkdir treesA treesB single.out resident.out
 patch -s -o resident.cpp "$p/lift-fast.cpp" "$p/resident.patch"
+if [[ ${INCREMENTAL:-0} == 1 ]];then
+    patch -s "$tmp/resident.cpp" "$p/incremental.patch"
+fi
 flags=(-std=c++20 -O3 -fopenmp -I"$repo" -I"$p/.." -DLIFT_MAPPED -DLIFT_MEMO)
 if [[ $(uname -m) == aarch64 ]];then flags+=(-mcpu=native);fi
 if [[ ${SANITIZE:-0} == 1 ]];then

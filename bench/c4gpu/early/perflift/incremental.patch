@@ -1,0 +1,115 @@
+--- resident.cpp
++++ incremental.cpp
+@@ -51,6 +51,8 @@
+     int sign=0, depth=0;
+     int open=-1, degree=0;
+     bool visited=false,expanded=false,initialized=false;
++    bool direct=false, dirty=true, changed=true;
++    array<unsigned char,32> sum{};
+     vector<Edge> edges;
+     vector<char> missing;
+     size_t cost=0;
+@@ -216,7 +218,7 @@
+ #include <chrono>
+ #include <ctime>
+ #include <sys/resource.h>
+-// Append-only graph experiment. Every iteration clears proof-dependent state,
++// Append-only graph. Each request validates inputs and retained joins,
+ // rereads all graph records and rejects any change to the historical prefix.
+ int main(int argc,char** argv) try {
+  if(argc!=4) throw runtime_error("session joined seed all.tsv <proof-directory-list");
+@@ -236,11 +238,11 @@
+  fs::create_directories(out);
+  if(turn){
+     for(auto& v:vertices){
+-        v.file.clear();
+-        v.sign=0;
+-        v.open=-1;
+         v.visited=false;
+-        v.cost=0;
++        v.dirty=v.changed=false;
++        // Direct evidence is reselected in registration order on each pass.
++        if(v.direct){v.sign=0;v.cost=0;}
++        v.direct=false;
+     }
+  }
+  loadJournal(dir);
+@@ -306,18 +308,25 @@
+     else{if(!offsets.count(key))continue;file=archiveName+"#"+key;}
+     int sign;try{
+ #ifdef LIFT_MEMO
++        auto checked=memo.checked;
+         sign=memo.check(key,v,readJson(file));
++        if(checked!=memo.checked)v.changed=true;
+ #else
+         sign=replay(v,readJson(file));
+ #endif
+     }catch(const exception& e){cerr<<key<<" "<<e.what()<<" "<<v.fen<<endl;return 2;}
+-    if(v.sign && v.sign!=sign) throw runtime_error("outcome conflict");
++    if(v.direct && v.sign!=sign) throw runtime_error("outcome conflict");
+     saveJson(key,file);
++    if(v.file!=file)v.changed=true;
++    v.direct=true;v.open=-1;
+     v.file=move(file);v.sign=sign;++verified;
+  }
+  // All positions are now registered. Expansion writes only its own vertex.
+  exception_ptr failure;
+  auto expand=[&](Value& v){
++    if(!v.direct && !v.sign && !v.file.empty()){
++        v.file.clear();v.changed=v.dirty=true;
++    }
+     if(v.expanded){
+         // A newly registered FEN can turn a previous frontier edge into a
+         // transposition. Process every unresolved target in move order.
+@@ -325,7 +334,10 @@
+         if(added.size()){
+             size_t pos=0;
+             for(auto& e:v.edges){
+-                if(!e.target)e.target=added.lookup({v.missing.data()+pos,e.length});
++                if(!e.target){
++                    e.target=added.lookup({v.missing.data()+pos,e.length});
++                    if(e.target)v.dirty=true;
++                }
+                 pos+=e.length;
+             }
+         }
+@@ -382,8 +394,24 @@
+     sort(order.begin()+oldOrder,order.end(),deeper);
+     inplace_merge(order.begin(),order.begin()+oldOrder,order.end(),deeper);
+  }
++ size_t reused=0,reconsidered=0;
+  for(auto ptr:order){
+-    auto& v=*ptr;if(v.sign)continue;
++    auto& v=*ptr;if(v.direct)continue;
++    // The full-move counter strictly increases in ply order. Thus a changed
++    // outcome, witness or proof cost is visible before any parent uses it.
++    for(const auto& e:v.edges)if(e.target&&e.target->changed){v.dirty=true;break;}
++    if(!v.dirty && v.sign){
++        try{
++            if(v.sum==memo.digest(v.fen,readJson(v.file),v.sign,v.cost)){
++                ++reused;++joins;continue;
++            }
++        }catch(const exception&){/* recreate missing or damaged derived file */}
++        v.dirty=true;
++    }
++    if(!v.dirty)continue;
++    ++reconsidered;
++    v.changed=v.changed||v.sign;
++    v.sign=0;v.cost=0;v.file.clear();
+     const Edge* candidate=nullptr;
+     v.open=0;
+     for(auto& e:v.edges){
+@@ -407,10 +435,13 @@
+     try { v.sign=replay(v,s); } catch(const exception& e){
+        cerr<<"cannot lift "<<v.id<<" "<<e.what()<<'\n';continue;
+     }
++    v.changed=true;
++    v.sum=memo.digest(v.fen,s,v.sign,v.cost);
+     v.file=out+"/"+v.id+".json";
+     if(!(ofstream(v.file)<<s<<endl)) throw runtime_error("write failed");
+     ++joins;
+  }
++ cerr<<"reconsidered "<<reconsidered<<" retained "<<reused<<'\n';
+  Tsv records(out+"/status.tsv"),todo(out+"/todo.tsv"),newchild(out+"/children.tsv");
+  for(auto& [id,ptr]:paths){
+     auto& v=*ptr;

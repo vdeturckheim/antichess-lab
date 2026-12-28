@@ -209,3 +209,5 @@ from the successful comparison at the next refresh boundary. Every memo hit
 still requires the digest check. A cache miss requires replay. The
 [resident prototype](RESIDENT.md) remains experimental. The warm speedup
 covers a refresh, not a full search wave or a completed strategy.
+
+See [incremental joins and concurrent scheduling](INCREMENTAL.md) for the four-worker rollout and live measurements.
