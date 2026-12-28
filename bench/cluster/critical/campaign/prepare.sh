@@ -14,6 +14,7 @@ ln -s lift.base lift
 ln -s ../lane/probe probe.base
 d="$src/bench/cluster/critical/campaign"
 g++ -O3 -std=c++20 "$d/attack.cpp" -o attack
+g++ -O3 -std=c++20 "$d/refill.cpp" -o refill
 g++ -O3 -std=c++20 -I"$src" "$d/audit.cpp" -o audit
 echo "$id" >policy.offset
 install -m755 "$d/probe.sh" probe

@@ -1,10 +1,10 @@
 # Testing a Black win after 1.c4 b5 2.cxb5 d6
 
-White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives Black a win against 12. We partitioned the ten remaining choices across four GB10 machines and tested Black's continuations. These [99 certificates](check.sh) demonstrate **White wins after particular Black replies**. They remove those replies from a Black winning strategy. None resolves the value of a third move, and none is asserted to be historically new.
+White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives Black a win against 12. We partitioned the ten remaining choices across four GB10 machines and tested Black's continuations. These [100 certificates](check.sh) demonstrate **White wins after particular Black replies**. They remove those replies from a Black winning strategy. None resolves the value of a third move, and none is asserted to be historically new.
 
 | White choice | Legal Black replies | Verified White wins | Unknown in this snapshot |
 |---|---:|---:|---:|
-| Na3 | 27 | 10 | 17 |
+| Na3 | 27 | 11 | 16 |
 | Qc2 | 27 | 11 | 16 |
 | Qa4 | 27 | 10 | 17 |
 | a3 | 27 | 11 | 16 |
@@ -14,15 +14,17 @@ White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives
 | f4 | 27 | 12 | 15 |
 | g4 | 1 | 0 | 1 |
 | b6 | 2 | 0 | 2 |
-| Total | 219 | 99 | 120 |
+| Total | 219 | 100 | 119 |
 
 After 3.g4 Black must play 3...Bxg4. After 3.b6 either capture on b6 remains possible. A short list of legal replies says little about proof difficulty. Black needs one winning reply in each row. A White win against all replies in any row would refute this particular route for Black. It would leave other defenses to 1.c4 open.
 
 ## Independent replay
 
-Run `bash proving-c4/d6/check.sh` from the repository root on Linux with a C++20 compiler and gzip. It reads [A](A.tsv.gz), [B](B.tsv.gz), [C](C.tsv.gz), [D](D.tsv.gz), [second A](holes-A.tsv.gz), [second D](holes-D.tsv.gz), [Na3 e5](na3-e5.tsv.gz) and [a4 Bg4](a4-bg4.tsv.gz), reconstructs each path from the initial position, checks forced captures and replays the whole strategy with the prefix history and quiet clock. It rejects duplicates and checks all signs. The total is 166,653 strategy nodes including overlaps. A negative control tries an illegal quiet move instead of the compulsory bishop capture.
+Run `bash proving-c4/d6/check.sh` from the repository root on Linux with a C++20 compiler and gzip. It reads [A](A.tsv.gz), [B](B.tsv.gz), [C](C.tsv.gz), [D](D.tsv.gz), [second A](holes-A.tsv.gz), [second D](holes-D.tsv.gz), [Na3 e5](na3-e5.tsv.gz), [a4 Bg4](a4-bg4.tsv.gz) and [Na3 Qd7](na3-qd7.tsv.gz), reconstructs each path from the initial position, checks forced captures and replays the whole strategy with the prefix history and quiet clock. It rejects duplicates and checks all signs. The total is 174,238 strategy nodes including overlaps. A negative control tries an illegal quiet move instead of the compulsory bishop capture.
 
 These rows are a frozen sample from [the four-worker campaign](../../bench/cluster/critical/campaign/). The archive includes strategies assembled from child results. The independent checker accepts the same certificate format for both sources.
+
+The hundredth exclusion is **3.Na3 Qd7 4.Qc2**. The strategy covers every Black response in 7,585 replay nodes. Sixteen Black replies after 3.Na3 remain open.
 
 ## Search for the last missing reply
 

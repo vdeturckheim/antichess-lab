@@ -45,6 +45,7 @@ if [[ $5 == */children.tsv && ! -e $dir/$wave ]];then
 fi
 if [[ ! -s $dir/$wave ]];then exec ../rank "$@";fi
 read -r _ arm _ <"$dir/$wave"
+rank_policy(){
 case $arm in
   0) exec ../rank "$@";;
   1) exec ./attack "$@";;
@@ -52,3 +53,9 @@ case $arm in
   3) CLOSURE=1 exec ./attack "$@";;
   *) exit 2;;
 esac
+}
+if [[ $5 == */todo.tsv && -x ./refill && ! -e refill.stop ]];then
+  rank_policy "$@" | ./refill "$1" "$wave" "$5" 2>>methods/refills
+else
+  rank_policy "$@"
+fi
