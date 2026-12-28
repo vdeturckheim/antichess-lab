@@ -37,3 +37,16 @@ printf 'xe8d8\t3k1b1r/3nnppp/P3p3/8/1P6/8/R2KPPPP/2B2BNR w - - 1 12\n' |
 ```
 
 The [next experiment](../../../bench/cluster/critical/) prioritizes two shared defenses below 12.Kd1 and gives separate search budgets to 12.e3 and 12.Kd3. The former ranked well in both models. The latter had nine missing replies in this sweep and provides a test where the models disagree.
+
+## Follow-up on 12.Kd3
+
+The [h6 certificate](kd3h6.tsv.gz) adds one White win to the 13 in the original sweep. After **11...Kd8 12.Kd3 h6 13.Bxh6 gxh6 14.Nh3**, every defense is covered. This gives 14 of 22 replies after 12.Kd3. The eight outstanding replies in this branch are Nc5, Kc7, Kc8, Ke8, f5, f6, g5 and g6. The original coverage CSV remains a frozen sample.
+
+Replay from the initial position on Linux, including the history before 11...Kd8.
+
+```bash
+set -eo pipefail
+mkdir -p build
+c++ -O3 -std=c++20 -I. bench/cluster/critical/audit-gains.cpp -o build/checkkd3
+gzip -dc proving-c4/kd8/candidates/kd3h6.tsv.gz | build/checkkd3 1 | grep -Fx 'xe8d8d2d3h7h6,win,8795'
+```
