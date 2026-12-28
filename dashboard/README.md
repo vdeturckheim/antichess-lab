@@ -36,3 +36,9 @@ Stop that job with `launchctl remove local.antichess.observatory`. The job is se
 * GPU utilization, temperature and reported device power come from nvidia-smi. RAM is Linux MemTotal minus MemAvailable. CPU uses successive /proc/stat observations. Share and Queue report the last exchange and work-pool rounds.
 * The board video tracks come from canvas capture in Chrome. The worker selects a high-expansion path from the tail of each estimates file and reconstructs its legal moves. Kd8 playback starts after 11...Kd8. These are sampled lines, not per-thread camera feeds or verified solutions. A clip can repeat until the next batch finishes.
 * Verification counts and joined parents are current graph records that can overlap. The d6 panel reports legal replies minus unresolved replies for ten open seeds. Review changed seed verdicts with independent prefix replay. The unresolved opening label is editorial and requires a verified opening proof to change.
+
+## Optional phone access
+
+The server accepts an optional private build/dashboard-tailnet.json with two strings. Set `authority` to the Mac's exact MagicDNS hostname with port 8443 and `login` to your Tailscale account login. Restart the dashboard after changing this file. Keep it outside version control. With an unused HTTPS port, run `tailscale serve --bg --https=8443 http://127.0.0.1:48761`. Use the printed HTTPS link on a phone connected to the same tailnet under that login. The Mac must remain awake and connected.
+
+The app checks the identity header supplied by Tailscale Serve. Keep the listener bound to loopback and do not forward it using an untrusted proxy. To stop remote access, run `tailscale serve --https=8443 off`.

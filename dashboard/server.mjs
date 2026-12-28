@@ -5,6 +5,9 @@ import {promisify} from 'node:util';
 const run=promisify(execFile);
 const config=JSON.parse(readFileSync(new URL('../build/observatory.json',import.meta.url)));
 const port=48761,host='127.0.0.1';
+let tailnet;
+try{tailnet=JSON.parse(readFileSync(new URL('../build/dashboard-tailnet.json',import.meta.url)))}
+catch(e){if(e.code!=='ENOENT')throw e}
 let snapshot={nodes:[]},lastView=Date.now(),busy=false;
 const previous=[];
 async function sample({host,worker},i,end){
@@ -36,7 +39,10 @@ async function refresh(){
 }
 refresh();setInterval(refresh,10000);
 http.createServer((req,res)=>{
- if(req.headers.host!==host+':'+port||req.method!=='GET'){res.writeHead(403);return res.end();}
+ const user=req.headers['tailscale-user-login'];
+ const local=req.headers.host===host+':'+port && user===undefined;
+ const remote=tailnet?.login && req.headers.host===tailnet.authority && user===tailnet.login;
+ if(!(local||remote)||req.method!=='GET'){res.writeHead(403);return res.end();}
  res.setHeader('Cache-Control','no-store');
  res.setHeader('Cross-Origin-Resource-Policy','same-origin');
  res.setHeader('X-Frame-Options','DENY');
