@@ -1,5 +1,7 @@
 #include "proving-c4/kd8/candidates/prefix.hpp"
-int main() try {
+int main(int argc, char** argv) try {
+    if(argc>2)return 2;
+    size_t expected=argc==2?stoul(argv[1]):7;
     string key,json;
     set<string> seen;
     while(getline(cin,key,'\t')){
@@ -25,5 +27,5 @@ int main() try {
         if(!r.json.empty())return 3;
         cout<<key<<','<<(win?"win":"loss")<<','<<r.nodes<<'\n';
     }
-    return seen.size()!=7;
+    return !expected || seen.size()!=expected;
 } catch(const exception &e){cerr<<e.what()<<'\n';return 4;}

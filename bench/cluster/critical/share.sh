@@ -8,14 +8,29 @@ rank=$1 start=$2 end=$3
 exec 8>share.lock
 flock -n 8
 round(){
+  for attempt in {1..15};do
+    (( $(awk '/MemAvailable/{print $2}' /proc/meminfo)>40000000 )) && break
+    sleep 1
+  done
   (( $(awk '/MemAvailable/{print $2}' /proc/meminfo)>40000000 ))
   (( $(df -Pk . | awk 'END{print $4}')>30000000 ))
   # A private, append-only source. Ignore an incomplete final journal record.
   cp ../all.tsv positions
   ./build positions ../trees/certificates.tsv
   work=$(mktemp -d round.XXXXXXXX)
-  cp ../trees-joined/todo.tsv "$work/targets"
-  [[ -s $work/targets && $(tail -c1 "$work/targets"|wc -l) == 1 ]]
+  # lift truncates and refills todo.tsv. Reject empty or changing snapshots.
+  ready=0
+  for attempt in {1..10};do
+    before=$(stat -c '%s %y' ../trees-joined/todo.tsv)
+    cp ../trees-joined/todo.tsv "$work/targets"
+    if [[ -s $work/targets && $before == "$(stat -c '%s %y' ../trees-joined/todo.tsv)" &&
+          $(tail -c1 "$work/targets"|wc -l) == 1 ]];then
+      ready=1
+      break
+    fi
+    sleep 1
+  done
+  ((ready))
   ln -s ../index.bin "$work/index.bin"
   cd "$work"
   timeout 180 ../exchange "$rank" "$port" ../../trees/certificates.tsv

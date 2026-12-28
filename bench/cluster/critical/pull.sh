@@ -9,6 +9,10 @@ exec 8>pull.lock
 flock -n 8
 export FRONTIER_QUEUE=1 FRONTIER_MERGE=1 FRONTIER_TT=1
 round(){
+    for attempt in {1..15};do
+        (( $(awk '/MemAvailable/{print $2}' /proc/meminfo)>42000000 )) && break
+        sleep 1
+    done
     (( $(awk '/MemAvailable/{print $2}' /proc/meminfo)>42000000 ))
     (( $(df -Pk .|awk 'END{print $4}')>40000000 ))
     work=$(mktemp -d queue.XXXXXXXX)
@@ -17,16 +21,24 @@ round(){
     for f in server request gpu cold plain search.db .frontier;do ln -s "../../$f" .;done
     cp ../run-pull.sh run.sh
     src=../..
+    ready=0
     for attempt in {1..8};do
         files=("$src"/{latest.tsv,trees-joined/children.tsv,all.tsv,trees/certificates.tsv})
         before=$(stat -c '%s %y' "${files[@]}")
         cp --reflink=auto "${files[@]}" private/
-        [[ $before == "$(stat -c '%s %y' "${files[@]}")" && -s private/children.tsv ]] && break
+        if [[ $before == "$(stat -c '%s %y' "${files[@]}")" && -s private/children.tsv && -s private/latest.tsv ]];then
+            ready=1
+            break
+        fi
         sleep 1
     done
-    [[ $before == "$(stat -c '%s %y' "${files[@]}")" ]]
-    TACTICAL=1 ../close private/latest.tsv private/children.tsv 1536 >candidate
-    awk -F'\t' 'FILENAME==ARGV[1]{seen[$1]=1;next}!seen[$1]++{print;if(++n==384)exit}' ../tried candidate >local
+    ((ready))
+    if [[ -x ../rank48 ]];then
+        ../rank48 private/latest.tsv private/children.tsv ../tried 384 "${RESERVE:-0}" >local
+    else
+        TACTICAL=1 ../close private/latest.tsv private/children.tsv 1536 >candidate
+        awk -F'\t' 'FILENAME==ARGV[1]{seen[$1]=1;next}!seen[$1]++{print;if(++n==384)exit}' ../tried candidate >local
+    fi
     [[ -s local ]]
     timeout 200 ../pool rdma "$rank" "$port" pool 192 >metrics
     cat metrics
