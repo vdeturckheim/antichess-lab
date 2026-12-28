@@ -14,4 +14,5 @@ if [[ $1 == "$PWD/trees" && -s latest.tsv && -d incoming ]]; then
       ($1 in a)&&$2==0{print $1}' - latest.tsv)
   fi
 fi
+if [[ ${2:-} == --stage-only ]];then exit 0;fi
 exec ./lift.base "$@"

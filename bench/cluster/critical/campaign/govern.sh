@@ -45,6 +45,14 @@ if [[ $5 == */children.tsv && ! -e $dir/$wave ]];then
 fi
 if [[ ! -s $dir/$wave ]];then exec ../rank "$@";fi
 read -r _ arm _ <"$dir/$wave"
+# The d6 loop uses this exact four-wave budget cycle. Fill a single
+# preallocated GPU arena. Existing split files are never changed.
+if [[ $5 == */todo.tsv && $1 == 21 && $3 == 120 && -f fill-arena &&
+      ${RESIDENT_SLOTS:-0} == 1800000000 ]];then
+  budgets=(10000000 4000000 7000000 15000000)
+  rows=$((RESIDENT_SLOTS / budgets[wave%4]))
+  set -- "$1" "$2" "$rows" "$4" "$5" "$6"
+fi
 rank_policy(){
 case $arm in
   0) exec ../rank "$@";;

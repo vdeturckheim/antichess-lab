@@ -12,7 +12,9 @@ finish_session(){
 }
 trap finish_session EXIT
 refresh(){
-  if [[ ! -e incremental.stop && -x inc1 ]];then
+  if [[ ! -e incremental.stop && -x inc1 && ( ! -d incoming || -x ./stage-incoming ) ]];then
+    # The Kd8 lane imports candidates from peers before each refresh.
+    if [[ -x ./stage-incoming ]];then ./stage-incoming "$WORK" --stage-only;fi
     if [[ -z $session_pid ]];then
       coproc GRAPH { exec ./inc1 "$WORK-joined" seed all.tsv; }
       session_pid=$GRAPH_PID

@@ -43,3 +43,15 @@ The d6 loop fixes mode and budget by wave modulo four. In the [refill filter](re
 Use this filter only with the fixed d6 schedule. Touch refill.stop in the worker directory to disable it. Run `bash bench/cluster/critical/campaign/check-refill.sh` for synthetic checks. The methods/refills log records wave, deferred count and replacement count. To independently check actual scheduled rows, run `bash "$d/audit-refill.sh" FIRST COUNT` from a worker. Each row gives wave, deep assignments, exact same-class repeats in the prior 64 waves and paths with at most 41 key characters. The last metric includes paths through Black's fifth move.
 
 The first two completed batches per worker redirected 150 of 960 assignments. The new batches contained no same-class repeats against those prior windows. This measures scheduling behavior only. Concurrent work, different subtrees and evolving caches complicate comparisons of proof time.
+
+## Filling reserved CUDA slots
+
+The d6 worker has a fixed four-wave budget cycle. With the fill-arena flag, the scheduler ranks 180, 450, 257 and 120 positions respectively at 10M, 4M, 7M and 15M slots per position. This is enabled only for the 1.8 billion slot resident allocation and the original d6 width and batch parameters. Prior splits are preserved. An archive hit can reduce the number of roots reaching CUDA. Remove fill-arena to revert the next selection.
+
+Run `bash check-arena.sh` from this source directory to test sizing and fallback. In a d6 worker with the updated rank.native, copy methods/current to fill.before and create fill-arena. After one full cycle on each side run `bash "$d/arena-sample.sh" A` with the appropriate label. The script drops the transition wave, checks GPU capacity and confirms each assigned row has a score. It assumes the existing fixed mode rotation.
+
+Across the [first 16 completed waves on each side](arena.csv), 1,920 → 4,028 deep assignments took 325 → 344 summed worker-seconds. GPU deep expansions rose from 1.78 to 3.37 billion. Deep assignments per second rose 1.98×. Total parent joins across both stages rose from 48 to 60, an 18% increase per worker-second. Neither sample closed a seed or its immediate child. The additional six-second pause on B and D was still in place during these windows.
+
+This short comparison covers different frontiers, ranking policies and contention. The parallel Kd8 workers underwent isolated verification benchmarks and restarts during the trial. The figures cannot predict time to proof or establish a causal increase in parent closures. The two independent starting points do not permit multiplying these ratios by earlier speedups.
+
+After collecting these samples we disabled the six-second delay on B and D. Their existing loops predated the pace6 switch. All four current loops now check that flag at the wave boundary. For a freshly prepared worker, remove pace6 to reproduce the unpaced setting. This separate change is excluded from the table above.
