@@ -1,26 +1,39 @@
 # Testing a Black win after 1.c4 b5 2.cxb5 d6
 
-White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives Black a win against 12. We partitioned the ten remaining choices across four GB10 machines and tested Black's continuations. These [100 certificates](check.sh) demonstrate **White wins after particular Black replies**. They remove those replies from a Black winning strategy. None resolves the value of a third move, and none is asserted to be historically new.
+White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives Black a win against 12. We partitioned the ten remaining choices across four GB10 machines and tested Black's continuations. These [110 certificates](check.sh) demonstrate **White wins after particular Black replies**. They remove those replies from a Black winning strategy. None resolves the value of a third move, and none is asserted to be historically new.
 
 | White choice | Legal Black replies | Verified White wins | Unknown in this snapshot |
 |---|---:|---:|---:|
 | Na3 | 27 | 11 | 16 |
-| Qc2 | 27 | 11 | 16 |
-| Qa4 | 27 | 10 | 17 |
+| Qc2 | 27 | 13 | 14 |
+| Qa4 | 27 | 11 | 16 |
 | a3 | 27 | 11 | 16 |
-| a4 | 27 | 21 | 6 |
-| b3 | 27 | 9 | 18 |
-| b4 | 27 | 15 | 12 |
-| f4 | 27 | 12 | 15 |
+| a4 | 27 | 22 | 5 |
+| b3 | 27 | 12 | 15 |
+| b4 | 27 | 17 | 10 |
+| f4 | 27 | 13 | 14 |
 | g4 | 1 | 0 | 1 |
 | b6 | 2 | 0 | 2 |
-| Total | 219 | 100 | 119 |
+| Total | 219 | 110 | 109 |
 
 After 3.g4 Black must play 3...Bxg4. After 3.b6 either capture on b6 remains possible. A short list of legal replies says little about proof difficulty. Black needs one winning reply in each row. A White win against all replies in any row would refute this particular route for Black. It would leave other defenses to 1.c4 open.
 
+## Three replies from a targeted CPU search
+
+The [last-reply study](../../bench/cluster/critical/leverage/) tested positions where one outcome could settle a third move. The opposite outcome can still eliminate Black replies. The following three strategies survived full-history replay.
+
+* **3.b4 a5 4.bxa6** is en passant. **3.b4 a6 4.bxa6** is an ordinary capture. Both reach the same position, so the same 90,916-node strategy works from either starting point. The checker replays both paths independently. After 4...Rxa6 the shared continuation starts 5.g4. The CPU found that 90,406-node subtree in a deeper White-targeted search.
+* **3.Qa4 Kd7 4.Qxa7** wins for White in the antichess ruleset. The 25,084-node proof includes 4...Rxa7 5.b6. The broad CPU pass found the root certificate directly.
+
+The counts include overlapping subtrees. The three proofs eliminate three candidate replies for Black, initially leaving 116 in the ten unresolved rows. They do not establish a winning choice for White against all Black replies.
+
+## Seven more replies from changing the search settings
+
+The [second CPU study](../../bench/cluster/critical/leverage/round2/) tried a range of material weights, depth limits and DFPN thresholds on those 116 replies. White has verified wins against **3.a4 Qd7**, **3.b3 Bf5**, **3.b3 e5**, **3.b3 g5**, **3.Qc2 Ba6**, **3.Qc2 Na6** and **3.f4 f6**. These seven strategies bring the archive to 110 distinct replies. The [transfer study](transfer/) uses the earlier 103-reply snapshot and provides two shorter alternatives separately.
+
 ## Independent replay
 
-Run `bash proving-c4/d6/check.sh` from the repository root on Linux with a C++20 compiler and gzip. It reads [A](A.tsv.gz), [B](B.tsv.gz), [C](C.tsv.gz), [D](D.tsv.gz), [second A](holes-A.tsv.gz), [second D](holes-D.tsv.gz), [Na3 e5](na3-e5.tsv.gz), [a4 Bg4](a4-bg4.tsv.gz) and [Na3 Qd7](na3-qd7.tsv.gz), reconstructs each path from the initial position, checks forced captures and replays the whole strategy with the prefix history and quiet clock. It rejects duplicates and checks all signs. The total is 174,238 strategy nodes including overlaps. A negative control tries an illegal quiet move instead of the compulsory bishop capture.
+Run `bash proving-c4/d6/check.sh` from the repository root on Linux with a C++20 compiler and gzip. It reads [A](A.tsv.gz), [B](B.tsv.gz), [C](C.tsv.gz), [D](D.tsv.gz), [second A](holes-A.tsv.gz), [second D](holes-D.tsv.gz), [Na3 e5](na3-e5.tsv.gz), [a4 Bg4](a4-bg4.tsv.gz), [Na3 Qd7](na3-qd7.tsv.gz), [three further replies](three-replies.tsv.gz) and [seven CPU results](../../bench/cluster/critical/leverage/round2/proofs.tsv.gz), reconstructs each path from the initial position, checks forced captures and replays the whole strategy with the prefix history and quiet clock. It rejects duplicates and checks all signs. The total is 1,070,337 strategy nodes including overlaps. A negative control tries an illegal quiet move instead of the compulsory bishop capture.
 
 These rows are a frozen sample from [the four-worker campaign](../../bench/cluster/critical/campaign/). The archive includes strategies assembled from child results. The independent checker accepts the same certificate format for both sources.
 
@@ -55,10 +68,10 @@ The alternative **5...axb6** forces 6.Rxa8. The last two rows cover all 20 Black
 
 ## Does 4.Qc2 also work after 3.a4 Qd7?
 
-After **4.Qc2 Qxb5**, White can play 5.axb5, 5.Qxc7 or 5.Qxh7. We tested eleven unresolved Black fifth moves across the three choices. The [first pass](queen.csv) found a [White win](queen.tsv.gz) after **5.Qxc7 Qxe2 6.Kxe2**, with 1,487 nodes checked. Black still has 5...Qxa4 and 5...Qxb2 after 5.Qxc7. Three further searches of the ten misses gave no additional results. This does not resolve 3...Qd7 after 3.a4.
+After **4.Qc2 Qxb5**, White can play 5.axb5, 5.Qxc7 or 5.Qxh7. We tested eleven unresolved Black fifth moves across the three choices. The [first pass](queen.csv) found a [White win](queen.tsv.gz) after **5.Qxc7 Qxe2 6.Kxe2**, with 1,487 nodes checked. Black still has 5...Qxa4 and 5...Qxb2 after 5.Qxc7. Three further searches of the ten misses gave no additional results. This experiment left 3...Qd7 open. The subsequent CPU study above resolved it.
 
 The [driver](../../bench/cluster/critical/campaign/queen.sh) runs as `bash "$d/queen.sh" NEW_DIRECTORY` in rank 0's d6-48 with the leaf environment and deadline from watch.sh. Each mode gets 120 million slots per target. Targets depend on the live frontier. Replay of the certificate is independent of it.
 
 ## Learning from 1.e3
 
-A [paired move-selection test](../../bench/cluster/critical/campaign/motifs/) produced 57 distinct wins at White's fifth move. These deeper strategies are separate from the 100 third-reply exclusions above.
+A [paired move-selection test](../../bench/cluster/critical/campaign/motifs/) produced 57 distinct wins at White's fifth move. These deeper strategies are separate from the 110 third-reply exclusions above.
