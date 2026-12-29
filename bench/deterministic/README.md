@@ -2,6 +2,8 @@
 
 Enter one or more **legal antichess move histories**. Get independently checked finite winning strategies, plus an explicit list of unknowns. All 20 initial moves are valid targets. [Measurements and 1.c4 results](RESULTS.md) include fixed-budget comparisons with and without Fairy-Stockfish.
 
+[Queue and search experiments](experiments/) include a resident CPU planner, signed proof transfer, deferred retries and live CUDA trials. The standard solver keeps its original schedule by default. To try the optional two-profile screen, set `PASSES=2 SCREEN_RATIO=32`. Screened unknowns are recorded in `deferred.txt` and can be retried with the screen disabled.
+
 ## Run on Linux
 
 Use a C++23 compiler with C++20 string streams, GNU coreutils, Bash, xargs and gzip. The solver runs natively on CPU. No engine download, GPU or network is required.

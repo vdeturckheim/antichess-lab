@@ -42,4 +42,16 @@ touch fallback
 run
 grep -q '^using seed' log
 test "$(wc -l <tried-live)" = 3
+rm fallback
+unsafe=xe8d8d2d3d8e8d3d2h7h6a6a7h8g8a7a8rf7f6
+printf '%s\tfixture3\n' "$unsafe" >input
+printf '%s\t{}\n' "$unsafe" >results
+run
+test ! -e "../incoming/$unsafe.json"
+test "$(wc -l <tried-live)" = 4
+grep -Fxq "$unsafe" lean.*/rejected
+printf '%s\tfixture4\n' "$bad" >input
+printf '%s\t{}\n' "$bad" >results
+if run;then exit 1;fi
+test "$(wc -l <tried-live)" = 4
 echo PASS

@@ -13,9 +13,11 @@ if [[ ${1:-} == --one ]]; then
         # A suggestion must never crowd out the first native pass.
         profiles=("6 0 96 $hint" "6 0 96 -" "${profiles[@]:1}")
     fi
+    attempt=0
     for profile in "${profiles[@]:0:passes}"; do
         read -r scale slack depth order <<<"$profile"
         for color in $colors; do
+            attempt=$((attempt+1))
             f=work/$i
             printf '%s,%s,%s,%s,%s,%s,' "$key" "$color" "$scale" "$slack" "$depth" "$order" >>"$f.stats"
             env -u REPACK BLACK_DEPTH="$depth" TARGET_COLOR="$color" ORDER_MOVE="$order" \
@@ -30,6 +32,16 @@ if [[ ${1:-} == --one ]]; then
                 echo rejected >>"$f.log"
                 rm "$f.try"
             fi
+            # Optional two-profile screen. Defer balanced trees after the
+            # first pass and the opposite-color fourth pass on skewed trees.
+            if [[ ${SCREEN_RATIO:-0} != 0 && $hint == - && $passes == 2 ]]; then
+                if ((attempt==3)) || { ((attempt==1)) && awk -F, -v r="$SCREEN_RATIO" '
+                    END{exit !(NF==17 && $7=="unknown" && $15>0 && $16>0 &&
+                         $15<=r*$16 && $16<=r*$15)}' "$f.stats"; }; then
+                    printf '%s\n' "$key" >"$f.deferred"
+                    break 2
+                fi
+            fi
         done
     done
     printf '%s\tunknown\t0\n' "$key" >"work/$i.sign"
@@ -42,6 +54,7 @@ out=$3
 slots=${4:-2000000}
 workers=${5:-2}
 passes=${PASSES:-4}
+[[ ${SCREEN_RATIO:-0} =~ ^(0|[1-9][0-9]{0,5})$ ]]
 [[ $slots =~ ^[1-9][0-9]{0,9}$ && $workers =~ ^[1-9][0-9]{0,2}$ && $passes =~ ^[1-4]$ ]]
 (( slots <= 4200000000 ))
 [[ -z ${HINTS:-} || -z ${FISH:-} ]]
@@ -82,11 +95,13 @@ export bin slots passes
 xargs -r -n1 -P "$workers" bash "$self" --one <queue
 : >proofs.tsv
 : >status.tsv
+: >deferred.txt
 echo key,target,scale,slack,depth,order,result,nodes,expanded,used,generated,hits,search_s,local_s,pn,dn,excluded >attempts.csv
 count=$(wc -l <tasks.tsv)
 for ((i=1;i<=count;++i)); do
     cat "work/$i.sign" >>status.tsv
     if [[ -s work/$i.proof ]]; then cat "work/$i.proof" >>proofs.tsv; fi
+    if [[ -s work/$i.deferred ]]; then cat "work/$i.deferred" >>deferred.txt; fi
     if [[ -s work/$i.stats ]]; then cat "work/$i.stats" >>attempts.csv; fi
 done
 cut -f1 tasks.tsv | cmp - <(cut -f1 status.tsv)

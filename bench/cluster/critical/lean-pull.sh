@@ -41,16 +41,19 @@ round(){
     count=$(wc -l <checked)
     if ((count));then
         # One path-dependent rejection must not discard other certificates.
+        guarded=0
         while IFS=$'\t' read -r key json;do
             [[ $key =~ ^xe8d8[a-h1-8nrbqk]*$ ]] || exit 2
-            if printf '%s\t%s\n' "$key" "$json" | ../audit-gains 1 >row 2>>replay;then
+            if printf '%s\t%s\n' "$key" "$json" | ../audit-gains 1 >row 2>diagnostic;then
                 cat row >>accepted.csv
                 printf '%s\n' "$json" >"stage/$key.json"
             else
+                cat diagnostic >>replay
+                if grep -qx 'prefix draw risk' diagnostic;then guarded=$((guarded+1));fi
                 echo "$key" >>rejected
             fi
         done <checked
-        [[ -s accepted.csv ]]
+        [[ -s accepted.csv || $guarded == "$count" ]]
         shopt -s nullglob
         for file in stage/*.json;do
             dest="../../incoming/${file##*/}"

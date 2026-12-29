@@ -74,6 +74,7 @@ std::optional<Proof> compose(const string& key, const Store& store) {
 }
 } // namespace
 
+#ifndef ANTICHESS_COMBINE_LIBRARY
 int main(int argc, char** argv) try {
     if (argc != 3) throw runtime_error("usage: combine parents.txt proofs.tsv");
     std::ifstream targets(argv[1]), inputs(argv[2]);
@@ -111,3 +112,4 @@ int main(int argc, char** argv) try {
     std::cerr << e.what() << '\n';
     return 1;
 }
+#endif
