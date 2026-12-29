@@ -10,10 +10,13 @@ batch=$(realpath "$2")
 owner=$(realpath "$3")
 audit=$(realpath "$4")
 policy=$5
+input=$(realpath "${INPUT_KEYS:-$p/keys}")
 mkdir "$6"
 cd "$6"
-"$bin/check" --positions <"$p/keys" >positions
-[[ $(wc -l <positions) == 105 ]]
+"$bin/check" --positions <"$input" >positions
+[[ $(wc -l <positions) == "${ROOT_COUNT:-105}" ]]
+turn=$(awk 'NR==1{t=$3}$3!=t{exit 1}END{print t}' positions)
+case "$turn" in b) black=1;; w) black=-1;; *) exit 2;; esac
 echo 'worker,policy,slots,trial,arm,threads,verified,black,white,expanded,wall_us'
 for n in ${CAPS:-4096 16384 65536 262144 10400000};do
     [[ $n =~ ^[0-9]{1,8}$ ]] && (( n>=2 && n<=17000000 && n%2==0 )) || exit 2
@@ -45,8 +48,8 @@ for n in ${CAPS:-4096 16384 65536 262144 10400000};do
         "$bin/check" <"$dir/proofs" >"$dir/verified"
         "$audit" <"$dir/proofs" |cmp - "$dir/verified"
         t1=$(date +%s%N)
-        awk -v id="${ID:-A}" -v policy="$policy" -v c="$n" -v t="$i" -v a="$arm" -v m="$threads" -v n="$expanded" -v u="$(((t1-t0)/1000))" \
-            'BEGIN{OFS=","}{v[$2]++}END{print id,policy,c,t,a,m,NR,v[1]+0,v[-1]+0,n,u}' "$dir/verified"
+        awk -v black="$black" -v id="${ID:-A}" -v policy="$policy" -v c="$n" -v t="$i" -v a="$arm" -v m="$threads" -v n="$expanded" -v u="$(((t1-t0)/1000))" \
+            'BEGIN{OFS=","}{v[$2]++}END{print id,policy,c,t,a,m,NR,v[black]+0,v[-black]+0,n,u}' "$dir/verified"
         cut -f1,2 "$dir/verified" |sort >"$dir/signs"
         if [[ $arm == gpu ]];then
             awk '$5!=0{print $1"\t"$5}' "$dir/scores"|sort|cmp - "$dir/signs"

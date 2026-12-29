@@ -43,7 +43,26 @@ We then ran bands128 and both CPU widths on each host for four rounds. CPU width
 | CPU, twelve threads | 49,152 | 46.84 | 52.45 |
 | CUDA, bands128 | 262,144 | 60.42 | 280.39 |
 
-This measures elapsed time for the whole verified batch. It gives no estimate of the cost of resolving the other 27 paths. A practical next comparison would tune on this batch and test on a different family of forced promotions.
+This measures elapsed time for the whole verified batch. It gives no estimate of the cost of resolving the other 27 paths. We kept these caps for the second branch.
+
+## A second branch
+
+We followed **14.b3 Nxc1 15.a4 Nxb3 16.Na3 Nxd2 17.Nf3 Nxf3 18.Re1 Nxe1 19.Nc2 Nxc2 20.a5** in the [e-pawn line](../tactics/). From [eight continuations](transfer.roots) we selected all two-ply paths ending in promotion. That gave 150 histories with White to move and five legal promotions each. The 750 histories lead to 650 distinct FENs. Move orders can transpose. This is a tactical sample from the same opening, selected before testing the two fixed settings.
+
+We split the sorted groups round-robin over the four GB10 workers. Slices have 37 or 38 parents each. Times are medians per slice, including certificate collection and two checks. For [the promotion histories](transfer.csv), each worker ran four paired trials. The first arm followed CPU, GPU, GPU, CPU on A and C, with B and D reversed. For the [direct search](direct.csv), each worker ran two paired trials in alternating order. In that file the trial column gives execution order within the worker. All counts below refer to distinct histories across the four slices, with repetitions excluded.
+
+| Unit of search | Engine | Checked histories | Checked parents | Median ms per slice |
+|---|---|---:|---:|---:|
+| After promotion | CPU 12 | 681 / 750 | 128 / 150 | 37.85 |
+| After promotion | CUDA | 684 / 750 | 128 / 150 | 206.16 |
+| Before promotion | CPU 12 | 128 / 150 | 128 / 150 | 17.76 |
+| Before promotion | CUDA | 128 / 150 | 128 / 150 | 42.95 |
+
+The CPU finished first in all 16 paired trials after promotion. Seven of those CUDA calls took over two seconds with the shared service under load. All timings include waiting for the socket. Treat these as live response times. The trials do not isolate kernel performance or control for background load between experiments.
+
+The [CPU](transfer.cpu) and [GPU](transfer.gpu) lists share 680 results. The GPU alone proved four additional Black wins and the CPU alone proved one. Both found the same 552 White wins. White needs one winning promotion to refute a Black move. For a Black win all five promotions must lose for White. Neither method achieved that for any of the remaining 22 parents. A [45M-slot CUDA retry](retry.csv) on those parents found no additional certificate. The retry records service time only.
+
+The [replay bundle](transfer.tsv.gz) contains one checked strategy per history in the union, choosing CPU first on overlap. Its 685 histories use 13,209 replay nodes. The offline check reconstructs the same [128 White wins](direct.signs) from the subset for each engine. In the direct experiment we searched the parent itself, so the engine could stop as soon as it found a winning move. The CPU median was about 2.1 times faster with that choice of task. This comparison does not include the extra cost of composing parents from child results. The archived direct timing file labels winners by color after converting the raw side-to-move signs.
 
 ## Reproduce
 
@@ -58,6 +77,7 @@ unset ORDER_MOVE FRONTIER_TT
 DISCOUNT=14 "$w/native/batch" 24576 6 <"$w/positions" >"$w/candidates"
 "$b/check" <"$w/candidates" |cut -f1,2 |LC_ALL=C sort |cmp - "$p/signs.tsv"
 bash "$p/../tactics/verify.sh" "$b"
+bash "$p/verify-transfer.sh" "$b"
 ```
 
 On a Linux GB10 with the [full service](../../device/) and matching local endgame index already resident, set `OWNER` to its socket directory. The validation harness checks every new sign file. Replace the policy and execution order for workers B–D as described above.
@@ -70,6 +90,9 @@ bash "$p/sweep.sh" "${args[@]}" bands128 "$w/coarse"
 CAPS="32768 49152 65536 98304 131072 196608 262144 524288 1048576" \
     bash "$p/sweep.sh" "${args[@]}" bands128 "$w/fine"
 ID=A bash "$p/validate.sh" "${args[@]}" "$w/validation"
+# Run on each worker with its own ID and fresh output directories.
+ID=A bash "$p/transfer.sh" "${args[@]}" "$w/after"
+ID=A DIRECT=1 bash "$p/transfer.sh" "${args[@]}" "$w/before"
 ```
 
 [compare.sh](compare.sh) retains the initial process-per-attempt harness for reference. It requires a deterministic binary directory with the weighted executable installed as compact. The native driver supersedes that harness for the sweep and validation.

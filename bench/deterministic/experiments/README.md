@@ -11,6 +11,7 @@ These measurements come from four Linux GB10 workers on 29 December 2026. **1.c4
 | Can the GPU avoid repeated sibling scans? | Summed service time fell from 3.11 to 2.34 seconds on matched inputs with identical proof files. | [Kernel, service and queue data](device/) |
 | Is a bigger GPU budget worthwhile? | Private 4M returned the most checked paths per service second. Shared 9M returned the most per fixed batch on the 3,068-path sample. | [Six settings](device/factor.csv) |
 | Which engine reached the same 78 checked results fastest? | On 105 promotion paths the tuned 12-thread CPU median was 46.84 ms against 60.42 ms for warm CUDA. A much larger cap had favored CUDA. | [Paired timings and native driver](planner/promotions/) |
+| Do the additional GPU results settle more decisions? | On a separate set of 750 histories, CPU and CUDA proved the same 128 of 150 parent positions. Searching at the parent cut the CPU median from 37.85 to 17.76 ms per slice. | [Transfer test](planner/promotions/#a-second-branch) |
 | Can a different Black capture close a gap? | After 14.a4, 14...Nxc1 loses and 14...Nxb2 wins for Black. Only 14.b3 remains open in that nine-choice position. | [E-pawn line and certificates](planner/tactics/#follow-the-e-pawn-line) |
 | Where is the search stuck? | A single 11.Rh6 reply blocks a candidate Black strategy under 3.Qc2. The public sample contains the sibling proofs and 40 deeper targets. | [Worked line](planner/tactics/) |
 
@@ -38,6 +39,7 @@ bash "$e/planner/test.sh" "$b"
 bash "$e/planner/deep/verify.sh" "$b" "$w/deep"
 bash "$e/planner/tactics/prepare.sh" "$b" "$w/tactics"
 bash "$e/planner/tactics/verify.sh" "$b"
+bash "$e/planner/promotions/verify-transfer.sh" "$b"
 bash bench/cluster/critical/test-lean-pull.sh
 ```
 

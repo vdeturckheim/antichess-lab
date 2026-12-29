@@ -31,7 +31,9 @@ The missing move is **14.b3**. Here we investigated 14...Nxc1. The table counts 
 
 The two 15.a3 branches give a useful transposition. **16.Nc3 Nxa1 17.Ne2** and **16.Ne2 Nxa1 17.Nc3** reach the same board. Search can share a candidate tree. Each path still needs its own replay because the preceding positions differ.
 
-The [extension](extension.tsv.gz), [14.a4 proof and related paths](closed.tsv.gz) and [further replies](further.tsv.gz) add 428, 10 and 105 histories to the original 326. The resulting 869 unique histories take 1,119,815 replay nodes including overlaps. [verify.sh](verify.sh) regenerates the legal replies, checks the gap counts and links the [promotion benchmark](../promotions/) to this evidence. That benchmark follows an alternative 15...e5 continuation after 14.a4 Nxb2 15.Bxb2.
+The [extension](extension.tsv.gz), [14.a4 proof and related paths](closed.tsv.gz) and [further replies](further.tsv.gz) add 428, 10 and 105 histories to the original 326. The [five additional certificates](ne4.tsv.gz) continue 15.a3 Nxb3 16.Nc3 Nxa1 17.Ne2 f5 18.Ne4 fxe4. Black wins against 19.Nc3, 19.Nd4, 19.Nf4, 19.Ng3 and 19.Ng1. The last needs 3,068 replay nodes starting with 19...d5. That leaves 19.a4, 19.Nc1, 19.d3 and 19.d4. The d-pawn moves can transpose after 19...exd3, an en passant capture in the 19.d4 case.
+
+The resulting 874 unique histories take 1,123,157 replay nodes including overlaps. [verify.sh](verify.sh) regenerates the legal replies, checks the gap counts and links the [promotion benchmark](../promotions/) to this evidence. That benchmark follows an alternative 15...e5 continuation after 14.a4 Nxb2 15.Bxb2.
 
 ## Reproduce the challenge
 
