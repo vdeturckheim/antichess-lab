@@ -1,0 +1,5 @@
+worker,rounds,notices,affected,affected_short,affected_rows,affected_checked,clean_short,clean_rows,clean_checked,seed_fallbacks,failures
+A,51,15,10,3,3032,6,3,14923,13,0,0
+B,51,12,8,3,2121,0,1,16225,11,0,0
+C,51,12,9,1,3136,29,4,15073,200,1,0
+D,51,4,3,0,1152,0,0,18432,370,0,0

@@ -1,0 +1,5 @@
+worker,period,reported_rows,unique_fens,registered_same_sign,registered_same_sign_and_path
+A,before,17,17,15,13
+B,before,34,34,31,22
+A,after,31,31,31,30
+B,after,27,27,27,25

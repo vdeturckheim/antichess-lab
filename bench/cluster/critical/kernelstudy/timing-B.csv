@@ -1,0 +1,9 @@
+owner,turn,set,method,elapsed,user,system,peak_kib
+a3,4895,scout,fused,3.30,3.24,0.05,5087680
+a3,4895,scout,baseline,11.47,10.83,0.63,4245760
+a3,4895,deep,fused,1.75,1.68,0.07,1750336
+a3,4895,deep,baseline,3.27,3.07,0.20,1689792
+c1,4897,scout,baseline,11.10,10.44,0.65,4247680
+c1,4897,scout,fused,4.32,4.26,0.06,5084736
+c1,4897,deep,baseline,3.00,2.82,0.17,1691328
+c1,4897,deep,fused,1.72,1.64,0.08,1750336
