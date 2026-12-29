@@ -17,14 +17,31 @@ Try **7.Nxf3 Nc6 8.bxc6 g5 9.Nxg5 Rc8 10.Nxf7 Kxf7**. Black has a verified answe
 
 Kings can be taken in antichess. Capturing the king on f2 does not end play. After 16.Bxd2, Black has 15 legal choices. The book already contains White wins against 12. The three remaining candidates are **16...Kg6, 16...Kg7 and 16...Bh6**. Each is a search target. A missing certificate is never evidence of a draw.
 
+## Follow the e-pawn line
+
+After **7.exf3 Nc6 8.bxc6 Qc8 9.Rh6 Nxh6 10.g4 Qxg4 11.fxg4 Nxg4 12.Kf2 Nxf2 13.Bd3 Nxd3**, Black has checked answers to eight of nine moves. The choice of capture matters. After **14.a4**, 14...Nxc1 gives White a win. The other capture, **14...Nxb2 15.Bxb2 f6 16.Bxf6 gxf6**, wins for Black. The certificate starting after 14.a4 takes 39,290 nodes to replay.
+
+The missing move is **14.b3**. Here we investigated 14...Nxc1. The table counts all legal White replies for each listed candidate. Each row starts from the previous history indicated by the move numbers.
+
+| Candidate continuation after 14.b3 | White choices | Checked Black wins | Remaining White moves |
+|---|---:|---:|---|
+| 14...Nxc1 | 10 | 8 | 15.a3 and 15.a4 |
+| 14...Nxc1 15.a3 Nxb3 | 8 | 6 | 16.Nc3 and 16.Ne2 |
+| 14...Nxc1 15.a4 Nxb3 | 10 | 9 | 16.Na3 |
+
+The two 15.a3 branches give a useful transposition. **16.Nc3 Nxa1 17.Ne2** and **16.Ne2 Nxa1 17.Nc3** reach the same board. Search can share a candidate tree. Each path still needs its own replay because the preceding positions differ.
+
+The [extension](extension.tsv.gz), [14.a4 proof and related paths](closed.tsv.gz) and [further replies](further.tsv.gz) add 428, 10 and 105 histories to the original 326. The resulting 869 unique histories take 1,119,815 replay nodes including overlaps. [verify.sh](verify.sh) regenerates the legal replies, checks the gap counts and links the [promotion benchmark](../promotions/) to this evidence. That benchmark follows an alternative 15...e5 continuation after 14.a4 Nxb2 15.Bxb2.
+
 ## Reproduce the challenge
 
-The input holds 326 independently replayed records totaling 271,137 nodes with overlaps, including alternative defenses on the e-pawn line. The [ordering suggestions](hints.tsv) came from Fairy-Stockfish in antichess mode with 18,000 nodes per query. The moves can guide search only.
+The original search input holds 326 independently replayed records totaling 271,137 nodes with overlaps, including alternative defenses on the e-pawn line. The [ordering suggestions](hints.tsv) came from Fairy-Stockfish in antichess mode with 18,000 nodes per query. The moves can guide search only.
 
 Start with the binaries built in the [experiment instructions](../../). From the repository root, use a new work directory for each run.
 
 ```bash
 p=$PWD/bench/deterministic/experiments/planner
+bash "$p/tactics/verify.sh" "$b"
 bash "$p/tactics/prepare.sh" "$b" "$w/line"
 cd "$w/line"
 PASSES=2 SCREEN_RATIO=32 WORKERS=2 BATCH=12 SLOTS=12500000 STEPS=25 \

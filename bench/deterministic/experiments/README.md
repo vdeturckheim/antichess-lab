@@ -10,6 +10,8 @@ These measurements come from four Linux GB10 workers on 29 December 2026. **1.c4
 | How much evidence survives merging four books? | 1,712 distinct verified paths at or below 29 targeted defenses. No defense closed in that replay. | [Rebuild and audit](planner/deep/verify.sh) |
 | Can the GPU avoid repeated sibling scans? | Summed service time fell from 3.11 to 2.34 seconds on matched inputs with identical proof files. | [Kernel, service and queue data](device/) |
 | Is a bigger GPU budget worthwhile? | Private 4M returned the most checked paths per service second. Shared 9M returned the most per fixed batch on the 3,068-path sample. | [Six settings](device/factor.csv) |
+| Which engine reached the same 78 checked results fastest? | On 105 promotion paths the tuned 12-thread CPU median was 46.84 ms against 60.42 ms for warm CUDA. A much larger cap had favored CUDA. | [Paired timings and native driver](planner/promotions/) |
+| Can a different Black capture close a gap? | After 14.a4, 14...Nxc1 loses and 14...Nxb2 wins for Black. Only 14.b3 remains open in that nine-choice position. | [E-pawn line and certificates](planner/tactics/#follow-the-e-pawn-line) |
 | Where is the search stuck? | A single 11.Rh6 reply blocks a candidate Black strategy under 3.Qc2. The public sample contains the sibling proofs and 40 deeper targets. | [Worked line](planner/tactics/) |
 
 These cohorts overlap and answer different questions. Adding the counts would double-count paths. Neither service speed nor replay coverage gives a percentage of the opening solved. The [existing architecture comparison](../../../papers/architectures.md) uses a separate benchmark. These experiments provide no new head-to-head time to a full opening proof.
@@ -35,6 +37,7 @@ bash "$e/device/verify.sh" "$b"
 bash "$e/planner/test.sh" "$b"
 bash "$e/planner/deep/verify.sh" "$b" "$w/deep"
 bash "$e/planner/tactics/prepare.sh" "$b" "$w/tactics"
+bash "$e/planner/tactics/verify.sh" "$b"
 bash bench/cluster/critical/test-lean-pull.sh
 ```
 
