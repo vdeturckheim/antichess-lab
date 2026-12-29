@@ -5,6 +5,7 @@
 #ifdef HARD_SEED
 #include "seed.hpp"
 #endif
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 using namespace anti;
@@ -29,6 +30,19 @@ std::string uci(Move m) {
   return s;
 }
 struct Compact {
+#ifdef ORDER_ROOT
+  const char *hint = std::getenv("ORDER_MOVE");
+  void orderRoot(MoveBuffer<MaxMoves> &list, U depth) const {
+    if (depth || !hint || !*hint || std::string_view(hint) == "-")
+      return;
+    for (int i = 0; i < list.count && i < MaxMoves; ++i)
+      if (uci(list.moves[i]) == hint) {
+        std::rotate(list.moves, list.moves + i, list.moves + i + 1);
+        return;
+      }
+    throw std::runtime_error("illegal root suggestion");
+  }
+#endif
 #ifdef HARD_SEED
   graft::View pool;
 #endif
@@ -112,6 +126,9 @@ struct Compact {
       them = shedCost(b.side[1 - b.turn], scale);
     if (!n.first && !n.pending) {
       expand(b, tables, list);
+#ifdef ORDER_ROOT
+      orderRoot(list, depth);
+#endif
       ready = true;
       ++expanded;
       if (list.count <= 0) {
@@ -149,6 +166,9 @@ struct Compact {
         }
         if (!ready) {
           expand(b, tables, list);
+#ifdef ORDER_ROOT
+          orderRoot(list, depth);
+#endif
           ready = true;
         }
         if (!n.pending || n.pending > list.count)

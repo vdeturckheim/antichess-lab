@@ -20,6 +20,10 @@ and [published opening analyses](bench/OPEN-QUESTIONS.md). We distinguish
 reproductions, gaps in public coverage and candidate results. We make no
 claim of historical priority.
 
+## Search any opening
+
+The [deterministic solver](bench/deterministic/) accepts complete legal move histories, reuses checked strategies and can ask Fairy-Stockfish for move ordering. [Measured runs](bench/deterministic/RESULTS.md) compare all 20 first moves and 219 positions under 1.c4. See also the [four-worker scheduling experiments](bench/cluster/critical/OPTIMIZATION.md).
+
 ## Replay a proof on CPU
 
 From the repository root, use CMake 3.22 or later, a C++23 compiler, Bash and gzip.
