@@ -33,4 +33,8 @@ printf '%sb2b3d3c1a2a3c1b3b1c3b3a1g1e2f7f5c3e4\n' "$(cat root)" >ne4
 "$b/frontier" ne4 proofs |awk -F'\t' '$4!=5||$5!=4{exit 1}{print substr($1,146)}' |sort |cmp - <(
     printf 'a3a4\nd2d3\nd2d4\ne2c1\n'
 )
+gzip -dc "$p/a3.tsv.gz" >a3
+"$b/check" <a3 >a3.sign
+./audit <a3 |cmp - a3.sign
+printf '%sd3c1a2a3\t1\t154742\n' "$(cat last)" |cmp - a3.sign
 echo PASS

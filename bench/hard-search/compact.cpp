@@ -53,6 +53,21 @@ struct Compact {
   bool stopped = false;
   U cutoff = 0, target = 1;
   size_t exclusions = 0;
+  // An opposing army confined to bishops of one square color cannot
+  // capture our bishop on the other color. Stalemate might still win.
+  // Apply the depth exclusion flag, never a reusable outcome.
+  bool filterBishops = [] {
+    const char *v = std::getenv("BISHOP_FILTER");
+    return v && std::string_view(v) == "1";
+  }();
+  bool strandedBishop(const Board &b) const {
+    const Bits foe = b.side[target ^ 1];
+    if (!foe || (foe & ~b.pieces[Bishop])) return false;
+    const Bits own = b.side[target] & b.pieces[Bishop];
+    constexpr Bits dark = 0xaa55aa55aa55aa55ULL;
+    return (!(foe & dark) && (own & dark)) ||
+           (!(foe & ~dark) && (own & ~dark));
+  }
   const Board *path[257]{};
   bool repeats(const Board &b, U d) {
     for (int i = int(d) - 4; i >= 0; i -= 2) {
@@ -86,7 +101,7 @@ struct Compact {
       // never as an actual opponent proof. Tag these edges and their
       // dependent results to exclude them from cache and certificates.
       path[depth] = &b;
-      if (depth >= cutoff || repeats(b, depth)) {
+      if (depth >= cutoff || (filterBishops && strandedBishop(b)) || repeats(b, depth)) {
         n.move |= 0x8000;
         n.pn = U(b.turn) == target ? infinity : 0;
         n.dn = U(b.turn) == target ? 0 : infinity;

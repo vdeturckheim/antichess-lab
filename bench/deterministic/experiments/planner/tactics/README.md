@@ -1,5 +1,7 @@
 # A narrow gap in a candidate Black strategy
 
+**Update.** The [15.a3 certificate](a3.tsv.gz) and the [joined 10.g4 strategy](../bridge/) now cover both pawn pushes in the e-pawn line. The tables below describe the earlier snapshot. See [11.b3](../rd8/) for a remaining gap on the parallel bishop line.
+
 Start with **1.c4 b5 2.cxb5 d6 3.Qc2 Bb7 4.Qxh7 Rxh7 5.f3 Rxh2 6.Rxh2 Bxf3**. White can capture on f3 with the g-pawn, e-pawn or knight. The frozen [book](line.tsv.gz) contains a Black winning strategy after **7.gxf3** starting with 7...Nc6. Its 29,867 replay nodes cover this one history. The other two White captures remain unresolved in the book.
 
 ## Follow the knight line

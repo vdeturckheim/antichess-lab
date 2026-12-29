@@ -44,15 +44,28 @@ validate(){
         fi
     fi
 }
+declare -a waiting=()
+every=${STAGE_EVERY:-1}
+[[ $every =~ ^[1-9][0-9]*$ ]]
+flush(){
+    (( ${#waiting[@]} )) || return 0
+    local temp step
+    temp=$(mktemp -d submit.XXXXXXXX)
+    for step in "${waiting[@]}";do cat "$step/fresh";done >"$temp/proofs"
+    (cd "$temp";bash "$p/../../../cluster/critical/reuseaudit/rescue.sh" "$lane" "$lane/reach-study/remap" "$lane/audit" d6 proofs --stage)
+    rm "$temp/proofs"
+    for step in "${waiting[@]}";do touch "$step/SUBMITTED";done
+    waiting=()
+}
 stage(){
     if [[ -n $lane && -s $1/fresh && ! -e $1/SUBMITTED ]];then
-        (cd "$1";dir=$(mktemp -d submit.XXXXXXXX);cd "$dir"
-         bash "$p/../../../cluster/critical/reuseaudit/rescue.sh" "$lane" "$lane/reach-study/remap" "$lane/audit" d6 ../fresh --stage)
-        touch "$1/SUBMITTED"
+        waiting+=("$1")
+        if (( ${#waiting[@]} >= every ));then flush;fi
     fi
 }
 validate initial
 stage initial
+flush
 for ((i=1; ; ++i));do
     target=step.$i
     if [[ -f $target/COMPLETE ]];then
@@ -82,10 +95,15 @@ for ((i=1; ; ++i));do
     echo "begin $i $(date +%s) $n"
     timeout -k 5 "$((left-10))" bash "$p/../../solve.sh" "$bin" "$tmp/tasks.txt" "$tmp/search" "$slots" "$workers"
     : >"$tmp/gained"
+    action=close
     if [[ -s $tmp/search/proofs.tsv ]];then
-        "$bin/graft" "$tmp/search/proofs.tsv" positions.tsv >"$tmp/gained"
+        if [[ ${INDEX_GRAFT:-0} == 1 ]];then
+            action=attach
+        else
+            "$bin/graft" "$tmp/search/proofs.tsv" positions.tsv >"$tmp/gained"
+        fi
     fi
-    printf 'close %s\n' "$tmp" >&"$send"
+    printf '%s %s\n' "$action" "$tmp" >&"$send"
     read -r state <&"$recv"
     [[ $state == ok ]]
     validate "$tmp"
@@ -96,6 +114,7 @@ for ((i=1; ; ++i));do
     stage "$target"
     if [[ ${STEPS:-0} == "$i" ]];then break;fi
 done
+flush
 exec {send}>&-
 wait "$pid"
 trap - EXIT

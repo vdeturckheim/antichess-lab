@@ -1,0 +1,8 @@
+sources=13862 nodes=23660164 targets=74955 hits=14931 rejected=72
+     705 roots
+   74955 positions.tsv
+   11032 tried.txt
+   13433 old
+   14931 new
+    1498 added
+  116554 total

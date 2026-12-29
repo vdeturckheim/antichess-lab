@@ -1,6 +1,10 @@
 // Keep only independently checked evidence in memory.
+#define REPLAY_SUBTREE
 #define ANTICHESS_COMBINE_LIBRARY
 #include "../../combine/combine.cpp"
+#define REUSE_EMBEDDED
+#include "../../reuse/graft.cpp"
+#include "bridge/replay.hpp"
 #include <filesystem>
 #include <charconv>
 namespace {
@@ -22,7 +26,7 @@ struct Session {
     Store book;
     map<string,string> positions,hints;
     map<string,vector<string>> children;
-    set<string> roots,seen,fresh;
+    set<string> roots,seen,fresh,retired;
     void load(Path file) {
         lines(file,[&](const string& row){
             auto tab=row.find('\t');
@@ -46,7 +50,7 @@ struct Session {
     bool retire=false;
     bool coveredAbove(const string& k) const {
         if(retire)for(auto a=parent(k); !a.empty();a=parent(a))
-            if(book.contains(a))return true;
+            if(book.contains(a)||retired.contains(a))return true;
         return false;
     }
     void propagateChanges() {
@@ -107,6 +111,26 @@ struct Session {
             for(int i=0;i<moves.count;++i)next.push_back(k+Replay::uci(moves.items[i]));
         });
         retire=filesystem::exists("followup");
+        // A sibling worker may have proved an ancestor absent from this
+        // two-ply index. Replay from move one even for a pruning hint.
+        // Never infer a result for histories we stop scheduling.
+        if(retire && filesystem::exists("ancestors.tsv")) {
+            lines("ancestors.tsv",[&](const string& row){
+                auto tab=row.find('\t');
+                if(tab==string::npos)throw runtime_error("bad ancestor row");
+                auto key=row.substr(0,tab);
+                verify(key,row.substr(tab+1));
+                retired.insert(move(key));
+            });
+            cerr<<"verified ancestors "<<retired.size()<<'\n';
+        }
+        if(retire && filesystem::exists("ancestor.dag")) {
+            ifstream keyFile("ancestor.key");
+            string key;
+            if(!getline(keyFile,key)||keyFile.peek()!=EOF)throw runtime_error("bad DAG key");
+            replayBlack(key,"ancestor.dag",cerr);
+            retired.insert(move(key));
+        }
         lines("roots",[&](const string& k){
             if(!positions.contains(k)||!roots.insert(k).second)throw runtime_error("bad root");
         });
@@ -132,7 +156,7 @@ struct Session {
         vector<Action> actions;
         map<string,size_t> usage;
         for(auto& k:roots) {
-            if(book.contains(k)||coveredAbove(k))continue;
+            if(book.contains(k)||retired.contains(k)||coveredAbove(k))continue;
             for(auto& parent:children.at(k)) {
                 if(book.contains(parent)||!positions.contains(parent))continue;
                 vector<string> todo;
@@ -180,6 +204,19 @@ struct Session {
         cerr<<"available "<<actions.size()<<" boards "<<usage.size()<<" selected "<<n<<'\n';
         return n;
     }
+    // Index destinations just once per worker. Only matching proposals
+    // survive each round, and every new path still needs full replay.
+    void attach(const Path& dir) {
+        if(targets.empty())indexTargets("positions.tsv");
+        collectMatches((dir/"search/proofs.tsv").string());
+        ofstream out(dir/"gained");
+        for(auto& t:targets)if(!t.proof.empty()) {
+            out<<t.key<<'\t'<<t.proof<<'\n';
+            t.proof.clear();
+        }
+        out.close();
+        if(!out)throw runtime_error("cannot write matches");
+    }
     void accept(const Path& dir,bool resume) {
         lines(dir/"tasks.txt",[&](const string& k){
             if(!positions.contains(k)||!seen.insert(k).second)throw runtime_error("bad attempted key");
@@ -206,7 +243,8 @@ int main(int argc,char** argv) try {
     string cmd,path;
     while(cin>>cmd>>path) {
         if(cmd=="plan")cout<<session.plan(path,limit)<<endl;
-        else if(cmd=="resume" || cmd=="close") {
+        else if(cmd=="resume" || cmd=="close" || cmd=="attach") {
+            if(cmd=="attach")session.attach(path);
             session.accept(path,cmd=="resume");
             cout<<"ok"<<endl;
         } else throw runtime_error("unknown command");

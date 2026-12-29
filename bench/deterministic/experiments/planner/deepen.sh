@@ -4,6 +4,7 @@
 set -euo pipefail
 export LC_ALL=C
 umask 077
+p=$(cd "$(dirname "$0")" && pwd)
 b=$(realpath "$1")
 source=$(realpath "$2")
 mkdir -- "$3"
@@ -27,11 +28,13 @@ while [[ -f $source/step.$i/COMPLETE ]];do
 done
 echo "$((i-1))" >through
 "$b/frontier" "$source/roots" prior "$source/hints.tsv" >plan
-awk -F'\t' -v limit="$limit" -v gaps="$gaps" '
-  FILENAME==ARGV[1]{seen[$1];next}
-  ($1 in seen) && $5<=gaps && ($4>0 || $5==1) && n<limit {print $1;n++}
-' attempted plan >roots
-[[ -s roots ]] || { echo "No attempted gaps within budget" >&2; exit 3; }
+# Keep the complete unselected frontier so a later pass can return to it.
+: >remaining.tmp
+awk -v limit="$limit" -v gaps="$gaps" -v rest=remaining.tmp \
+    -f "$p/groups.awk" attempted plan >roots.tmp
+mv remaining.tmp remaining.tsv
+mv roots.tmp roots
+[[ -s roots ]] || { echo "No complete attempted groups within budget" >&2; exit 3; }
 "$b/frontier" roots >next
 cat "$source/positions.tsv" next |sort -u >positions.tsv
 if [[ -s prior ]];then "$b/graft" prior positions.tsv >base.tsv;else : >base.tsv;fi

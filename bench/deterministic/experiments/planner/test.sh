@@ -44,7 +44,7 @@ run(){ STEPS=$1 bash "$p/run.sh" "$b" "$end"; }
      mv saved "$name"
  done
  test ! -d step.3)
-(cd plain;run 2)
+(cd plain;INDEX_GRAFT=1 run 2)
 for name in tasks.txt fresh status.tsv search/deferred.txt;do
     cmp "split/step.2/$name" "plain/step.2/$name"
 done
@@ -73,4 +73,20 @@ mkdir -p nested/{initial,query}
  touch followup
  printf 'plan query\n' |"$b/resident" 4 >responses
  test ! -s query/tasks.txt)
+# A graph may cover an ancestor outside the local two-ply book. Check
+# that the planner rejects damaged data and does not label the child.
+mkdir -p graph-test/{initial,query}
+(cd graph-test
+ cut -f1 "$p/bridge/union.signs" >ancestor.key
+ echo "$(cat ancestor.key)c8g4" >roots
+ "$b/frontier" roots >positions.tsv
+ touch base.tsv hints.tsv tried.txt followup
+ printf 'plan query\n' |"$b/resident" 4 >responses
+ test -s query/tasks.txt
+ gzip -dc "$p/bridge/union.dag.gz" >ancestor.dag
+ printf 'plan query\n' |"$b/resident" 4 >responses
+ test ! -s query/tasks.txt
+ grep -q 'unknown' initial/status.tsv
+ echo a1a1 >>ancestor.dag
+ if "$b/resident" 4 </dev/null;then exit 1;fi)
 echo PASS

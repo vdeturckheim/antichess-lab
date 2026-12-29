@@ -2,6 +2,14 @@
 
 After **1.c4 b5 2.cxb5 d6**, the 109 open White-to-move paths in this experiment are nested under ten White third moves. At the next level, 29 candidate White continuations each lacked a proof against one Black defense. A path is a complete legal history. Different paths can end in the same board. None of the measurements below settles the opening.
 
+## Reuse the work above a difficult position
+
+[Parent recovery](closure/) combines prior queues. When deepening a queue, [groups.awk](groups.awk) keeps the replies to a choice together. At least one must have been attempted. `GAPS` sets a per-choice limit and `LIMIT` caps all selected replies. Groups that do not fit stay in `remaining.tsv`.
+
+With `INDEX_GRAFT=1`, the resident process indexes target positions once and checks candidate strategies at every matching destination. `STAGE_EVERY=20` batches twenty steps with fresh results before scanning the external lane. The planner still writes its own checkpoint after each step. The default is one step. Unsubmitted completed steps can be recovered on restart.
+
+A follow-up run can supply checked ancestor trees in `ancestors.tsv` or a graph via `ancestor.key` and uncompressed `ancestor.dag`. For example, use the first field of [union.signs](bridge/union.signs) and decompress [union.dag.gz](bridge/union.dag.gz). The planner replays the ancestor before skipping descendants. It does not assign an outcome to the skipped positions.
+
 ## What was left in the queue?
 
 A planner can waste time in two ways. A different worker may already have a proof, or the proposed strategy might have a checked refutation on another branch. The [frozen snapshot](coverage.csv) compares the same pending tasks before and after importing certificates from four local graph snapshots and replaying them at their destinations.

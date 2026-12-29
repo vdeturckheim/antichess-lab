@@ -1,5 +1,6 @@
 // Deterministic, target-directed proof reuse. A match merely suggests JSON.
 // Each selected proof is checked from both legal opening histories.
+#ifndef REUSE_EMBEDDED
 #define REPLAY_SUBTREE
 #define main independent_replay_cli
 #include "tests/replay.cpp"
@@ -7,6 +8,7 @@
 #define main expand_cli
 #include "bench/frontier/expand.cpp"
 #undef main
+#endif
 #include <array>
 #include <unordered_map>
 #include <utility>
@@ -118,12 +120,8 @@ size_t rows(const string& path, Process process) {
     if (!in.eof()) throw runtime_error("input read error");
     return n;
 }
-} // namespace
-
-int main(int argc, char** argv) try {
-    if (argc != 3 || (string_view(argv[1]) == "-" && string_view(argv[2]) == "-"))
-        throw runtime_error("usage: graft proven.tsv targets.tsv > candidates.tsv");
-    rows(argv[2], [](string key, string_view declared) {
+void indexTargets(const string& path) {
+    rows(path, [](string key, string_view declared) {
         Prefix dst(key);
         if (dst.notation() != declared) throw runtime_error("target FEN does not match path");
         auto& ids = wanted[shape(dst.board)];
@@ -131,7 +129,9 @@ int main(int argc, char** argv) try {
         ids.push_back(targets.size());
         targets.push_back({move(key), {}});
     });
-    size_t sources = rows(argv[1], [](const string& key, string_view proof) {
+}
+size_t collectMatches(const string& path) {
+    return rows(path, [](const string& key, string_view proof) {
         pending.clear();
         Prefix(key).check(proof, true);
         for (auto [id, candidate] : pending) {
@@ -149,6 +149,15 @@ int main(int argc, char** argv) try {
             t.proof = candidate;
         }
     });
+}
+} // namespace
+
+#ifndef REUSE_EMBEDDED
+int main(int argc, char** argv) try {
+    if (argc != 3 || (string_view(argv[1]) == "-" && string_view(argv[2]) == "-"))
+        throw runtime_error("usage: graft proven.tsv targets.tsv > candidates.tsv");
+    indexTargets(argv[2]);
+    size_t sources = collectMatches(argv[1]);
     for (const auto& t : targets)
         if (!t.proof.empty()) cout << t.key << '\t' << t.proof << '\n';
     cerr << "sources=" << sources << " nodes=" << visits << " targets=" << targets.size()
@@ -158,3 +167,4 @@ int main(int argc, char** argv) try {
     std::cerr << e.what() << '\n';
     return 1;
 }
+#endif

@@ -15,6 +15,8 @@ struct Job {
     std::string key;
     Position pos;
     int clock;
+    // 0 or 1 selects one target relative to the side to move. 2 tries both.
+    unsigned target = 2;
     std::string certificate;
     uint64_t expanded = 0;
     std::exception_ptr error;
@@ -29,7 +31,9 @@ unsigned arg(std::string_view s, unsigned max) {
 
 void search(Job &job, unsigned cap) {
     const auto bits = std::clamp<unsigned>(std::bit_width(cap - 1), 12u, 18u);
-    for (unsigned pass = 0; pass < 2; ++pass) {
+    const unsigned begin = job.target == 2 ? 0 : job.target;
+    const unsigned end = job.target == 2 ? 2 : begin + 1;
+    for (unsigned pass = begin; pass < end; ++pass) {
         Compact c(cap, bits, 6, 0);
         c.target = unsigned(job.pos.side) ^ pass;
         c.cutoff = 96;
@@ -55,11 +59,21 @@ void search(Job &job, unsigned cap) {
 }
 
 int main(int argc, char **argv) try {
-    if (argc != 3) throw std::runtime_error("usage: batch SLOTS_PER_PASS WORKERS");
+    const bool directed = argc == 4 && std::string_view(argv[3]) == "--directed";
+    if (argc != 3 && !directed)
+        throw std::runtime_error("usage: batch SLOTS_PER_PASS WORKERS [--directed]");
     unsigned cap = arg(argv[1], 100000000), workers = arg(argv[2], 256);
     std::vector<Job> jobs;
     std::string line;
     while (std::getline(std::cin, line)) {
+        unsigned target = 2;
+        if (directed) {
+            // The sign orders search only. The checker derives the actual result.
+            if (line.size() < 2 || (line[0] != '+' && line[0] != '-') || line[1] != 'x')
+                throw std::runtime_error("expected + or - before the history");
+            target = line[0] == '-' ? 1u : 0u;
+            line.erase(0, 1);
+        }
         auto tab = line.find('\t');
         if (tab == 0 || tab == line.npos) throw std::runtime_error("bad input");
         auto fen = line.substr(tab+1);
@@ -68,7 +82,7 @@ int main(int argc, char **argv) try {
         int clock;
         if (!(row >> word >> word >> word >> word >> clock) || clock < 0)
             throw std::runtime_error("invalid clock");
-        jobs.push_back({line.substr(0, tab), parse(fen), clock});
+        jobs.push_back({line.substr(0, tab), parse(fen), clock, target});
     }
     if (jobs.empty() || !std::cin.eof()) throw std::runtime_error("invalid jobs");
     std::atomic_size_t next{0};
