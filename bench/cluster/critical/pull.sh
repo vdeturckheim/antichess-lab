@@ -17,6 +17,11 @@ round(){
     (( $(df -Pk .|awk 'END{print $4}')>40000000 ))
     work=$(mktemp -d queue.XXXXXXXX)
     cd "$work"
+    # round runs in its own subshell. Discard only this round's copied
+    # inputs, including after a failed snapshot, empty selection or timeout.
+    # Retain checked, merged, replay logs and any recovered proof artifacts.
+    snapshot_dir=$PWD/private
+    trap 'rm -f -- "$snapshot_dir"/{latest.tsv,children.tsv,all.tsv,certificates.tsv}' EXIT
     mkdir merged stage private
     for f in server request gpu cold plain search.db .frontier;do ln -s "../../$f" .;done
     cp ../run-pull.sh run.sh
