@@ -1,6 +1,12 @@
 // A GB10 tmpfs consumes 64 KiB even for an eight-byte proof. Pack the
 // separately verified JSON lines into a single append-only TSV on tmpfs.
 // External consumers can extract an entry using the path in column one.
+#ifdef REUSE_PREFIX
+#include "perflift/prefix.hpp"
+// Entries appended from loose JSON after mapping must be re-indexed from
+// the next snapshot. Restore their old offsets first, even on rollback.
+static std::vector<std::pair<std::string,std::streamoff>> provisional;
+#endif
 #ifdef LIFT_MAPPED
 #include <fcntl.h>
 #include <sys/mman.h>
@@ -38,6 +44,15 @@ void loadJournal(const std::string& dir){
     // Only the prefix complete at startup is mapped. Later appends use the stream.
     auto& view=mappedJournal;
     view.openFile(archiveName);
+#ifdef REUSE_PREFIX
+    view.valid=prefixCache.resume(archiveName,view.data,view.bytes);
+    if(!prefixCache.retained)offsets.clear();
+    else for(auto& [key,old]:provisional){
+        if(old<0)offsets.erase(key);
+        else offsets[key]=old;
+    }
+    provisional.clear();
+#endif
     while(view.valid<view.bytes){
         std::string_view row(view.data+view.valid,view.bytes-view.valid);
         auto end=row.find('\n');
@@ -48,6 +63,9 @@ void loadJournal(const std::string& dir){
         offsets[std::string(row.substr(0,tab))]=view.valid;
         view.valid+=end+1;
     }
+#ifdef REUSE_PREFIX
+    prefixCache.seal(view.data,view.valid);
+#endif
 #else
     std::string line;
     for(;;){
@@ -97,6 +115,10 @@ void saveJson(const std::string& k,std::string& path){
     auto ref=archiveName+"#"+k;
     if(path==ref)return;
     auto s=readJson(path);
+#ifdef REUSE_PREFIX
+    auto previous=offsets.find(k);
+    provisional.emplace_back(k,previous==offsets.end()?-1:previous->second);
+#endif
     offsets[k]=appendProof.tellp();
     appendProof<<k<<'\t'<<s<<std::endl;
     if(!appendProof||readJson(ref)!=s)throw std::runtime_error("journal write");

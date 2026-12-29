@@ -20,6 +20,9 @@ struct Memo {
     std::ofstream next;
     size_t hits=0, checked=0;
     explicit Memo(const std::string& out):path(out+"/lift.memo") {
+#ifdef REUSE_PREFIX
+        if(prefixCache.retained)return;
+#endif
         std::ifstream prev(path,std::ios::binary);
         std::string k;
         Record rec{};
@@ -50,11 +53,17 @@ struct Memo {
             r.sum=digest(v.fen,json,r.sign,r.nodes);
             ++checked;
         }
+#ifdef REUSE_PREFIX
+        if(prefixCache.retained)return r.sign;
+#endif
         next.write(k.c_str(),k.size()+1);
         next.write(reinterpret_cast<const char*>(&r),sizeof r);
         return r.sign;
     }
     void finish() {
+#ifdef REUSE_PREFIX
+        if(prefixCache.retained)return;
+#endif
         next.close();
         if(next) std::filesystem::rename(path+".tmp",path);
         std::cerr<<"memo hits "<<hits<<" replays "<<checked<<'\n';

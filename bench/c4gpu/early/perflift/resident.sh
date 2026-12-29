@@ -19,16 +19,22 @@ trap cleanup EXIT
 cd "$tmp"
 mkdir treesA treesB single.out resident.out
 patch -s -o resident.cpp "$p/lift-fast.cpp" "$p/resident.patch"
-if [[ ${INCREMENTAL:-0} == 1 ]];then
+if [[ ${INCREMENTAL:-0} == 1 || ${HOT:-0} == 1 ]];then
     patch -s "$tmp/resident.cpp" "$p/incremental.patch"
 fi
 flags=(-std=c++20 -O3 -fopenmp -I"$repo" -I"$p/.." -DLIFT_MAPPED -DLIFT_MEMO)
+if [[ ${HOT:-0} == 1 ]];then
+    patch -s resident.cpp "$p/hot.patch"
+    extra=(-DREUSE_PREFIX)
+else
+    extra=()
+fi
 if [[ $(uname -m) == aarch64 ]];then flags+=(-mcpu=native);fi
 if [[ ${SANITIZE:-0} == 1 ]];then
     flags+=(-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
 fi
 "${CXX:-g++}" "${flags[@]}" "$p/lift-fast.cpp" -l:libcrypto.so.3 -o single
-"${CXX:-g++}" "${flags[@]}" resident.cpp -l:libcrypto.so.3 -o resident
+"${CXX:-g++}" "${flags[@]}" "${extra[@]}" resident.cpp -l:libcrypto.so.3 -o resident
 "${CXX:-g++}" -std=c++20 -O2 "$repo/tests/replay.cpp" -o replay
 if [[ $# == 2 ]];then
     cmp "$first/seed" "$second/seed"

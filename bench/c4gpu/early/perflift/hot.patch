@@ -1,0 +1,67 @@
+--- incremental.cpp
++++ hot.cpp
+@@ -300,17 +300,43 @@
+     sort(paths.begin()+oldPaths,paths.end(),lessPath);
+     inplace_merge(paths.begin(),paths.begin()+oldPaths,paths.end(),lessPath);
+  }
+- for(auto [path,ptr]:sequence){
++ prefixCache.entries.resize(sequence.size());
++ size_t reusedDirect=0;
++ for(size_t i=0;i<sequence.size();++i){
++    auto [path,ptr]=sequence[i];
++    auto& prior=prefixCache.entries[i];
+     const auto& key=*path;
+     Value& v=*ptr;
+     string file;
+-    if(loose.contains(key))file=dir+"/"+key+".json";
+-    else{if(!offsets.count(key))continue;file=archiveName+"#"+key;}
++    if(loose.contains(key)){
++        prior={};
++        file=dir+"/"+key+".json";
++    }else{
++        auto hit=offsets.find(key);
++        if(hit==offsets.end())continue;
++        if(prior.sign && prior.offset==hit->second){
++            if(v.direct && v.sign!=prior.sign)throw runtime_error("outcome conflict");
++            if(!v.file.starts_with(archiveName) || v.file.size()!=archiveName.size()+1+key.size() ||
++               v.file[archiveName.size()]!='#' || !v.file.ends_with(key)){
++                v.file=archiveName+"#"+key;
++                v.changed=true;
++            }
++            v.cost=prior.cost;
++            v.sign=prior.sign;
++            v.direct=true;v.open=-1;
++            ++verified;++reusedDirect;
++            continue;
++        }
++        file=archiveName+"#"+key;
++    }
+     int sign;try{
+ #ifdef LIFT_MEMO
+         auto checked=memo.checked;
+         sign=memo.check(key,v,readJson(file));
+-        if(checked!=memo.checked)v.changed=true;
++        if(!prefixCache.retained || checked!=memo.checked)v.changed=true;
++        // A loose certificate is appended after the mapped range. Replay
++        // once more on its first mapped turn before caching its offset.
++        if(!loose.contains(key))prior={offsets.at(key),v.cost,sign};
+ #else
+         sign=replay(v,readJson(file));
+ #endif
+@@ -321,6 +347,7 @@
+     v.direct=true;v.open=-1;
+     v.file=move(file);v.sign=sign;++verified;
+  }
++ cerr<<"prefix bytes "<<prefixCache.checkedBytes<<" direct hits "<<reusedDirect<<'\n';
+  // All positions are now registered. Expansion writes only its own vertex.
+  exception_ptr failure;
+  auto expand=[&](Value& v){
+@@ -482,7 +509,7 @@
+     journal.close();
+     appendProof.close();
+     if(!appendProof)throw runtime_error("journal close");
+-    offsets.clear();
++    // The next resume validates the previous prefix before using offsets.
+ #ifdef LIFT_MAPPED
+     if(mappedJournal.bytes&&munmap(const_cast<char*>(mappedJournal.data),mappedJournal.bytes))
+         throw runtime_error("journal unmap");
