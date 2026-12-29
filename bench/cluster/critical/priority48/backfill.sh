@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Substitute for rank48 in the registered Kd8 queue only.
+set -euo pipefail
+dir=$(dirname "$0")
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+limit=$4
+[[ $limit =~ ^[1-9][0-9]*$ ]]
+: >"$tmp/extra"
+if ! "$dir/rank48.base" "$@" >"$tmp/base";then
+    : >"$tmp/base"
+fi
+if (( $(wc -l <"$tmp/base") < limit ));then
+    # Re-read only on underfill. Discard partial output on a refresh race.
+    if ! WIDE_EXIT=1 "$dir/forced-rank" "$@" >"$tmp/extra";then
+        : >"$tmp/extra"
+    fi
+fi
+awk -F'\t' -v cap="$limit" '
+    NF==2 && !keys[$1]++ && !fen[$2]++ {
+        print
+        if(++n==cap) exit
+    }
+    END{if(!n)exit 4}
+' "$tmp/base" "$tmp/extra"

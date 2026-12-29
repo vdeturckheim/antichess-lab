@@ -21,7 +21,12 @@ static int select_rows(int argc,char** argv){
         if(field(row,'\t')!="0")continue;
         field(row,'\t');
         auto degree=num(field(row,'\t'));
-        if(degree>=2)groups[path].degree=degree;
+#ifdef FORCE_PARENTS
+        if(degree==1)
+#else
+        if(degree>=2)
+#endif
+            groups[path].degree=degree;
     }
     string history=readAll(argv[3]),children=readAll(argv[2]);
     unordered_set<View> tried;
@@ -52,6 +57,10 @@ static int select_rows(int argc,char** argv){
             auto pos=line;
             auto path=field(pos,'\t');
             if(tried.contains(path))continue;
+#ifdef FORCE_PARENTS
+            // Pick the end of a forced run once. Both signs close a forced parent.
+            if(path.size()>216 || !c.open.contains(path) || groups.contains(path))continue;
+#endif
             auto p=anti::parse(string(pos));
             int drops=0;
             for(int i=0;i<10;i++){
@@ -61,10 +70,22 @@ static int select_rows(int argc,char** argv){
                 drops+=p.squares[m.to]!=0;
                 p=anti::play(p,m);
             }
+#ifdef DOUBLE_CAPTURE
+            // Test short AND nodes. Both replies must be covered for a loss.
+            if(drops || path.size()>216 || !c.open.contains(path))continue;
+            auto options=anti::legal(p);
+            if(options.count!=2 || !p.squares[options.items[0].to])continue;
+#else
             if(!drops&&open>3)continue;
+#endif
             int men=count_if(p.squares,p.squares+64,[](auto pc){return pc!=0;});
             // A partial group's only immediate closing sign is a mover loss.
             double benefit=complete?value:(1+2*c.depth(path,false))/(1+0.018*path.size());
+#ifdef FORCE_PARENTS
+            benefit=log1p(c.depth(path,true)+c.depth(path,false));
+            if(getenv("WIDE_EXIT"))
+                benefit+=0.25*anti::legal(p).count-0.15*path.size();
+#endif
             double score=benefit+2*drops-0.65*men-0.06*path.size();
             (complete?full:partial).emplace_back(-score,line);
         }
@@ -85,7 +106,11 @@ static int select_rows(int argc,char** argv){
             ++n;
         }
     };
+#ifdef DOUBLE_CAPTURE
+    emit(partial,limit,true);
+#else
     emit(partial,reserve,true);
+#endif
     auto rescued=n;
     emit(full,limit,false);
     cerr<<"selected "<<n<<" partial "<<rescued<<'\n';
