@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After 7...h5 both orders of [Kf2 and Rg1 around 9...Nh6](bishop/lab/nh6/rg1/) give White 21 verified wins against 26 replies. Both rule engines replayed the same three graphs and 18 short trees under both histories.
+
 * After 7...h5 8.Nxf7 Kxf7 9.Kf2 Nh6 in the 3.b6 line, [Black beats 21 of 25 White moves](bishop/lab/nh6/). A separate [check of the 3.a4 line](armsprint/g5/nf7/cd6/) ruled out four of nine proposed Black captures under 15...cxd6.
 
 * Under 3.b6 cxb6 in the g5 line, [White can avoid defeat against both 7...Qc7 and 7...Qc8](bishop/lab/rook/). Choosing 18.Rxd2 leads to two finite winning graphs and a 450-byte safety policy. Both checkers replayed the proof under all four move orders. This leaves six of 21 Black moves without a win or a safety strategy for White.
