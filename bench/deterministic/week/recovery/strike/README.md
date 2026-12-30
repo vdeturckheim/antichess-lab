@@ -1,6 +1,6 @@
 # Running the remaining knight and queen lines
 
-**[17.Kd1 is a verified Black win](kd1/) by 17...Rf3.** This raises the count after 16...Kxe7 to 9/11. The proposed line through 8.c5 still needs **17.d3** and **17.f3 Rxf3 18.gxf3**. One [promotion in the 17.f3 line](f3/) has exactly one non-losing choice. This result applies only to that sideline. The following replay joins the new certificate to the earlier 8.c5 work and checks both remaining histories.
+**[17.Kd1 is a verified Black win](kd1/) by 17...Rf3.** This raises the count after 16...Kxe7 to 9/11. A [second extractor](../prefix/) also verified the difficult 24.Kc2 subproof. The proposed line through 8.c5 still needs **[17.d3](d3/)** and **17.f3 Rxf3 18.gxf3**. One [promotion in the 17.f3 line](f3/) has exactly one non-losing choice. This result applies only to that sideline. The following replay joins the new certificate to the earlier 8.c5 work and checks both remaining histories.
 
 ```sh
 p=bench/deterministic/week/recovery
