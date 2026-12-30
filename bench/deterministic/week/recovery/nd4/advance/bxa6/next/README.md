@@ -1,5 +1,7 @@
 # Two knight moves rule out 9...f6 as a Black win
 
+[Further analysis of 9...Qa8](../qa8/) rules out one Black choice each after 10.g3 and 10.Na3.
+
 **White can prevent defeat with either 10.Nh3 or 10.Nf3.** These are
 non-loss certificates. White might still win. Neither an exact draw
 nor the outcome of 2.d4 follows from this result.

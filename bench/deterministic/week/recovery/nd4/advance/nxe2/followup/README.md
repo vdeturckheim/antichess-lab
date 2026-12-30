@@ -1,5 +1,7 @@
 # The knight retreat after 7...Nf6
 
+[Two White strategies against 9...Rb8](../rebut/) leave 9...Bh3 as the only unresolved move in that subline.
+
 **6.Qxe8 remains open.** This experiment follows **1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 Nd4 5.Qxd7 Nxe2 6.Qxe8 Nxg1 7.Qxd8**. The [parent study](../) had three Black wins against White's other seventh moves and White wins against 11 possible Black replies to 7.Qxd8.
 
 We tested every White capture after each of the remaining 12 Black choices. Across 59 resulting positions we verified 27 Black wins. **7...Nf6** covered four of five White moves, the highest proportion. On the next turn every Black continuation except a retreat to g8 has a White refutation.

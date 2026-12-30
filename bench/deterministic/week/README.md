@@ -4,7 +4,13 @@
 
 ## What changed at the latest checkpoint
 
-* A [combined strategy for 2.d4](recovery/nd4/advance/joint/) has 175 unresolved histories across 73 full FENs. Direct CPU and GPU runs settled none of the initial 74 targets. Splitting two levels deeper and searching the last replies produced a 503,151-node Black win after 14.Bg2. Both original move orders passed verification.
+* On [2.Qa4 d5](recovery/qa4-pivot/), all three White captures lead to two boards under the chosen strategy. On each, Black has verified wins against 18 of 19 moves. Both 5.g4 lines remain open.
+* In 2.d4 the [updated Black choices](recovery/nd4/advance/joint/fork/) and the [new 16.Rxa6 proof](recovery/nd4/advance/joint/rook/) leave **56 histories and 25 full FENs**. Composing the proof back to 10.Kd2 succeeded in both move orders. [Two White moves against 9...Qa8](recovery/nd4/advance/bxa6/qa8/) now have only one possible winning Black reply apiece.
+* In [a 2.Qc2 subline](recovery/nd4/advance/nxe2/rebut/), White wins against 17 of 18 replies to 9.Qxc7. Only 9...Bh3 remains open in that line.
+
+## Earlier comparisons
+
+* A [combined strategy for 2.d4](recovery/nd4/advance/joint/) had 175 unresolved histories across 73 full FENs. Direct CPU and GPU runs settled none of the initial 74 targets. Splitting two levels deeper and searching the last replies produced a 503,151-node Black win after 14.Bg2. Both original move orders passed verification.
 * In [2.Qc2](recovery/nd4/advance/nxe2/), six Black replies were refuted across the six open White choices after 5...Nxe2. In a separate [19.g5 line](recovery/strike/ten-g3/e5/ka5/g5-replies/), White has wins against 18 of the 26 Black responses. Both opening branches remain unresolved.
 * [Testing all CUDA candidates at a shallow budget](alternatives/sweep/) produced 1,800 verified parent results for the requested color versus 194 from [rotating the first 300](alternatives/rotation/). Counts include repeats across tests. The deeper experiment proved no tracked branch root.
 
