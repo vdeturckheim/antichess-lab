@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In [2.b4 Nxb4 3.Qa4](alternatives/bc6/joint/), two complete White strategies against **8...c6** bring 7.e3 to **13/16** and 7.c5 to **11/15** after ...Rxd2 8.Kxd2. [Six times the search budget](calibration-comparison/deep/) still favors testing 2.b4. Black's most promising quiet defense in this comparison is ...c6. This result concerns a search score, with no proof at the opening.
+* After 2.g4, [Black wins against 15.Kc3](recovery/g4-revisit/c5/) on two different rook sacrifices. The two histories share a 7,631,862-state proof. [Twelve other results](recovery/g4-revisit/c5/siblings/) bring coverage to 5/21 and 9/21 respectively.
 * [Paired searches across 58 positions](calibration-comparison/) favor trying **2.b4 for White after 1...Nc6**. Black should also try **1...c6 and 1...g6**. The four comparable Black controls are too few for win probabilities. Some controls rely on external labels.
 * After 2.Qc2, [White beats 21...a5](recovery/qc2-revisit/) in one 10.e4 line and [19...a6](recovery/qc2-revisit/bxa6/) in the other. The first result includes a proof against promotion to king that carries over to 140 histories.
 * Under 2.d4, [12...Bd7](alternatives/d5/bd7/) gained twelve checked White continuations per move order. All four targeted positions remain open.
