@@ -1,5 +1,7 @@
 # Why 14...Ng7 cannot win for Black
 
+**[White can avoid defeat four plies earlier](other/)** against 12...g5 and also against 12...Nd6 and 12...Nf6. Both capture orders passed independent replay.
+
 In the [2.Qb3 investigation](../), White can avoid defeat after **14...Ng7**. This rules out the proposed winning strategy through this position. The proof leaves open whether White can force a win. Black has other choices before move 14 and other moves on move 14.
 
 ```text

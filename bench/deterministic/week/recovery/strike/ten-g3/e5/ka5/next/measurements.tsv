@@ -1,0 +1,6 @@
+stage	status	step_limit	guide_steps	wall_seconds	user_seconds	peak_rss_kib
+sparse_dtz	2	68000000	68000001	88.62	88.27	1665664
+supplemented_dtz	0	48000000	17524497	80.4	79.92	2096832
+regenerate_and_compare	0	48000000	17524497	77.77	77.47	2104384
+array_six_histories	0	-	-	37	36.87	1003712
+bitboard_six_histories	0	-	-	173.41	173.00	1400768
