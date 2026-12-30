@@ -1,0 +1,20 @@
+PASS prefix repeat, side, pawn reset, en passant
+PASS repeat control and 150 checked Black trees
+23845	10905	1738
+1175245	748187	4365
+14625	6264	907
+6805	2906	409
+4492	1808	261
+45186	20695	1606
+10295	4293	754
+states 1202314 gaps 0
+states 1378538 gaps 14
+states 79746 gaps 12
+PASS Black wins 10.Na3. The 5.Nf3 plan has 14 pending positions.
+PASS 16/18 Black wins after 16...f5. 17.Ke2 and 17.b5 remain open.
+1569064	969848	18084
+7832	3490	505
+280	28	20
+states 1630645 gaps 11
+PASS 11/14, 15/17 and 7/14 Black wins on target 8
+PASS target 9 Black wins after 22.a3 in both orders, 11 unresolved positions

@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Checking for repetitions before the search root](routes/merge/nf3/next/) changed 18...Kb7 to 18...a6 at the same search budget. Both verifiers accepted 150 trees in the new run and none in the original. Seven of 14 replies to 18...a6 are now checked.
+
 * [3.b6 with different plans for the two captures](b6/mixed/) has 122 verified White wins around five unresolved positions. It tests whether 2...d6 can force a Black win.
 
 * [White wins in two rook move orders](routes/merge/rook/) invalidate a line proposed for Black after 5.f3 and 7.exf3. Five of seven replies are now checked across two different White moves. One reply remains for each.
