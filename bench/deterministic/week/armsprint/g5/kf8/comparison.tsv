@@ -1,0 +1,3 @@
+mode	steps	plans	states	decisions	internal_us	finish_s	user_s	peak_kib	exit	array_s	user_s_array	peak_kib_array	exit_array	bits_s	user_s_bits	peak_kib_bits	exit_bits
+control	25319278	24719803	8175276	5042231	94666313	94.91	93.31	1247872	0	9.60	9.50	1629888	0	3.45	3.41	752000	0
+using	12699317	12202159	8175145	5042155	37240384	37.47	37.31	886656	0	11.29	10.98	1628160	0	3.94	3.49	745728	0

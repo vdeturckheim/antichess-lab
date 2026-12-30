@@ -24,6 +24,10 @@ There is no reliable favorite for 1.c4 as a whole. The [larger search comparison
 
 For 1...Nc6 2.b4, one [candidate route](../bench/deterministic/week/alternatives/bc6/bridge/) needs wins against 8...b5 and 8...c5. Both can reach a promotion on b8 in a particular continuation. After 25.axb8=K the [verified strategy against 25...h5](../bench/deterministic/week/alternatives/bc6/overlap/ne7/king/h5/assemble/) covers 38,317,136 states. It leaves [ten other Black defenses](../bench/deterministic/week/alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/remaining) at that promotion alone. Earlier alternatives on both routes also need coverage.
 
+## A refuted Black plan under 3.a4
+
+After 1.c4 b5 2.cxb5 d6 3.a4 Nc6, the [forced route through 9.Rxh2](../bench/deterministic/week/armsprint/nh6/) makes 9...g5 an important test. In one continuation after 10.Bh3, White beats **15...Rd8** with **16.Kd1**. The [11,355,961-state strategy](../bench/deterministic/week/armsprint/g5/rd8/) passes replay after either 14.Ke1 or 14.Ke3. Its last missing branch was [19.Rxb1 Kf6 20.e4](../bench/deterministic/week/armsprint/g5/kf6/). Black has thirteen legal choices after 15.Kxd2. This excludes one plan and leaves 9...g5 open.
+
 ## A separate test after 2...Na6
 
 After 1.c4 b5 2.cxb5 Na6 3.bxa6 Bxa6 4.e3 Bxf1 5.Kxf1 e6 6.b4 Bxb4, Black wins against 7.Na3, 7.Bb2, 7.Ba3, 7.d4 and 7.e4. The [game study and replay files](../book/long/) leave the other 23 seventh moves unclassified. The [annotated game](../book/long/c4.md) includes both recaptures after 7.Ba3 Bxd2. This changes no first-reply counts.
