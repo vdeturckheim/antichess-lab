@@ -13,6 +13,8 @@ The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 
 
 Only a proof spanning a whole second move can change the 15/22 count.
 
+The [unfinished-state sharing trial](share/) reproduced 2.a3 in one DFPN run. Under 2.Qc2 f5 3.Qxf5 b5 it covers four White choices and leaves 4.Qxb5. The [later Qa4 work](bxc6/) extends a White line to 12 of 17 replies after 9.bxc6. A [second b4 strategy](bc6/) tests whether White can force Black to capture on every turn.
+
 ## A strategy that took three searches
 
 After 1.c4 Nc6 2.a3, Black offers a knight on b4. White must capture with 3.axb4. The pawn's departure from the a-file makes it possible to offer a rook, so Black answers **3...c5**. White has several captures and the strategy must cover every one. One continuation begins 4.Rxa7 Rxa7 5.bxc5 Qb6.
