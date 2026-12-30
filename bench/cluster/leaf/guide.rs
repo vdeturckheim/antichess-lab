@@ -15,8 +15,7 @@ pub extern "C" fn load_tables() -> usize {
 }
 
 // Safety: caller passes 64 square bytes valid for the duration of this call.
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn probe(board: *const u8, turn: i32, ep: i32) -> i32 {
+unsafe fn decode(board: *const u8, turn: i32, ep: i32) -> Option<Antichess> {
     let mut s = Setup::empty();
     s.turn = if turn == 0 {
         Color::White
@@ -33,9 +32,7 @@ pub unsafe extern "C" fn probe(board: *const u8, turn: i32, ep: i32) -> i32 {
         if c == 0 {
             continue;
         }
-        let Some(role) = Role::from_char(" pnbrqk".as_bytes()[(c & 7) as usize] as char) else {
-            return 0;
-        };
+        let role = Role::from_char(*b" pnbrqk".get((c & 7) as usize)? as char)?;
         s.board.set_piece_at(
             Square::new(i as u32),
             role.of(if c & 8 == 0 {
@@ -45,7 +42,26 @@ pub unsafe extern "C" fn probe(board: *const u8, turn: i32, ep: i32) -> i32 {
             }),
         );
     }
-    let Ok(pos) = Antichess::from_setup(s, CastlingMode::Standard) else {
+    Antichess::from_setup(s, CastlingMode::Standard).ok()
+}
+
+// Safety: caller passes the same 64-square representation as probe.
+// Zero means there is no usable distance estimate.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn measure(board: *const u8, turn: i32, ep: i32) -> i32 {
+    let Some(pos) = (unsafe { decode(board, turn, ep) }) else {
+        return 0;
+    };
+    TB.get()
+        .unwrap()
+        .probe_dtz(&pos)
+        .map_or(0, |v| v.ignore_rounding().0)
+}
+
+// Safety: caller passes 64 square bytes valid for the duration of this call.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn probe(board: *const u8, turn: i32, ep: i32) -> i32 {
+    let Some(pos) = (unsafe { decode(board, turn, ep) }) else {
         return 0;
     };
     match TB.get().unwrap().probe_wdl_after_zeroing(&pos) {
