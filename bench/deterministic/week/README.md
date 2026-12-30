@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In an [order-balanced 3.a3 test](final/a3/race/) a CPU scheduling change brought mean time to verified proof to 52.77 s. One CUDA batch plus CPU repair averaged 53.76 s. Both succeeded in all eight repeats per method. This one solved branch gives no clear hardware winner.
+
 * A fresh run [reproduced 3.a3 in 80.43 seconds](final/a3/siblings/) with both checks. Starting the same way on each of the nine remaining moves used 13.32 billion expansions without resolving another third move. A short time on the solved example gives no reliable forecast for the rest.
 
 * [Testing the same 5...Qd7 tactic](final/a3/transfer/other/) led to White wins on the 3.b3, 3.Qc2 and 3.Na3 lines. In the 3.f4 line Black wins after 5.Nxg5 Qd7, but 5.fxg5 is another legal capture. All four third moves remain open.
