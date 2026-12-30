@@ -6,15 +6,19 @@
 
 ## What changed at the latest checkpoint
 
+* After 6.h3 in the 3.Qa4 plan, [Black must play 8...Qa8 to have any chance of winning](routes/shallow/h3/). All fifteen alternatives lose after either capture order. Nine of thirteen replies to 9.Rxa8 have checked White wins in this first set.
+
+* With [26.Rf4 in the c6 line](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rook4/), five alternatives to 28...g2 each left more White replies open at the test budget. Black wins against 30.h6 on one king promotion line.
+
 * White [wins against 18...c5 with a king promotion](alternatives/bc6/capture/) in the 1...Nc6 line. The four other promotions lose. The winning continuation survived an en passant and clock difference in a second move order. Only 18...Kf7 remains after 18.fxe3.
 
 * The two [13.Bh3 histories](routes/shallow/bishop/) in the 3.Qa4 plan now lead to different tests. In one, Black has 19 of 22 wins at move 15. In the other, White refutes 10 of 13 Black choices after 15.Nxa3.
 
-* In the 1...c6 line, [26.Kc3 loses to 26...Bxc1 27.Rxc1 Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rg1/). Both engines checked 7,882,454 states, covering all 29 replies to 27...Rg8. The three other recaptures still require proof.
+* In the 1...c6 line, [26.Kc3 loses to 26...Bxc1 27.Rxc1 Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rg1/). Both engines checked 7,882,454 states, covering all 29 replies to 27...Rg8. Three related positions remain open, one after 26.Kc2 and two after 26.Rf4.
 
 * A [Black strategy against 3.Qa4](routes/shallow/) uses 3...Nc6. Seven histories remain open in this plan, all on White’s 13th move. The two occurrences of 13.Bh3 require separate proofs.
 
-* [Black wins after 29.Kc2 and 29.Ra1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/) in the 1...c6 line. Both wins use bishop promotion. After 28.Rh2 gxh2, 18 of 19 White replies lose. Only 29.Rg1 remains to check.
+* [Black wins after 29.Kc2 and 29.Ra1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/) in the 1...c6 line. Both wins use bishop promotion. These brought coverage to 18 of 19. The later 26.Kc3 proof includes the last reply, 29.Rg1.
 
 * [Replaying other opening proofs](alternatives/import/) covers 12 of 21 replies to 1.c4 g6 2.g4 and 11 of 20 replies to 1.c4 Nh6 2.g3. Three of the 23 wins escaped the direct search at the test budget.
 
