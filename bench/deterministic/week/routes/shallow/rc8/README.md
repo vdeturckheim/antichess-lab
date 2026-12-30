@@ -1,6 +1,6 @@
-# Two gaps in a White strategy against 7...Rc8
+# Before the last two replies to 17.Kxf2 closed
 
-**7...Rc8 is open.** This study follows the [two capture orders after 3.Qa4](../a6/). Under the 3...Na6 history, the following White strategy handles all but two Black replies. Black might have a defense in either gap. White might also have a different winning strategy.
+**[White wins against 7...Rc8](complete/).** This study records the earlier partial strategy under the 3...Na6 history. The complete certificate covers [both capture orders after 3.Qa4](../a6/).
 
 ```text
 1.c4 b5 2.cxb5 d6 3.Qa4 Na6 4.Qxa6 Bxa6 5.bxa6 Qb8

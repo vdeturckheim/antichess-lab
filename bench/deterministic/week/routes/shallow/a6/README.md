@@ -5,7 +5,7 @@ These are two ways into the same position after **1.c4 b5 2.cxb5 d6 3.Qa4**.
 * 3...Na6 4.Qxa6 Bxa6 5.bxa6 Qb8 6.b3 Qxb3 7.axb3
 * 3...Ba6 4.Qxa6 Nxa6 5.bxa6 Qb8 6.b3 Qxb3 7.axb3
 
-White can beat **12 of 18** Black moves here. Both independent verifiers accepted all twelve strategies under both full histories. The six remaining candidates are **7...Rc8, ...c5, ...Kd7, ...Kd8, ...f6 and ...h6**.
+At this checkpoint, White had verified strategies against **12 of 18** Black moves under both histories. [Two further wins against 7...Rc8 and ...h6](../rc8/complete/) bring the count to 14. Black still has four candidates here, 7...c5, ...Kd7, ...Kd8 and ...f6.
 
 | White response | Black moves it defeats |
 |---|---|

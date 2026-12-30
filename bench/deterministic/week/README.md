@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [8.Nf3 defeats 7...Rc8 and 7...h6](routes/shallow/rc8/complete/) under both capture orders. White now beats 14 of 18 replies after 7.axb3. This does not change the four verified wins at move one.
+
 * [Two remaining replies in the 7...Rc8 strategy](routes/shallow/rc8/) after verifying 17...Rf7 18.exf7 under both capture orders. The new merger assembled a complete 10.65-million-state benchmark about four times faster and preserved every output byte.
 
 * [White beats twelve of eighteen choices after 7.axb3](routes/shallow/a6/). In the 7...Kd7 line, 8.Na3 Kc8 loses to 9.Nb5. Against 8...Kc6 three White replies remain open.
