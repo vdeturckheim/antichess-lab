@@ -8,7 +8,7 @@ In the first [10.e4 strategy](../ten4/) under **1.c4 Nc6 2.Qc2**, White wins aga
 | a5 | White wins with 22.Rb1 |
 | a6, Rc8, c5, c6 | Unresolved here |
 
-Both capture orders on move 14 pass replay. The first is 14.cxd5 exd5 15.exd5 and the second is 14.exd5 exd5 15.cxd5. The checks keep each opening history through the en passant capture 20.fxg6. A [separate certificate](bxa6/) covers 20.Bxa6 in the other 10.e4 strategy.
+Both capture orders on move 14 pass replay. The first is 14.cxd5 exd5 15.exd5 and the second is 14.exd5 exd5 15.cxd5. The checks keep each opening history through the en passant capture 20.fxg6. In the other 10.e4 strategy White beats [all four single pawn advances](bishop/), including [19...a6 20.Bxa6](bxa6/). The four double steps remain open.
 
 ## Steering the pawns
 
