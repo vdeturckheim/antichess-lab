@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [10.Na3 loses under 5.Nf3](routes/merge/nf3/) in the 3.Qc2 line. Joining 65 prior wins to two new ones removes two of 16 unresolved positions in that plan.
+
 * In the separate 1...c6 line, [28.Rg4 Rxg4](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rh2/) is a verified Black win covering 6,588,734 states. White has just 28.Rh2 left to test after 27...Rg8.
 
 * White can [avoid defeat by promoting to a bishop](routes/merge/promote/) at 14.fxg8=B in the 3.Qa4 line. This rules out 13...Rg8 for a Black proof in that strategy. All eight replies are checked, six as White wins and two with White safety certificates.
