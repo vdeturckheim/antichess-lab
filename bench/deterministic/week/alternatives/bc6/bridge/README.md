@@ -17,6 +17,8 @@ Other Black answers to 1.c4 require their own strategies.
 | 7.e3 | 2 | Rxb1 | Rxd2 |
 | 8.Kxd2 | 16 | b6, c6, d5, d6, e5, e6, f5, f6, g5, g6, h5, h6, Nf6, Nh6 | b5, c5 |
 
+[Both routes](../overlap/) can reach a common position on move eleven. The checked wins cover 9 of 19 replies there. Against 11...e5, the continuation 12.Na3 needs only 12...Qg5.
+
 ## What the checks establish
 
 1. The two engines replay the [sweep](../sweep.tsv.gz) wins after
