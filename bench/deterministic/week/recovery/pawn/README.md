@@ -1,6 +1,6 @@
 # Testing the two shortest routes to a 2.Qc2 certificate
 
-**Neither route has a verdict.** In the most advanced line, Black can beat four of White’s five captures on move six. Two of White’s four captures on move seven still need an answer. We ruled out **7.Qxe8 Qxa2** with a [complete White strategy](qxa2/). The seven unresolved second moves after 1...Nc6 are unchanged.
+**Neither route has a verdict.** In the most advanced line, Black can beat four of White’s five captures on move six. Two of White’s four captures on move seven still need an answer. We ruled out both [7...Qxa2](qxa2/) and [7...Qxd2](kd2/) after **7.Qxe8**. [7...Qxg2](last/) remains open. The seven unresolved second moves after 1...Nc6 are unchanged.
 
 These tests extend the [two single-target plans](../FINISH.md). Start at **1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5**. We generated legal continuations from the initial position. Every certificate must replay at its full history. Counts below apply to this set of certificates. They are lower bounds on what may be provable.
 
@@ -19,11 +19,11 @@ These tests extend the [two single-target plans](../FINISH.md). Start at **1.c4 
 | After 7.Qxe8 Qxd2 | 4/6 | 8.Nxd2, 8.Kxd2 |
 | After 7.Qxe8 Qxg2 | 1/4 | 8.Bxg2, 8.Qxf8, 8.Qxc8 |
 
-In particular, the 53,397-node certificate after **6.Qxd5** wins for Black. Black has to play 6...Qxd5, then White must take with the pawn. In the parallel line starting with **6.cxd5**, the queen is still on c6, so White can capture in four ways after 6...Qxd5. The two decisions on move seven both matter. For each of them, just one of Black’s three replies needs to work.
+In particular, the 53,397-node certificate after **6.Qxd5** wins for Black. Black has to play 6...Qxd5, then White must take with the pawn. In the parallel line starting with **6.cxd5**, the queen is still on c6, so White can capture in four ways after 6...Qxd5. The two decisions on move seven both matter. For each of them, just one of Black’s three replies needs to work. After 7.Qxe8 two replies have been ruled out.
 
 ### A tempting line fails
 
-After **7.Qxe8 Qxa2 8.Rxa2**, White beats **all 20 Black moves**. Our first follow-up covered 19 replies. For the last one, **8...Bh3**, [18.Nc3](nc3/) replaced the earlier plan and allowed us to assemble a verified strategy. The [follow-up tests on 7...Qxd2 and 7...Qxg2](other/) still leave both replies open. In particular 8...e5 loses to **9.Qxe5**, a checked [86,266-node strategy](later/e5.gz). The [8...g5 refutation](later/g5.gz) has 472,943 nodes. Both [the e5 search](e5/regenerate.sh) and [the g5 search](g5/regenerate.sh) reproduced the exact certificates in new runs. The first pass had only ten White wins including the bishop refutation. After 7.Qxe8 Qxd2 8.Kxd2 we verified White wins against 13 of 20 replies. The alternate 7.Qxc7 Qxa2 8.Rxa2 leaves a different board, where the same archive covers eight of 21 choices.
+After **7.Qxe8 Qxa2 8.Rxa2**, White beats **all 20 Black moves**. Our first follow-up covered 19 replies. For the last one, **8...Bh3**, [18.Nc3](nc3/) replaced the earlier plan and allowed us to assemble a verified strategy. The [first tests on 7...Qxd2 and 7...Qxg2](other/) left both open. The later [8.Kxd2 proof](kd2/) covers all 20 Black responses after 7...Qxd2. In particular 8...e5 loses to **9.Qxe5**, a checked [86,266-node strategy](later/e5.gz). The [8...g5 refutation](later/g5.gz) has 472,943 nodes. Both [the e5 search](e5/regenerate.sh) and [the g5 search](g5/regenerate.sh) reproduced the exact certificates in new runs. The first pass had only ten White wins including the bishop refutation. After 7.Qxe8 Qxd2 8.Kxd2 we verified White wins against 13 of 20 replies. The alternate 7.Qxc7 Qxa2 8.Rxa2 leaves a different board, where the same archive covers eight of 21 choices.
 
 The move **8...Bd7** looked promising with four Black wins in five replies. **9.Qxe7 wins for White.** Taking the White queen with the bishop loses in a 28-node tree. Taking with the knight leads to 10.Rxa7 Rxa7 11.g4 Bxg4 12.Na3. The two capture orders 12...Bxe2 13.Nxe2 Rxa3 14.bxa3 and 12...Rxa3 13.bxa3 Bxe2 14.Nxe2 reach the same board. The [8,828-node tree](bd7.gz) covers both orders. [bishop.sh](bishop.sh) reproduces it byte for byte with shared CPU DFPN and legal composition.
 

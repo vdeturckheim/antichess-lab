@@ -1,6 +1,6 @@
 # What survives an incomplete CUDA proof search?
 
-The [complete 7...Qxa2 refutation](pawn/qxa2/) eliminates one Black continuation in the pawn line. The [new trials](pawn/other/) cover the two remaining replies to 7.Qxe8. [Pooling outstanding histories](pool/) describes the asynchronous GPU worker, its two pilots and independent replay.
+After 7.Qxe8, [7...Qxa2](pawn/qxa2/) and [7...Qxd2](pawn/kd2/) both lose for Black. The [remaining 7...Qxg2 investigation](pawn/last/) assembles these proofs at their common parent. [Pooling outstanding histories](pool/) describes the asynchronous GPU worker, its two pilots and independent replay.
 
 **1.c4 remains open.** We recovered 23 independently checked subtrees from seven unfinished CUDA searches. Adding those subtrees to a fixed set of follow-up proofs allowed the assembler to verify 283 ancestors, up from 257. The gain includes a new copy of a known line after 2.Qa4. No new White second move was settled. The [opening count](../alternatives/) remains 15 of 22 after 1...Nc6.
 

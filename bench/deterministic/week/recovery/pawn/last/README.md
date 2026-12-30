@@ -1,0 +1,57 @@
+# 7...Qxg2 is Black's remaining chance in this line
+
+After **1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 d6 5.Qxc6 d5 6.cxd5 Qxd5 7.Qxe8** Black has three compulsory captures. White wins against [7...Qxa2](../qxa2/) and [7...Qxd2](../kd2/). The third, **7...Qxg2**, remains open. If White wins there, 5...d5 fails as a Black winning strategy against 5.Qxc6. A Black win there would still leave 7.Qxc7 to prove. Other Black choices at earlier moves remain available.
+
+The [assembler](assemble.sh) replays the full history, verifies both White certificates with two CPU checkers, and regenerates all Black choices. On the initial files it visits 546,278 distinct states before reporting a single gap. An open assembly emits no certificate. To extend it, append pairs of manifest and directory arguments with verified White strategies under the gap. Only a complete root passing both checks earns `WHITE_WIN`.
+
+## After 7...Qxg2
+
+Black already beats 8.Qxe7. White needs one win among **8.Qxc8, 8.Qxf8 and 8.Bxg2** to refute this line. The following trials used the four occupied GB10 machines and full histories. The target counts include repeated calls and book hits.
+
+| Run | Scope | Targets | Reused | Verified union |
+|---|---|---:|---:|---:|
+| finalwave | All three choices, quiet depth one, ply limit eight | 33,615 | 0 | 19,936 |
+| finaltwo | Previously open continuations and intermediate positions | 11,360 | 0 | 2,701 |
+| xcw | Five remaining Black replies to 8.Qxc8 and their immediate continuations | 21 | 5 | 5 |
+
+The two GPU passes used 940,000 and 3,900,000 slots. The retry used CPU and CUDA concurrently at 80 million slots and two CPU processes per worker. It resolved none of the 16 uncached targets. The [job archives](trials/) contain exact histories and the per-rank measurements in the [same format as the previous trial](../other/). We retain 10,399 checked rows under 8.Qxc8, including the 27-node win against 8...Qxg1. These support a separate White-directed checkpoint. The eighth move remains unresolved.
+
+### A proof that transfers
+
+The following two orders reach the same board with the same clock.
+
+- 8.Bxg2 c6 9.Qxc8 Rxc8
+- 8.Qxc8 Rxc8 9.Bxg2 c6
+
+[transfer.sh](transfer.sh) starts from the 6,024-node strategy for the first order after ...c6. It matches the interior board, regenerates the strategy at the other history and checks both prefixes. The new tree has 6,022 visits, compared to 6,984 in an independently found tree. Both win for White. This substitution was imported into the running book after checkpoint initialization.
+
+## Reproduction
+
+Use the [week build](../../../README.md) on Linux and fresh output directories. If the White checker tools already exist, skip their build.
+
+```sh
+p=bench/deterministic/week/recovery/pawn
+b=$PWD/build/white-dag
+w=$PWD/build/cluster-bin
+bash "$p/nh4/build.sh" "$w" "$b"
+bash "$p/last/assemble.sh" "$b" build/after-qxe8
+bash "$p/last/transfer.sh" "$w" "$b" build/c6
+bash "$p/last/prepare.sh" "$w" build/xc8
+"$w/book" build/xc8/checked.db add <build/c6/swapped
+```
+
+For live searches, configure the [resident worker](../../README.md). The White checkpoint uses rank 0. In the supervisor the opposite side gets every fifth attempt. An unset PRIMARY_SIDE retains Black as the primary side.
+
+```sh
+PRIMARY_SIDE=white bash "$p/../campaign.sh" "$w" "$owner" build/xc8 0 "$end"
+```
+
+To repeat the three trials with the [cluster command](../../../bridge/CLUSTER.md), use fresh run names. The SQLite book grows with use, so later hits can differ.
+
+```sh
+q=xc2c4b8c6d1c2f7f5c2f5b7b5f5b5
+for n in finalwave finaltwo xcw; do gzip -dc "$p/last/trials/$n.gz" >"$n.jobs"; done
+./proof --engine cuda --run first-new --slots 940000 --targets finalwave.jobs white "$q"
+./proof --engine cuda --run second-new --slots 3900000 --targets finaltwo.jobs white "$q"
+./proof --engine parallel --threads 2 --run retry-new --slots 80000000 --targets xcw.jobs white "$q"
+```

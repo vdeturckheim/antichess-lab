@@ -95,8 +95,11 @@ attempt(){
     touch timeline
     wave=$((1+$(wc -l <timeline)))
     export wave
-    mode=black
-    if ((wave%5==0));then mode=white;fi
+    case ${PRIMARY_SIDE:-black} in
+        black) mode=black;if ((wave%5==0));then mode=white;fi;;
+        white) mode=white;if ((wave%5==0));then mode=black;fi;;
+        *) echo 'Invalid PRIMARY_SIDE' >&2;return 2;;
+    esac
     cap=${budgets[(wave-1)%4]}
     profile=${profiles[(wave-1)%4]}
     export SCOUT_POLICY=${policies[(wave-1)%4]}
@@ -107,7 +110,7 @@ attempt(){
         for s in 4 3 2 1;do
             if [[ -s $s/win.tsv ]];then publish "$s/win.tsv";return;fi
             if [[ -s $s/report && -s $s/graph ]];then
-                cp "$s/graph" black.plan
+                cp "$s/graph" "$mode.plan"
                 break
             fi
         done
