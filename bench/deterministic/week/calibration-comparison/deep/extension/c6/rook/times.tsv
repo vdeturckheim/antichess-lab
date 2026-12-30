@@ -1,0 +1,9 @@
+stage	wall_seconds	peak_KiB
+guide	0.23	32064
+assembly	0.13	7680
+bits	0.03	2560
+check	0.02	2560
+end-verify-dag-bits	0.00	5120
+end-verify-dag	0.00	5120
+verify-dag-bits	0.07	7680
+verify-dag	0.05	7680
