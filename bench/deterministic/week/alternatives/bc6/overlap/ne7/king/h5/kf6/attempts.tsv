@@ -1,0 +1,5 @@
+series	budget	steps	restored_choices	last_choices	wall_s	user_s	max_rss_kib	status
+pooled	68100000	58203658	0	8735732	321.64	315.72	5709120	no-continuation
+add-single-promotions	71000000	395604	8735732	8742851	16.38	15.96	1558848	missing-table
+add-double-promotions	71000000	71000001	8742851	8967986	183.85	164.34	5541312	budget
+fresh-DTZ	12500000	12500001	0	1323676	44.11	41.90	1193152	budget
