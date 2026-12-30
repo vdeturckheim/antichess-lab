@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the 1...c6 line, [26.Kc3 loses to 26...Bxc1 27.Rxc1 Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rg1/). Both engines checked 7,882,454 states, covering all 29 replies to 27...Rg8. The three other recaptures still require proof.
+
 * A [Black strategy against 3.Qa4](routes/shallow/) uses 3...Nc6. Seven histories remain open in this plan, all on White’s 13th move. The two occurrences of 13.Bh3 require separate proofs.
 
 * [Black wins after 29.Kc2 and 29.Ra1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/) in the 1...c6 line. Both wins use bishop promotion. After 28.Rh2 gxh2, 18 of 19 White replies lose. Only 29.Rg1 remains to check.
