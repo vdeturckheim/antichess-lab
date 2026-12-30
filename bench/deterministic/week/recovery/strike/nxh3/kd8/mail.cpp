@@ -1,5 +1,5 @@
-// Breadth-first White non-loss policy, mailbox implementation.
-// A legal move index selects a single White response. Black has all moves.
+// Breadth-first non-loss policy, mailbox implementation.
+// A legal move index selects a single response. The opponent has all moves.
 #define ANTICHESS_CHECK_LIBRARY
 #include "bench/deterministic/check.cpp"
 #include <queue>
@@ -44,7 +44,8 @@ string orbit(const Position& p){
 void expect(bool p){ if(!p)throw runtime_error("invalid safety policy"); }
 }
 int main(int argc,char** argv)try{
-    expect(argc==2);
+    expect(argc==2 || (argc==3 && string_view(argv[2])=="black"));
+    const bool owner=argc==3;
     Replay r{{},{}};
     auto start=follow(argv[1],r);
     queue<Position> todo;
@@ -60,16 +61,16 @@ int main(int argc,char** argv)try{
         bool white=false,black=false;
         for(auto pc:pos.squares)
             if(pc)(color(pc)?black:white)=true;
-        expect(black);
+        expect(owner ? white : black);
         auto moves=legal(pos);
-        if(!white||!moves.count){
-            expect(!white||!pos.side);
+        if(!(owner ? black : white)||!moves.count){
+            expect(!(owner ? black : white)||bool(pos.side)==owner);
             ++ends;continue;
         }
         sort(moves.items,moves.items+moves.count,[](Move a,Move b){
             return Replay::uci(a)<Replay::uci(b);
         });
-        if(pos.side){
+        if(bool(pos.side)!=owner){
             replies+=moves.count;
             for(int i=0;i<moves.count;++i)visit(play(pos,moves.items[i]));
         }else{
@@ -80,5 +81,5 @@ int main(int argc,char** argv)try{
         }
     }
     expect(cin.peek()==EOF&&!cin.bad());
-    cout<<"states "<<seen.size()<<" choices "<<choices<<" black_moves "<<replies<<" terminals "<<ends<<'\n';
+    cout<<"states "<<seen.size()<<" choices "<<choices<<(owner?" white_moves ":" black_moves ")<<replies<<" terminals "<<ends<<'\n';
 }catch(const exception& e){cerr<<e.what()<<'\n';return 1;}

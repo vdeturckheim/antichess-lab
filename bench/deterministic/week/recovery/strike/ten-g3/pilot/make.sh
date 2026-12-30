@@ -10,15 +10,20 @@ guide="$week/recovery/forcing/guide"
 shared="$out/white/shared"
 cp "$shared/shared.cpp" "$out/"
 awk '
+    /wdl_filter::skip\(b,target\)/ {
+        sub(/wdl_filter::skip\(b,target\)/, "(wdl_filter::skip(b,target) \\&\\& (!policySeed || wdl_filter::query(b)!=2))")
+        ++filters
+    }
     /^    auto &entry = lookup\(b\);/ {print "#include \"exit.inc\""; ++hits}
     {print}
-    END {if (hits != 1) exit 1}
+    END {if (filters != 1 || hits != 1) exit 1}
 ' "$shared/profile.inc" >"$out/profile.inc"
 
 # The ordinary guide is reused without its main(). The chosen pilot
 # edges are a separate dictionary. They do not set any WDL labels.
 awk '
     /^int main\(/ {++end; exit}
+    /^Key identify\(const Board& b\)\{/ {print; print "#include \"large.inc\""; ++interner; next}
     /^struct Search \{/ {print; print "    unordered_map<Key,Move,Hash> prescribed;"; ++field; next}
     /^            auto& p=plans\[key\];/ {
         print "            if (auto edge=prescribed.find(key); edge!=prescribed.end()) {"
@@ -31,10 +36,15 @@ awk '
         ++inject
     }
     {print}
-    END {if (end != 1 || field != 1 || inject != 1) exit 1}
+    END {if (end != 1 || field != 1 || inject != 1 || interner != 1) exit 1}
 ' "$guide/guide.cpp" >"$out/guide.inc"
 cc=("${CXX:-g++}" -O3 -march=native -std=c++23 -I"$out" -I"$repo" -I"$p"
     -I"$repo/bench/hard-search" -I"$week/bridge" -I"$guide")
 lib=("$out/cargo/release/libleaf_guide.a" -ldl -pthread)
 "${cc[@]}" -DDFPN_WDL "$p/pilot.cpp" "${lib[@]}" -o "$out/pilot"
+"${cc[@]}" -DDFPN_WDL -DPILOT_POLICY "$p/pilot.cpp" "${lib[@]}" -o "$out/policy-seed"
 "${cc[@]}" "$p/finish.cpp" "${lib[@]}" -o "$out/finish"
+
+mkdir -p "$out/black"
+"${cc[@]}" "$week/bridge/verify.cpp" -o "$out/black/verify"
+"${cc[@]}" "$week/bridge/verifybits.cpp" -o "$out/black/verifybits"

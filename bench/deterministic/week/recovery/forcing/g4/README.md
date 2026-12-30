@@ -2,9 +2,11 @@
 
 **2.g4 remains open.** The proposed Black strategy begins **2...b5 3.cxb5 Nf6 4.bxc6 Nxg4 5.cxd7 Nxh2 6.Rxh2 Kxd7 7.Rxh7 Rxh7**. The [8.f3 certificate](../../../bridge/f3/) and 41 smaller trees leave [seven gaps](seven) in 316,584 distinct states. Four gaps follow 8.a3, 8.Na3, 8.Nc3 and 8.Nh3 after the rook goes to h3 and 9.Bxh3 f5 10.Bxf5. The other three follow 8.Qa4 Ke6 9.Qxa7 Rxa7 and 10.a3, 10.Na3 or 10.Nc3.
 
-## Which position could close 10.a3?
+## A proposed route to 10.a3
 
-One candidate is **10...Rxa3 11.Nxa3 Qxd2 12.Bxd2 Rh3 13.Nxh3 g5 14.Bxg5 Bd7 15.Bxe7 Kxe7 16.Rd1 Bxh3 17.Bxh3**. With 24 [checked supporting trees](a3.gz), the assembler visits 3,351 states from 10.a3 and finds only [the position after 17.Bxh3](key) missing. Proving a Black win there would settle 10.a3 under this strategy. Black could also choose a different route.
+**Update.** [12...Rh3 draws in both capture orders](rh3/). This rules out the following plan as a forced Black win. Other choices on move 12 remain open.
+
+One candidate is **10...Rxa3 11.Nxa3 Qxd2 12.Bxd2 Rh3 13.Nxh3 g5 14.Bxg5 Bd7 15.Bxe7 Kxe7 16.Rd1 Bxh3 17.Bxh3**. With 24 [checked supporting trees](a3.gz), the assembler visits 3,351 states from 10.a3 and finds only [the position after 17.Bxh3](key) missing. The new result establishes that the required Black win is impossible there. Black could also choose a different route.
 
 For example, after 17...Kd7 the [small regression case](mini.gz) covers 18.Rxd7 Bxa3 and all three White captures. White can also play 18.Bxd7. A successful line against one capture leaves the other to check. The [pair of rook moves](pair) reached later in this alternative are search inputs only.
 

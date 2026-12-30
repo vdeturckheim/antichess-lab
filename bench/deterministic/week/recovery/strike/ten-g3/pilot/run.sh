@@ -10,6 +10,10 @@ usage() {
 }
 [[ $# -ge 4 && $# -le 8 ]] || usage
 bin=$(realpath "$1")
+side=${PILOT_SIDE-white}
+[[ $side == white || $side == black ]] || usage
+sign=${PILOT_SIGN-1}
+[[ $sign == 1 || $sign == -1 ]] || usage
 key=$2
 [[ $key =~ ^x[a-h1-8kqrn]+$ ]] || usage
 if [[ $4 == --reuse ]]; then
@@ -43,14 +47,15 @@ else
     time_stage finish "$bin/finish" "$key" "$out/plan" "$steps" "$out/candidate" \
         >"$out/finish.tsv" 2>"$out/finish.log" || { cat "$out/finish.log" >&2; exit 3; }
 fi
+# The input flag records stream presence. Only replay determines the sign.
 printf '%s\t1\n' "$key" >"$out/candidate/manifest"
 for name in verify verifybits; do
-    time_stage "$name" "$bin/white/$name" "$out/candidate" \
+    time_stage "$name" "$bin/$side/$name" "$out/candidate" \
         <"$out/candidate/manifest" >"$out/$name.tsv"
 done
 cmp "$out/verify.tsv" "$out/verifybits.tsv"
-# Every input to this workflow is White to play.
-awk -F '\t' -v k="$key" 'NF != 6 || $1 != k || $2 != 1 {bad=1} END{exit (bad || NR != 1)}' \
+# Both verifiers check the winner relative to the original side to move.
+awk -F '\t' -v k="$key" -v target="$sign" 'NF != 6 || $1 != k || $2 != target {bad=1} END{exit (bad || NR != 1)}' \
     "$out/verify.tsv"
 cp "$out/verify.tsv" "$out/candidate/sign"
 mv "$out/candidate" "$out/verified"

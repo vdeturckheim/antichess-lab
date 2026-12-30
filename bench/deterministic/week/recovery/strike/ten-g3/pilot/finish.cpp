@@ -1,4 +1,4 @@
-// Build a single proposed White winning stream. The replay tools run
+// Build a single proposed winning stream. The replay tools run
 // separately and have no tablebase dependency.
 #include "guide.inc"
 #include "limits.hpp"
@@ -23,7 +23,7 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
                 return suffix.starts_with(uci(m));
             });
             require(found != moves.end());
-            if (!pos.board.turn) {
+            if (pos.board.turn == s.side) {
                 auto [slot, inserted] = s.prescribed.emplace(identify(pos.board), *found);
                 if (!inserted && uci(slot->second) != uci(*found))
                     throw runtime_error("conflicting candidate choices");
@@ -42,11 +42,9 @@ int main(int argc, char **argv) try {
     const string key(argv[1]);
     Audit a{{}, {}};
     State root = a.start(key);
-    // At most nine header bits plus eleven ten-bit piece records fit
-    // in the 128-bit guide identity. Descendants cannot add material.
-    require(__builtin_popcountll(root.board.side[0] | root.board.side[1]) <= 11);
     Search s;
-    s.side = 0;
+    s.side = pilotSide();
+    require(root.board.turn == pilotTurn(s.side));
     s.budget = number(argv[3], 1, 1000000000);
     require(getenv("WDL") && load_tables() > 0);
     prescribe(s, key, root, argv[2]);

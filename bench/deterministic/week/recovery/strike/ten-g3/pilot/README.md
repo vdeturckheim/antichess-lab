@@ -1,4 +1,4 @@
-# Completing a White proof through table exits
+# Completing a winning proof through table exits
 
 The [19...g6 line](../ne7/) left [eleven White-to-move positions](../ne7/g6.keys). Rebuilding these eleven proofs independently took **182.4 s** in a sequential CPU run. Both verifiers accepted every full opening history, and the regenerated streams matched the original [hashes](proofs.sha256). The [parent certificate](../ne7/1.zst) connects the endgames to the earlier opening. These eleven positions alone say nothing about the other replies to 1.c4.
 
@@ -37,7 +37,7 @@ bash "$p/build.sh" "$t/plain"
 bash "$p/test.sh" "$t/plain" "$t/test" --regenerate
 ```
 
-To run one White-to-move history of up to eleven pieces, pass a full UCI history beginning with `x`, a fresh output directory and the largest piece count for a provisional table exit. The remaining arguments are DFPN slots, guide step budget, profile and scale. The example shows the defaults.
+To run a White-to-move history, pass a full UCI history beginning with `x`, a fresh output directory and the largest piece count for a provisional table exit. The remaining arguments are DFPN slots, guide step budget, profile and scale. The example shows the defaults.
 
 ```bash
 key=$(head -1 "$p/../ne7/g6.keys")
@@ -65,8 +65,8 @@ cmp "$t/reused/verified/1.dag" "$t/all/bundle/10.dag"
 ## How it works
 
 1. [The pilot](pilot.cpp) uses [shared DFPN](../../../../alternatives/d5/) with a search cutoff of 90 plies. A favorable WDL probe at a threshold of three to six pieces can end a proposed branch. Missing probes permit further search. A repetition, depth exclusion or unfavorable label never certifies a result.
-2. The extractor merges occurrences by board, side and relevant en passant state. Starting with terminals and provisional exits at rank zero, it admits a White node with one ranked successor and a Black node when every successor has a rank. A cycle with no exit stays unresolved. The [candidate histories](example.plan) include the incoming edges of transpositions.
-3. [Completion](finish.cpp) checks that the prescribed White moves are legal and mutually consistent. The [endgame guide](../../../forcing/guide/) tries material reductions, distance to the next pawn move or capture, and bounded search. It emits White moves at first visits and explores every Black response. A repeated active state fails.
+2. For a White strategy, the extractor merges occurrences by board, side and relevant en passant state. Starting with terminals and provisional exits at rank zero, it admits a White node with one ranked successor and a Black node when every successor has a rank. A cycle with no exit stays unresolved. The [candidate histories](example.plan) include the incoming edges of transpositions.
+3. For the same strategy, [completion](finish.cpp) checks that the prescribed White moves are legal and mutually consistent. The [endgame guide](../../../forcing/guide/) tries material reductions, distance to the next pawn move or capture, and bounded search. It emits White moves at first visits and explores every Black response. A repeated active state fails.
 4. Independent CPU verifiers regenerate the legal antichess moves, including all compulsory captures, en passant and all five promotions. They check non-royal kings, terminal positions, cycle safety and the quiet-move clock. Neither verifier consults a table.
 
 ## What dominated time
@@ -120,3 +120,19 @@ nice -n12 bash "$p/test.sh" "$t/fleet" "$t/regenerated" --regenerate
 ```
 
 The expected SHA-256 of the uncompressed strategy is `ea9115f0107018f15cd219f6c4d4b923c80cc007b07a3c1d2af54c0757dae0ac`. The cache is enabled only in the pilot build. The test uses five pieces for both table thresholds.
+
+## Choosing a side and a proof type
+
+Set `PILOT_SIDE=black` to look for a Black win. With either color, set `PILOT_SIGN=-1` if the opponent is to move at the root. The defaults are White and +1. The selected side must agree with the prefix and the replayed sign. Every entry in a successful manifest has a presence flag of one. The sign is recorded separately by both verifiers.
+
+```bash
+k=$(cut -c1-97 "$p/../../../forcing/g4/key")f1h3
+PILOT_SIDE=black bash "$p/run.sh" "$t/plain" "$k" "$t/black" 4 2100000 1100000 14 0
+PILOT_SIDE=black PILOT_SIGN=-1 bash "$p/run.sh" "$t/plain" "${k}e6d5" "$t/replies" 4 2100000 1100000 14 0
+```
+
+The first history has 15 pieces. The first Black move is 13...Kd5. The second search covers every White reply from there. Both streams have the same suffix. The [four-worker test](both.tsv) ran these cases and the 72,463-state White example with the cache enabled. All passed regeneration and both replays. The test also rejects invalid colors, signs and mismatched turns. Elapsed seconds include generation and both checks in each trial, excluding compilation and table preparation. These small controls exercise correctness on occupied hardware.
+
+The [large-position key](large.inc) stores exact board identities in a dictionary above eleven pieces and sets bit 127 on the local identifier. The compact format for eleven or fewer pieces never reaches bit 127. This removes a representation limit. Search time and memory can still grow sharply.
+
+The separate `policy-seed` program permits provisional neutral exits. Its output never certifies a win or a draw. The [12...Rh3 study](../../../forcing/g4/rh3/) demonstrates how to convert these choices into a complete safety policy and verify it against every opposing move.

@@ -3,7 +3,7 @@
 // every symmetry of the square board preserves all antichess moves.
 Id id(const Board& b){
     Id x{b.side[0]|b.side[1],uint64_t(b.turn+2*(b.ep+1))};
-    require(popcount(x.occ)<=13);
+    if(popcount(x.occ)>13)return {x.occ,largeBoardId(b)};
     if(popcount(x.occ)<=4&&b.ep<0){
         uint16_t v[4];unsigned size=0;
         for(Bits s=x.occ;s;s&=s-1){

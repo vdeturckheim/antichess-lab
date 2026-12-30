@@ -1,8 +1,15 @@
-// Extract a White strategy from the shared DFPN graph. The output remains
+// Extract a strategy from the shared DFPN graph. The output remains
 // a candidate until both independent DAG verifiers accept its full prefix.
 #include <chrono>
 
 static unsigned pilot_limit;
+// A safety seed can end on a neutral hint. Only the dedicated proposal
+// binary has this option. It is never used by the winning stream driver.
+#ifdef PILOT_POLICY
+static constexpr bool policySeed = true;
+#else
+static constexpr bool policySeed = false;
+#endif
 #define SPLIT_LIBRARY
 #include "shared.cpp"
 #include <queue>
@@ -14,7 +21,7 @@ struct Extract {
     Compact& search;
     struct Edge { U index; Move move; };
     struct Vertex {
-        bool white = false, solved = false;
+        bool choiceNode = false, solved = false;
         U left = 0;
         std::vector<Edge> edges, parents;
         Move choice{};
@@ -48,15 +55,15 @@ struct Extract {
         if (depth > 512) throw std::runtime_error("too deep");
         if (search.tree[ix].pending == Compact::ref) ix = search.tree[ix].first;
         auto& n = search.tree[ix];
-        if (!n.solved() || n.excluded() || bool(!n.pn) == bool(board.side))
-            throw std::runtime_error("no usable White strategy at node");
+        if (!n.solved() || n.excluded() || bool(!n.pn) != (unsigned(board.side) == search.target))
+            throw std::runtime_error("no usable strategy at node");
         normalize(board);
         auto [it, fresh] = visited.emplace(identity(board), nodes.size());
         U index = it->second;
-        if (fresh) nodes.push_back(Vertex{.white = !board.side});
+        if (fresh) nodes.push_back(Vertex{.choiceNode = unsigned(board.side) == search.target});
         if (!n.first || !slots.insert(n.first).second) return index;
         for (U j = n.first; j; j = search.tree[j].next) {
-            if (!board.side && (search.tree[j].dn || search.tree[j].excluded())) continue;
+            if (unsigned(board.side) == search.target && (search.tree[j].dn || search.tree[j].excluded())) continue;
             auto m = search.tree[j].get();
             U y = graph(j, play(board, m), depth + 1);
             bool seen = false;
@@ -73,8 +80,8 @@ struct Extract {
         return index;
     }
 
-    // A terminal or a proposed table exit starts at rank zero. White
-    // needs one lower-ranked child. Black needs them all. The FIFO
+    // A terminal or a proposed table exit starts at rank zero. The winner
+    // needs one lower-ranked child. The opponent needs them all. The FIFO
     // gives the shortest maximum distance within this candidate graph.
     void reduce() {
         std::queue<U> queue;
@@ -92,7 +99,7 @@ struct Extract {
             for (auto p : nodes[i].parents) {
                 auto &v = nodes[p.index];
                 if (v.solved) continue;
-                if (!v.white && --v.left) continue;
+                if (!v.choiceNode && --v.left) continue;
                 v.choice = p.move;
                 v.solved = true;
                 queue.push(p.index);
@@ -118,11 +125,11 @@ struct Extract {
         std::sort(v.edges.begin(), v.edges.end(), [](Edge a, Edge b) {
             return uci(a.move) < uci(b.move);
         });
-        if (v.white) {
+        if (v.choiceNode) {
             ++choices;
         }
         for (auto e : v.edges)
-            if (!v.white || same(v.choice, e.move))
+            if (!v.choiceNode || same(v.choice, e.move))
                 write(e.index, play(b, e.move), path+uci(e.move), depth + 1);
     }
 };
@@ -146,15 +153,16 @@ int main(int argc, char **argv) try {
     Replay history{{}, {}};
     auto b = follow(key, history);
     Board root(b.board);
-    if (root.turn || __builtin_popcountll(root.side[0] | root.side[1]) > 11)
-        throw std::runtime_error("expected White to move, up to 11 pieces");
+    unsigned side = pilotSide();
+    if (unsigned(root.turn) != pilotTurn(side))
+        throw std::runtime_error("history inconsistent with selected side and sign");
     using Clock = std::chrono::steady_clock;
     auto start = Clock::now();
     Compact search(slots, 22, scale, 0);
     search.cutoff = 90;
     search.profile = profile;
-    search.target = 0;
-    search.filterBishops = true;
+    search.target = side;
+    search.filterBishops = !policySeed;
     search.visit(1, root, infinity, infinity, 0);
     std::cerr << search.tree[1].pn << '\t' << search.tree[1].dn
               << '\t' << search.expanded << '\t' << search.used << '\t'

@@ -1,7 +1,8 @@
-// Independent bitboard verification of every move in White's safety policy.
+// Independent bitboard verification of every move in a safety policy.
 #define ANTICHESS_BITS_LIBRARY
 #include "bench/deterministic/week/shortcut/bits.cpp"
 #include <deque>
+#include "large.hpp"
 #include <unordered_set>
 namespace {
 struct Key {
@@ -12,10 +13,10 @@ struct Hash {size_t operator()(Key x)const{
     return (x.locations*0x9e3779b97f4a7c15ULL)^(x.types*0x517cc1b727220a95ULL);
 }};
 // Occupancy and ordered type/color nibbles identify all boards of at most
-// 13 men exactly. The starting histories in this experiment have ten.
+// 13 men exactly. Larger boards use the exact dictionary.
 Key full(const Board& b){
     Key key{b.side[0]|b.side[1],Bits(2*(b.ep+1)+b.turn)};
-    require(popcount(key.locations)<=13);
+    if(popcount(key.locations)>13)return {key.locations,largeBoardId(b)};
     for(Bits s=key.locations;s;s&=s-1){
         Bits sq=bit(low(s));int kind=1;
         while(kind<=6&&!(b.pieces[kind]&sq))++kind;
@@ -49,7 +50,8 @@ Key id(const Board& b){
 }
 }
 int main(int argc,char** argv)try{
-    require(argc==2);
+    require(argc==2 || (argc==3 && string_view(argv[2])=="black"));
+    const unsigned owner=argc==3;
     Audit a{{},{}};
     auto start=a.start(argv[1]);
     deque<Board> order{start.board};
@@ -57,22 +59,22 @@ int main(int argc,char** argv)try{
     size_t choices=0,terminals=0,edges=0;
     while(!order.empty()){
         Board board=order.front();order.pop_front();
-        if(!board.side[0]){
-            require(board.side[1]);
+        if(!board.side[owner]){
+            require(board.side[owner^1]);
             ++terminals;continue;
         }
-        require(board.side[1]);
+        require(board.side[owner^1]);
         MoveBuffer<MaxMoves> out;
         expand(board,tables,out);
         require(out.count>=0&&out.count<=MaxMoves);
         if(!out.count){
-            require(!board.turn);
+            require(board.turn==owner);
             ++terminals;continue;
         }
         vector<pair<string,Move>> list;
         for(int j=0;j<out.count;++j)list.emplace_back(uci(out.moves[j]),out.moves[j]);
         sort(list.begin(),list.end(),[](const auto& x,const auto& y){return x.first<y.first;});
-        if(!board.turn){
+        if(board.turn==owner){
             unsigned char n=0;
             cin.read(reinterpret_cast<char*>(&n),1);
             require(cin.good()&&n<list.size());
@@ -84,5 +86,5 @@ int main(int argc,char** argv)try{
         }
     }
     require(cin.peek()==EOF&&!cin.bad());
-    cout<<"states "<<visited.size()<<" choices "<<choices<<" black_moves "<<edges<<" terminals "<<terminals<<'\n';
+    cout<<"states "<<visited.size()<<" choices "<<choices<<(owner?" white_moves ":" black_moves ")<<edges<<" terminals "<<terminals<<'\n';
 }catch(const exception& e){cerr<<e.what()<<'\n';return 1;}
