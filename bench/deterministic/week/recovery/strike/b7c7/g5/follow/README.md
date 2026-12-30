@@ -1,5 +1,7 @@
 # Testing the two alternatives to 8...g5
 
+**[White can hold against 14...Ng7](hold/)** in the tested 11.Kg3 Rh4 line. The four gaps below describe the earlier state. The 21.d4 defense prevents this Black policy from winning.
+
 Both 8...h5 and 8...Nf6 remain open. These results narrow the [seven histories](../next.keys) at the first three bottlenecks. All counts below describe particular positions in antichess. They do not measure progress toward solving 1.c4.
 
 ```text

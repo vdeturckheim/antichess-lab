@@ -1,5 +1,7 @@
 # One missing reply in a line after 17.g4
 
+**[21...Nh8 loses to 22.g6](nh8/)** under three move orders. The counterproof count after 21.Bxd2 rises to 14/18. The measurement below describes the earlier archive.
+
 After [15.e3](../), the line **15...Ka5 16.Kc3 Ne7** still has seven White moves without a Black certificate. One is 17.g4. A search that first chose 19...Ra8 left three king moves. Trying the other legal replies to 19.g5 found a smaller set of obligations.
 
 | Black plan | Verified Black wins among White replies | Missing |

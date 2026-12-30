@@ -136,3 +136,19 @@ The first history has 15 pieces. The first Black move is 13...Kd5. The second se
 The [large-position key](large.inc) stores exact board identities in a dictionary above eleven pieces and sets bit 127 on the local identifier. The compact format for eleven or fewer pieces never reaches bit 127. This removes a representation limit. Search time and memory can still grow sharply.
 
 The separate `policy-seed` program permits provisional neutral exits. Its output never certifies a win or a draw. The [12...Rh3 study](../../../forcing/g4/rh3/) demonstrates how to convert these choices into a complete safety policy and verify it against every opposing move.
+
+## Run a replay-checked safety search
+
+Use the same pilot build and `WDL` settings. [build-policy.sh](build-policy.sh) builds the proposal generator with unclocked hints and two independent safety checkers. [run-policy.sh](run-policy.sh) searches for a plan, generates all reachable opposing moves and runs the two checkers concurrently. A `verified/result` file reports **NONLOSS** for the selected color only. No timeout, table label or exhausted budget assigns a draw.
+
+```bash
+bash "$p/build-policy.sh" "$t/policy"
+bash "$p/test-policy.sh" "$t/cached" "$t/policy" "$t/test-policy"
+k=$(cat "$p/../../b7c7/g5/follow/hold/root")
+PILOT_PRUNE=6 bash "$p/run-policy.sh" "$t/cached" "$t/policy" "$k" "$t/defense" \
+    4 5000000 10000 12 14 0
+```
+
+The example defense needs more tables than the pinned smoke test. After the output directory, the arguments are piece threshold, DFPN slots, policy state budget, center weight, profile and scale. The last five have defaults. A failed proposal returns 2, an incomplete policy 3, and a replay error returns a nonzero status. Set `POLICY_PREFIX` to a previous run's `partial` file when increasing the state budget. Use a new output directory. The generator rebuilds the reachable graph from the beginning and checks each saved index against legal moves. The complete policy still needs both replays.
+
+The smoke test covers an exhausted budget, a two-byte restart, an invalid byte, Black on either turn and a White safety strategy. The proposal generator and bitboard checker sort by a [numeric encoding of UCI order](../../nxh3/kd8/order.hpp). The array implementation still sorts move strings independently. See the [paired timing trial](../../b7c7/g5/follow/hold/#timing-the-move-order-change).

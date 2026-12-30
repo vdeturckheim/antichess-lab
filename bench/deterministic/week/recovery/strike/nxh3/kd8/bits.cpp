@@ -3,6 +3,7 @@
 #include "bench/deterministic/week/shortcut/bits.cpp"
 #include <deque>
 #include "large.hpp"
+#include "order.hpp"
 #include <unordered_set>
 namespace {
 struct Key {
@@ -50,6 +51,7 @@ Key id(const Board& b){
 }
 }
 int main(int argc,char** argv)try{
+    ios::sync_with_stdio(false);cin.tie(nullptr);
     require(argc==2 || (argc==3 && string_view(argv[2])=="black"));
     const unsigned owner=argc==3;
     Audit a{{},{}};
@@ -71,17 +73,18 @@ int main(int argc,char** argv)try{
             require(board.turn==owner);
             ++terminals;continue;
         }
-        vector<pair<string,Move>> list;
-        for(int j=0;j<out.count;++j)list.emplace_back(uci(out.moves[j]),out.moves[j]);
-        sort(list.begin(),list.end(),[](const auto& x,const auto& y){return x.first<y.first;});
+        sort(out.moves,out.moves+out.count,[](Move x,Move y){
+            return uciOrder(x)<uciOrder(y);
+        });
         if(board.turn==owner){
-            unsigned char n=0;
-            cin.read(reinterpret_cast<char*>(&n),1);
-            require(cin.good()&&n<list.size());
-            list={list[n]};++choices;
-        }else edges+=list.size();
-        for(auto [code,m]:list){
-            Board next=board.after(m);
+            int choice=cin.get();
+            require(choice>=0&&choice<out.count);
+            out.moves[0]=out.moves[choice];
+            out.count=1;
+            ++choices;
+        }else edges+=out.count;
+        for(int i=0;i<out.count;++i){
+            Board next=board.after(out.moves[i]);
             if(visited.insert(id(next)).second)order.push_back(next);
         }
     }

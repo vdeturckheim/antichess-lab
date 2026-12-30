@@ -111,3 +111,22 @@ bash "$p/replay.sh" "$t/bin" "$t/updated" extra.tsv
 The output directory includes the missing representatives in `remaining`,
 the exact history list in `plans` and any independently checked eighth-move
 closures in `closed.tsv`. Other eighth moves remain separate obligations.
+
+## Four-worker assignment
+
+[assign.sh](assign.sh) verifies the input trees on each worker, checks all seven FENs and prepares a restartable local book. Rank 0 takes 15.c5, which has three incoming histories. Ranks 1 and 2 divide the five other shared boards. Rank 3 searches [21.Bxd2](../strike/ten-g3/e5/ka5/). It starts with 13 checked White counters to Black replies and 21 others from the preceding decision. The later 21...Nh8 stream remains a separate DAG certificate.
+
+Run each on a separate Linux GB10 with the [resident GPU service and recovery tools](../). Supply the local GPU owner directory, rank from 0 to 3 and a Unix deadline. The deployed test uses a 33-second CPU slice, 50,000,000 KiB available-memory gate, a 184,000,000 KiB disk gate raised to 192,000,000 KiB on rank 1 and a common campaign deadline. The scheduler rechecks available space before starting attempts. A gate cannot guarantee constant free memory during a search.
+
+```bash
+p=bench/deterministic/week/recovery/commute
+bash "$p/assign.sh" "$bin" "$jobs" "$rank"
+floor=184000000
+if [[ $rank == 1 ]];then floor=192000000;fi
+SLICE_SECONDS=33 MIN_RAM_KB=50000000 MIN_FREE_KB=$floor \
+  bash "$p/../campaign.sh" "$bin" "$owner" "$jobs" "$rank" "$deadline"
+```
+
+An accepted win at one of the six representatives still has to pass the transport and assembly test above. A completed attempt with pending leaves has no assigned outcome.
+
+All seven [first attempts](assignments/) finished without a root verdict. Rows contain the Unix completion time, attempt number, history, side sought, CPU steps, root sign, proof size, pending histories, proposal graph size, final book hits and final inserts. Zero in the sign field means unknown. Each rank keeps separate graph checkpoints and the four machines run concurrently.

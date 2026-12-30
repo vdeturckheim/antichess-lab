@@ -5,6 +5,7 @@
 #include <fstream>
 #include <deque>
 #include "kd8/large.hpp"
+#include "kd8/order.hpp"
 using namespace anti;
 using namespace std;
 struct Id{uint64_t occ=0,men=0;bool operator==(const Id&)const=default;};
@@ -32,7 +33,7 @@ struct Search{
         MoveBuffer<MaxMoves> v;expand(b,tables,v);
         require(v.count>=0&&v.count<=MaxMoves);
         vector<Move> out(v.moves,v.moves+v.count);
-        sort(out.begin(),out.end(),[](Move m, Move n){return uci(m)<uci(n);});return out;
+        sort(out.begin(),out.end(),[](Move m, Move n){return uciOrder(m)<uciOrder(n);});return out;
     }
     // The seed list proposes one side's moves only. Every reply will be
     // generated afresh and no position in the list is a trusted outcome.
@@ -125,6 +126,7 @@ struct Search{
     }
 };
 int main(int argc,char**argv)try{
+    ios::sync_with_stdio(false);cin.tie(nullptr);
     if(argc!=6 && !(argc==7 && string_view(argv[6])=="black"))throw runtime_error("usage: propose KEY SEEDS CAP CENTER_WEIGHT PREFIX [black]");
     require(getenv("WDL")&&load_tables()>0);
     Audit a{{},{}};

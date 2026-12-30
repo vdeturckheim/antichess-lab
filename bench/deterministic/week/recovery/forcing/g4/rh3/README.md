@@ -26,12 +26,12 @@ The other order is **10...Qxd2 11.Bxd2 Rxa3 12.Nxa3 Rh3**. The replay checks bot
 A safety policy supplies one legal move for its owner and includes every legal move of the other side. Every reachable terminal must favor the owner. A closed cycle can preserve safety because a repetition or move-clock draw prevents defeat. It cannot certify a win. A draw requires two such guarantees at the same position.
 
 * The [Black policy](data/black.zst) starts after 17.Bxh3, selects 17...Kd7 and covers 10,763,414 positions under the small-board symmetry reduction. The [two checkers](../../../strike/nxh3/kd8/) independently confirm 7,328,582 choices, 40,577,148 legal White moves and 360,982 terminal positions.
-* White has a [28,905-position defense](data/kd7.zst) against 17...Kd7 and [finite wins](data/dag.sign) against the other eleven moves. White must choose 18.Bxd7, since [18.Rxd7 loses](../mini.gz). The safety policy covers 49,414 Black moves.
+* White has a [28,905-position defense](data/kd7.zst) against 17...Kd7 and [finite wins](data/dag.sign) against the other eleven moves. White must choose 18.Bxd7, since [18.Rxd7 loses](data/rook.dag). The safety policy covers 49,414 Black moves.
 * Moving backward, [two generators](siblings.cpp) reconstruct all legal alternatives. The [29 White wins](data/sign) cover 13,755 nodes. The other 21 alternatives have [Black wins](../a3.gz). Every witness is checked from the original position. The script requires exact equality of the generated and certified sets.
 
 ## Replay without tablebases
 
-Run on Linux from the repository root with C++23, GNU coreutils, Bash, gzip, zstd and the [week build dependencies](../../../../). Checks require no GPU. The two large safety replays run concurrently. The complete script took 81.95 seconds on worker A and 80.85 seconds on worker D, including compiler startup and both capture orders.
+Run on Linux from the repository root with C++23, GNU coreutils, Bash, gzip, zstd and the [week build dependencies](../../../../). Checks require no GPU. The two large safety replays run concurrently. Before the 17-node rook test was added, replay took 81.95 seconds on worker A, 82.11 on C and 80.85 on D, including compilation and both capture orders.
 
 ```sh
 w=bench/deterministic/week

@@ -27,7 +27,8 @@ zstd -qdc "$d/kd7.zst" >kd7
 zstd -qdc "$d/black.zst" >defense
 # In the sorted list of 12 moves, entry 3 (zero based) is ...Kd7.
 [[ $(od -An -tu1 -N1 defense) -eq 3 ]]
-mkdir dag
+mkdir dag rook
+cp "$d/rook.dag" rook/1.dag
 for n in {1..11};do zstd -qdc "$d/$n.dag.zst" >"dag/$n.dag";done
 
 checktrees(){
@@ -79,6 +80,11 @@ for order in a7a3b1a3d8d2c1d2 d8d2c1d2a7a3b1a3;do
     cut -f1 sign|sort|cmp - <(cut -f2 last|sort)
     for v in verify verifybits;do "$white/$v" dag <manifest |cmp - sign;done
     safety "${alt}e7d7" kd7 "$d/kd7.bits"
+    printf '%se7d7d1d7\t1\n' "$alt" >rook/manifest
+    printf '%se7d7d1d7\t1\t17\t17\t7\t6\n' "$alt" >rook/expected
+    for v in verify-dag verify-dag-bits;do
+        "$w/$v" rook <rook/manifest |cmp - rook/expected
+    done
     safety "$alt" defense "$d/black.bits" black
     echo "$start DRAW (both sides can avoid defeat)"
 done

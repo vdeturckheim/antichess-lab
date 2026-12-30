@@ -1,0 +1,13 @@
+trial	build	stage	wall_s	user_s	system_s	peak_kib
+1	before	propose	9.47	9.42	0.02	296448
+1	before	bits	2.30	2.29	0.00	81088
+1	before	mail	2.93	2.90	0.00	104512
+2	after	propose	9.60	9.57	0.02	296576
+2	after	bits	2.04	2.02	0.00	81024
+2	after	mail	2.89	2.89	0.00	104640
+3	after	propose	9.05	9.03	0.02	296512
+3	after	bits	1.99	1.98	0.00	81024
+3	after	mail	2.44	2.43	0.01	104704
+4	before	propose	9.48	9.42	0.02	296448
+4	before	bits	2.35	2.35	0.00	81088
+4	before	mail	2.85	2.84	0.00	104512

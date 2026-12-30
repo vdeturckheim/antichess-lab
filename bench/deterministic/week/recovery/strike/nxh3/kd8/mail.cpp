@@ -44,6 +44,7 @@ string orbit(const Position& p){
 void expect(bool p){ if(!p)throw runtime_error("invalid safety policy"); }
 }
 int main(int argc,char** argv)try{
+    ios::sync_with_stdio(false);cin.tie(nullptr);
     expect(argc==2 || (argc==3 && string_view(argv[2])=="black"));
     const bool owner=argc==3;
     Replay r{{},{}};
