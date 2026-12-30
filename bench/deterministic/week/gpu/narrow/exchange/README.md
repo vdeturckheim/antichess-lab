@@ -29,6 +29,23 @@ The [rank 2 screen](../rank2/rounds.tsv) produced twelve Black strategies at mov
 | 15.g4 | Rg8 | 3,393 | 30 |
 | 15.h3 | g5 | 2,327 | 26 |
 
+## What would close 9.Ne2?
+
+We joined the above results with the [9...Qc7 certificates](../../../alternatives/bc6/pawn/qc7/) and tested a single line after 16.Ke2. Black tries **16...d5**, forcing **17.cxd5**. There is exactly **one missing position** in this proposed strategy from 9.Ne2. This does not bound the search needed below it. A loss there would require another choice earlier in the strategy.
+
+```text
+2b4r/1p2kppp/8/3P4/3p4/8/4K1PP/1N3B1R b - - 0 17
+```
+
+The first command below checks the incomplete join and emits its missing history. The second takes a proposed Black strategy for that exact history. It accepts a result only if both external verifiers agree on the completed graph from 9.Ne2. A move stream borrowed from an unrelated sibling failed the legal move check.
+
+```bash
+n=bench/deterministic/week/gpu/narrow
+bash "$n/exchange/connect.sh" "$w" build/open-ne2
+# Once a candidate is available
+bash "$n/exchange/connect.sh" "$w" build/candidate-ne2 "$candidate_dag"
+```
+
 ## Replay and discovery
 
 From the checkout root, using the [week executables](../#reproduce-on-linux) in `w`, replay the 29 trees and seven move streams with independent array and bitboard implementations. The script generates legal lists for both positions, checks the forced capture and compares the full histories to the archive.
