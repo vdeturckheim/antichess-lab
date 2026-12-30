@@ -68,3 +68,41 @@ for n in finalwave finaltwo xcw; do gzip -dc "$p/last/trials/$n.gz" >"$n.jobs"; 
 ./proof --engine cuda --run second-new --slots 3900000 --targets finaltwo.jobs white "$q"
 ./proof --engine parallel --threads 2 --run retry-new --slots 80000000 --targets xcw.jobs white "$q"
 ```
+
+## Eight outstanding replies on four machines
+
+[dispatch.sh](dispatch.sh) regenerates the legal Black moves after 8.Bxg2 and 8.Qxf8. It splits the eight gaps from those two snapshots into pairs and replays the supporting trees before seeding the local books. The [bishop archive](bishop.gz) and [additional pawn lines](pawns.gz) include overlapping strategies. For a duplicated history we keep the smaller serialized witness and verify it with both implementations. These counts are full histories, including subtrees inside other proofs.
+
+| Rank | First target | Second target | Checked rows |
+|---:|---|---|---:|
+| 0 | 8.Bxg2 Nh6 | 8.Qxf8 Qxf1 | 183 |
+| 1 | 8.Bxg2 a6 | 8.Bxg2 Bb7 | 5,400 |
+| 2 | 8.Bxg2 g5 | 8.Bxg2 h6 | 2,079 |
+| 3 | 8.Qxf8 Qxf2 | 8.Qxf8 Qxh2 | 42 |
+
+On a configured Linux worker, set the rank, resident service directory, leaf index, leaf shards and end time as in the [campaign instructions](../../). Use the version of alternatives/renew.sh that reads PRIMARY_SIDE. Ranks 1 through 3 initially used the earlier Black-first policy for one or two attempts before resuming from their checkpoints with White as the primary side. We kept their checked results. No throughput comparison uses this interval.
+
+```sh
+dest=$PWD/build/openg2
+bash "$p/last/dispatch.sh" "$w" "$dest" "$rank"
+PRIMARY_SIDE=white bash "$p/../campaign.sh" "$w" "$owner" "$dest" "$rank" "$end"
+```
+
+[gather.sh](gather.sh) checks all three 7...Qxg2 alternatives and a fourth position from 7.Qxc7, independently. Append any number of gzip-compressed verdict files for those immediate replies. The summary columns are full history, legal replies and unresolved histories from the join. A completed 7...Qxg2 strategy also goes through the full 7.Qxe8 assembly. The script rejects unrelated histories. A Black refutation cannot fill a White proof.
+
+```sh
+bash "$p/last/gather.sh" "$w" "$b" build/reply-summary
+```
+
+## Parallel test on the other seventh move
+
+After **7.Qxc7 Qxa2 8.Rxa2** White now beats **10 of 21** legal replies in the [sibling archive](siblings.gz). In particular, **8...Kd7 9.Qxd7** has 54,269 nodes. The [search log](kd7.tsv) records the win on the twentieth attempt. Next we tested the remaining 12 positions and two more plies, producing 185 [targets](sibling-run/keys). The book covered 17. On the other 168, CPU found 59 proofs and CUDA found 67. The union with the book was 87. The slowest CPU and GPU times were 29.329 and 9.388 seconds, respectively, under concurrent load on four GB10 machines. These are worker times through local replay, excluding transport and final composition. See the [raw measurements](sibling-run/metrics).
+
+Combining those answers gave another direct White win, **8...Be6 9.Rxa7**. The replay reconstructs its 10,274-node tree byte for byte. Eleven replies still lack a White strategy in this line. Neither the individual worker times nor the 87 target outcomes give a time estimate for proving 1.c4.
+
+```sh
+r=$p/last/sibling-run
+read -r name side mode slots history unused ranks threads <"$r/config"
+./proof --engine "$mode" --threads "$threads" --slots "$slots" \
+    --run "repeat-$name" --targets "$r/keys" "$side" "$history"
+```
