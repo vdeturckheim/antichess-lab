@@ -2,7 +2,7 @@
 
 **Black wins against 9.Ne2** on the [8...c5 line](../../../../../gpu/narrow/exchange/be6/). We reproduced the result three ways. The smallest proof here uses **122,988 states**, down **63.4%** from 336,367. The split strategy is larger. Its advantage is that we can retry a hard branch without starting over. This was useful in [a new refutation of 16.Nc3 after 9.Kc3](nc3/) and in [three White wins after 1...c6](white/). None of these results settles 1.c4.
 
-Two further tests use the same split. The [16.Bb5 audit](bb5/) now accounts for 17 of 19 White choices after 15...Rh5. The [31...h2 replay](h2/) checks every promotion, including promotion to king. Both use complete opening histories.
+Further tests use the same split. The [16.Bb5 audit](bb5/) accounts for 17 of 19 White choices after 15...Rh5. [16.Na3](na3/) brings the count to 18. The [31...h2 replay](h2/) checks every promotion, including promotion to king. Both use complete opening histories.
 
 ## From a proposal to a proof
 

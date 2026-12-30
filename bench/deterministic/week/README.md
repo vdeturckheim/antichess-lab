@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the **9.Kc3 Qc7 10.Kb4** line, [16.Na3 loses](recovery/strike/ten-g3/pilot/partition/na3/). **16.Nh3 is the last of 19** White moves outside the verified Black strategies after 15...Rh5. In a different branch White's win against [28...Kg8](alternatives/bc6/overlap/ne7/king/h5/kg8/) raises coverage to **7 of 10** replies to 28.Rxh3. White also beats [two replies after 28...Kg7 29.Kc7](recovery/strike/ten-g3/pilot/partition/kc7/). Neither count settles the earlier decision.
+
 * **Four of twenty first replies** have [fully checked White answers](../../c4root/). The [96M-slot comparison](calibration-comparison/deep/extension/) looks most promising for White against 1...Nc6. It ranks 1...c6 as the toughest of four defenses. Known wins and losses overlap in [the follow-up](calibration-comparison/deep/extension/responses/), so we cannot assign odds or a date to a full result.
 * [Automatic splitting](recovery/strike/ten-g3/pilot/partition/) completes 87 obligations after 17.cxd5. A separate **17...d3** strategy cuts the 9.Ne2 proof to **122,988 states**. Against **9.Kc3** Black refutes [16.Nc3](recovery/strike/ten-g3/pilot/partition/nc3/) in the 10.Kb4 line and [19.Kc5](alternatives/bc6/joint/retreat/kc5c2/) after either knight retreat in a 10.Na3 line. White wins against [28...Kf8](alternatives/bc6/overlap/ne7/king/h5/kf8/) in two move orders.
 * After **1...c6**, White beats [three more replies to 18.Bf1](recovery/strike/ten-g3/pilot/partition/white/) and [15 of 18 replies to 19.Nh3](calibration-comparison/deep/extension/c6/bc8/follow/) on the separate 18.Bc8 plan. Each strategy needs its own complete coverage.
