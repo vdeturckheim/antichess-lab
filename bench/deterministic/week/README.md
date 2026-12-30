@@ -2,7 +2,11 @@
 
 **1.c4 remains unresolved.** The experiment gives one Black defense a hard budget of 167 elapsed hours across four GB10 machines running concurrently. The clock starts with the research request, including setup. It runs from December 30, 2026 at 00:10:28 UTC to January 5, 2027 at 23:10:28 UTC. This is an experimental limit. There is no measured sub-week solution time.
 
+**Opening checkpoint.** The [3.a3 Bh3 certificate](final/a3/) brings the 1...b5 2.cxb5 d6 defense to **13 of 22**. [Nine White choices](#what-would-count-as-a-solution) remain. White still has [four of twenty](../../c4root/) checked answers at move one.
+
 ## What changed at the latest checkpoint
+
+* After 1...c6 in the rook line, Black wins on [32.Kd3 via ...Kd7](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1b/remaining/) and [32.Rh3 via ...Nxh3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rh3/). Only 32.Rh2 remains open among 19 choices after 31...Ng5.
 
 * **Black wins after [1.c4 b5 2.cxb5 d6 3.a3 Bh3](final/a3/).** Both 4.Nxh3 and 4.gxh3 lose. All four GB10s independently replayed the 237,076-node tree. A separate CPU search from 3.a3 with an empty database found another checked strategy. Coverage rises to **13 of 22**. Nine third moves remain open.
 
