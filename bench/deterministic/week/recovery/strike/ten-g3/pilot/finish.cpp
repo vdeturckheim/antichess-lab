@@ -11,7 +11,8 @@ namespace {
 // Recreate only hints using the previous legal traversal. A newly filled
 // hole may contain a transposition into a later sibling, so a cursor into
 // the old stream cannot be used while writing the new stream.
-int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=0, bool replace=false) {
+int recover(Search &s, const Board &b, istream &in, bool prefix,
+            unsigned depth=0, bool replace=false, bool donor=false) {
     if (prefix && in.peek()==EOF) return 0;
     require(depth<=512);
     auto key=identify(b);
@@ -24,7 +25,7 @@ int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=
     bool fixed=false;
     auto followMove=[&](Move m){
         // Always consume the child, even after another reply found a hole.
-        int child=recover(s,b.after(m),in,prefix,depth+1,replace);
+        int child=recover(s,b.after(m),in,prefix,depth+1,replace,donor);
         risk |= (child&256)!=0;
         child &= 255;
         bool reset=(b.pieces[Pawn]&bit(m.from)) || (b.side[b.turn^1]&bit(m.to));
@@ -43,16 +44,19 @@ int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=
             require(m!=end);
             auto [entry,inserted]=s.prescribed.emplace(key,*m);
             if(replace)entry->second=*m;
-            else require(inserted || uci(entry->second)==text);
+            else if(!donor) require(inserted || uci(entry->second)==text);
             followMove(*m);
             // Do not rewrite the initial pilot. Only reconsider choices
             // contributed by the previous completion pass.
             fixed=!inserted;
-        }else {require(!replace);quiet=254;fixed=s.prescribed.find(key)!=s.prescribed.end();}
+        }else {require(!replace && !donor);quiet=254;fixed=s.prescribed.find(key)!=s.prescribed.end();}
     } else {
         sort(list.moves,list.moves+list.count,[](Move a,Move b){return uci(a)<uci(b);});
         for(int i=0;i<list.count;++i)followMove(list.moves[i]);
     }
+    // Another root can donate choices, never a result, clock or risk flag.
+    // Traverse its own choices even when the current plan takes precedence.
+    if(donor){s.marked.at(key)=1;return 0;}
     // Risk crosses captures and pawn moves. Their clock resets, but
     // they can still lead to a later sequence with no safe reset.
     if(s.graftLimit){
@@ -164,6 +168,20 @@ int main(int argc, char **argv) try {
              << s.prescribed.size() << " prescribed moves\n";
         if(s.rerank)cerr<<"reopening "<<s.affected.size()<<" states, max quiet "<<s.maxQuiet<<", risky ancestors "<<s.unsafe.size()<<"\n";
         if(s.graftLimit)s.graft(root.board);
+        s.marked.clear();
+    }
+    const char* donorKey=getenv("PILOT_DONOR_KEY");
+    const char* donorMoves=getenv("PILOT_DONOR_MOVES");
+    if(donorKey || donorMoves){
+        if(!donorKey || !donorMoves) throw runtime_error("incomplete donor configuration");
+        ifstream in(donorMoves);
+        if(!in) throw runtime_error("missing donor moves");
+        Audit other{{}, {}};
+        auto from=other.start(donorKey);
+        auto before=s.prescribed.size();
+        recover(s, from.board, in, false, 0, false, true);
+        require(in.peek()==EOF && !in.bad());
+        cerr<<"donor states "<<s.marked.size()<<" new hints "<<s.prescribed.size()-before<<'\n';
         s.marked.clear();
     }
     s.out.open(dir / "partial");

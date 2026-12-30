@@ -6,6 +6,9 @@
 
 ## What changed at the latest checkpoint
 
+* Under 3.a4, [two plans against 9...Bd7](armsprint/nh6/today/bd7/) each have one open reply out of 20. The [9...g5 study](armsprint/g5/next/) rules out two Black plans. Against 9...Bh3, White wins against [13...e6](armsprint/bh3/rh6/) and [ten of fifteen replies to 15.cxd7](armsprint/bh3/king/) in a different line. None settles 3.a4.
+* Reusing White choices between the two rook lines cut mean CPU completion time including both verifiers from [75.64 to 40.01 seconds](armsprint/bh3/king/reuse/) and [66.75 to 39.31 seconds](armsprint/bh3/rh6/knight/reuse/) in the opposite direction. These two known wins share over 2.55 million states. Both trials start with existing plans and decoded moves.
+
 * [Two routes against 3.f4](armsprint/f4/) reach the same position after 5...e6. Black wins against 18 of 21 replies. In a later branch, [16.Ng5 is the sole White win in two positions](armsprint/f4/qd5/ng5/). Both Black moves lose despite beating all 19 other replies. The count at move three is still 13 of 22.
 
 * [Two fourth moves now have Black wins](armsprint/revisit/), 3.Na3 e6 4.f4 and 3.b4 e6 4.f4. A new scheduling rule sent one previously untried wide-group child to Black repair on each machine. All four live assignments matched the test predictions.

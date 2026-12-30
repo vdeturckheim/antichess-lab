@@ -182,3 +182,9 @@ A return code of 3 means that a plan still lacks a complete strategy. It says no
 ## Combining independently generated plans
 
 The default `finish` rejects conflicting prescriptions at a transposed position. Set `PILOT_MERGE=first` only when combining candidate paths. This selects the first action encountered for the board and reports conflicting occurrences, including duplicates. Other values are rejected. Each line is still checked for the expected prefix and legal moves. A resulting cycle, an uncovered reply or a bad choice may invalidate a plan. Require both independent replays on the entire original history. See the [four input orders](../../../qa4-king/endings/split/) tested on 18.Bxg8.
+
+## Use moves from a different root
+
+Set both `PILOT_DONOR_KEY` (the complete UCI history of the other root) and `PILOT_DONOR_MOVES` (a path to its decoded, complete move stream) on `finish` or `finish-small`. Choose a donor for the same winning side. The loader traverses the other board's legal moves. The current plan and any earlier resume choices have priority. The loader discards donor traversal marks before walking the target. A missing file, hole, illegal move, premature end or trailing data fails the load.
+
+Use a separately checked donor. The loader does not validate draw clocks or certify a strategy. Always replay the complete target history with both verifiers. See the [paired runs and offline examples](../../../../armsprint/bh3/king/reuse/). With the example tables available via `WDL`, run `bash "$p/test-donor.sh" "$t/pilot" "$t/test-donor"` against a full pilot build.

@@ -1,0 +1,57 @@
+--- profile.inc
++++ profile.inc
+@@ -33,6 +33,36 @@
+   return s;
+ }
+ struct Compact {
++  // Only search uses this filter. The verifier independently follows the
++  // original move history and still decides whether a stream is acceptable.
++  std::vector<Board> prefix;
++
++  void remember(const std::vector<Position>& path, const Board& root) {
++    prefix.clear();
++    const int count = __builtin_popcountll(root.side[0] | root.side[1]);
++    for (auto it = path.rbegin(); it != path.rend(); ++it) {
++      const Board old(*it);
++      // A capture reduces material. A noncapturing pawn step or promotion
++      // permanently changes the pawn mask in this constant-material suffix.
++      if (__builtin_popcountll(old.side[0] | old.side[1]) != count ||
++          old.pieces[Pawn] != root.pieces[Pawn]) break;
++      prefix.push_back(old);
++    }
++  }
++
++  bool earlier(const Board& b) const {
++    if (prefix.empty() || b.pieces[Pawn] != prefix.front().pieces[Pawn])
++      return false;
++    for (const auto& old : prefix) {
++      // Compare the literal en passant target, even on an uncapturable
++      // double step. The quiet clock is intentionally absent.
++      if (old.turn == b.turn && old.ep == b.ep &&
++          old.side[0] == b.side[0] && old.side[1] == b.side[1] &&
++          std::memcmp(old.pieces, b.pieces, sizeof b.pieces) == 0)
++        return true;
++    }
++    return false;
++  }
+ // Priors for unexpanded edges only. Keep the same positive cost for
+   // each implicit sibling, so revisits do not need per-edge storage.
+   int profile = std::getenv("DISCOUNT") ? std::stoi(std::getenv("DISCOUNT")) : 0;
+@@ -106,6 +136,7 @@
+   }
+   const Board *path[257]{};
+   bool repeats(const Board &b, U d) {
++    if (d && earlier(b)) return true;
+     for (int i = int(d) - 4; i >= 0; i -= 2) {
+       auto &prior = *path[i];
+       if (prior.side[0] == b.side[0] && prior.side[1] == b.side[1] &&
+--- split.cpp
++++ split.cpp
+@@ -134,6 +134,7 @@
+     search.cutoff = 90;
+     search.profile = std::stoi(argv[4]);
+     search.filterBishops = true;
++    search.remember(history.path, Board(root.board));
+     search.visit(1, Board(root.board), infinity, infinity, 0);
+     Split frontier{search, open, U(height)};
+     frontier.walk(1, key, root.board, 0);
