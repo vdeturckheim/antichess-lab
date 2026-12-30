@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **8...c5**, [9...Qc7 beats three more king moves](alternatives/bc6/pawn/qc7/), raising the verified Black count to **18/21**. Only 9.Na3, 9.Kc3 and 9.Ne2 remain. Two of their four outstanding responses to ...Qc7 transpose.
+
 * The [96 million slot comparison](calibration-comparison/deep/extension/) again ranks **1...c6** as the toughest of four defenses and favors investigating **2.b4** after 1...Nc6. In the 14...d6 branch, [White beats 14 of 15 moves after 16.Bxc4](alternatives/bc6/overlap/nh6/). Only 16...Ne7 remains at that position. Both earlier gaps at move eight remain open.
 
 * [White beats 14...Ke7](alternatives/bc6/overlap/king/) in both remaining move orders on the 7.e3 route. That leaves only **14...d6** after 11...e5 12.Na3 Qg5 13.g3 Qxe3 14.fxe3. Inside that defense [18...Ke6](alternatives/bc6/overlap/ne7/ke6/) brings one deeper position to 10/18.
