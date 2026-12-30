@@ -6,10 +6,10 @@ The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 
 
 ## Work below the seven open moves
 
-- [2.b4](b4/) leaves only one possible Black reply to 3.Qc2.
-- [2.d4](d4/) shares a deeper strategy across three move orders.
+- [2.b4](b4/) leaves only one possible Black reply to 3.Qc2. The [Qa8 follow-up](qa8/) narrows a White plan to five choices after 13...fxg5.
+- [2.d4](d4/) shares a deeper strategy across three move orders. The [d5 benchmark](d5/) tests reusing unfinished search work after irreversible moves.
 - [2.g4](../bridge/) includes a compact proof covering every response to 8...Kc6 in the tested 8.f3 line.
-- [2.Qa4](qa4/) shows how the destination of a rook changes which promotion wins.
+- [2.Qa4](qa4/) shows how the destination of a rook changes which promotion wins. The [Rc8 follow-up](rc8/) proves a bishop promotion works against all twelve replies.
 
 Only a proof spanning a whole second move can change the 15/22 count.
 
