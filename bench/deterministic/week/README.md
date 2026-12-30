@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After 7...h5 8.Nxf7 Kxf7 9.Kf2 Nh6 in the 3.b6 line, [Black beats 21 of 25 White moves](bishop/lab/nh6/). A separate [check of the 3.a4 line](armsprint/g5/nf7/cd6/) ruled out four of nine proposed Black captures under 15...cxd6.
+
 * Under 3.b6 cxb6 in the g5 line, [White can avoid defeat against both 7...Qc7 and 7...Qc8](bishop/lab/rook/). Choosing 18.Rxd2 leads to two finite winning graphs and a 450-byte safety policy. Both checkers replayed the proof under all four move orders. This leaves six of 21 Black moves without a win or a safety strategy for White.
 
 * [14.d3 and 14.d4 each beat 13 of 14 Black defenses](armsprint/bh3/nxh3/rd8/) after 13.Nxh3 Rd8. Both leave 14...Rb8 unresolved. After a rook sacrifice on a1 the d-pawn's position reverses the result.
