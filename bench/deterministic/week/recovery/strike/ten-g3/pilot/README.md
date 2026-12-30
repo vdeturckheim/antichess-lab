@@ -4,6 +4,8 @@ The [19...g6 line](../ne7/) left [eleven White-to-move positions](../ne7/g6.keys
 
 The first history ends with 32...Rf7. With a five-piece cutoff, the pilot proposes **33.Nxf7 f4 34.Rg2 f3 35.a4 fxg2**. White offered a rook to the last Black pawn. The pilot expanded 937 positions. Producing the rest of the strategy required 44,541 White decisions in a graph of 72,463 states. The longest verified continuation from 32...Rf7 is 88 plies.
 
+For large runs, [save and resume an incomplete proposal](RESUME.md). The replay checks remain mandatory.
+
 ## Replay the small example offline
 
 From the checkout root on Linux, the quick check needs Bash, C++23, awk, sed and zstd. It uses the [array and bitboard verifiers](../../../pawn/nh4/build.sh). Each replays the shipped [move stream](example.zst), including the opening prefix, and must also reject a truncated stream.

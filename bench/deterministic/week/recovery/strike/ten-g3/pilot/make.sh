@@ -27,6 +27,7 @@ awk '
     /^struct Search \{/ {print; print "    unordered_map<Key,Move,Hash> prescribed;"; ++field; next}
     /^            auto& p=plans\[key\];/ {
         print "            if (auto edge=prescribed.find(key); edge!=prescribed.end()) {"
+        print "                if(closesCycle(b,edge->second)){++blocked;defer(key);return;}"
         print "                ++choices;"
         print "                out << uci(edge->second) << char(10);"
         print "                write(b.after(edge->second), depth+1);"

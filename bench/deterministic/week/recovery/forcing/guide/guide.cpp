@@ -45,6 +45,35 @@ struct Search {
     uint64_t steps=0,budget=0;
     size_t choices=0;
     ofstream out;
+#ifdef PILOT_DEFER
+    // A partial traversal is a move proposal only. Reserve '?' for an
+    // unresolved choice. A full candidate never contains this marker.
+    bool collect=false;
+    uint64_t deferred=0,blocked=0;
+    int boundLimit=99;
+    bool closesCycle(const Board &b,Move m){
+        if(!collect || b.pieces[Pawn]&bit(m.from) || b.side[side^1]&bit(m.to))return false;
+        auto active=[this](const Board& board){
+            auto it=marked.find(identify(board));
+            return it!=marked.end() && !it->second;
+        };
+        auto next=b.after(m);
+        if(active(next))return true;
+        MoveBuffer<MaxMoves> replies;
+        expand(next,tables,replies);
+        for(int i=0;i<replies.count;++i){
+            auto n=replies.moves[i];
+            if(!(next.pieces[Pawn]&bit(n.from)) && !(next.side[side]&bit(n.to)) &&
+               active(next.after(n)))return true;
+        }
+        return false;
+    }
+    void defer(Key key) {
+        out<<"?\n";
+        ++deferred;
+        marked.at(key)=true;
+    }
+#endif
     bool possible(const Board& b,Plan& p) {
         if (!b.side[b.turn^1])return b.turn!=side;
         if (!b.side[b.turn])return b.turn==side;
@@ -102,6 +131,9 @@ struct Search {
         }else if (b.turn==side){
             auto& p=plans[key];
             if (!possible(b,p)){
+#ifdef PILOT_DEFER
+                if(collect){defer(key);return;}
+#endif
                 cerr<<"unavailable or adverse WDL "<<p.label<<" depth "<<depth<<" ";
                 for(int j=1;j<=6;j++)for(auto bits=b.pieces[j];bits;bits&=bits-1)
                     cerr<<(b.side[1]&bit(low(bits))?" pnbrqk":" PNBRQK")[j]<<low(bits)<<' ';
@@ -143,7 +175,13 @@ struct Search {
                 }
                 if(best<=100)p.good=best;
             }
+#ifdef PILOT_DEFER
+            for(int d=1;p.good==255 && d<=boundLimit;++d)bound(b,d);
+            if(collect && p.good==255){defer(key);return;}
+            if(closesCycle(b,p.chosen)){++blocked;defer(key);return;}
+#else
             for(int d=1;p.good==255 && d<=99;++d)bound(b,d);
+#endif
             if(p.good==255)throw Stop{__LINE__};
             ++choices;
             out<<uci(p.chosen)<<'\n';
