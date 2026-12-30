@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* A [paired test on 896 histories](routes/prefix/) found that filtering repeated positions up front cost two Black wins at the same slot limit. Retrying blocked lines selectively led to two checked wins against 11.Rh1 in the 3.b6 line.
+
 * [Two rook lines reach the same move-16 position](routes/merge/rook/common/). Every Black deviation along these paths is a verified White win. The shared position is unresolved, with 61 White wins in 220 replies to eleven candidates.
 
 * The [29.a4 certificate](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/last/) brings Black to 15 of 19 checked wins after 28.Rh2 gxh2 in the 1...c6 line. The final strategy covers all 18 White replies to 29...f5.
