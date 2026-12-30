@@ -16,6 +16,10 @@ stopping depth changes how many open histories appear. These counts
 cannot estimate remaining work, compare proof speed, or establish
 the result of either seventh move.
 
+## Subsequent check
+
+[White avoids defeat after 14...Ng4](be8/) by playing 15.Nb5. This invalidates that part of the 12.b4 plan. The original counts and open histories below are retained for reproducibility.
+
 ## Where each plan stops
 
 After 7.Kxe2, choosing 10...Kd7 instead of the earlier 10...Ra4
