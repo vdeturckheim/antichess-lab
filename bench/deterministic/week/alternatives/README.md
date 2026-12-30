@@ -4,6 +4,8 @@
 
 The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 1...Nc6 as unresolved. We used its seven unqualified unknown replies and the tentative 1...g5 line as a discovery set. The [2.cxb5 index](https://antichess.onrender.com/#pgn=c4_b5_cxb5) guided the four alternatives within 1...b5. This survey makes no claim about historical priority.
 
+The [1.e3 control](control/) shows why 15/22 does not predict the opening outcome. Under equal CPU limits, Black proved wins against 21 of 30 replies after 1.e3 Nc6 even though 1.e3 wins for White.
+
 ## Work below the seven open moves
 
 - [2.b4](b4/) leaves only one possible Black reply to 3.Qc2. The [Qa8 follow-up](qa8/) narrows a White plan to five choices after 13...fxg5.
