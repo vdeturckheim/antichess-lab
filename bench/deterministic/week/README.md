@@ -6,6 +6,9 @@
 
 ## What changed at the latest checkpoint
 
+* Against 9...Bd7, [12.Re3 covers 20 of 21 replies](armsprint/nh6/today/finalreply/). On the remaining 12...Qb8 path, [only 17.Rh4 and 17.Rh6 can still win](armsprint/nh6/today/qb8/) after 16.Nxd2 g5. With 17.Rh6 Bxh6 18.Ke3, [18...Bf8 is still open](armsprint/nh6/today/kb5/). The counts at moves one and three have not changed.
+* In another line, the [17.Be6 proof](armsprint/bh3/king/e4/) survived independent replay. A different plan eliminated 23 unfinished decisions. Reusing prior choices reduced the measured sum of successful stages from 39.77 s to 22.61 s. The same method still exhausted the budget against ...Be7.
+
 * Under 3.a4, [two plans against 9...Bd7](armsprint/nh6/today/bd7/) each have one open reply out of 20. The [9...g5 study](armsprint/g5/next/) rules out two Black plans. Against 9...Bh3, White wins against [13...e6](armsprint/bh3/rh6/) and [ten of fifteen replies to 15.cxd7](armsprint/bh3/king/) in a different line. None settles 3.a4.
 * Reusing White choices between the two rook lines cut mean CPU completion time including both verifiers from [75.64 to 40.01 seconds](armsprint/bh3/king/reuse/) and [66.75 to 39.31 seconds](armsprint/bh3/rh6/knight/reuse/) in the opposite direction. These two known wins share over 2.55 million states. Both trials start with existing plans and decoded moves.
 

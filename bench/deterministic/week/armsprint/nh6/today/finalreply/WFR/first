@@ -1,0 +1,5 @@
+[finish.log]
+deferred 7 steps 25276133 states 5610556 choices 3532551 cycles 0
+[finish.time]
+Command exited with non-zero status 3
+102.61 101.12 1113152 3
