@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* **Black wins after [1.c4 b5 2.cxb5 d6 3.a3 Bh3](final/a3/).** Both 4.Nxh3 and 4.gxh3 lose. All four GB10s independently replayed the 237,076-node tree. A separate CPU search from 3.a3 with an empty database found another checked strategy. Coverage rises to **13 of 22**. Nine third moves remain open.
+
 * [Black wins after 32.Rh1 Nf3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rook/) under 1...c6. The complete strategy across 19 White moves uses 3,739,586 states. Four separately checked subtrees alone totalled 10,205,699 states before merging.
 
 * [Sharing both checks across transpositions](bridge/transpositions/) reduced mean verification time from 19.65 s to 3.05 s on six histories and 1.77 s to 0.865 s on two. In the 1...c6 line Black wins after 32.Rh3 Nxh3 33.Kd3 Kd7 despite the different draw clock. The four-worker test covers verification only.
@@ -146,7 +148,7 @@ The [1...d5 control](d5/) illustrates why coverage alone can mislead. Black beat
 
 ## What would count as a solution?
 
-After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White has 22 legal moves. A Black win against each one would prove that 1.c4 loses. The [assembler](final/) already checks 12, covering 799,519 expanded strategy nodes. In each remaining row, Black needs just one winning reply. Conversely, if every Black reply loses in any row, that White move defeats this defense. Other Black defenses to 1.c4 would still need study.
+After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White has 22 legal moves. A Black win against each one would prove that 1.c4 loses. The [updated assembly](final/a3/) checks 13, covering 1,036,595 expanded strategy nodes. In each remaining row, Black needs just one winning reply. Conversely, if every Black reply loses in any row, that White move defeats this defense. Other Black defenses to 1.c4 would still need study.
 
 | White to play on move 3 | Worker | Black replies | White wins after a specific reply | Unknown replies |
 |---|---|---:|---:|---:|
@@ -157,16 +159,15 @@ After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White ha
 | b3 | B | 27 | 12 | 15 |
 | b6 | B | 2 | 0 | 2 |
 | Qa4 | C | 27 | 11 | 16 |
-| b4 | C | 27 | 17 | 10 |
-| a3 | D | 27 | 13 | 14 |
+| b4 | C | 27 | 18 | 9 |
 | f4 | D | 27 | 15 | 12 |
-| **Total** | | **219** | **114** | **105** |
+| **Total remaining** | | **192** | **102** | **90** |
 
-**The count of proved White third moves is 12/22, or 54.5%.** This measures coverage of one layer under one defense. It cannot estimate the fraction of computing time remaining. A single verified Black answer suffices in each row. Ruling out Black answers helps reject or redirect the strategy.
+**Black has verified wins on 13 of 22 White third moves (59.1%).** The [3.a3 Bh3 proof](final/a3/) removes its entire row from the current queue. The original ten rows still have 115 White wins, one Black win and 103 unanswered Black replies. This measures coverage of one layer under one defense. It cannot estimate the fraction of computing time remaining. A single verified Black answer suffices in each row. Ruling out Black answers helps reject or redirect the strategy.
 
-The latest [3.f4 result](routes/f4/) rules out **3...a6 and 3...a5**. In both cases 4.bxa6 wins for White. Each history has a 241,795-node certificate. This reduces the 107 previously open Black replies to 105. Two other [transpositions](routes/) prove Black wins after **3.b4 e6 4.f3** and **3.b3 e6 4.a4**. Across the remaining Black replies, 705 White fourth moves still need classification in this snapshot. The [survey](reply/) reconstructs the earlier 709 targets.
+The earlier [3.f4 result](routes/f4/) rules out **3...a6 and 3...a5**. In both cases 4.bxa6 wins for White. Each history has a 241,795-node certificate. This reduces the 107 previously open Black replies to 105. Two other [transpositions](routes/) prove Black wins after **3.b4 e6 4.f3** and **3.b3 e6 4.a4**. Across the remaining Black replies, 705 White fourth moves still need classification in this snapshot. The [survey](reply/) reconstructs the earlier 709 targets.
 
-Two additional Black replies lose after **3.a3**. The [same continuation](shortcut/) works after **3...a5 4.bxa6 en passant** and **3...a6 4.bxa6**. Replaying each history independently gives 100,928 nodes each. These eliminate two Black choices, leaving 14 in the a3 row. The strategy was found during targeted work with manual decisions. After the first [blind attempt](results/report) stopped at 45 steps, a resumed [automatic search](shortcut/automatic/) found an 84,757-node strategy for each history, a 16.0% reduction. No historical novelty is asserted.
+Two additional Black replies lose after **3.a3**. The [same continuation](shortcut/) works after **3...a5 4.bxa6 en passant** and **3...a6 4.bxa6**. Replaying each history independently gives 100,928 nodes each. These eliminated two Black choices before 3...Bh3 was solved. The strategy was found during targeted work with manual decisions. After the first [blind attempt](results/report) stopped at 45 steps, a resumed [automatic search](shortcut/automatic/) found an 84,757-node strategy for each history, a 16.0% reduction. No historical novelty is asserted.
 
 Under **3.b6 axb6**, [105 checked winning subtrees](b6/) cover all off-path Black replies in one proposed White strategy. One board remains open after **16.Ra1 d5**. The Black countersearch already refutes 17 of 34 possible White moves in the initial package. A proof for one surviving choice could remove 3...axb6. The [next screen](b6/duel/) checked all 288 replies across the other 17 candidates. Two of them transpose to a [common board](b6/twin/) with 12 White moves still unresolved. The other legal capture 3...cxb6 is a separate problem.
 

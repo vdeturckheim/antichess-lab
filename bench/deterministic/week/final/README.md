@@ -1,5 +1,7 @@
 # A final certificate for the 1.c4 b5 2.cxb5 d6 strategy
 
+**Current coverage is [13 of 22](a3/)** after a verified win against 3.a3 with 3...Bh3. The instructions below use the original 12 as a reproducible starting point. Run `bash bench/deterministic/week/final/a3/replay.sh WEEK_TOOLS NEW_DIRECTORY` for the combined report.
+
 **The public baseline covers 12 of 22 White third moves.** Ten remain unknown in this set. The [baseline report](baseline.tsv) replays eleven archived Black strategy DAGs and the separate 3.f3 JSON proof, totaling 799,519 expanded nodes. These are established results. The count describes coverage of this particular strategy and says little about how much search remains.
 
 Black can refute 1.c4 by choosing 1...b5, meeting the sole legal White move 2.cxb5 with 2...d6, then winning against every White third move. The assembler independently regenerates the forced capture and all 22 third moves. Each input must establish the result **after a White third move**, with Black to play. A White win at such a root refutes this proposed Black strategy. Other defenses to 1.c4 remain possible.
