@@ -1,0 +1,8 @@
+stage	seconds	peak_KiB
+plan	15.79	1752000
+finish	42.21	988992
+child_array	2.33	442624
+child_bits	17.38	610688
+join	7.57	695104
+parent_array	2.35	444096
+parent_bits	17.41	615872
