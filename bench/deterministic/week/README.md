@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* [13...Kd7 loses after 13.Nxh3](armsprint/bh3/nxh3/). White must choose the promotion carefully. On c8 a knight wins, while on e8 the knight loses by stalemate and a queen wins. The full 6,455,294-state strategy passed both checks and seven of 14 Black options remain open.
+
 * In the [15.Nb5 line](armsprint/bh3/nb5/), White has checked wins against **12 of 13** replies to 18.d4 and **8 of 11** after 18...Bh6 19.Bxh6. The three gaps are 19...a6, ...Rd8 and ...h4. Both 15...Kd7 and 15...Rd8 remain open.
 
 * In the **1...c6** rook line, [30...Ne6 beats all 16 replies after 30.a3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rf4/). Only **30.Ra1** remains open after 29.Kc2 Ng5. Two terminal strategies passed both checks.
