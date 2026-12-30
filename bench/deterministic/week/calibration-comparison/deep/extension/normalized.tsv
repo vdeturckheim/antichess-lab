@@ -1,0 +1,17 @@
+column	B	W	ordered	pairs	B_max	W_min	target	score	above_B	above_W
+flat_prior	4	3	12	12	1.5135	2.203	xc2c4b8c6	3.244	4	2
+flat_prior	4	3	12	12	1.5135	2.203	xc2c4c7c6	1.778	4	0
+flat_prior	4	3	12	12	1.5135	2.203	xc2c4g7g6	1.88	4	0
+flat_prior	4	3	12	12	1.5135	2.203	xc2c4c7c5	2.04211	4	0
+flat	4	3	12	12	1.1955	2.089	xc2c4b8c6	3.209	4	1
+flat	4	3	12	12	1.1955	2.089	xc2c4c7c6	1.798	4	0
+flat	4	3	12	12	1.1955	2.089	xc2c4g7g6	1.918	4	0
+flat	4	3	12	12	1.1955	2.089	xc2c4c7c5	2.07211	4	0
+weighted_prior	4	3	12	12	1.7965	2.325	xc2c4b8c6	3.811	4	2
+weighted_prior	4	3	12	12	1.7965	2.325	xc2c4c7c6	1.91	4	0
+weighted_prior	4	3	12	12	1.7965	2.325	xc2c4g7g6	2.047	4	0
+weighted_prior	4	3	12	12	1.7965	2.325	xc2c4c7c5	2.22911	4	0
+weighted	4	3	12	12	1.3845	2.099	xc2c4b8c6	3.574	4	1
+weighted	4	3	12	12	1.3845	2.099	xc2c4c7c6	1.773	4	0
+weighted	4	3	12	12	1.3845	2.099	xc2c4g7g6	1.906	4	0
+weighted	4	3	12	12	1.3845	2.099	xc2c4c7c5	2.12511	4	1

@@ -1,5 +1,7 @@
 # Does the move ranking survive six times the search budget?
 
+[The follow-up at 96 million slots](extension/) retests the same 12 positions and restarts the search after the most common continuation of each candidate.
+
 All four candidate positions kept their order in both profiles. **Investigate 2.b4 after 1.c4 Nc6 for White and test 1...c6 first for Black.** Among these four, ...Nc6 still resembles the known White wins most closely. The other three score between the control groups. This ordering does not establish a winner, or distinguish a win from a draw.
 
 | After 1.c4 | Flat 6.4M | Flat 38.4M | Weighted 6.4M | Weighted 38.4M | Common start across all four deeper trials |
