@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Six fewer gaps after 3.Qa4](routes/shallow/six/) across two Black defenses. One 8.b4 Kc8 proof works under both capture orders. The 3...Ba6 plan has six gaps left.
+
 * [15...Kd7 and the forced king promotion](armsprint/g5/kd7/) covers six of sixteen replies after 16.cxd7. Both histories passed replay. The defense remains open.
 
 * [16.Kd1 wins against 15...Rd8](armsprint/g5/rd8/) after 12...Rc8 and either king move on turn 14. The assembled proof covers 11,355,961 states. White closed the [last two replies to 19.Rxb1](armsprint/g5/ten/) with [20.Rd1 against ...Kf8](armsprint/g5/kf8/) and [20.e4 against ...Kf6](armsprint/g5/kf6/). An [endgame experiment](armsprint/g5/exits/) records how revisiting promotions helped on the alternative 20.Rd1 route. The opening remains undecided.
