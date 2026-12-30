@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the 3.b6 line [9.Qc2 loses to 9...Rh7](bishop/lab/hpawn/) after either 7...h5 or 7...h6 and the forced 8.Nxf7 Kxf7. Black beats 15 of 19 White choices after the double push and nine after the single push. Both defenses remain open.
+
 * After 7...h5 both orders of [Kf2 and Rg1 around 9...Nh6](bishop/lab/nh6/rg1/) give White 21 verified wins against 26 replies. Both rule engines replayed the same three graphs and 18 short trees under both histories.
 
 * After 7...h5 8.Nxf7 Kxf7 9.Kf2 Nh6 in the 3.b6 line, [Black beats 21 of 25 White moves](bishop/lab/nh6/). A separate [check of the 3.a4 line](armsprint/g5/nf7/cd6/) ruled out four of nine proposed Black captures under 15...cxd6.
