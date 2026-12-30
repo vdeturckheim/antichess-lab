@@ -552,8 +552,13 @@ int main(int argc, char **argv) {
                            cudaMemcpyDeviceToHost));
           for (int i = 0; i < roots; i++)
             if (counts[i]) {
-              if (counts[i] > cap)
+              if (counts[i] > cap) {
+#ifdef FRONTIER_SERVICE
+                continue; // retry after every ordinary slice is on the host
+#else
                 throw std::runtime_error("certificate overflow");
+#endif
+              }
               if (zeroCopy)
                 continue;
               proofs[i].resize(counts[i]);
@@ -561,6 +566,33 @@ int main(int argc, char **argv) {
                                counts[i] * sizeof(Node),
                                cudaMemcpyDeviceToHost));
             }
+#ifdef FRONTIER_SERVICE
+          // Node::first is absolute in the original arena. Keep tree fixed
+          // and repack only this root into the recycled export buffer.
+          // Bound the CPU copy and never replay a truncated certificate.
+          constexpr unsigned wide = cap < (1u << 20) / capacity
+                                        ? cap * capacity : 1u << 20;
+          for (int i = 0; i < roots; ++i) {
+            if (counts[i] <= cap) continue;
+            counts[i] = 0;
+            if (!zeroCopy && wide > cap) {
+              packStrategy<<<1, 128>>>(tree, packed, wide, sizes, deviceBudget,
+                                       unsigned(i) * deviceBudget);
+              check(cudaGetLastError());
+              check(cudaMemcpy(&counts[i], sizes, sizeof(unsigned),
+                               cudaMemcpyDeviceToHost));
+              if (counts[i] && counts[i] <= wide) {
+                proofs[i].resize(counts[i]);
+                check(cudaMemcpy(proofs[i].data(), packed,
+                                 counts[i] * sizeof(Node), cudaMemcpyDeviceToHost));
+                std::cerr << "repacked root " << i << " nodes " << counts[i] << '\n';
+                continue;
+              }
+              counts[i] = 0;
+            }
+            std::cerr << "unresolved oversized root " << i << '\n';
+          }
+#endif
 #pragma omp parallel for schedule(dynamic, 1)
           for (int i = 0; i < roots; i++)
             replay(scout   ? order[i]

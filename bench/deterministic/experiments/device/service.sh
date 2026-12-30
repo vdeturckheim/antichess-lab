@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(realpath "$(dirname "$0")")
 out=$(realpath -m "$1")
 mode=$2
-case $mode in full|mini|mini-baseline) ;; *) echo "need full, mini or mini-baseline" >&2; exit 2;; esac
+case $mode in full|mini|mini-baseline|mini-overflow|retry) ;; *) echo "need full, mini, mini-baseline, mini-overflow or retry" >&2; exit 2;; esac
 mkdir "$out"
 build=$(mktemp -d "$out/build.XXXXXX")
 trap 'rm -rf "$build"' EXIT
@@ -20,6 +20,16 @@ if [[ $mode == mini* ]];then
          -e 's/constexpr size_t arena = 1800000000;/constexpr size_t arena = 12000000;/' tests/batch.cu
   grep -q 'constexpr int capacity = 48;' tests/batch.cu
   grep -q 'constexpr size_t arena = 12000000;' tests/batch.cu
+fi
+if [[ $mode == retry ]];then
+  sed -i -e 's/constexpr int capacity = 480;/constexpr int capacity = 32;/' \
+         -e 's/constexpr size_t arena = 1800000000;/constexpr size_t arena = 320000000;/' tests/batch.cu
+  grep -q 'constexpr int capacity = 32;' tests/batch.cu
+  grep -q 'constexpr size_t arena = 320000000;' tests/batch.cu
+fi
+if [[ $mode == mini-overflow ]];then
+  sed -i 's/-DBATCH_PROOF_CAP=131072/-DBATCH_PROOF_CAP=4/' "$d/build-service.sh"
+  grep -q -- '-DBATCH_PROOF_CAP=4 ' "$d/build-service.sh"
 fi
 if [[ $mode != mini-baseline ]];then
   sed -i '/unsigned short count = 0;/a\  unsigned short winner = 0;' src/tree.hpp

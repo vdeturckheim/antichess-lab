@@ -846,8 +846,9 @@ __global__ void finishBranches(Node *tree) {
 // Copy only the selected strategy. At a win take the first losing child,
 // at a loss take every reply. Never hand a truncated proof to the checker.
 __global__ void packStrategy(const Node *tree, Node *out, unsigned limit,
-                             unsigned *size, unsigned stride = 0) {
-  unsigned root = blockIdx.x * stride;
+                             unsigned *size, unsigned stride = 0,
+                             unsigned base = 0) {
+  unsigned root = base + blockIdx.x * stride;
   if (stride && !tree[root].solved()) {
     if (!threadIdx.x)
       size[blockIdx.x] = 0;
