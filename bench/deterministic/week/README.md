@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* The 3.a3 strategy [breaks down on 3.a4](final/a3/transfer/). After 3...Bh3 4.Nxh3 g5 5.Nxg5 Qd7, White wins with either knight capture. Against 6...Qxb5, only 7.axb5 wins in both lines. Two Black fifth moves remain unresolved.
+
 * In the 3.b6 cxb6 line, [9.b4 loses to 9...h4](bishop/lab/hpawn/advance/). This raises coverage after 7...h5 8.Nxf7 Kxf7 to 16 of 19. Three White choices remain open there. The 9.h3 strategy still has three missing replies at moves 16 and 17.
 
 * After 1...c6 in the rook line, Black wins on [32.Kd3 via ...Kd7](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1b/remaining/) and [32.Rh3 via ...Nxh3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rh3/). Only 32.Rh2 remains open among 19 choices after 31...Ng5.

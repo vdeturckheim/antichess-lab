@@ -1,0 +1,17 @@
+third	capture	fragments	verified_nodes	stops
+a2a4	g1h3	10	132	717
+a2a4	g2h3	2596	52855	15468
+b1a3	g1h3	14	178	765
+b1a3	g2h3	2712	43749	17738
+b2b3	g1h3	0	0	3
+b2b3	g2h3	455	5637	8548
+b2b4	g1h3	0	0	3
+b2b4	g2h3	512	5590	3800
+b5b6	illegal-Bh3	-	-	-
+d1a4	g1h3	0	0	53
+d1a4	g2h3	0	0	1
+d1c2	g1h3	0	0	57
+d1c2	g2h3	0	0	2
+f2f4	g1h3	14	152	497
+f2f4	g2h3	610	5140	10266
+g2g4	illegal-Bh3	-	-	-
