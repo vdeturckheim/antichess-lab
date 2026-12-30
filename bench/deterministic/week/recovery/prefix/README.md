@@ -47,3 +47,11 @@ bash "$p/compare.sh" "$w" "$s/bin/emit" "$s/pairs"
 ```
 
 With an existing GUIDE_LIB, supply its path as the third build argument in place of the library under the target directory. An unknown result has no game value.
+
+## Repeat just the profile 16 search after 24.Kc2
+
+We logged which WDL files the solver opened, then reran this search with only those 254 files visible (about 967 MiB). [The file hashes](kc2.sha256) identify that set. It is sufficient for this run. A smaller set may also work. With WDL set to the source directories as above, this command makes a fresh directory of symbolic links, checks the hashes, repeats the search, compares the counters and move stream byte for byte and verifies the resulting proof twice.
+
+```sh
+bash "$p/kc2.sh" "$w" "$s/bin/emit" "$s/isolated"
+```
