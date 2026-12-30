@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Black wins after 32.Rh1 Nf3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rook/) under 1...c6. The complete strategy across 19 White moves uses 3,739,586 states. Four separately checked subtrees alone totalled 10,205,699 states before merging.
+
 * [Sharing both checks across transpositions](bridge/transpositions/) reduced mean verification time from 19.65 s to 3.05 s on six histories and 1.77 s to 0.865 s on two. In the 1...c6 line Black wins after 32.Rh3 Nxh3 33.Kd3 Kd7 despite the different draw clock. The four-worker test covers verification only.
 
 * After 3.b6 axb6 the [17.Kc2 sacrifice loses in six move orders](b6/reorder/kc2/). The mandatory capture leads to 21 White replies. A single compressed graph covers all of them and both verifiers rejected the quiet alternative.
