@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* [16.Nh3 Rxh3 17.gxh3 Kd8](recovery/strike/ten-g3/pilot/partition/nh3/) gives Black **10 wins against 15 White moves**. In the separate [28...Kg6 29.e4 line](recovery/strike/ten-g3/pilot/partition/e4/) White has verified answers to all seven king moves. **29...g4** remains open.
+
 * In the **9.Kc3 Qc7 10.Kb4** line, [16.Na3 loses](recovery/strike/ten-g3/pilot/partition/na3/). **16.Nh3 is the last of 19** White moves outside the verified Black strategies after 15...Rh5. In a different branch White's win against [28...Kg8](alternatives/bc6/overlap/ne7/king/h5/kg8/) raises coverage to **7 of 10** replies to 28.Rxh3. White also beats [two replies after 28...Kg7 29.Kc7](recovery/strike/ten-g3/pilot/partition/kc7/). Neither count settles the earlier decision.
 
 * **Four of twenty first replies** have [fully checked White answers](../../c4root/). The [96M-slot comparison](calibration-comparison/deep/extension/) looks most promising for White against 1...Nc6. It ranks 1...c6 as the toughest of four defenses. Known wins and losses overlap in [the follow-up](calibration-comparison/deep/extension/responses/), so we cannot assign odds or a date to a full result.
