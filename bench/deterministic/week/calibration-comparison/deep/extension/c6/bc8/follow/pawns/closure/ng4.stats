@@ -1,0 +1,5 @@
+states 3469765 choices 2314535 black_moves 9812010 terminals 3034
+states 4772246 choices 3163928 black_moves 13417985 terminals 3638
+states 2255838 choices 1510685 black_moves 6795307 terminals 3128
+states 5049721 choices 3352646 black_moves 13864466 terminals 3507
+white_choices 89 black_moves 241 boundaries 153

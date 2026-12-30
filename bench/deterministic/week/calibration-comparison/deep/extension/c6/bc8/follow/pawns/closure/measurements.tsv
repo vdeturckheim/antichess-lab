@@ -1,0 +1,7 @@
+root	phase	seconds	peak_KiB
+b7	construct	11.72	528960
+b7	mail	4.49	170816
+b7	bits	3.75	133184
+b8	construct	29.19	549312
+b8	mail	9.17	375488
+b8	bits	7.94	285760
