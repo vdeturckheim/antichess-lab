@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the [19.Rxb1 line](armsprint/g5/rxb1/), White beats [19...a6](armsprint/g5/a6/) and [19...Ke8](armsprint/g5/ke8/) with 20.Rd1. These two proofs bring the 14.Ke3 history to nine of eleven. A strategy on the first line replayed in a different move order at quiet clocks two and zero. Reusing the ...a6 moves accelerated the ...Ke8 completion from 66.04 to 17.62 seconds in one paired CPU trial.
+
 * After 16.Nxd2 g5, the two remaining sacrifices lead to [a verified Black non-loss against 18.Kg3](armsprint/nh6/today/h4more/) and [one gap against 19.a5](armsprint/nh6/today/qb8/a5/). Neither sacrifice has a verdict.
 * In a separate line after 9...g5, [two move orders converge](armsprint/g5/rc8/) and [six replies to 19.Rxb1 lose in both histories](armsprint/g5/rxb1/). The [19...Ke6 follow-up](armsprint/g5/rc8/extra/) adds a seventh defense beaten after 14.Ke3.
 
