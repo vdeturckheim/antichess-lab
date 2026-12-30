@@ -1,0 +1,7 @@
+job	step	seconds	peak_KiB	exit
+NF2	finish	1.07	42368	0
+NF2	verify	0.04	12800	0
+NF2	verifybits	0.06	17920	0
+Whole	finish	90.27	2324608	0
+Whole	verify	6.25	1076416	0
+Whole	verifybits	32.42	1505216	0
