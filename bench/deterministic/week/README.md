@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After [14.Nxf7 in the 12...Qb8 line](armsprint/g5/nf7/), White wins against three of five captures. Black still has 14...Kxf7 and 14...Qxc1. After the latter and 15.Nxd6 cxd6 the three White moves left are 16.Ra2, 16.Nc3 and 16.c7.
+
 * **Black wins after 29.Kc2 Ng5** in the [1...c6 rook line](calibration-comparison/deep/extension/c6/bc8/follow/rooks/re4/). Both verifiers accepted a single 4,728,689-state graph covering all 17 replies. The earlier 29.a4 Rxa4 30.Rh1 remains open.
 
 * In the [30.Ra1 study](calibration-comparison/deep/extension/c6/bc8/follow/rooks/ra1/), both 30...Re4 and 30...Rf4 cover 17 of 18 replies. After 31.Re1 Rxe1 Black wins on eight of eleven White choices. Three remain unresolved.
