@@ -4,6 +4,8 @@
 
 The [2.Qc2 collector](FINISH.md) spells out which gaps matter. After 1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5, Black beats four of five White captures. After the remaining 4.Qxb5, White can beat 4...a5, ...a6, ...Rb8, ...Nb8, ...e5, ...e6 and ...h5. This leaves 14 of 21 Black moves unclassified in that test. **A single Black win would suffice** at this decision. We prioritize two routes with a single missing certificate, alongside three alternative routes. A missing certificate can represent a large search.
 
+The [5...d5 study](pawn/) follows those routes to two White captures on move seven. It includes a complete refutation of 8...Bd7 and a replayable trial of job selection by missing replies.
+
 ## Search and verification
 
 [cut.cu](cut.cu) uses the same counter128 CUDA search and two export kernels on the same device tree. The ordinary exporter returns a complete strategy or nothing. The second exporter walks a partial strategy by breadth. At an unresolved choice of the target player it takes a child with favorable opponent proof and disproof numbers. At an opponent node it keeps all available replies. A solved subtree runs to the terminal positions even beyond the depth limit. An unresolved exit supplies a new job. The depth limit never changes a sign.
