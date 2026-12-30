@@ -56,6 +56,17 @@ int main(int argc,char** argv)try{
     const unsigned owner=argc==3;
     Audit a{{},{}};
     auto start=a.start(argv[1]);
+    // Audit::start validates the positions before each prefix move. Check
+    // its nonterminal endpoint too, as the mailbox follow() does. Keep
+    // legal graph cycles inside the safety policy separate from the prefix.
+    if(!start.moves().empty()){
+        require(start.quiet<99);
+        const auto& b=start.board;
+        for(const auto& prior:a.path)
+            require(prior.turn!=b.turn ||
+                    memcmp(prior.side,b.side,sizeof b.side) ||
+                    memcmp(prior.pieces,b.pieces,sizeof b.pieces));
+    }
     deque<Board> order{start.board};
     unordered_set<Key,Hash> visited{id(start.board)};
     size_t choices=0,terminals=0,edges=0;
