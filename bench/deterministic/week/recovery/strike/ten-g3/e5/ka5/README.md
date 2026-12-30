@@ -1,6 +1,8 @@
-# 20...Rd2 loses to 21.Bxd2
+# 19...Ng6 loses to 20.e4
 
-[The combined proof](bishop/) covers **all 18 Black moves** after 21.Bxd2. It brings the number of verified White wins after 20.e4 to 22 of 24 in this line. The immediate pawn moves 20...h5 and 20...h6 require separate evidence. The earlier measurements below show how this choice became a target.
+After **19.g5**, [14 of the 26 Black moves](g5-replies/) lose in this archive. In particular, [20.e4 beats 19...Ng6](e4/) against every Black reply. The other twelve moves still need classification. The figures below describe earlier experiments.
+
+The [21.Bxd2 certificate](bishop/) covers all 18 Black moves after the rook sacrifice on move 20. The other two difficult moves, [20...h5 and 20...h6](h-first/), both lose after adding the [return of the bishop to d2](h-first-rd2/).
 
 After [15.e3](../), the line **15...Ka5 16.Kc3 Ne7** still has seven White moves without a Black certificate. One is 17.g4. A search that first chose 19...Ra8 left three king moves. Trying the other legal replies to 19.g5 found a smaller set of obligations.
 

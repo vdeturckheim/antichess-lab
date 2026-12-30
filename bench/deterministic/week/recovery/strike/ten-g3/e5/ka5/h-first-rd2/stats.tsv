@@ -1,0 +1,4 @@
+stage	wall_s	cpu_s	peak_kib
+sol	86.55	86.17	2326016
+sol.verify	5.87	5.82	1143360
+sol.verifybits	34.14	33.94	1597312
