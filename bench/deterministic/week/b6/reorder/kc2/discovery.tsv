@@ -1,0 +1,5 @@
+stage	elapsed_s	user_s	peak_KiB	status
+plan	5.46	2.16	1206336	0
+find	34.09	33.09	504576	0
+verify	2.54	2.52	476288	0
+verifybits	1.14	1.12	218112	0

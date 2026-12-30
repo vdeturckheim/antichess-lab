@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After 3.b6 axb6 the [17.Kc2 sacrifice loses in six move orders](b6/reorder/kc2/). The mandatory capture leads to 21 White replies. A single compressed graph covers all of them and both verifiers rejected the quiet alternative.
+
 * In the 1...c6 rook sacrifice, [32.Kd3 Kd7 now covers 18 of 19 replies](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1b/). Six of nine White moves are proved losing after the last reply 33.Rh2 and 33...gxh2.
 
 * After 30.Rh1 Rh4 31.Rxh4 Ng5, [four of 19 White moves remain](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/). Both verifiers accepted 54 trees including descendants. A fresh CPU run reproduced every tree and expansion count.
