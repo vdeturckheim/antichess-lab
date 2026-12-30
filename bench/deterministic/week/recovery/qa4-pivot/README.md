@@ -1,5 +1,7 @@
 # A two-board route to 2.Qa4 via 2...d5
 
+**Update.** [The rook capture wins after 3.Qxa7](rook/). Only [5.g4 on the c6 board](../qa4-c6/) remains in this strategy. The two-board counts below describe the earlier experiment.
+
 **2.Qa4 is open.** After 1.c4 Nc6 2.Qa4 d5, White has three legal
 captures. A Black strategy can bring all three to just two positions
 at move five. In each one **only 5.g4 remains open**. Each position

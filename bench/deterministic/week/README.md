@@ -4,7 +4,7 @@
 
 ## What changed at the latest checkpoint
 
-* On [2.Qa4 d5](recovery/qa4-pivot/), all three White captures lead to two boards under the chosen strategy. On each, Black has verified wins against 18 of 19 moves. Both 5.g4 lines remain open.
+* **Black wins after [1.c4 Nc6 2.Qa4 d5 3.Qxa7](recovery/qa4-pivot/rook/)** and after 3.cxd5 Qxd5 4.Qxa7. This strategy now needs one remaining position, [5.g4 after 3.Qxc6](recovery/qa4-c6/), verified in two move orders. Two of Black's four captures lose. The other two remain open.
 * In 2.d4 the [updated Black choices](recovery/nd4/advance/joint/fork/) and the [new 16.Rxa6 proof](recovery/nd4/advance/joint/rook/) leave **56 histories and 25 full FENs**. Composing the proof back to 10.Kd2 succeeded in both move orders. [Two White moves against 9...Qa8](recovery/nd4/advance/bxa6/qa8/) now have only one possible winning Black reply apiece.
 * In [a 2.Qc2 subline](recovery/nd4/advance/nxe2/rebut/), White wins against 17 of 18 replies to 9.Qxc7. Only 9...Bh3 remains open in that line.
 
