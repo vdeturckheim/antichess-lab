@@ -4,6 +4,10 @@
 
 ## What changed at the latest checkpoint
 
+* **Four of twenty first replies** have [fully checked White answers](../../c4root/). The [96M-slot comparison](calibration-comparison/deep/extension/) looks most promising for White against 1...Nc6. It ranks 1...c6 as the toughest of four defenses. Known wins and losses overlap in [the follow-up](calibration-comparison/deep/extension/responses/), so we cannot assign odds or a date to a full result.
+* [Automatic splitting](recovery/strike/ten-g3/pilot/partition/) completes 87 obligations after 17.cxd5. A separate **17...d3** strategy cuts the 9.Ne2 proof to **122,988 states**. Against **9.Kc3** Black refutes [16.Nc3](recovery/strike/ten-g3/pilot/partition/nc3/) in the 10.Kb4 line and [19.Kc5](alternatives/bc6/joint/retreat/kc5c2/) after either knight retreat in a 10.Na3 line. White wins against [28...Kf8](alternatives/bc6/overlap/ne7/king/h5/kf8/) in two move orders.
+* After **1...c6**, White beats [three more replies to 18.Bf1](recovery/strike/ten-g3/pilot/partition/white/) and [15 of 18 replies to 19.Nh3](calibration-comparison/deep/extension/c6/bc8/follow/) on the separate 18.Bc8 plan. Each strategy needs its own complete coverage.
+
 * [Individual cold searches at every White second move](calibration-comparison/deep/extension/responses/) still favor **2.b4** after 1...Nc6 and **2.Nc3** after 1...c6. The control scores overlap. In the 1...c6 line White [wins against 11...fxe6](calibration-comparison/deep/extension/c6/fxe6/). The [11...dxe6 alternative](calibration-comparison/deep/extension/c6/dxe6/) remains open.
 
 * [9.Ne2 loses to 9...Qc7](gpu/narrow/exchange/be6/). A second worker rebuilt all **20/21** Black wins in 9.86 seconds after **8...c5**. Only **9.Kc3** remains. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7. In the 8...b5 variation, [29...Kf7](alternatives/bc6/overlap/ne7/king/h5/kf6/hold/) brings the 29.Ne2 plan to six verified wins in eight replies.

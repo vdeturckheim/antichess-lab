@@ -11,6 +11,8 @@ The [two results](results.tsv) are complete Black strategies with the full openi
 
 Unfolding counts repeated occurrences every time a branch rejoins another line. It measures neither the search work nor the number of stored positions.
 
+A [follow-up](../../../../recovery/strike/ten-g3/pilot/partition/) reproduces this result using an automatic partition and two smaller strategies via 17...d3. The smallest one here has 122,988 states from move nine.
+
 ## How the outstanding line closed
 
 The [queen sacrifice](../../../../alternatives/bc6/pawn/qc7/) had left 10.f4 Qxf4 11.exf4. The [exchange study](../) narrowed the continuation to a single position after
