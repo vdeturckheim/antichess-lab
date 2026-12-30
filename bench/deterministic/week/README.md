@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* The [29.a4 certificate](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/last/) brings Black to 15 of 19 checked wins after 28.Rh2 gxh2 in the 1...c6 line. The final strategy covers all 18 White replies to 29...f5.
+
 * [Checking for repetitions before the search root](routes/merge/nf3/next/) changed 18...Kb7 to 18...a6 at the same search budget. Both verifiers accepted 150 trees in the new run and none in the original. Seven of 14 replies to 18...a6 are now checked.
 
 * [3.b6 with different plans for the two captures](b6/mixed/) has 122 verified White wins around five unresolved positions. It tests whether 2...d6 can force a Black win.
