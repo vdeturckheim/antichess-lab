@@ -1,5 +1,7 @@
 # Five Black replies that cannot win against 20.Nf2
 
+**Follow-up.** The [full defense after 19...Kd8](kd8/) now covers all nine moves after 20.Nf2. The [20...Bb5 proof](extra/) brings the count under 19...Bd7 to five of fourteen. These are White wins or guarantees against defeat.
+
 After [17.f3 Rxf3 18.gxf3 Rh3 19.Nxh3](../f3/README.md), White
 can meet **either 19...Bd7 or 19...Kd8** with **20.Nf2** and avoid
 defeat **against the replies listed here**. Neither move at move 19

@@ -4,6 +4,8 @@
 has been refuted. In a second branch we found a much narrower list of
 conditional targets. These two results apply to different White sixth moves.
 
+The [10...Rh2 investigation](rh2/) tests 17...g4 against White’s alternatives after 16...Rxg1.
+
 ## After 6.Qxa8
 
 Start with **1.c4 Nc6 2.Qb3 Nb4 3.Qxb4 d5 4.cxd5 Qxd5 5.Qxb7 Qxg2**.

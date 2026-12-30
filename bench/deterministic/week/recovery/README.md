@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+In 2.Qc2, [13...Kb5 loses](strike/ten-g3/ne7/) to 14.cxb5 on the 10.g3 line. White has wins against 21 of 22 replies to 13.Bh3. In a different branch, [19...Kd8 cannot force a win](strike/nxh3/kd8/). In 2.Qb3, [17...g4 refutes 17.d4](strike/b7c7/rh2/) after 16...Rxg1.
+
 [Two strategies against 10.e4](ten4/) each leave one missing Black decision. The [10.g3 investigation](strike/ten-g3/) rules out 20...Nc8 and isolates 13.Bh3 in an alternative line. [Five replies after 19.Nxh3](strike/nxh3/) now have verified White wins or safety policies. All three investigations concern 2.Qc2.
 
 **After 16...Kxe7 in the 6.Na3 strategy, [17.Kd1 Rf3 wins for Black](strike/kd1/).** The proof leaves [two gaps](strike/) under 8.c5. A separate [promotion study](strike/f3/) certifies a position where Black must promote to a king to avoid defeat. The other knight defense now has [14 of 18 replies covered](king6/ninth/) after 8...Bxc5. A [repair queue fix](deep/) exposed 98 hidden gaps after 10.e4. The [four-worker exchange](relay/) replays positions inside earlier proofs and checks them against active move histories.

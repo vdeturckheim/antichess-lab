@@ -1,6 +1,6 @@
 # A White win against 17...Rf8
 
-The [10.g3 study](../README.md) left two Black replies after 17.Nh3. This certificate rules out **17...Rf8** as a winning defense. Together with the fourteen earlier White wins, this leaves **17...Ne7** as the only unverified Black reply to 17.Nh3. The parent position and 1.c4 remain open.
+The [10.g3 study](../README.md) left two Black replies after 17.Nh3. This certificate rules out **17...Rf8** as a winning defense. The [subsequent 17...Ne7 proof](../ne7/) completes all sixteen replies and establishes a White win back to 13...Kb5. The opening remains open.
 
 The [manifest](manifest) gives the full UCI history. Starting from 10.g3, the continuation to the certificate is
 

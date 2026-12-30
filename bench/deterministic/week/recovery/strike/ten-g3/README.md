@@ -2,6 +2,8 @@
 
 **10.g3 is still open.** A verified White win rules out one previously selected Black continuation. A separate Black strategy has one remaining White reply at move 13. Both refer to the exact history in [root](root) after 1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 Nb4 5.Qxd7 Kxd7 6.Na3 Nxa2 7.Rxa2 e6 8.Ra1 Bxa3 9.bxa3 Qg5 10.g3.
 
+**Update.** The [complete 13...Kb5 proof](ne7/) leaves only 13...e5 outside the White wins after 13.Bh3. The table below records the earlier search before this proof.
+
 ## A branch to discard
 
 After 10...Qxd2 11.Kxd2 Kc6 12.Ra2 Ne7, the following line ends in a **White win**.
@@ -15,7 +17,7 @@ White plays 21.Bxh7. The certificate covers all nine Black replies. For example,
 
 The original tree has 65,346 nodes. Reusing shorter strategies at shared positions gives 58,836 nodes when expanded, 22,153 distinct positions, 10,536 recorded White choices and a maximum continuation of 72 plies. The compressed strategy passed both DAG checkers with the entire opening history.
 
-## Another Black strategy
+## Earlier search for another Black strategy
 
 The counts below refer to immediate legal replies. Each counted reply has a separate checked win for the named player. Each row assumes the moves leading to it. The table does not estimate the fraction of the opening solved.
 
@@ -29,7 +31,7 @@ The counts below refer to immediate legal replies. Each counted reply has a sepa
 | 14...e5 15.Bxc8 Rxc8 16.b6 | White 1/2 | 16...axb6 |
 | 16...axb6 17.Nh3 | White 14/16 | 17...Rf8 or 17...Ne7 |
 
-The last three rows test White counterplay. Closing them for White could rule out 13...Kb5. A Black win on just one of those replies would still require checking other White choices.
+The last three rows test White counterplay. The [17...Rf8](follow/) and [17...Ne7](ne7/) certificates together close them for White.
 
 ## Replay and regeneration
 
