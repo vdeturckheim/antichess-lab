@@ -1,0 +1,5 @@
+mode	witnesses	nodes	histories	FENs	rows
+baseline	4242	1353836	565	487	6826
+queen	5817	1343390	845	433	9497
+bishop	2667	1364282	285	162	4155
+mixed	2073	985994	241	140	3273

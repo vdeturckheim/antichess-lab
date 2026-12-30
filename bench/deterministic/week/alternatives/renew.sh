@@ -4,6 +4,7 @@
 set -euo pipefail
 export LC_ALL=C REPAIR_EXPORT=1 SCOUT_PARENTS=0
 umask 077
+p=$(cd "$(dirname "$0")" && pwd)
 w=$(realpath "$1")
 owner=$(realpath "$2")
 mkdir -p "$3"
@@ -123,8 +124,15 @@ attempt(){
     # Interleave variations with missing replies to allow early changes
     # of plan when an existing continuation becomes very expensive.
     if [[ ! -s $use/win.tsv && ${USE_GPU:-1} == 1 && $(date +%s) -lt $((deadline-30)) ]] && headroom;then
-        awk '{print FNR*(FILENAME==ARGV[1]?1:3),$1}' "$use/gaps" "$use/variants" |
-            sort -k1,1n -k2,2 |awk '!seen[$2]++&&++n<=300{print $2}' >"$run/keys"
+        candidates(){
+            awk '{print FNR*(FILENAME==ARGV[1]?1:3),$1}' "$use/gaps" "$use/variants" |
+                sort -k1,1n -k2,2 |awk '!seen[$2]++{print $2}'
+        }
+        if [[ -n ${ROTATE_EPOCH:-} ]];then
+            candidates |bash "$p/rotation/select.sh" "$PWD" "$wave" "$mode" "$ROTATE_EPOCH" "$run" >"$run/keys"
+        else
+            candidates |awk 'NR<=300' >"$run/keys"
+        fi
         if [[ -s $run/keys ]];then
             "$w/check" --positions <"$run/keys"|awk -v s="$mode" '{print $0"\t"($3==substr(s,1,1)?1:-1)}' >"$run/tasks"
             if "$w/scout" "$owner" "$w/check" "$w/bits" "$run/gpu" 96000,640000,4100000 <"$run/tasks";then

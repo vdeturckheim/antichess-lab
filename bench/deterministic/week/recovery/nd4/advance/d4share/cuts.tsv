@@ -1,0 +1,5 @@
+mode	queen_first	bishop_first	other	histories
+baseline	385	105	75	565
+queen	385	385	75	845
+bishop	105	105	75	285
+mixed	83	83	75	241
