@@ -9,6 +9,7 @@ if [[ -n ${SQLITE_INCLUDE:-} ]];then cc+=(-I"$SQLITE_INCLUDE");fi
 for name in tree book settle;do
     "${cc[@]}" "$d/$name.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/$name"
 done
+"${cc[@]}" "$d/recovery/relay/relay.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/relay"
 "${cc[@]}" "$d/gpu/scout.cpp" -o "$out/scout"
 "${cc[@]}" "$d/shortcut/bits.cpp" -o "$out/bits"
 "${cc[@]}" "$d/../check.cpp" -o "$out/check"

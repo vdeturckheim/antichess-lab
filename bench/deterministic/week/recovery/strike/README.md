@@ -1,6 +1,15 @@
 # Running the remaining knight and queen lines
 
-The four workers use independent books and search disjoint lists of proposals. This round supplements the [twelve assignments after 6.Nc3](../king6/). The new jobs concern three different second moves after 1.c4 Nc6. None is a verified second-move result.
+**[17.Kd1 is a verified Black win](kd1/) by 17...Rf3.** This raises the count after 16...Kxe7 to 9/11. The proposed line through 8.c5 still needs **17.d3** and **17.f3 Rxf3 18.gxf3**. One [promotion in the 17.f3 line](f3/) has exactly one non-losing choice. This result applies only to that sideline. The following replay joins the new certificate to the earlier 8.c5 work and checks both remaining histories.
+
+```sh
+p=bench/deterministic/week/recovery
+bash "$p/strike/remaining.sh" build/cluster-bin build/remaining-c5
+```
+
+## Initial assignments
+
+The four workers use separate books and search disjoint lists of proposals. This round supplements the [twelve assignments after 6.Nc3](../king6/). The new jobs concern three different second moves after 1.c4 Nc6. None is a verified second-move result.
 
 | Rank | Jobs | Starting histories |
 |---|---:|---|
@@ -11,12 +20,12 @@ The four workers use independent books and search disjoint lists of proposals. T
 
 ## The two rooks
 
-After 16...Kxe7 17.Kd1, Black has two ways to offer the rooks on h3.
+The original search after 16...Kxe7 17.Kd1 considered two ways to offer the rooks on h3.
 
 - 17...Rbh3 18.gxh3 Rxh3
 - 17...Rhh3 18.gxh3 Rxh3
 
-Both have the same full FEN and White has exactly two captures. **19.Bxh3 loses**. Black plays **19...e5 20.Bxc8 Kd7 21.Bxd7 c6 22.Bxc6 e4 23.Bxe4** and wins by having no pieces left. The nine-node proof replays independently in both orders. The alternative 19.Nxh3 is still missing from this strategy. This example uses the antichess rule allowing a king to be captured.
+Both have the same full FEN and White has exactly two captures. **19.Bxh3 loses**. Black plays **19...e5 20.Bxc8 Kd7 21.Bxd7 c6 22.Bxc6 e4 23.Bxe4** and wins by having no pieces left. The nine-node proof replays independently in both orders. The alternative 19.Nxh3 was missing from that strategy. The successful proof offers the first rook on f3 instead. This example uses the antichess rule allowing a king to be captured.
 
 ## Reproduce
 

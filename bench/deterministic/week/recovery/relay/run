@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export RELAY_BIN=$PWD/relay/relay
+exec bash relay/cycle.sh "$PWD/v15" "$PWD/relay/vault" "$PWD" "$1" "$2"

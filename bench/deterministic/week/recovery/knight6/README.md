@@ -5,7 +5,9 @@ archive.** [The baseline](../FINISH.md) has Black wins for 17 of 19
 replies to 5...Kxd7. Here are smaller verified targets inside the two
 remaining knight defenses, plus a comparison to an alternate Black plan.
 
-## Where to resume after 5...Kxd7
+**Update.** [17.Kd1 Rf3](../strike/kd1/) now covers a ninth White move after 16...Kxe7. [The combined replay](../strike/remaining.sh) leaves 17.d3 and 17.f3 in the 8.c5 line. The table below records the earlier snapshot so its counts can be reproduced.
+
+## Earlier coverage after 5...Kxd7
 
 After **6.Nc3 Nxa2**, 7.Rxa2 is a verified Black win with a 21,217-node
 tree. It is the first record in `evidence.zst`. The other capture,

@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+**After 16...Kxe7 in the 6.Na3 strategy, [17.Kd1 Rf3 wins for Black](strike/kd1/).** The proof leaves [two gaps](strike/) under 8.c5. A separate [promotion study](strike/f3/) certifies a position where Black must promote to a king to avoid defeat. The [four-worker exchange](relay/) replays positions inside earlier proofs and checks them against active move histories.
+
 [The latest assignments](strike/) cover three White second moves and include a nine-node ending with two interchangeable rook offers. [Two knight defenses](knight6/) remain on the 5...Kxd7 route to 2.Qc2. A [comparison of plans after 7.Nxa2](king6/) shows how to discard refuted continuations. The [2.Qb3 follow-up](forcing/qb3/deeper/) reduces seven open boards to five. Other tests cover [six capture orders in 2.Qa4](queenside/) and [en passant in 2.c5](cfive/).
 
 After 7.Qxe8, [7...Qxa2](pawn/qxa2/) and [7...Qxd2](pawn/kd2/) both lose for Black. The [remaining 7...Qxg2 investigation](pawn/last/) assembles these proofs at their common parent. [Pooling outstanding histories](pool/) describes the asynchronous GPU worker, its two pilots and independent replay.
