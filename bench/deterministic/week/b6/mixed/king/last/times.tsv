@@ -1,0 +1,8 @@
+run	wall_s	user_s	max_rss_kib	exit
+K4.e2b5/plan.time	1.26	0.41	935552	0
+K4.e2b5/t14	6.67	6.63	191936	3
+K4.e2b5/t29	25.97	25.82	277312	3
+K4.e2b5/t56	36.61	36.54	322176	0
+pawn4/plan.time	3.05	1.82	1096896	0
+pawn4/t18	42.14	42.01	490112	3
+pawn4/hold/elapsed	130.30	128.96	685248	0

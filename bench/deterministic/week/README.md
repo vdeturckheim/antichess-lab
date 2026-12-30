@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the [17.Kc2 Na7 follow-up](b6/mixed/king/last/), Black defeats 19.Bb5 and avoids defeat against 19.f4. Ten of the 25 White moves after 18.Kb3 axb3 could still win.
+
 * [White wins with 16.e4 after 15...Nf6](routes/na3/guide/) in the 3.a4 line. Both checkers accepted 3,809,186 states after 13.f3 and again after 13.f4 with en passant. A seven-position test found four wins with direct search, none with fixed suggestions and five when trying the suggestions first.
 
 * Extracting a winning continuation from an unresolved search led to [29.a3 f5](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/a3/). Black now wins against 16 of 19 moves at this point in the 1...c6 line. The remaining three are 29.Kc2, 29.Rg1 and 29.Ra1.
