@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* **The count remains 15 of 22 after 1...Nc6.** In a [matched test against 1.e3](alternatives/control/) Black won against a larger share of White second moves in a known White win. The count measures completed work and does not predict the outcome.
+* The [shared 3.Qxb5 position](recovery/next16/) connects 2.Qb3 and 2.Qa4. In the [4...Qxd7 strategy](recovery/qb3-b5/), 17 of 19 White fifth moves are covered. Only 5.Na3 and 5.Nc3 remain open. [Native CPU screening](recovery/qb3-b5/race/) verified four newly closed parents in a median 6.36 s versus 53.62 s for the baseline, but neither CPU nor CUDA completed any of four deeper targets.
+* White can [avoid losing after 11...g5](recovery/qa4-nc3/second/) in one 6.Nc3 continuation. A 38,083,506-state certificate rules out this Black plan.
 * The [direct non-loss test](alternatives/nonloss/) covered none of the seven remaining White second moves. The control failed on a known win, so these failures do not determine the outcome.
 * In the 2.Qa4 line, [Black wins after 5.g4 Bxg4 6.Kd1](recovery/qa4-king/) in both move orders. A 7,958,851-state proof brings 5...Bxg4 to **14 of 19** replies. Five remain open. In three [pawn lines](recovery/qa4-pawns/), White wins against 6...Qxh1 with 7.e4.
 * **Black wins after [1.c4 Nc6 2.Qa4 d5 3.Qxa7](recovery/qa4-pivot/rook/)** and after 3.cxd5 Qxd5 4.Qxa7. This strategy now needs one remaining position, [5.g4 after 3.Qxc6](recovery/qa4-c6/), verified in two move orders. Two of Black's four captures lose. The other two remain open.

@@ -46,3 +46,16 @@ bash "$d/regenerate.sh" "$t/bin"
 ```
 
 The paired jobs and CSV files follow the [native split format](../qa4-c6/). The initial sweep is in [screen.csv](screen.csv). The a4 follow-ups are in [first.csv](first.csv) and [A4.csv](A4.csv). [probes.csv](probes.csv) and [contra.csv](contra.csv) test opposite sides of the 13 remaining b3 boards, [trace.csv](trace.csv) tests alternatives on move 17 and [refs.csv](refs.csv) records the White refutations and the stalled 7.Kd1 probe. A deferred branch has no outcome.
+
+## Follow-up tests
+
+The [other two seventh moves](other/) now have plans with ten open histories after 7.Kxe2 and three after 7.Bxe2. Under 7.Nxe2 we checked whether changing Black's earlier moves would avoid the two lines at move 16. All four workers ran resident CUDA scout with negamax128 and successive budgets of 96k, 640k and 4.1M. We assigned every fourth history in sorted UCI order to each worker. The screens generated all legal White replies to each considered Black move.
+
+| Screen | Black candidates | White replies | Black wins | White wins | Unresolved | Black candidates ruled out |
+|---|---:|---:|---:|---:|---:|---:|
+| [Eight decisions from move 8 through 15](switch/) | 114 | 1,107 | 679 | 129 | 299 | 52 |
+| [After 18.gxf4](gxf4/) | 12 | 192 | 37 | 12 | 143 | 2 |
+
+For example, 9...Ra8 is the only Black choice that survives the first screen after 8...Rc8 9.Rxa7. In the second screen, both bishop moves 18...Bg7 and 18...Bh6 allowed a verified White win. No Black choice in either screen had a win against every reply. Each `signs` file records the history, side-to-move sign and proof nodes. The second screen includes a parallel CPU pilot with five-piece exits. Its return codes and estimates in `stats` cannot certify any outcome.
+
+Run `bash "$d/scan.sh" "$t/bin" "$t/scans"` to regenerate the assignments, replay all trees under both checkers and recreate the coverage and missing lists. To regenerate the searches, run each subdirectory's `survey.sh` with a week binary directory, a rank from 0 to 3, a new output directory and a resident GPU service directory. For `gxf4` insert the [pilot binary directory](../strike/ten-g3/pilot/) after the week binaries and set `WDL` to local antichess table directories.
