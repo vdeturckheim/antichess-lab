@@ -1,0 +1,25 @@
+attempt initial
+Command exited with non-zero status 2
+442.64 4172736 2
+proposal stopped on guide line 89 after 82500001 steps
+attempt r
+Command exited with non-zero status 3
+164.30 2947712 3
+reconstructed 25238929 states with 15502766 prescribed moves
+deferred 2 steps 28748910 states 33409026 choices 20408966 cycles 1
+attempt s
+36.80 1636608 0
+reconstructed 33409026 states with 20408966 prescribed moves
+reopening 12 states, max quiet 100, risky ancestors 0
+revised 2 choices with 277 rank entries
+492	114	33407371	20408082	36673230
+Command exited with non-zero status 1
+27.14 4557632 1
+quiet draw risk
+attempt t
+48.64 1545472 0
+reconstructed 33407371 states with 20408082 prescribed moves
+graft inspected 1867 changed 133 unresolved 564 root risk 0 descents 9805
+0	0	33271600	20321324	48467664
+44.33 6631232 0
+xc2c4b8c6b2b4c6b4d1a4b4a2a4a7a8a7a1a2a7a2c1b2a2b2e2e3b2d2e1d2b7b5c4b5c8a6b5a6c7c5d2c3e7e5b1a3d8g5g2g3g5e3f2e3d7d6g1h3c5c4f1c4g8h6c4f7h6f7h3g5f7g5	1	11178787626638449110745437904	33271600	20321324	250

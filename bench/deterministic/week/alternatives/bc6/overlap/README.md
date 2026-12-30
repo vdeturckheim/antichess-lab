@@ -16,7 +16,7 @@ White now beats **9 of the 19** replies under either history. The [previous 8...
 The same knight move nearly answers the two-square advance. After **11...e5 12.Na3**, White beats **25 of 26** moves. The last one is **12...Qg5**. Now **13.g3** offers the queen a choice of pawns.
 
 * After **13...Qxg3**, White wins with **14.hxg3**. We could reuse part of the verified strategy for 12...Qh4 13.g3 Qxg3. The resulting proof has 1,415,010 states.
-* After **13...Qxe3 14.fxe3**, White beats **15 of 17** replies. The [subsequent proof against 14...Ke7](king/) raises that count to **16 of 17**, leaving **14...d6**. The alternative recapture 13...Qxg3 14.fxg3 gives this exact same position. Both legal histories are included separately.
+* After **13...Qxe3 14.fxe3**, White beats **15 of 17** replies. The [subsequent proof against 14...Ke7](king/) raises that count to **16 of 17**, leaving **14...d6**. Against that move the [15.Nh3 c4 16.Bxc4 continuation](nh6/) has one remaining defense. The alternative recapture 13...Qxg3 14.fxg3 gives this exact same position. Both legal histories are included separately.
 
 After **14...f6 15.Nh3**, only **15...h6** survived the initial screen. White wins there with **16.Be2**. CPU search supplied the last two strategies, for 16...d6 and 16...Ke7. Reassembly gives a win after 14...f6 with 812,855 states, 473,829 White choices and a maximum length of 144 plies. Both independent engines accepted it under all four combinations of the opening and queen captures.
 
