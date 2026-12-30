@@ -1,0 +1,4 @@
+reset_depth	step_cap	steps	states	choices	unresolved	cycles_blocked	conflict_occurrences	previous_states	wall_s	peak_KiB	wall_including_checks_s	outcome
+6	135000000	15804309	4559736	2876287	214	0	2526	0	72.99	791552	-	unfinished
+28	135000000	2132144	4782391	3007358	44	0	2526	4559736	7.56	317120	-	unfinished
+99	135000000	5443287	4811699	3026525	0	-	2526	4782391	10.49	289728	46.81	verified

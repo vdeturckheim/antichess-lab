@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* **Black wins after 29.Kc2 Ng5** in the [1...c6 rook line](calibration-comparison/deep/extension/c6/bc8/follow/rooks/re4/). Both verifiers accepted a single 4,728,689-state graph covering all 17 replies. The earlier 29.a4 Rxa4 30.Rh1 remains open.
+
 * In the [30.Ra1 study](calibration-comparison/deep/extension/c6/bc8/follow/rooks/ra1/), both 30...Re4 and 30...Rf4 cover 17 of 18 replies. After 31.Re1 Rxe1 Black wins on eight of eleven White choices. Three remain unresolved.
 
 * [13...Kd7 loses after 13.Nxh3](armsprint/bh3/nxh3/). White must choose the promotion carefully. On c8 a knight wins, while on e8 the knight loses by stalemate and a queen wins. The full 6,455,294-state strategy passed both checks and seven of 14 Black options remain open.
