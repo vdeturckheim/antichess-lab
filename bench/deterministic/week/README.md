@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* [14.d3 and 14.d4 each beat 13 of 14 Black defenses](armsprint/bh3/nxh3/rd8/) after 13.Nxh3 Rd8. Both leave 14...Rb8 unresolved. After a rook sacrifice on a1 the d-pawn's position reverses the result.
+
 * After [14.Nxf7 in the 12...Qb8 line](armsprint/g5/nf7/), White wins against three of five captures. Black still has 14...Kxf7 and 14...Qxc1. After the latter and 15.Nxd6 cxd6 the three White moves left are 16.Ra2, 16.Nc3 and 16.c7.
 
 * **Black wins after 29.Kc2 Ng5** in the [1...c6 rook line](calibration-comparison/deep/extension/c6/bc8/follow/rooks/re4/). Both verifiers accepted a single 4,728,689-state graph covering all 17 replies. The earlier 29.a4 Rxa4 30.Rh1 remains open.
