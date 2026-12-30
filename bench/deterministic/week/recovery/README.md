@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+The [13...e5 study](strike/ten-g3/e5/) leaves 15.e3 as White’s only candidate on that line. The [endgame pilot](strike/ten-g3/pilot/) reproduces eleven difficult White wins. After 2.Qb3, an [opposite-bishop argument](strike/b7c7/rh2/next/material/) rules out a forced White win through 11.Qxe7 in the 10...Rh2 variation.
+
 In 2.Qc2, [13...Kb5 loses](strike/ten-g3/ne7/) to 14.cxb5 on the 10.g3 line. White has wins against 21 of 22 replies to 13.Bh3. In a different branch, [19...Kd8 cannot force a win](strike/nxh3/kd8/). In 2.Qb3, [17...g4 refutes 17.d4](strike/b7c7/rh2/) after 16...Rxg1.
 
 [Two strategies against 10.e4](ten4/) each leave one missing Black decision. The [10.g3 investigation](strike/ten-g3/) rules out 20...Nc8 and isolates 13.Bh3 in an alternative line. [Five replies after 19.Nxh3](strike/nxh3/) now have verified White wins or safety policies. All three investigations concern 2.Qc2.

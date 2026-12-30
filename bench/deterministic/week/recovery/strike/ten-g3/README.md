@@ -2,7 +2,7 @@
 
 **10.g3 is still open.** A verified White win rules out one previously selected Black continuation. A separate Black strategy has one remaining White reply at move 13. Both refer to the exact history in [root](root) after 1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 Nb4 5.Qxd7 Kxd7 6.Na3 Nxa2 7.Rxa2 e6 8.Ra1 Bxa3 9.bxa3 Qg5 10.g3.
 
-**Update.** The [complete 13...Kb5 proof](ne7/) leaves only 13...e5 outside the White wins after 13.Bh3. The table below records the earlier search before this proof.
+**Update.** The [complete 13...Kb5 proof](ne7/) leaves only 13...e5 outside the White wins after 13.Bh3. The [13...e5 follow-up](e5/) narrows White’s play to 15.e3. The table below records the earlier search.
 
 ## A branch to discard
 

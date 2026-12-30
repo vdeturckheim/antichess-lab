@@ -24,7 +24,7 @@ The individual [measurements](stages.tsv) overlap. Combining the graphs allows a
 
 After 19...h5 we tried to solve an eight-piece ending at move 35. A six-piece cutoff proposed 21 exits, but the guide produced only 12 complete certificates. Reducing the cutoff to four pieces exhausted 119 million search slots with one profile. Instead we backed up five moves. From the [same earlier history](runs/pilot.log), the search found **30.Bd2 cxd2 31.Rxd2 c5 32.a5 c4 33.Rg3 hxg3 34.hxg3 c3 35.Ng1 cxd2**. Offering the other rook changed the ending. This route required one five-piece exit. The [endgame search](runs/endgame.tsv) generated a 96,051-state proof in 3.07 seconds excluding verification. The final check follows [four example lines](lines.uci) through the assembled strategy.
 
-For 19...g6 we split at [eleven histories](g6.keys). Shallow table probes guided the choice of cutoff and the [guide](../../../forcing/guide/) supplied actual moves. No table value is an axiom of this certificate. The two replays start with the original move history and check legality, mandatory replies, clock and repetition safety. A cutoff or missing strategy leaves a position unresolved.
+For 19...g6 we split at [eleven histories](g6.keys). The [reproduction package](../pilot/) regenerates the eleven witnesses. Shallow table probes guided the choice of cutoff and the [guide](../../../forcing/guide/) supplied actual moves. No table value is an axiom of this certificate. The two replays start with the original move history and check legality, mandatory replies, clock and repetition safety. A cutoff or missing strategy leaves a position unresolved.
 
 ## Check the results
 

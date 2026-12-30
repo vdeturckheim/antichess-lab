@@ -1,0 +1,87 @@
+# Completing a White proof through table exits
+
+The [19...g6 line](../ne7/) left [eleven White-to-move positions](../ne7/g6.keys). Rebuilding these eleven proofs independently took **182.4 s** in a sequential CPU run. Both verifiers accepted every full opening history, and the regenerated streams matched the original [hashes](proofs.sha256). The [parent certificate](../ne7/1.zst) connects the endgames to the earlier opening. These eleven positions alone say nothing about the other replies to 1.c4.
+
+The first history ends with 32...Rf7. With a five-piece cutoff, the pilot proposes **33.Nxf7 f4 34.Rg2 f3 35.a4 fxg2**. White offered a rook to the last Black pawn. The pilot expanded 937 positions. Producing the rest of the strategy required 44,541 White decisions in a graph of 72,463 states. The longest verified continuation from 32...Rf7 is 88 plies.
+
+## Replay the small example offline
+
+From the checkout root on Linux, the quick check needs Bash, C++23, awk, sed and zstd. It uses the [array and bitboard verifiers](../../../pawn/nh4/build.sh). Each replays the shipped [move stream](example.zst), including the opening prefix, and must also reject a truncated stream.
+
+```bash
+week=bench/deterministic/week
+p=$week/recovery/strike/ten-g3/pilot
+t=$(mktemp -d)
+mkdir "$t/checkers"
+bash "$week/shortcut/build.sh" "$t/checkers/jobs"
+bash "$week/recovery/pawn/nh4/build.sh" "$t/checkers" "$t/checkers/white"
+bash "$p/test.sh" "$t/checkers" "$t/check"
+```
+
+## Rebuild proofs from positions
+
+For generation, add Cargo, a recent Rust toolchain, Bash 5, GNU time and local [Lichess antichess tables](https://tablebase.lichess.ovh/tables/antichess/). No GPU is needed. Set `WDL` to a colon-separated list of absolute table directories. For a fresh installation, the following optional commands use the repository's downloader with the [39-file example list](example.sha256). Use `tables.sha256` in place of `example.sha256` for all eleven cases. The files remain outside the repository.
+
+```bash
+mkdir "$t/get"
+cp "$p/../../../forcing/guide/fetch.sh" "$t/get/"
+cp "$p/example.sha256" "$t/get/tables.sha256"
+bash "$t/get/fetch.sh" "$t/wdl"
+export WDL="$t/wdl"
+```
+
+Build the solver and run the small positive and negative tests. Regeneration also checks that a one-step budget, a malformed move and an invalid threshold cannot yield a verified stream.
+
+```bash
+bash "$p/build.sh" "$t/plain"
+bash "$p/test.sh" "$t/plain" "$t/test" --regenerate
+```
+
+To run one White-to-move history of up to ten pieces, pass a full UCI history beginning with `x`, a fresh output directory and the largest piece count for a provisional table exit. The remaining arguments are DFPN slots, guide step budget, profile and scale. The example shows the defaults.
+
+```bash
+key=$(head -1 "$p/../ne7/g6.keys")
+bash "$p/run.sh" "$t/plain" "$key" "$t/one" 5 7000000 5100000 13 6
+```
+
+Only `verified/` holds a completed result. It contains `1.dag`, the key and availability in `manifest`, and the two checkers' common result in `sign`. The sign fields give the history, side-to-move result, unfolded visits, distinct states, choices and longest continuation. A failed attempt leaves diagnostics. A missing table, unresolved cycle, exhausted budget or failed replay gives no verdict.
+
+For the complete comparison use the [312-file set](tables.sha256) covering two to five pieces. The script creates a private directory of links and checks every file before running. It reconstructs each input separately, then checks all [verification records](sign.tsv) and proof hashes.
+
+```bash
+bash "$p/g6.sh" "$t/plain" "$t/all"
+```
+
+### Reusing a transposition
+
+After the forced bishop capture in cases 9 and 10, the positions agree. In case 9 the bishop moves from b2. In case 10 it moves from b4. Replacing the first choice and then replaying every continuation from the new history took [5.19 seconds](reuse.tsv), compared with 28.15 seconds to solve case 10 from scratch. Reuse assumes the donor proof is already available. The unmodified first move failed replay.
+
+```bash
+key=$(sed -n '10p' "$p/../ne7/g6.keys")
+bash "$p/run.sh" "$t/plain" "$key" "$t/reused" --reuse "$t/all/bundle/9.dag" b4c3
+cmp "$t/reused/verified/1.dag" "$t/all/bundle/10.dag"
+```
+
+## How it works
+
+1. [The pilot](pilot.cpp) uses [shared DFPN](../../../../alternatives/d5/) with a search cutoff of 90 plies. A favorable WDL probe at up to four, five or six pieces can end a proposed branch. Missing probes permit further search. A repetition, depth exclusion or unfavorable label never certifies a result.
+2. The extractor merges occurrences by board, side and relevant en passant state. Starting with terminals and provisional exits at rank zero, it admits a White node with one ranked successor and a Black node when every successor has a rank. A cycle with no exit stays unresolved. The [candidate histories](example.plan) include the incoming edges of transpositions.
+3. [Completion](finish.cpp) checks that the prescribed White moves are legal and mutually consistent. The [endgame guide](../../../forcing/guide/) tries material reductions, distance to the next pawn move or capture, and bounded search. It emits White moves at first visits and explores every Black response. A repeated active state fails.
+4. Independent CPU verifiers regenerate the legal antichess moves, including all compulsory captures, en passant and all five promotions. They check non-royal kings, terminal positions, cycle safety and the quiet-move clock. Neither verifier consults a table.
+
+## What dominated time
+
+The [sequential run](times.tsv) on a shared GB10 Linux system used one low-priority CPU process at a time, GCC 13.3 and Rust 1.97. The solver used profile 13 and scale 6. The pilot took about 2.1 seconds across all eleven positions. Completing the strategies took 153.6 seconds, and the two replays took 26.4 seconds. Peak resident memory of a single stage was 768,320 KiB. Concurrent activity and heterogeneous CPU cores affect elapsed times.
+
+**Cutoff tradeoff.** On the first history, switching from a four-piece to a five-piece exit cut pilot expansions from 13,717 to 937. Both took roughly 1.5 seconds through verification. The six-piece pilot expanded just one position but completion reached an unavailable probe after 482,586 guide steps. This failure concerns the pinned local coverage. It cannot establish a result about that position. The [paired trials](levels.tsv) use a [separate 76-file list](levels.sha256), including the six-piece KRNPPvP WDL file.
+
+**File cache.** An optional [bounded cache](../../nxh3/cache.rs) reads individual files of at most 20 MiB into memory with a 512 MiB total cap. Larger files use normal reads. WDL labels and DTZ rounding stay unchanged. In the [paired runs](cache.tsv), the mean time through verification fell from 1.48 to 0.97 s on case 1 and from 28.54 to 19.76 s on case 8. The order was plain, cached, cached, plain. All eight streams were byte-identical to their respective references. Two runs per setting on two positions do not establish a general speedup.
+
+```bash
+# The levels run additionally needs the files in levels.sha256.
+bash "$p/levels.sh" "$t/plain" "$t/levels"
+PILOT_CACHE=1 bash "$p/build.sh" "$t/cached"
+bash "$p/cache.sh" "$t/plain" "$t/cached" "$t/compare"
+```
+
+The TSVs record the configured limits, proof and disproof numbers, expansions, slot use, shared hits, table probes with known results, graph size and choices, guide steps and plan entries. The pilot's zero proof number applies to a provisional graph. Only a completed double replay establishes a win. Stage times ending in `_us` cover internal work. Columns ending in `_s` give elapsed seconds. `verified_s` includes process startup, both replays and record comparison, excluding build and table preparation. Peak RSS is in KiB. Overlapping positions across histories are counted within each individual replay.

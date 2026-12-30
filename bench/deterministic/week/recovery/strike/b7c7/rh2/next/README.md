@@ -19,6 +19,8 @@ The last position is a **Black win against every one of White's 29 legal moves**
 
 These are nested results. The parent includes 13.Qxf7 Rxc1 and all alternative moves on the displayed line. We also verified Black wins after 12.Qxg5 and 12.Qxf7. The remaining move 12.Qxf8 is outside these winning certificates. Earlier White moves can change the outcome. The result leaves 10...Rh2, 2.Qb3 and 1.c4 open.
 
+The [opposite-bishop proof](material/) now rules out a forced White win after 11.Qxe7. We have separate bounds for 12.Qxg8 after [11.Qxf7](f7/) and [11.Qxf8](f8/), both met by 11...Rxf2.
+
 ## Verification
 
 Build the [week tools](../../../../../build.sh) and run the following from the repository root. Use a new output directory. Neither CUDA nor external tables are needed.
