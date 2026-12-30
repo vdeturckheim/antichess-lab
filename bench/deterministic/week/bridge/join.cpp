@@ -11,6 +11,10 @@ using namespace std;
 #include "../parallel/adapt.hpp"
 #include <filesystem>
 #include <queue>
+#ifdef JOIN_TABLES
+extern "C" size_t load_tables();
+extern "C" int probe(const uint8_t*,int,int);
+#endif
 
 namespace {
 struct Hint {
@@ -25,6 +29,7 @@ struct Join {
     string base;
     ostream &out;
     unsigned holes=0;
+    bool quiet=false;
     // Scheduling only. A counterexample may block a proposal, but it can
     // never supply a move or a terminal value for the proof being written.
     bool avoid=getenv("JOIN_COUNTER") && getenv("JOIN_SELECT");
@@ -116,6 +121,28 @@ struct Join {
     // Black takes the first finite result. Cycles without an exit never
     // enter the queue. Costs guide scheduling and have no evidential role.
     void select(Position start){
+        const bool reopen=getenv("JOIN_REOPEN");
+        const bool material=getenv("JOIN_MATERIAL");
+        unsigned alternatives=0,chosen=0;
+        unordered_set<string> hints;
+        if(auto file=getenv("JOIN_SKIP")){
+            ifstream in(file);
+            string line;
+            while(getline(in,line))hints.insert(cert::identity(anti::parse(line)));
+            cert::check(in.eof()&&!in.bad(),"bad skip list");
+        }
+#ifdef JOIN_TABLES
+        unsigned limit=getenv("WDL_PIECES")?stoul(getenv("WDL_PIECES")):0;
+        cert::check(limit<=6,"WDL_PIECES must be at most 6");
+        if(limit)cert::check(getenv("WDL") && load_tables(),"missing WDL");
+        unsigned queries=0,blocked=0;
+        ofstream log;
+        if(auto file=getenv("JOIN_LOG_SKIP")){
+            cert::check(limit && !filesystem::exists(file),"need WDL and new skip file");
+            log.open(file);
+            cert::check(bool(log),"skip file");
+        }
+#endif
         using Cost=pair<uint64_t,uint64_t>;
         struct Vertex {
             vector<pair<unsigned,Move>> parents;
@@ -132,7 +159,7 @@ struct Join {
             return it->second;
         };
         id(start);
-        using Item=pair<Cost,unsigned>;
+        using Item=tuple<Cost,unsigned,bool>;
         priority_queue<Item,vector<Item>,greater<Item>> queue;
         for(unsigned i=0;i<boards.size();++i){
             auto b=boards[i];
@@ -141,20 +168,41 @@ struct Join {
             bool other=false;
             for(auto p:b.squares)if(p && color(p)!=b.side)other=true;
             if(!other || !moves.count){
-                if(other==bool(b.side))queue.push({{0,1},i});
+                if(other==bool(b.side))queue.push({{0,1},i,false});
                 continue;
             }
             if(avoid && avoidBoards.contains(key))continue;
-            if(b.side && trusted.contains(key)){queue.push({{0,1},i});continue;}
+            if(b.side && trusted.contains(key)){queue.push({{0,1},i,false});continue;}
+            if(!hints.empty() && hints.contains(key))continue;
+            unsigned men=0;
+            for(auto p:b.squares)men+=bool(p);
+#ifdef JOIN_TABLES
+            // Keep adverse hints out of the ranking. Neither a missing
+            // table nor any probe result is a proof or a terminal.
+            if(men<=limit){
+                ++queries;
+                int result=probe(b.squares,b.side,b.ep);
+                if(result && result!=(b.side?1:-1)){
+                    ++blocked;
+                    if(log.is_open())log<<fen(b,0,1)<<'\n';
+                    continue;
+                }
+            }
+#endif
             auto choices=edges.find(key);
-            if(b.side && choices==edges.end()){
-                // A flat count can hide hundreds of small endings by
-                // stopping at an unsearched, high-material sacrifice.
-                unsigned men=0;
-                for(auto p:b.squares)men+=bool(p);
-                uint64_t price=getenv("JOIN_MATERIAL") ? 1ULL<<min(56u,2*men):1;
-                queue.push({{price,1},i});
-                continue;
+            if(b.side){
+                uint64_t price=material ? 1ULL<<min(56u,2*men):1;
+                if(choices==edges.end()){
+                    queue.push({{price,1},i,false});
+                    continue;
+                }
+                // Keep a finite, expensive option at a partially explored
+                // decision. If the known lines fail, reopen it here instead
+                // of throwing away the entire ancestral strategy.
+                if(reopen && choices->second.size()<unsigned(moves.count)){
+                    ++alternatives;
+                    queue.push({{min<uint64_t>(price,1ULL<<49)*1024,1},i,true});
+                }
             }
             for(int j=0;j<moves.count;++j){
                 Move m=moves.items[j];
@@ -166,10 +214,11 @@ struct Join {
         }
         auto plus=[](uint64_t a,uint64_t b){return min(uint64_t(1)<<60,a+b);};
         while(!queue.empty()){
-            auto [cost,i]=queue.top();queue.pop();
+            auto [cost,i,fallback]=queue.top();queue.pop();
             auto& node=nodes[i];
             if(node.done)continue;
             node.done=true;
+            if(fallback){edges.erase(cert::identity(boards[i]));++chosen;}
             for(auto [j,m]:node.parents){
                 auto& parent=nodes[j];
                 if(parent.done || !parent.pending)continue;
@@ -179,9 +228,17 @@ struct Join {
                 }else --parent.pending;
                 parent.total.first=plus(parent.total.first,cost.first);
                 parent.total.second=plus(parent.total.second,cost.second);
-                if(!parent.pending)queue.push({parent.total,j});
+                if(!parent.pending)queue.push({parent.total,j,false});
             }
         }
+        if(reopen)cerr<<"alternatives "<<alternatives<<" reopened "<<chosen<<'\n';
+#ifdef JOIN_TABLES
+        if(log.is_open()){
+            log.close();
+            cert::check(bool(log),"skip file write");
+        }
+        if(limit)cerr<<"probes "<<queries<<" adverse "<<blocked<<'\n';
+#endif
         // An explored move leading to a counterexample has no finite
         // continuation. If all proposed moves fail, reopen this decision
         // instead of silently taking the first move in lexical order.
@@ -193,6 +250,7 @@ struct Join {
     }
     void gap(const string& k,const Position& b,string_view why){
         ++holes;
+        if(quiet)return;
         Replay prefix{{},{}};
         Start full;
         try{full=follow(k,prefix);}
@@ -252,7 +310,9 @@ int main(int argc,char** argv)try{
         cert::check(cin.eof()&&!cin.bad()&&cout.flush(),"stream");
         return 0;
     }
-    if(argc<5 || (argc-5)%2)throw runtime_error("join HISTORY GRAPH PROOFS NEW_DIR [MANIFEST DAG_DIR]...");
+    const bool forest=argc>=2 && string_view(argv[1])=="--forest";
+    if(forest){++argv;--argc;}
+    if(argc<5 || (argc-5)%2)throw runtime_error("join [--forest] HISTORY GRAPH PROOFS NEW_DIR [MANIFEST DAG_DIR]...");
     filesystem::path dir=argv[4];
     cert::check(filesystem::create_directory(dir),"directory exists");
     ofstream out(dir/"partial");
@@ -263,6 +323,33 @@ int main(int argc,char** argv)try{
     j.read(argv[3],true);
     for(int i=5;i<argc;i+=2)j.dags(argv[i],argv[i+1]);
     if(getenv("JOIN_SELECT"))j.select(start.board);
+    if(forest){
+        // Extract separate candidate streams under one fixed strategy. A
+        // sibling's seen/active sets must never act as a proof of this root.
+        out.close();
+        j.quiet=true;
+        string k;
+        unsigned row=0;
+        set<string> roots;
+        while(getline(cin,k)){
+            cert::check(k.starts_with(j.base) && roots.insert(k).second,"bad forest key");
+            Replay prefix{{},{}};
+            auto pos=follow(k,prefix);
+            j.seen.clear();
+            j.active.clear();
+            j.holes=0;
+            out.open(dir/"partial",ios::trunc);
+            j.visit(pos.board,k,prefix.path.size());
+            out.close();
+            cert::check(bool(out),"output");
+            ++row;
+            if(!j.holes)filesystem::rename(dir/"partial",dir/(to_string(row)+".dag"));
+            cout<<k<<'\t'<<!j.holes<<'\t'<<j.holes<<'\n';
+        }
+        filesystem::remove(dir/"partial");
+        cert::check(cin.eof() && row && cout.flush(),"forest stream");
+        return 0;
+    }
     j.visit(start.board,j.base,r.path.size());
     out.close();
     cert::check(bool(out)&&bool(cout.flush()),"output");

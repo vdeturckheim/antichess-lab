@@ -1,0 +1,2 @@
+xc2c4b8c6d1c2f7f5c2f5b7b5f5b5c6b4b5d7e8d7b1a3b4a2a1a2e7e6a2a1f8a3b2a3d8g5e2e4g5d2e1d2g8e7g1e2e7d5c4d5e6d5e4d5d7c6d5c6c8b7c6b7	missing	r6r/pPp3pp/8/8/8/P7/3KNPPP/R1B2B1R b - - 0 16
+xc2c4b8c6d1c2f7f5c2f5b7b5f5b5c6b4b5d7e8d7b1a3b4a2a1a2e7e6a2a1f8a3b2a3d8g5e2e4g5d2e1d2g8e7g1e2e7d5e4d5	missing	r1b4r/p1pk2pp/4p3/3P4/2P5/P7/3KNPPP/R1B2B1R b - - 0 13
