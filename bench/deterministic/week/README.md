@@ -2,6 +2,10 @@
 
 **1.c4 remains unresolved.** The experiment gives one Black defense a hard budget of 167 elapsed hours across four GB10 machines running concurrently. The clock starts with the research request, including setup. It runs from December 30, 2026 at 00:10:28 UTC to January 5, 2027 at 23:10:28 UTC. This is an experimental limit. There is no measured sub-week solution time.
 
+## Ranking CPU retries with the GPU
+
+In the [339-history test](recovery/nd4/), the ranked hybrid recovered all 121 outcomes in the union of the two engines. The slowest worker took 36.99 seconds to get there. Searching the rest of the GPU misses on the CPU brought that to 114.80 seconds without another result. The [next four assignments](recovery/nd4/advance/) cover seven boards in a proposed 2.d4 strategy and a different knight sacrifice after 2.Qc2. Neither second move is proved.
+
 ## An independent route through 1...Nc6
 
 [**1...Nc6 covers 15 of 22 White second moves**](alternatives/), 68.2% of one decision. We recovered two strategies that had exceeded the export limit, then completed 2.a3 by preserving partial strategies across three searches. The other seven replies remain open. This route and 1...b5 use different positions. Their percentages cannot be added or converted into elapsed-time forecasts.

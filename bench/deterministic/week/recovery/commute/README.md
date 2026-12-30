@@ -1,5 +1,7 @@
 # What can Black reuse after 6.Rxa2?
 
+[16...Kg7 cannot force a win](c5/) in the 15.c5 line after the queen recapture. After 16...Ra3 17.Nxa3, White can [avoid defeat against 17...c6](c5/c6/), leaving [17...Nc8](c5/nc8/) as the only unresolved option for Black there.
+
 **The four eighth moves studied here are open.** After either 6...Bxd7 or
 6...Qxd7, Black can beat **15.e5** in the 8.h3 line below. Both CPU checks
 accept the 17,104-node strategy on both histories. Six remaining boards
