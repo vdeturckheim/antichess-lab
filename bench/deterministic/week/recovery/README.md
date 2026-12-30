@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+[GPU alternatives now reach the CPU graph](variants/). Replaying older results supplied 672 missing parent witnesses to running databases. No second move closed in that pass.
+
 **[12...Rh3 is a draw after 2.g4](forcing/g4/rh3/) in two capture orders.** The [pilot](strike/ten-g3/pilot/) now handles either winner, either side to move and larger boards. A [reordering test in 2.Qc2](commute/) narrows 8.d3 after both queen and bishop recaptures. In the [15...Ka5 study](strike/ten-g3/e5/ka5/), one more Black win could resolve the proposed response to 17.g4. The [8...h5 and 8...Nf6 investigation](strike/b7c7/g5/follow/) replays 284 finite strategies across 630 histories.
 
 **After 2.Qb3, [8...g5 loses to 9.Rxh7](strike/b7c7/g5/) on the 6.Qxa8 route.** The strategy includes all 21 replies after 10.Qxe8. A [separate study](strike/b7c7/rh2/next/bxe2/) shows that choosing the knight instead of the bishop at move 14 can be essential. The opening count is unchanged.

@@ -33,7 +33,7 @@ struct Repair {
     static string parent(const string &k) {
         return k.substr(0,k.size()-(k.back()>='1'&&k.back()<='8'?4:5));
     }
-    Part &touch(const string &key) {
+    Part &touch(const string &key, optional<ledger::Witness> checked={}) {
         if(!key.starts_with(root))throw runtime_error("misrouted result");
         auto [it,fresh]=graph.try_emplace(key);
         auto &p=it->second;
@@ -55,7 +55,7 @@ struct Repair {
         if(!opp || !p.legalCount) {
             p.sign=opp?1:-1;p.size=1;
             p.proof=opp?R"({"outcome":"win","children":[]})":R"({"outcome":"loss","children":[]})";
-        } else if(auto hit=db.find(key,s.board)) {
+        } else if(auto hit=checked?move(checked):db.find(key,s.board)) {
             p.sign=hit->sign;p.size=hit->nodes;p.proof=move(hit->json);
             bytes+=p.proof.size();
         }
@@ -192,6 +192,31 @@ struct Repair {
             }
         }
     }
+    // A saved cut consists of graph (searched edges) and variants
+    // (legal alternatives submitted to the scout). An alternative only
+    // joins the cut if a replayable witness now exists in the library.
+    // Misses must not replace the current policy with an untried move.
+    void restoreVariants(const filesystem::path &previous) {
+        if(previous.filename()!="graph")return; // single-file plans have no sibling
+        auto file=previous.parent_path()/"variants";
+        if(!filesystem::exists(file))return;
+        ifstream in(file);
+        if(!in)throw runtime_error("unreadable variants");
+        string line;
+        while(getline(in,line)) {
+            auto tab=line.find('\t');
+            if(tab==line.npos || tab<=root.size())throw runtime_error("bad variant");
+            auto key=line.substr(0,tab);
+            auto base=line.substr(tab+1);
+            if(!key.starts_with(root) || parent(key)!=base || !graph.contains(base))
+                throw runtime_error("misrouted variant");
+            if(graph.contains(key) || !graph.at(base).targetTurn || graph.at(base).sign)continue;
+            Replay prefix{{},{}};
+            auto s=follow(key,prefix);
+            if(auto hit=db.find(key,s.board))touch(key,move(hit));
+        }
+        if(!in.eof() || in.bad())throw runtime_error("variants read error");
+    }
     void nominate(const char *file) {
         // Require a generated move from an existing target parent. Reject
         // jumps across the graph even if the complete history is legal.
@@ -320,8 +345,12 @@ int main(int argc,char **argv)try {
     if(auto previous=getenv("PRIOR_GRAPH")) {
         ifstream prior(previous);
         string k;unsigned tries;
-        while(prior>>k>>tries)r.touch(k).tried=tries;
+        while(prior>>k>>tries) {
+            auto &node=r.touch(k);
+            node.tried=max(node.tried,tries);
+        }
         if(!prior.eof())throw runtime_error("invalid prior graph");
+        r.restoreVariants(previous);
     }
     if(auto offers=getenv("NOMINATIONS"))r.nominate(offers);
     unsigned step=0;
