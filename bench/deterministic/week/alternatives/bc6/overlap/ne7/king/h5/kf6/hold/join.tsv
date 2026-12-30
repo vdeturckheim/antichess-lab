@@ -1,0 +1,7 @@
+method	task	elapsed_s	user_s	max_rss_kib
+join	assemble	19.97	19.48	777024
+join	verify	3.49	3.39	502080
+join	verifybits	20.92	20.50	695488
+first	assemble	4.60	4.24	99840
+first	verify	3.34	3.27	504384
+first	verifybits	24.67	24.56	702976
