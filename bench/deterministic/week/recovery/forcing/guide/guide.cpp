@@ -38,10 +38,15 @@ int distanceToReset(const Board& b){
     }
     return measure(sq,b.turn,b.ep);
 }
+#ifdef PILOT_PACKED
+template<class T> using GuideMap=StableTable<Key,T,Hash>;
+#else
+template<class T> using GuideMap=unordered_map<Key,T,Hash>;
+#endif
 struct Search {
     unsigned side=0;
-    unordered_map<Key,Plan,Hash> plans;
-    unordered_map<Key,bool,Hash> marked;
+    GuideMap<Plan> plans;
+    GuideMap<bool> marked;
     uint64_t steps=0,budget=0;
     size_t choices=0;
     ofstream out;

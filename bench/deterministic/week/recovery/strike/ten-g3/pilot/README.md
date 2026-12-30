@@ -4,7 +4,7 @@ The [19...g6 line](../ne7/) left [eleven White-to-move positions](../ne7/g6.keys
 
 The first history ends with 32...Rf7. With a five-piece cutoff, the pilot proposes **33.Nxf7 f4 34.Rg2 f3 35.a4 fxg2**. White offered a rook to the last Black pawn. The pilot expanded 937 positions. Producing the rest of the strategy required 44,541 White decisions in a graph of 72,463 states. The longest verified continuation from 32...Rf7 is 88 plies.
 
-For large runs, [save and resume an incomplete proposal](RESUME.md). The replay checks remain mandatory.
+For large runs, [save and resume an incomplete proposal](RESUME.md). The replay checks remain mandatory. [Compact indexing](memory/) reduced peak memory on a larger proof by 56%.
 
 ## Replay the small example offline
 

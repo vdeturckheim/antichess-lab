@@ -1,5 +1,8 @@
 // Build a single proposed winning stream. The replay tools run
 // separately and have no tablebase dependency.
+#ifdef PILOT_PACKED
+#include "stable.hpp"
+#endif
 #define PILOT_DEFER
 #include "guide.inc"
 #include "limits.hpp"

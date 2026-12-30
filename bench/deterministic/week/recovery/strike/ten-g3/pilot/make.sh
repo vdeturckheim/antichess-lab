@@ -24,7 +24,7 @@ awk '
 awk '
     /^int main\(/ {++end; exit}
     /^Key identify\(const Board& b\)\{/ {print; print "#include \"large.inc\""; ++interner; next}
-    /^struct Search \{/ {print; print "    unordered_map<Key,Move,Hash> prescribed;"; ++field; next}
+    /^struct Search \{/ {print; print "    GuideMap<Move> prescribed;"; ++field; next}
     /^            auto& p=plans\[key\];/ {
         print "            if (auto edge=prescribed.find(key); edge!=prescribed.end()) {"
         print "                if(closesCycle(b,edge->second)){++blocked;defer(key);return;}"
@@ -45,6 +45,7 @@ lib=("$out/cargo/release/libleaf_guide.a" -ldl -pthread)
 "${cc[@]}" -DDFPN_WDL "$p/pilot.cpp" "${lib[@]}" -o "$out/pilot"
 "${cc[@]}" -DDFPN_WDL -DPILOT_POLICY "$p/pilot.cpp" "${lib[@]}" -o "$out/policy-seed"
 "${cc[@]}" "$p/finish.cpp" "${lib[@]}" -o "$out/finish"
+"${cc[@]}" -DPILOT_PACKED "$p/finish.cpp" "${lib[@]}" -o "$out/finish-small"
 
 mkdir -p "$out/black"
 "${cc[@]}" "$week/bridge/verify.cpp" -o "$out/black/verify"
