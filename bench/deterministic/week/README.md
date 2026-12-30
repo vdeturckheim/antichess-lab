@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* A second look at **5.Kxe2 Nd7** found a [queen sacrifice with five of six replies covered](calibration-comparison/deep/extension/remaining/queen/king/). The checked strategy against 8...axb6 stores 230,951 distinct states. After 8...Qxb2 there is still a chain of obligations through 12.Kxd2.
+
 * In the **1...c6, 15...a6** line, White [can avoid losing after 19...Ne4](calibration-comparison/deep/extension/c6/bc8/follow/rise/). After 19.Nh3 we now have **15 wins, two additional non-losses and one unresolved reply**, 19...Ne8. These counts apply only at move 19.
 
 * After **1.c4 b5 2.cxb5 d6 3.g4 Bxg4 4.Qc2 Bxe2 5.Qxc7 Bxb5**, [Black wins after three of six White captures](calibration-comparison/deep/extension/remaining/queen/continuations/). The thirteen remaining test positions resisted three further rounds with position reuse. This leaves 4.Qc2 undecided.
