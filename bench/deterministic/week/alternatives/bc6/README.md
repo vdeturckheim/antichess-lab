@@ -45,6 +45,8 @@ tree nodes for Sweep or a White success flag for Defense.
 
 ## Two White plans converge
 
+The counts below are the original baseline. [Both c6 continuations](joint/) and [8...Nh6 against 7.e3](joint/nh6/) now have verified White wins. See the [complete route audit](bridge/) for the two remaining replies after 7.e3 and [the pawn study](pawn/) for 8...c5. [7.d3](d3/) offers a separate plan.
+
 | After 6...Rxb2 | Verified White wins | Black replies still open |
 |---|---:|---|
 | 7.e3 Rxd2 8.Kxd2 | 12/16 | b5, c5, c6, Nh6 |
