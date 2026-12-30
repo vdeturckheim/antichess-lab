@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the [15.Nb5 line](armsprint/bh3/nb5/), White has checked wins against **12 of 13** replies to 18.d4 and **8 of 11** after 18...Bh6 19.Bxh6. The three gaps are 19...a6, ...Rd8 and ...h4. Both 15...Kd7 and 15...Rd8 remain open.
+
 * In the **1...c6** rook line, [30...Ne6 beats all 16 replies after 30.a3](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rf4/). Only **30.Ra1** remains open after 29.Kc2 Ng5. Two terminal strategies passed both checks.
 
 * In the **1...c6** branch, [two rook offers after 27...Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/) remain possible. One shared continuation shrank by 61%. For a fixed position the three-piece pilot strategy and its two checks took 15.36 s, versus 114.50 s with a four-piece stop. These are individual trials with different search limits.
