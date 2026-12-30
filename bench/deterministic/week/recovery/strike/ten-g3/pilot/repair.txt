@@ -1,0 +1,51 @@
+xc2c4b8c6d2d4c6d4d1d4g7g5c1g5a7a6d4d7e8d7g5e7g8e7e1d2e7d5c4d5f8d6f2f4d6f4g1f3f4h2f3h2b7b6d5d6d7d6
+attempt 141
+Command exited with non-zero status 3
+143.18 5548416 3
+reconstructed 112448981 states with 69072338 prescribed moves
+deferred 92 steps 174303 states 112496345 choices 69101701 cycles 92
+attempt 142
+154.86 5559616 0
+reconstructed 112496345 states with 69101701 prescribed moves
+reopening 2166 reversible states
+revised 130 choices with 126356 rank entries
+275904	116808	107037321	65660531	154635202
+attempt 144
+Command exited with non-zero status 3
+248.41 7139072 3
+reconstructed 107037321 states with 65660531 prescribed moves
+reopening 45120 states, max quiet 100, risky ancestors 44835
+revised 37653 choices with 18016889 rank entries
+deferred 328 steps 51294623 states 105083303 choices 64559665 cycles 325
+attempt 145
+191.04 6439872 0
+reconstructed 105083303 states with 64559665 prescribed moves
+reopening 6758 states, max quiet 100, risky ancestors 0
+revised 2913 choices with 37415326 rank entries
+55056524	311477	104918140	64458987	190945297
+attempt 146
+134.86 4860928 0
+reconstructed 107037321 states with 65660531 prescribed moves
+graft inspected 44835 changed 953 unresolved 7582 root risk 1
+0	0	106493513	65332906	134775237
+attempt 147
+144.36 4779392 0
+reconstructed 104918140 states with 64458987 prescribed moves
+graft inspected 14664 changed 422 unresolved 2519 root risk 1
+0	0	104629229	64283850	144135548
+attempt 148
+324.43 4862592 0
+reconstructed 107037321 states with 65660531 prescribed moves
+graft inspected 44835 changed 1291 unresolved 5865 root risk 1 descents 357000000
+0	0	106382245	65267164	324161022
+attempt 149
+143.79 4777152 0
+reconstructed 104918140 states with 64458987 prescribed moves
+graft inspected 14664 changed 538 unresolved 1814 root risk 1 descents 83544
+0	0	104627565	64282845	143690139
+attempt 150
+153.91 4921920 0
+reconstructed 104627565 states with 64282845 prescribed moves
+reopening 326 states, max quiet 100, risky ancestors 124
+revised 1 choices with 0 rank entries
+389697	389697	104342458	64113383	153816744

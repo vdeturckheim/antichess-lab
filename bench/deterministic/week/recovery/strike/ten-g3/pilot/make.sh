@@ -24,20 +24,21 @@ awk '
 awk '
     /^int main\(/ {++end; exit}
     /^Key identify\(const Board& b\)\{/ {print; print "#include \"large.inc\""; ++interner; next}
-    /^struct Search \{/ {print; print "    GuideMap<Move> prescribed;"; ++field; next}
+    /^    GuideMap<bool> marked;/ {print "    GuideMap<unsigned short> marked;"; ++mark; next}
+    /^struct Search \{/ {print; print "    GuideMap<Move> prescribed;"; print "#include \"replan.inc\""; print "#include \"graft.inc\""; ++field; next}
     /^            auto& p=plans\[key\];/ {
-        print "            if (auto edge=prescribed.find(key); edge!=prescribed.end()) {"
-        print "                if(closesCycle(b,edge->second)){++blocked;defer(key);return;}"
+        print "            if (const auto *edge=suggestion(key,b)) {"
+        print "                if(closesCycle(b,*edge)){++blocked;defer(key);return;}"
         print "                ++choices;"
-        print "                out << uci(edge->second) << char(10);"
-        print "                write(b.after(edge->second), depth+1);"
+        print "                out << uci(*edge) << char(10);"
+        print "                write(b.after(*edge), depth+1);"
         print "                marked.at(key)=true;"
         print "                return;"
         print "            }"
         ++inject
     }
     {print}
-    END {if (end != 1 || field != 1 || inject != 1 || interner != 1) exit 1}
+    END {if (end != 1 || field != 1 || mark != 1 || inject != 1 || interner != 1) exit 1}
 ' "$guide/guide.cpp" >"$out/guide.inc"
 cc=("${CXX:-g++}" -O3 -march=native -std=c++23 -I"$out" -I"$repo" -I"$p"
     -I"$repo/bench/hard-search" -I"$week/bridge" -I"$guide")

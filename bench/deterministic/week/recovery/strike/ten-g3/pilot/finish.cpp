@@ -11,12 +11,25 @@ namespace {
 // Recreate only hints using the previous legal traversal. A newly filled
 // hole may contain a transposition into a later sibling, so a cursor into
 // the old stream cannot be used while writing the new stream.
-void recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=0) {
-    if (prefix && in.peek()==EOF) return;
+int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=0) {
+    if (prefix && in.peek()==EOF) return 0;
     require(depth<=512);
     auto key=identify(b);
     auto [it,fresh]=s.marked.emplace(key,false);
-    if (!fresh) {require(it->second);return;}
+    // During recovery 0 means active, 1 + q represents the worst
+    // non-resetting suffix. Reserve q=254 for a deferred decision.
+    if (!fresh) {require(it->second);return int(it->second)-1;}
+    int quiet=0;
+    bool risk=false;
+    bool fixed=false;
+    auto followMove=[&](Move m){
+        // Always consume the child, even after another reply found a hole.
+        int child=recover(s,b.after(m),in,prefix,depth+1);
+        risk |= (child&256)!=0;
+        child &= 255;
+        bool reset=(b.pieces[Pawn]&bit(m.from)) || (b.side[b.turn^1]&bit(m.to));
+        quiet=max(quiet,reset?1:child==254?254:min(253,child+1));
+    };
     MoveBuffer<MaxMoves> list;
     expand(b,tables,list);
     if (list.count<=0) {
@@ -30,13 +43,28 @@ void recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth
             require(m!=end);
             auto [entry,inserted]=s.prescribed.emplace(key,*m);
             require(inserted || uci(entry->second)==text);
-            recover(s,b.after(*m),in,prefix,depth+1);
-        }
+            followMove(*m);
+            // Do not rewrite the initial pilot. Only reconsider choices
+            // contributed by the previous completion pass.
+            fixed=!inserted;
+        }else {quiet=254;fixed=s.prescribed.find(key)!=s.prescribed.end();}
     } else {
         sort(list.moves,list.moves+list.count,[](Move a,Move b){return uci(a)<uci(b);});
-        for(int i=0;i<list.count;++i)recover(s,b.after(list.moves[i]),in,prefix,depth+1);
+        for(int i=0;i<list.count;++i)followMove(list.moves[i]);
     }
-    s.marked.at(key)=true;
+    // Risk crosses captures and pawn moves. Their clock resets, but
+    // they can still lead to a later sequence with no safe reset.
+    if(s.graftLimit){
+        risk |= quiet>s.graftLimit;
+        if(risk)s.repairOrder.push_back({b,fixed});
+    }else if(quiet>99 && quiet!=254)risk=true;
+    int metric=quiet+(risk?256:0);
+    s.marked.at(key)=static_cast<unsigned short>(metric+1);
+    if(quiet!=254)s.maxQuiet=max(s.maxQuiet,quiet);
+    if(s.rerank && s.quietLimit!=254 && risk)s.unsafe.emplace(key,true);
+    if(s.rerank && !fixed && (quiet>=s.quietLimit || (risk && s.quietLimit!=254)) &&
+       __builtin_popcountll(b.side[0]|b.side[1])<=6)s.affected.emplace(key,true);
+    return metric;
 }
 void prescribe(Search &s, const string &key, State start, const char *file) {
     ifstream input(file);
@@ -48,6 +76,7 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
     const char *policy = getenv("PILOT_MERGE");
     const bool first = policy && string_view(policy) == "first";
     if (policy && !first) throw runtime_error("expected PILOT_MERGE=first");
+    const bool graft = getenv("PILOT_GRAFT") != nullptr;
     size_t lines = 0, conflicts = 0;
     while (getline(input, line)) {
         require(line.starts_with(key));
@@ -65,6 +94,7 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
             require(found != moves.end());
             if (pos.board.turn == s.side) {
                 auto [slot, inserted] = s.prescribed.emplace(identify(pos.board), *found);
+                if(graft)s.anchor.emplace(identify(pos.board),true);
                 if (!inserted && uci(slot->second) != uci(*found)) {
                     if (!first) throw runtime_error("conflicting candidate choices");
                     ++conflicts;
@@ -103,6 +133,20 @@ int main(int argc, char **argv) try {
     const char* prefix=getenv("PILOT_RESUME_PREFIX");
     if (saved && prefix) throw runtime_error("ambiguous resume source");
     if (prefix) saved=prefix;
+    Search ranks;
+    if(const char* flag=getenv("PILOT_REPLAN")){
+        require(string_view(flag)=="1" && s.collect && saved && !prefix);
+        ranks.side=s.side;
+        s.rerank=&ranks;
+    }
+    if(const char* flag=getenv("PILOT_REPLAN_QUIET")){
+        require(s.rerank);
+        s.quietLimit=number(flag,1,99);
+    }
+    if(const char* flag=getenv("PILOT_GRAFT")){
+        require(!s.rerank && s.collect && saved && !prefix);
+        s.graftLimit=number(flag,1,99);
+    }
     if (saved) {
         ifstream moves(saved);
         if (!moves) throw runtime_error("failed to read unfinished proposal");
@@ -111,6 +155,8 @@ int main(int argc, char **argv) try {
         require(moves.peek() == EOF && !moves.bad());
         cerr << "reconstructed " << s.marked.size() << " states with "
              << s.prescribed.size() << " prescribed moves\n";
+        if(s.rerank)cerr<<"reopening "<<s.affected.size()<<" states, max quiet "<<s.maxQuiet<<", risky ancestors "<<s.unsafe.size()<<"\n";
+        if(s.graftLimit)s.graft(root.board);
         s.marked.clear();
     }
     s.out.open(dir / "partial");
@@ -128,6 +174,7 @@ int main(int argc, char **argv) try {
     }
     s.out.close();
     require(bool(s.out));
+    if(s.rerank)cerr<<"revised "<<s.revised<<" choices with "<<ranks.plans.size()<<" rank entries\n";
     if (s.deferred) {
         filesystem::rename(dir / "partial", dir / "unfinished");
         cerr << "deferred " << s.deferred << " steps " << s.steps << " states "

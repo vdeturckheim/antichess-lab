@@ -3,6 +3,7 @@
 set -euo pipefail
 export LC_ALL=C PILOT_SIDE=white PILOT_SIGN=1
 unset PILOT_RESUME_PREFIX PILOT_DEFER_MISSING PILOT_RESUME_MOVES PILOT_MERGE
+unset PILOT_REPLAN PILOT_REPLAN_QUIET PILOT_GRAFT
 [[ $# == 2 ]] || { echo 'usage: test-resume.sh PILOT_BIN NEW_DIRECTORY' >&2;exit 1; }
 p=$(cd "$(dirname "$0")" && pwd)
 bin=$(realpath "$1")
