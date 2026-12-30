@@ -11,7 +11,7 @@ The [opposite-bishop argument](../material/) works again. The checker follows th
 
 Here the White queen reaches e7 instead of f7 on move 14, so **15.Qxg5** is an extra legal option. A seven-node Black strategy covers it. After 15.Qxc7 the piece placement matches the [earlier line](../material/). The two original histories still need separate checks. Both verifiers accept the ten [side proofs](cut.tsv), 253 Black terminals and 43 opposite-bishop leaves. They reject using these same histories for the other move order starting with 11.Qxf8.
 
-The [other eight wins](other.tsv) include three of the four replies to 12.Qxf8 Rxe2. The last is 13.Qxe7. If Black then plays 13...Rxd2, the only White move outside the Black wins is 14.Nxd2. Other Black choices remain available. The certificates do not settle 11.Qxf7.
+The [other eight wins](other.tsv) include three of the four replies to 12.Qxf8 Rxe2. The last is 13.Qxe7. If Black then plays 13...Rxd2, the only White move outside the Black wins is 14.Nxd2. Other Black choices remain available. Further tests have since ruled out [13...Rxd2](../rxd2/) and [13...Nxe7](../bxe2/) in this continuation. That leaves 13...Rxe7 outside these White wins. The certificates do not settle 11.Qxf7.
 
 From the repository root on Linux with the [week binaries](../../../../../../build.sh), run
 

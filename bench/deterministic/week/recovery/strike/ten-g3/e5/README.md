@@ -2,6 +2,8 @@
 
 After [13.Bh3](../), all Black replies except **13...e5** have verified White wins in the [previous experiment](../ne7/). In the remaining line, antichess forces **14.Bxc8 Rxc8**. Of White's 21 moves, **only 15.e3** remains outside the Black wins. That is the next position to solve.
 
+**Update.** [15...g5 loses to 16.h4](g5/), bringing the total White wins after 15.e3 to **8 of 23**. The table below counts the earlier sample. The additional certificate has its own full-history replay.
+
 The [101 trees](proofs.zst) cover 120,212 nodes when expanded. Each has its full move history from 1.c4. Each row below assumes the path above it in the same line. The counts describe legal choices at individual positions. They cannot be multiplied or added to estimate time remaining.
 
 | Position after 14...Rxc8 | Side with certificates | Replies covered | Focus |

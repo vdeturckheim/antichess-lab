@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+**After 2.Qb3, [8...g5 loses to 9.Rxh7](strike/b7c7/g5/) on the 6.Qxa8 route.** The strategy includes all 21 replies after 10.Qxe8. A [separate study](strike/b7c7/rh2/next/bxe2/) shows that choosing the knight instead of the bishop at move 14 can be essential. The opening count is unchanged.
+
 The [13...e5 study](strike/ten-g3/e5/) leaves 15.e3 as White’s only candidate on that line. The [endgame pilot](strike/ten-g3/pilot/) reproduces eleven difficult White wins. After 2.Qb3, an [opposite-bishop argument](strike/b7c7/rh2/next/material/) rules out a forced White win through 11.Qxe7 in the 10...Rh2 variation.
 
 In 2.Qc2, [13...Kb5 loses](strike/ten-g3/ne7/) to 14.cxb5 on the 10.g3 line. White has wins against 21 of 22 replies to 13.Bh3. In a different branch, [19...Kd8 cannot force a win](strike/nxh3/kd8/). In 2.Qb3, [17...g4 refutes 17.d4](strike/b7c7/rh2/) after 16...Rxg1.

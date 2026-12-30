@@ -4,7 +4,7 @@
 has been refuted. In a second branch we found a much narrower list of
 conditional targets. These two results apply to different White sixth moves.
 
-The [10...Rh2 investigation](rh2/) tests 17...g4 against White’s alternatives after 16...Rxg1.
+**Update.** The [complete 8...g5 refutation](g5/) closes 10...Rh2 via 11.Qxf8 Rxf2 12.Qxe7. The 20-of-21 counts below describe the earlier experiment. Black still has fifteen other eighth moves.
 
 ## After 6.Qxa8
 

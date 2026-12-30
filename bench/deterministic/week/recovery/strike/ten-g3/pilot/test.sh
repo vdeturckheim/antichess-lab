@@ -25,7 +25,7 @@ cat "$out/sign"
 if [[ ${3:-} == --regenerate ]]; then
     bash "$p/pin.sh" example "$out/tables"
     export WDL="$out/tables"
-    unset D5_NO_SHARE
+    unset D5_NO_SHARE PILOT_PRUNE
     bash "$p/run.sh" "$bin" "$key" "$out/first" 5
     cmp "$out/first/plan" "$p/example.plan"
     cmp "$out/first/verified/1.dag" "$out/1.dag"
@@ -38,6 +38,8 @@ if [[ ${3:-} == --regenerate ]]; then
            ! -e $out/short/candidate/1.dag ]]
     fi
     if "$bin/pilot" "$key" 7 7000000 13 6 >"$out/bad" 2>&1; then exit 1; fi
+    if PILOT_PRUNE=4 "$bin/pilot" "$key" 5 7000000 13 6 >"$out/weak" 2>&1; then exit 1; fi
+    if PILOT_PRUNE=7 "$bin/pilot" "$key" 5 7000000 13 6 >"$out/high" 2>&1; then exit 1; fi
     printf '%sz9z9\n' "$key" >"$out/illegal.plan"
     if "$bin/finish" "$key" "$out/illegal.plan" 500 "$out/illegal" >"$out/illegal.log" 2>&1; then
         echo "illegal pilot move accepted" >&2; exit 1

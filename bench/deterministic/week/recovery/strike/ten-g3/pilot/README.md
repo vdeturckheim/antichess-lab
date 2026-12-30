@@ -37,7 +37,7 @@ bash "$p/build.sh" "$t/plain"
 bash "$p/test.sh" "$t/plain" "$t/test" --regenerate
 ```
 
-To run one White-to-move history of up to ten pieces, pass a full UCI history beginning with `x`, a fresh output directory and the largest piece count for a provisional table exit. The remaining arguments are DFPN slots, guide step budget, profile and scale. The example shows the defaults.
+To run one White-to-move history of up to eleven pieces, pass a full UCI history beginning with `x`, a fresh output directory and the largest piece count for a provisional table exit. The remaining arguments are DFPN slots, guide step budget, profile and scale. The example shows the defaults.
 
 ```bash
 key=$(head -1 "$p/../ne7/g6.keys")
@@ -64,7 +64,7 @@ cmp "$t/reused/verified/1.dag" "$t/all/bundle/10.dag"
 
 ## How it works
 
-1. [The pilot](pilot.cpp) uses [shared DFPN](../../../../alternatives/d5/) with a search cutoff of 90 plies. A favorable WDL probe at up to four, five or six pieces can end a proposed branch. Missing probes permit further search. A repetition, depth exclusion or unfavorable label never certifies a result.
+1. [The pilot](pilot.cpp) uses [shared DFPN](../../../../alternatives/d5/) with a search cutoff of 90 plies. A favorable WDL probe at a threshold of three to six pieces can end a proposed branch. Missing probes permit further search. A repetition, depth exclusion or unfavorable label never certifies a result.
 2. The extractor merges occurrences by board, side and relevant en passant state. Starting with terminals and provisional exits at rank zero, it admits a White node with one ranked successor and a Black node when every successor has a rank. A cycle with no exit stays unresolved. The [candidate histories](example.plan) include the incoming edges of transpositions.
 3. [Completion](finish.cpp) checks that the prescribed White moves are legal and mutually consistent. The [endgame guide](../../../forcing/guide/) tries material reductions, distance to the next pawn move or capture, and bounded search. It emits White moves at first visits and explores every Black response. A repeated active state fails.
 4. Independent CPU verifiers regenerate the legal antichess moves, including all compulsory captures, en passant and all five promotions. They check non-royal kings, terminal positions, cycle safety and the quiet-move clock. Neither verifier consults a table.
@@ -85,3 +85,18 @@ bash "$p/cache.sh" "$t/plain" "$t/cached" "$t/compare"
 ```
 
 The TSVs record the configured limits, proof and disproof numbers, expansions, slot use, shared hits, table probes with known results, graph size and choices, guide steps and plan entries. The pilot's zero proof number applies to a provisional graph. Only a completed double replay establishes a win. Stage times ending in `_us` cover internal work. Columns ending in `_s` give elapsed seconds. `verified_s` includes process startup, both replays and record comparison, excluding build and table preparation. Peak RSS is in KiB. Overlapping positions across histories are counted within each individual replay.
+
+## Separating two table thresholds
+
+The optional `PILOT_PRUNE` setting allows the pilot to consult larger tables to stop exploring adverse lines, while demanding a smaller position before it accepts a favorable hint as a candidate exit. It must be at least the exit threshold and at most six. The default keeps the two equal. Both settings affect search only.
+
+The [eleven-piece experiment](eleven/) starts after 23...Nc6 on the [15...g5 line](../e5/g5/). With the broader research tables accessible through `WDL`, run
+
+```sh
+read -r key cutoff slots budget profile scale <"$p/eleven/request.tsv"
+PILOT_PRUNE=6 bash "$p/run.sh" "$t/plain" "$key" "$t/eleven" \
+    "$cutoff" "$slots" "$budget" "$profile" "$scale"
+cmp "$p/eleven/sign" "$t/eleven/verified/sign"
+```
+
+The pilot used 7,648,073 expansions and wrote 631 paths in 6.21 s. A single completion pass shared choices across all paths and took 78.25 s. Two independent replays took 3.66 s and 14.16 s. Elapsed time including file operations was 102.31 s. A second generation reproduced the move stream byte for byte. The 3,489,869-state result is one solution to this subproblem. The parent proof archives a smaller variant. The broader table collection is not pinned by the small example list above. Different table availability can change regeneration. The parent replay requires no tables.

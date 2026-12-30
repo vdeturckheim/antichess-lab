@@ -1,5 +1,7 @@
 # Black wins after 12.Qxc7
 
+**Update.** The [complete parent proof](../../../g5/) uses 11.Qxf8 instead and rules out 8...g5. The 11.Qxe7 analysis below concerns an alternative White choice.
+
 All seven remaining White moves in the [earlier experiment](../) lose. Combining the new strategies with the earlier 22 and replaying the ancestors gives a Black win after 12.Qxc7 in this antichess line.
 
 ```text

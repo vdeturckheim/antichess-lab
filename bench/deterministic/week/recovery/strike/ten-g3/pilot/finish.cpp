@@ -42,8 +42,9 @@ int main(int argc, char **argv) try {
     const string key(argv[1]);
     Audit a{{}, {}};
     State root = a.start(key);
-    // The guide uses a 128-bit identity with ten bits per piece.
-    require(__builtin_popcountll(root.board.side[0] | root.board.side[1]) <= 10);
+    // At most nine header bits plus eleven ten-bit piece records fit
+    // in the 128-bit guide identity. Descendants cannot add material.
+    require(__builtin_popcountll(root.board.side[0] | root.board.side[1]) <= 11);
     Search s;
     s.side = 0;
     s.budget = number(argv[3], 1, 1000000000);

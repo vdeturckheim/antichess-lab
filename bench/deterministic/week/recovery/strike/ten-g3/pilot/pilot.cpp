@@ -133,17 +133,21 @@ int main(int argc, char **argv) try {
     if (argc != 6)
         throw std::runtime_error("usage: WDL=... pilot KEY PIECES SLOTS PROFILE SCALE");
     const std::string key(argv[1]);
-    pilot_limit = number(argv[2], 4, 6);
+    pilot_limit = number(argv[2], 3, 6);
     unsigned slots = number(argv[3], 1, 250000000);
     unsigned profile = number(argv[4], 0, 16);
     unsigned scale = number(argv[5], 0, 32);
-    if (!std::getenv("WDL") || setenv("WDL_PIECES", argv[2], 1))
+    // A negative hint can stop an attempt earlier than a positive exit.
+    // Neither is a proof. The final checkers use neither table.
+    const char* limit = std::getenv("PILOT_PRUNE");
+    if (limit) number(limit, pilot_limit, 6);
+    if (!std::getenv("WDL") || setenv("WDL_PIECES", limit ? limit : argv[2], 1))
         throw std::runtime_error("WDL setup failed");
     Replay history{{}, {}};
     auto b = follow(key, history);
     Board root(b.board);
-    if (root.turn || __builtin_popcountll(root.side[0] | root.side[1]) > 10)
-        throw std::runtime_error("expected White to move, up to 10 pieces");
+    if (root.turn || __builtin_popcountll(root.side[0] | root.side[1]) > 11)
+        throw std::runtime_error("expected White to move, up to 11 pieces");
     using Clock = std::chrono::steady_clock;
     auto start = Clock::now();
     Compact search(slots, 22, scale, 0);

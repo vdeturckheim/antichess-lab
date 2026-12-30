@@ -21,7 +21,7 @@ else
     steps=${6:-5100000}
     profile=${7:-13}
     scale=${8:-6}
-    [[ $pieces == [456] ]] || usage
+    [[ $pieces == [3456] ]] || usage
 fi
 mkdir -- "$3"
 out=$(realpath "$3")
