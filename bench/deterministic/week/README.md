@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [3.b6 with different plans for the two captures](b6/mixed/) has 122 verified White wins around five unresolved positions. It tests whether 2...d6 can force a Black win.
+
 * [White wins in two rook move orders](routes/merge/rook/) invalidate a line proposed for Black after 5.f3 and 7.exf3. Five of seven replies are now checked across two different White moves. One reply remains for each.
 
 * After 5.f3 and [7.Nxf3](routes/merge/knight/), Black can reach 16.Bxd2 with verified wins against all 73 earlier White alternatives from that seventh move. Twelve of 15 Black choices at the endpoint lose. The other three remain open.
