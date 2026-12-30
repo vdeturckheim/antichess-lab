@@ -66,3 +66,32 @@ bash "$p/alternatives/rediscover.sh" "$w"
 The optional second argument to `knight.sh` is a new absolute output path for a gzip file containing the 15 strategies. Archives have one row per full history, a tab, and a JSON strategy. The solver interprets `win` and `loss` relative to the side to move.
 
 For new measurements run `paired.sh BIN OWNER RANK opening` and `paired.sh BIN OWNER RANK deep` in separate empty directories for ranks 0 through 3. Configure the same resident service, leaf index and shards as in [the parent campaign](../). `pack.sh NEW_DIRECTORY` collects the paired logs. The eight subsequent CPU repair assignments can be started with `repair.sh BIN NEW_DIRECTORY RANK`. Those assignments can also receive separately verified CUDA cuts, so a clean CPU-only repeat may follow a different path on other roots.
+
+
+## Continuing the seven open lines
+
+The four Linux workers keep running the original 1...b5 investigation while another process on each worker handles 1...Nc6. The [supervisor](supervise.sh) enforces a deadline, holds an exclusive lock and retries failed runs. The [worker](renew.sh) gives a position up to 21 DFPN steps and checks the clock at step boundaries. Every fifth visit looks for a White win. The two sides have separate saved graphs and share only replayable results. The GPU probes up to 300 missing replies and alternative moves per visit. Round logs record the count of gaps in one attempted strategy. That count can grow after switching plans.
+
+| Rank | White second moves |
+|---|---|
+| 0 | g4 |
+| 1 | Qb3, c5 |
+| 2 | Qa4, b4 |
+| 3 | Qc2, d4 |
+
+The supervisor accepts the directory from a completed `repair.sh` run or a fresh path. Set `END` to an absolute Unix deadline. Configure the server and leaf index as in the parent campaign or export `USE_GPU=0` for CPU only. The worker waits if available RAM falls below 41,500,000 KiB or free disk falls below 158,000,000 KiB. The published 15 wins were already complete when this extension started.
+
+```sh
+bash "$p/alternatives/supervise.sh" "$w" "$owner" "$state" "$rank" "$END"
+```
+
+Place a file named STOP in the state directory for a controlled pause. Reuse the directory and remove STOP to resume. Each move keeps a local strategy database and a timeline containing timestamp, visit, move history, target, steps, sign, proof size, remaining gaps, graph size, database hits and insertions from the last reconstruction. Only a checked whole-position certificate can create `verdict.gz`.
+
+The [collector](tally.sh) accepts zero or more absolute paths to distinct additional verdict archives. It rejects duplicate or extraneous histories. It attempts to construct a self-contained win for Black at 1.c4 only if every White reply loses. A win for White at any one reply rules out 1...Nc6 alone. On a second GB10, the clean [rediscovery](rediscover.sh) reproduced all three larger certificates byte for byte.
+
+```sh
+bash "$p/alternatives/tally.sh" "$w" "$PWD/coverage-new"
+bash "$p/alternatives/test.sh" "$w"
+```
+
+The offline test verifies the baseline, injects a duplicate history, runs a bounded CPU worker twice with a pause between runs, and checks the resulting database.
