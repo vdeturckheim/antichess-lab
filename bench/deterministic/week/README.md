@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [White beats twelve of eighteen choices after 7.axb3](routes/shallow/a6/). In the 7...Kd7 line, 8.Na3 Kc8 loses to 9.Nb5. Against 8...Kc6 three White replies remain open.
+
 * [Six fewer gaps after 3.Qa4](routes/shallow/six/) across two Black defenses. One 8.b4 Kc8 proof works under both capture orders. The 3...Ba6 plan has six gaps left.
 
 * [15...Kd7 and the forced king promotion](armsprint/g5/kd7/) covers six of sixteen replies after 16.cxd7. Both histories passed replay. The defense remains open.
