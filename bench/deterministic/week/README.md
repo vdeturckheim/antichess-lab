@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* Under **3.a4 Nc6**, [six Black decisions](armsprint/nh6/) force either a known White loss or the position after 9.Rxh2. Both checkers verified the 41 alternatives and 12 White wins among the 19 replies at move nine. A Black win on any one of the remaining seven would rule out 3.a4.
+
 * After **1.c4 c6** in the 19...Ne8 variation, [26.a3 covers 25...g2](calibration-comparison/deep/extension/c6/bc8/follow/a3/) for White safety. Both replays checked 47 winning trees and five non-loss policies. Testing the two verifiers while generating a candidate reduced one end-to-end run from 96.18 to 86.86 seconds. The other defense 25...Bh6 remains unresolved.
 
 * In the [third-move census after 1.c4 b5 2.cxb5 d6](armsprint/census/), 12 White moves lose and ten are unresolved. Of 219 Black replies to the latter, White has 115 checked wins. Only six positions have been narrowed to one fourth move by actually ruling out alternatives. In 31 others the fourth move was forced to begin with.
