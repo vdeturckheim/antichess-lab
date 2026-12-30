@@ -1,0 +1,22 @@
+[plan.log]
+0	1000000000	78777185	83540308	4910151	5183541	1376071
+4755	2247	27758567
+[plan.time]
+27.77 22.98 2569344 0
+[finish.time]
+Command exited with non-zero status 3
+100.55 99.79 1119424 3
+[finish.log]
+deferred 161 steps 39359463 states 3812604 choices 2444012 cycles 0
+[fifth.time]
+9.64 9.50 239616 0
+[fifth.log]
+reconstructed 3812604 states with 2444012 prescribed moves
+MISSING	KKKvK.stbz
+[stats]
+[stats5]
+6504659	863486	3837367	2460890	9617219
+[mail.time]
+4.41 4.36 767296 0
+[bits.time]
+21.80 20.70 1065472 0
