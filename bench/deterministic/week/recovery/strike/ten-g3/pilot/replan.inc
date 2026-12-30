@@ -1,6 +1,9 @@
 // Included in Search by make.sh. On a second pass, rank moves in the
 // reversible part above each missing decision. A separate rank cache keeps
 // old DTZ moves out of the minimax recurrence. No rank is a certificate.
+// Zero leaves the legacy stop intact. A positive limit can only suspend
+// a decision on our own turn, before traversing the proposed move.
+unsigned pathLimit=0;
 Search* rerank=nullptr;
 GuideMap<bool> affected,unsafe;
 Move escape{};

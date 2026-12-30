@@ -131,6 +131,11 @@ int main(int argc, char **argv) try {
         require(s.collect);
         s.boundLimit=number(depth,1,99);
     }
+    if (const char* limit=getenv("PILOT_PATH_LIMIT")) {
+        require(s.collect);
+        // The first turn at or beyond this depth must be ours by ply 512.
+        s.pathLimit=number(limit,1,511);
+    }
     const char* saved=getenv("PILOT_RESUME_MOVES");
     const char* prefix=getenv("PILOT_RESUME_PREFIX");
     if (saved && prefix) throw runtime_error("ambiguous resume source");

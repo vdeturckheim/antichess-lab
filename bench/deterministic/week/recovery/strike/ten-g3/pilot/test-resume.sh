@@ -3,7 +3,7 @@
 set -euo pipefail
 export LC_ALL=C PILOT_SIDE=white PILOT_SIGN=1
 unset PILOT_RESUME_PREFIX PILOT_DEFER_MISSING PILOT_RESUME_MOVES PILOT_MERGE
-unset PILOT_REPLAN PILOT_REPLAN_QUIET PILOT_GRAFT
+unset PILOT_REPLAN PILOT_REPLAN_QUIET PILOT_GRAFT PILOT_PATH_LIMIT
 [[ $# == 2 ]] || { echo 'usage: test-resume.sh PILOT_BIN NEW_DIRECTORY' >&2;exit 1; }
 p=$(cd "$(dirname "$0")" && pwd)
 bin=$(realpath "$1")
@@ -33,6 +33,7 @@ attempt(){
 }
 export WDL=$PWD/full
 attempt direct 0
+PILOT_PATH_LIMIT=1 attempt strictLimit 1
 export WDL=$PWD/some
 attempt failfast 2
 [[ ! -e failfast/unfinished ]]
@@ -62,6 +63,15 @@ export PILOT_RESUME_MOVES=$PWD/last
 attempt late 0
 awk 'NR==FNR{n=$1;next} $1>=n{exit 1}' direct.out late.out
 unset PILOT_RESUME_MOVES
+PILOT_PATH_LIMIT=0 attempt noLimit 1
+PILOT_PATH_LIMIT=512 attempt overLimit 1
+PILOT_PATH_LIMIT=1 attempt shallow 3
+grep -Fxq '?' shallow/unfinished
+cp shallow/unfinished fake/1.dag
+for tool in verify verifybits;do
+    if "$bin/white/$tool" fake <manifest >/dev/null 2>&1;then exit 1;fi
+done
+PILOT_RESUME_MOVES=$PWD/shallow/unfinished attempt deeper 0
 attempt interrupted 2 5000
 [[ -s interrupted/prefix && ! -e interrupted/unfinished ]]
 export PILOT_RESUME_PREFIX=$PWD/interrupted/prefix

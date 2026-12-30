@@ -27,6 +27,7 @@ awk '
     /^    GuideMap<bool> marked;/ {print "    GuideMap<unsigned short> marked;"; ++mark; next}
     /^struct Search \{/ {print; print "    GuideMap<Move> prescribed;"; print "#include \"replan.inc\""; print "#include \"graft.inc\""; ++field; next}
     /^            auto& p=plans\[key\];/ {
+        print "            if(pathLimit && depth>=pathLimit){defer(key);return;}"
         print "            if (const auto *edge=suggestion(key,b)) {"
         print "                if(closesCycle(b,*edge)){++blocked;defer(key);return;}"
         print "                ++choices;"
