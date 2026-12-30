@@ -2,6 +2,8 @@
 
 **A White win after 1...Nc6 looks plausible. The whole opening remains uncertain.** If we try to refute White's first move, start with **1...c6**. It is still the toughest of these four defenses in both search profiles. One winning Black reply would suffice. To prove White wins we would need a strategy against every reply.
 
+The [remaining defenses and the forced capture after 1...b5](remaining/) complete the same comparison on all eight unconfirmed or tentative replies. Both profiles still prioritize 1...c6 among replies giving White a choice.
+
 One concrete difference emerged [after 7...Nxa6](c6/). The immediate 8.b4 loses. Waiting until 8.Ra1 Nc7 9.b4 removes that refutation and gives White 17 checked wins among 22 Black replies. The five remaining replies include both 9...Rd8 and 9...Ne6 from our search. Even proving all five for White would still leave Black alternatives before 9.b4.
 
 The [equal-budget follow-up](responses/) tested every legal White second move separately. It again favors 2.b4 against ...Nc6 and 2.Nc3 against ...c6. Its known wins and losses overlap in score.

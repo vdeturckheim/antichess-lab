@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* The [expanded opening comparison](calibration-comparison/deep/extension/remaining/) tests all 20 second replies after **1.c4 b5 2.cxb5** and a known 1.e3 control. Four White wins passed after 2.cxb5, including 2...Bb7. Among unconfirmed first replies where White has a choice, **1...c6** is still the best candidate for a Black refutation in both profiles. The four fully proved first replies are unchanged.
+* White wins after [28...g4 29.e4](alternatives/bc6/overlap/ne7/king/h5/g4/) in both histories. The 29,226,740-state strategy leaves only **28...Kg6** among the ten moves after 28.Rxh3.
+
 * White wins against [28...Kg7 with 29.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg7/). After **28...Kg6 29.e4 g4 30.Ne2 gxh3 31.Kc7** White beats [eight of nine moves](recovery/strike/ten-g3/pilot/partition/e4/kc7/). Only **31...h2** remains at that position. Black's [answer to 18.Bc8](recovery/strike/ten-g3/pilot/partition/nh3/bc8/) brings **17...Kd8 to 11/15** in the other branch.
 * [Faster verification](bridge/forward/) cuts the time for two independent CPU checks by a factor of 2.09 to 8.31 on four assembled proofs. The new [shared safety checker](alternatives/bc6/joint/safety/bundle/) tests several histories with one policy. In the **1...c6** line, [32.h5 is uniquely non-losing](calibration-comparison/deep/extension/c6/bc8/follow/king/forest/) for nine king locations reached in 65 ways. This safety result leaves the outcome open.
 
