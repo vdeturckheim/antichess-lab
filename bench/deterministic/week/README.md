@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* A [Black strategy against 3.Qa4](routes/shallow/) uses 3...Nc6. Seven histories remain open in this plan, all on White’s 13th move. The two occurrences of 13.Bh3 require separate proofs.
+
 * [Black wins after 29.Kc2 and 29.Ra1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/) in the 1...c6 line. Both wins use bishop promotion. After 28.Rh2 gxh2, 18 of 19 White replies lose. Only 29.Rg1 remains to check.
 
 * [Replaying other opening proofs](alternatives/import/) covers 12 of 21 replies to 1.c4 g6 2.g4 and 11 of 20 replies to 1.c4 Nh6 2.g3. Three of the 23 wins escaped the direct search at the test budget.
