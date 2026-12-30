@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* After 16.Ra1 d5 in the [3.b6 bishop line](b6/mixed/king/), 17.Kc2 Na7 rules out 30 of 33 White replies. In another line a second Black king can avoid defeat after 20.Be2 under either pawn capture history. The safety check visits 20,808,481 states.
+
 * A [paired test on 896 histories](routes/prefix/) found that filtering repeated positions up front cost two Black wins at the same slot limit. Retrying blocked lines selectively led to two checked wins against 11.Rh1 in the 3.b6 line.
 
 * [Two rook lines reach the same move-16 position](routes/merge/rook/common/). Every Black deviation along these paths is a verified White win. The shared position is unresolved, with 61 White wins in 220 replies to eleven candidates.
