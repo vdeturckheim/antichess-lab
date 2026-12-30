@@ -160,3 +160,23 @@ cmp "$t/defense/verified/policy" "$t/repeat/verified/policy"
 ```
 
 For a run that exceeded the budget, use `partial` in place of `verified/policy` and omit the comparison. The smoke test covers an exhausted budget, a two-byte restart with and without a saved seed, a seed from another history, an invalid byte, Black on either turn and a White safety strategy. The proposal generator and bitboard checker sort by a [numeric encoding of UCI order](../../nxh3/kd8/order.hpp). The array implementation still sorts move strings independently. See the [paired timing trial](../../b7c7/g5/follow/hold/#timing-the-move-order-change).
+
+## Completing a saved plan when a table is missing
+
+[complete.sh](complete.sh) enables the native guide's missing-table trace and accepts a hard limit on optional downloads. The final argument **0** keeps the run offline. The guide first uses your local `WDL` paths. A nonzero limit permits up to that many requested files from the Lichess antichess table directory, restricted to at most five pieces and 64 MiB per file. The script records new file hashes, per-attempt logs, finish times and peak KiB in a fresh output directory. Set `MIN_FREE_KB` to reserve disk space before downloads. These files are untrusted search guidance. Two independent move-based replays must agree with the requested side and sign before a directory named `verified` appears.
+
+For example, after the [16.Rxa6 reproduction](../../../nd4/advance/joint/rook/) has built the pilot binaries and assembled the final table inventory, use
+
+```bash
+d=bench/deterministic/week/recovery/nd4/advance/joint/rook
+key=$(cut -f1 "$d/request")
+zstd -dcq "$d/plan.zst" >"$t/plan"
+PILOT_SIDE=black PILOT_SIGN=1 WDL="$t/tables" \
+  bash "$pilot/complete.sh" "$t/pilot" "$key" "$t/plan" 6000000 "$t/check-again" 0
+```
+
+A return code of 3 means that a plan still lacks a complete strategy. It says nothing about the outcome of the position. A failed verifier or invalid input also prevents acceptance.
+
+## Combining independently generated plans
+
+The default `finish` rejects conflicting prescriptions at a transposed position. Set `PILOT_MERGE=first` only when combining candidate paths. This selects the first action encountered for the board and reports conflicting occurrences, including duplicates. Other values are rejected. Each line is still checked for the expected prefix and legal moves. A resulting cycle, an uncovered reply or a bad choice may invalidate a plan. Require both independent replays on the entire original history. See the [four input orders](../../../qa4-king/endings/split/) tested on 18.Bxg8.

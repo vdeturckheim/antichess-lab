@@ -6,12 +6,12 @@ The [root](root) is **1.c4 Nc6 2.Qa4 d5 3.Qxc6 bxc6 4.cxd5 Qxd5 5.g4**. Black ha
 | --- | --- |
 | 5...Qxd2 | White wins with **6.Bxd2** in a 47-node proof |
 | 5...Qxh1 | White wins with **6.h4** in a 968-node proof |
-| 5...Bxg4 | Black wins after 13 of 19 White moves |
+| 5...Bxg4 | Black wins after [14 of 19 White moves](../qa4-king/) |
 | 5...Qxa2 | White must play 6.Rxa2. Then 6...Bxg4 7.Rxa7 is forced and Black still has two choices |
 
 ## Which continuation to try
 
-After **5...Bxg4** the six open sixth moves are [a3, a4, Na3, Nc3, b3 and Kd1](bishopfirst.open). One candidate strategy against 6.Kd1 has a single outstanding continuation. Both 82.6 million slots at profile 13, scale 10 and 67.4 million slots at profile 14, scale 0 left the same [position](king.open).
+After **5...Bxg4** the [original six gaps](bishopfirst.open) are down to **6.a3, 6.a4, 6.Na3, 6.Nc3 and 6.b3**. The [10...f5 proof](../qa4-king/) closes 6.Kd1 in both move orders. The earlier 10...Kd7 strategy below had a single outstanding continuation. Both 82.6 million slots at profile 13, scale 10 and 67.4 million slots at profile 14, scale 0 left the same [position](king.open).
 
 ```text
 5...Bxg4 6.Kd1 Bxe2 7.Nxe2 Qxa2 8.Rxa2 Rc8 9.Rxa7 Ra8 10.Rxc7 Kd7 11.Rxc6

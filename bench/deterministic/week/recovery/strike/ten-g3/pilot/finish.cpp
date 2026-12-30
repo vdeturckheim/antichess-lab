@@ -8,7 +8,13 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
     ifstream input(file);
     if (!input) throw runtime_error("missing candidate histories");
     string line;
-    size_t lines = 0;
+    // Independently generated plans can meet on a board and propose
+    // different legal moves. First-choice mode builds a candidate only.
+    // A bad selection (including a cycle) cannot certify this position.
+    const char *policy = getenv("PILOT_MERGE");
+    const bool first = policy && string_view(policy) == "first";
+    if (policy && !first) throw runtime_error("expected PILOT_MERGE=first");
+    size_t lines = 0, conflicts = 0;
     while (getline(input, line)) {
         require(line.starts_with(key));
         ++lines;
@@ -25,14 +31,17 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
             require(found != moves.end());
             if (pos.board.turn == s.side) {
                 auto [slot, inserted] = s.prescribed.emplace(identify(pos.board), *found);
-                if (!inserted && uci(slot->second) != uci(*found))
-                    throw runtime_error("conflicting candidate choices");
+                if (!inserted && uci(slot->second) != uci(*found)) {
+                    if (!first) throw runtime_error("conflicting candidate choices");
+                    ++conflicts;
+                }
             }
             suffix.remove_prefix(uci(*found).size());
             pos = pos.after(*found);
         }
     }
     require(input.eof() && !input.bad() && lines > 0);
+    if (first) cerr << "conflicting choice occurrences " << conflicts << char(10);
 }
 }
 
