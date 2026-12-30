@@ -1,4 +1,14 @@
-# Testing the rook recapture after the king promotion
+# White wins after 25.axb8=K h5 on the b4 knight line
+
+**26.g4 hxg4 27.h3 gxh3 28.Rxh3 wins against all ten replies.** The
+[last reply, 28...Kg6](kg6/rh7/finite/), falls to 29.Rh7. The
+[combined proof](assemble/) passed both independent verifiers from
+the position after 25...h5. It covers 38,317,136 states with 23,274,162
+White choices and a longest continuation of 258 plies. After this
+specific 25.axb8=K, White now beats ...Ke6 and ...h5. The
+[other ten replies](kg6/rh7/remaining) remain open.
+
+## Initial search
 
 Start from the [b4 knight line](../open.tsv) after **23.Nc2 Bb4
 24.Nxb4 Rb8**. Both **25.axb8=K** and **25.axb8=N** beat **25...Ke6**
@@ -7,10 +17,9 @@ by verified play. This experiment targets the separate defense
 
 White can play **26.g4 hxg4 27.h3 gxh3**. Both Black captures are
 compulsory. White has just two recaptures. **28.Nxh3 loses** to any of
-...e4, ...Kg7, ...Kg8, ...Ke7 or ...Ke6. The other recapture,
-**28.Rxh3**, is still open.
+...e4, ...Kg7, ...Kg8, ...Ke7 or ...Ke6. The first pass left **28.Rxh3** open.
 
-## Verified results
+## Results of the first pass
 
 The complete White wins after 28.Rxh3 cover **4 of 10 replies**.
 Splitting five more defenses yielded **19 additional subproofs**.

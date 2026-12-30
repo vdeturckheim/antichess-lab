@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the 1...Nc6 2.b4 line, White [wins against 25...h5](alternatives/bc6/overlap/ne7/king/h5/assemble/) after promoting to a king. Both verifiers accepted the 38,317,136-state strategy. The [last reply to 28.Rxh3](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/finite/) needed 66 components. After 25.axb8=K, two of twelve replies are now covered.
+
 * In the [17.Kc2 Na7 follow-up](b6/mixed/king/last/), Black defeats 19.Bb5 and avoids defeat against 19.f4. Ten of the 25 White moves after 18.Kb3 axb3 could still win.
 
 * [White wins with 16.e4 after 15...Nf6](routes/na3/guide/) in the 3.a4 line. Both checkers accepted 3,809,186 states after 13.f3 and again after 13.f4 with en passant. A seven-position test found four wins with direct search, none with fixed suggestions and five when trying the suggestions first.

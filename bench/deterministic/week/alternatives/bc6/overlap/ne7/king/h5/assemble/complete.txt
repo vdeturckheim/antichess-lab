@@ -1,0 +1,11 @@
+source e5e4 12896 6913 distinct_so_far 12896
+source f7e6 3263 1341 distinct_so_far 15755
+source f7e8 7252 3447 distinct_so_far 21744
+source f7e7 8542 4618 distinct_so_far 27815
+source f7f6 12059308 7476752 distinct_so_far 12069100
+source f7f8 12555580 7789286 distinct_so_far 12563996
+source f7g8 12394868 7690730 distinct_so_far 12642604
+source f7g7 27168225 16468206 distinct_so_far 33092714
+source g5g4 29226740 17701313 distinct_so_far 37096529
+source f7g6 9186397 5646593 distinct_so_far 40012892
+at_Rxh3 38317131 choices 23274159 holes 0

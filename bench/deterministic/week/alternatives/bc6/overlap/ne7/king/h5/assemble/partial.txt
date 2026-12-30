@@ -1,0 +1,11 @@
+source e5e4 12896 6913 distinct_so_far 12896
+source f7e6 3263 1341 distinct_so_far 15755
+source f7e8 7252 3447 distinct_so_far 21744
+source f7e7 8542 4618 distinct_so_far 27815
+source f7f6 12059308 7476752 distinct_so_far 12069100
+source f7f8 12555580 7789286 distinct_so_far 12563996
+source f7g8 12394868 7690730 distinct_so_far 12642604
+source f7g7 27168225 16468206 distinct_so_far 33092714
+source g5g4 29226740 17701313 distinct_so_far 37096529
+missing xc2c4b8c6b2b4c6b4d1a4b4a2a4a7a8a7a1a2a7a2c1b2a2b2e2e3b2d2e1d2b7b5c4b5c8a6b5a6c7c5d2c3e7e5b1a3d8g5g2g3g5e3f2e3d7d6g1h3c5c4f1c4g8e7c4f7e8f7h3g1f7g8a6a7g8f7c3c4e7d5c4d5g7g5d5e5d6e5a3c2f8b4c2b4h8b8a7b8kh7h5g3g4h5g4h2h3g4h3h1h3f7g6
+at_Rxh3 35386581 choices 21499466 holes 1

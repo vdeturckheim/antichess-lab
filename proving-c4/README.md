@@ -18,6 +18,12 @@
 | Does 12.a7 work after 11...f5? | **[All 19 replies covered](f5/)**, including 12...f4 13.a8=K. | Two continuations depend on table lookups. |
 | What about 11...Kd8? | [12.e4 Nc5](kd8/e4/) lets Black avoid losing under the table assumptions. [12.Kc2 g5](kd8/kc2/) wins for Black. | [12.Kd1 Kc7 13.Bg5](kd8/kc7/) brings the campaign to 20/22 under the table assumptions. Resolve ...Nc5 and ...g5. |
 
+## What the evidence suggests
+
+There is no reliable favorite for 1.c4 as a whole. The [larger search comparison](../bench/deterministic/week/calibration-comparison/deep/extension/) favors White after **1...Nc6 2.b4**. Among the unconfirmed initial replies that leave White a choice, **1...c6** is the most promising place to look for a Black refutation. The scores overlap across known outcomes in deeper tests, and the experiment has no draw controls. Counting bad White moves is also unreliable. In the [1.e3 Nc6 control](../bench/deterministic/week/alternatives/control/) White has a forced win even though 21 of 30 choices lose.
+
+For 1...Nc6 2.b4, one [candidate route](../bench/deterministic/week/alternatives/bc6/bridge/) needs wins against 8...b5 and 8...c5. Both can reach a promotion on b8 in a particular continuation. After 25.axb8=K the [verified strategy against 25...h5](../bench/deterministic/week/alternatives/bc6/overlap/ne7/king/h5/assemble/) covers 38,317,136 states. It leaves [ten other Black defenses](../bench/deterministic/week/alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/remaining) at that promotion alone. Earlier alternatives on both routes also need coverage.
+
 ## A separate test after 2...Na6
 
 After 1.c4 b5 2.cxb5 Na6 3.bxa6 Bxa6 4.e3 Bxf1 5.Kxf1 e6 6.b4 Bxb4, Black wins against 7.Na3, 7.Bb2, 7.Ba3, 7.d4 and 7.e4. The [game study and replay files](../book/long/) leave the other 23 seventh moves unclassified. The [annotated game](../book/long/c4.md) includes both recaptures after 7.Ba3 Bxd2. This changes no first-reply counts.

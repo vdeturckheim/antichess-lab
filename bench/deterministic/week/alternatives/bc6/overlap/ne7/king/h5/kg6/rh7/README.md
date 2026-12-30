@@ -1,6 +1,10 @@
 # 29.Rh7 forces a favorable six-piece ending
 
-**Conditional White win after 28...Kg6.** This strategy reaches a
+**The [terminal strategy](finite/) now proves the White win independently of table files.** See the [full parent check](../../assemble/) for the result after 25...h5.
+
+## Earlier conditional win after 28...Kg6
+
+This strategy reaches a
 winning entry in the antichess tablebases against every legal Black
 reply. The evidence here depends on the tablebase values. A separate
 terminal certificate would have to show how to win from those entries.
