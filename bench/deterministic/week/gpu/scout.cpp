@@ -2,6 +2,7 @@
 // server startup, or fallback to an unverified outcome.
 #define ANTICHESS_COMBINE_LIBRARY
 #include "../../combine/combine.cpp"
+#include "search-key.hpp"
 
 #include <chrono>
 #include <cmath>
@@ -105,6 +106,8 @@ struct Task {
 };
 struct Work {
     vector<size_t> members;
+    size_t representative = 0;
+    int clock = -1;
     int pn = 1, dn = 1, cap = 0, expanded = 0;
     int firstPn = 0, firstDn = 0, attempts = 0;
     long long total = 0;
@@ -116,6 +119,8 @@ struct Job {
     Store children;
     set<string> parents, won;
     void read() {
+        const int share = number(setting("SCOUT_SHARE_BOARD", "0"));
+        require(share == 0 || share == 1, "invalid board sharing flag");
         unordered_set<string> keys;
         unordered_map<string, size_t> positions;
         string row;
@@ -146,10 +151,15 @@ struct Job {
                         t.key.starts_with(t.parent), "wrong immediate parent");
                 parents.insert(t.parent);
             }
-            auto [it, added] = positions.emplace(t.position, groups.size());
+            auto [it, added] = positions.emplace(share ? searchKey(root.board) : t.position, groups.size());
             if (added) groups.emplace_back();
             t.group = it->second;
-            groups[t.group].members.push_back(tasks.size());
+            auto& group = groups[t.group];
+            if (root.clock > group.clock) {
+                group.representative = tasks.size();
+                group.clock = root.clock;
+            }
+            group.members.push_back(tasks.size());
             tasks.push_back(move(t));
         }
         require(cin.eof() && !cin.bad(), "input failed");
@@ -208,7 +218,7 @@ static void chunk(const string& owner, const fs::path& base, const string& polic
         ofstream tasks(dir/"tasks");
         for (size_t i = start; i < end; ++i) {
             const auto& w = job.groups.at(queue[i]);
-            tasks << label(i-start) << '\t' << job.tasks[w.members.front()].position << '\n';
+            tasks << label(i-start) << '\t' << job.tasks[w.representative].position << '\n';
         }
         tasks.close();
         require(bool(tasks), "writing request failed");

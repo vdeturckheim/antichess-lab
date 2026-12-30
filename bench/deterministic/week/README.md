@@ -6,6 +6,10 @@
 
 ## What changed at the latest checkpoint
 
+* [Jointly choosing moves across 47 positions](routes/shallow/h3/cover/) reduced queued boards from 167 to 116. A second test timed both verifiers. Prioritizing single gaps first found the same one parent in 2.77–3.93 seconds on this known fixture. Black wins after 13.Kd1 h5 14.g4.
+
+* In the 13.g4 g5 plan, [14.f3 and 14.f4 lead to one shared unresolved position](routes/shallow/h3/gpawn/f3/). The other gap is 14.Kd1, where [14...Rd8 covers 13 of 16 White replies](routes/shallow/h3/gpawn/kd1/). Both gaps remain open.
+
 * [10...gxh6 loses to 11.cxd7](routes/shallow/h3/gxh6/) after 9...Kd7 10.Rxh6. Both capture orders pass replay of one 11,672,674-state strategy. Only 10...Kxc6 can still win for Black. The [g-pawn study](routes/shallow/h3/gpawn/) excludes two more Black continuations on move 13 and identifies three gaps in each of two plans after 13.g4 g5.
 
 * In the two 6.a3 lines, White [refutes both sacrifices on d7](routes/shallow/bishop/pawn/) and covers [11 of 15 replies to 15.Bh5](routes/shallow/bishop/pawn/bh5/). After the other 13.Bh3, [16.Rxg4 covers 12 of 13](routes/shallow/bishop/knight/) with 16...Bg7 still open. Neither 13.Bh3 has a verdict.
