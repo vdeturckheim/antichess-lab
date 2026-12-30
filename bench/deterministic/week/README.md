@@ -6,6 +6,10 @@
 
 ## What changed at the latest checkpoint
 
+* White [wins against 18...c5 with a king promotion](alternatives/bc6/capture/) in the 1...Nc6 line. The four other promotions lose. The winning continuation survived an en passant and clock difference in a second move order. Only 18...Kf7 remains after 18.fxe3.
+
+* The two [13.Bh3 histories](routes/shallow/bishop/) in the 3.Qa4 plan now lead to different tests. In one, Black has 19 of 22 wins at move 15. In the other, White refutes 10 of 13 Black choices after 15.Nxa3.
+
 * In the 1...c6 line, [26.Kc3 loses to 26...Bxc1 27.Rxc1 Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rg1/). Both engines checked 7,882,454 states, covering all 29 replies to 27...Rg8. The three other recaptures still require proof.
 
 * A [Black strategy against 3.Qa4](routes/shallow/) uses 3...Nc6. Seven histories remain open in this plan, all on White’s 13th move. The two occurrences of 13.Bh3 require separate proofs.
