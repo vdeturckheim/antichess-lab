@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [White wins with 16.e4 after 15...Nf6](routes/na3/guide/) in the 3.a4 line. Both checkers accepted 3,809,186 states after 13.f3 and again after 13.f4 with en passant. A seven-position test found four wins with direct search, none with fixed suggestions and five when trying the suggestions first.
+
 * Extracting a winning continuation from an unresolved search led to [29.a3 f5](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/a3/). Black now wins against 16 of 19 moves at this point in the 1...c6 line. The remaining three are 29.Kc2, 29.Rg1 and 29.Ra1.
 
 * After 16.Ra1 d5 in the [3.b6 bishop line](b6/mixed/king/), 17.Kc2 Na7 rules out 30 of 33 White replies. In another line a second Black king can avoid defeat after 20.Be2 under either pawn capture history. The safety check visits 20,808,481 states.
