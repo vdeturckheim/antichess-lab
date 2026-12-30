@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [15...Kd7 and the forced king promotion](armsprint/g5/kd7/) covers six of sixteen replies after 16.cxd7. Both histories passed replay. The defense remains open.
+
 * [16.Kd1 wins against 15...Rd8](armsprint/g5/rd8/) after 12...Rc8 and either king move on turn 14. The assembled proof covers 11,355,961 states. White closed the [last two replies to 19.Rxb1](armsprint/g5/ten/) with [20.Rd1 against ...Kf8](armsprint/g5/kf8/) and [20.e4 against ...Kf6](armsprint/g5/kf6/). An [endgame experiment](armsprint/g5/exits/) records how revisiting promotions helped on the alternative 20.Rd1 route. The opening remains undecided.
 
 * In the [19.Rxb1 line](armsprint/g5/rxb1/), White beats [19...a6](armsprint/g5/a6/) and [19...Ke8](armsprint/g5/ke8/) with 20.Rd1. These two proofs bring the 14.Ke3 history to nine of eleven. A strategy on the first line replayed in a different move order at quiet clocks two and zero. Reusing the ...a6 moves accelerated the ...Ke8 completion from 66.04 to 17.62 seconds in one paired CPU trial.
