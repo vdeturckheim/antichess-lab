@@ -4,6 +4,10 @@
 
 ## What changed at the latest checkpoint
 
+* [Individual cold searches at every White second move](calibration-comparison/deep/extension/responses/) still favor **2.b4** after 1...Nc6 and **2.Nc3** after 1...c6. The control scores overlap. In the 1...c6 line White [wins against 11...fxe6](calibration-comparison/deep/extension/c6/fxe6/). The [11...dxe6 alternative](calibration-comparison/deep/extension/c6/dxe6/) remains open.
+
+* In one [9.Ne2 Qc7 10.f4 continuation](gpu/narrow/exchange/), 15.Nd4 is the only unresolved White move and 16.Ke2 is the only unresolved answer to the forced capture. In the 8...b5 variation, [29...Kf7](alternatives/bc6/overlap/ne7/king/h5/kf6/hold/) brings the 29.Ne2 plan to six verified wins in eight replies.
+
 * In the 2.d4 line, [Black wins against 9.f4](recovery/nd4/advance/joint/rook/re8/) in both capture orders. A rook move repairs the clock failure in an 86,653,375-state subproof. The complete strategy from 9.f4 covers 86,662,977 states and leaves 9.Nf3, 9.g3 and 9.h3 at that earlier decision. The 2.d4 strategy now has 54 unresolved histories on 24 full FENs.
 
 * After **8...c5**, [9...e5 refutes 9.Na3](gpu/narrow/), raising the verified Black count to **19/21**. Only **9.Kc3** and **9.Ne2** remain. The [earlier ...Qc7 experiment](alternatives/bc6/pawn/qc7/) still matters in both. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7.

@@ -4,6 +4,8 @@
 
 One concrete difference emerged [after 7...Nxa6](c6/). The immediate 8.b4 loses. Waiting until 8.Ra1 Nc7 9.b4 removes that refutation and gives White 17 checked wins among 22 Black replies. The five remaining replies include both 9...Rd8 and 9...Ne6 from our search. Even proving all five for White would still leave Black alternatives before 9.b4.
 
+The [equal-budget follow-up](responses/) tested every legal White second move separately. It again favors 2.b4 against ...Nc6 and 2.Nc3 against ...c6. Its known wins and losses overlap in score.
+
 ## Increase the budget without changing the positions
 
 We kept the same [12 positions](../roots) as in the [38.4 million slot comparison](../). All four Linux GB10s ran two low-priority CPU processes each. Each trial started empty, without endgame files or cached strategies. The 48 searches expanded **4,604,107,976** nodes and used **1,449.70 user CPU seconds** in total. The slowest process took 227.50 seconds. Peak RSS per process stayed at or below 2,055,680 KiB. **No root was solved.**
