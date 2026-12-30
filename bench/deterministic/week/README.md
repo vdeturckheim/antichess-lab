@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **1.c4 b5 2.cxb5 d6 3.b6 axb6**, [switching to 12.Nf3](b6/reorder/) gives three new target positions. A White win on any one route suffices against 3...axb6. Both verifiers accepted 180 supporting strategies and a separate Black refutation of 16.Kc3. The three targets remain open.
+
 * Under **19...Ne8 20.Ng5 Nf6 21.Nxh7 Nxh7 22.h5**, [six additional White safety strategies](calibration-comparison/deep/extension/c6/bc8/follow/rise8/) passed full replay together. The two Black options 22...Bh6 and 22...e5 remain open on this line.
 
 * [Jointly choosing the two largest continuations after 30.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/compact/) reduces the number of distinct six-piece exits from 158 to 140. A different strategy reduces the full path count from 881 to 628. All three still depend on endgame tables.
