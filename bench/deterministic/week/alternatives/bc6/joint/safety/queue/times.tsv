@@ -1,0 +1,5 @@
+trial	method	seconds	peak_KiB
+1	flat	30.51	317440
+2	indexed	31.69	261120
+3	indexed	30.51	261120
+4	flat	29.74	317440
