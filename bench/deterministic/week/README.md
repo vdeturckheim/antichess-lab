@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the separate 1...c6 line, [28.Rg4 Rxg4](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rh2/) is a verified Black win covering 6,588,734 states. White has just 28.Rh2 left to test after 27...Rg8.
+
 * White can [avoid defeat by promoting to a bishop](routes/merge/promote/) at 14.fxg8=B in the 3.Qa4 line. This rules out 13...Rg8 for a Black proof in that strategy. All eight replies are checked, six as White wins and two with White safety certificates.
 
 * [Black wins against 5.e4](routes/merge/) after 3.Qc2 Bb7 4.Qxh7 Rxh7. Reusing checked subtrees in an earlier plan left six positions, and two four-piece searches completed 5.e4. All four GB10s replayed the 1,159,594-state proof. Only 5.f3 and 5.Nf3 remain under 4...Rxh7.
