@@ -7,6 +7,8 @@
 6.Nc3 Nxa2 7.Nxa2
 ```
 
+**Update.** [9.Nh3 and 9.h4 both lose](ninth/) after 7...e6 8.c5 Bxc5. Together with the earlier evidence this gives 14/18. The table below shows the starting snapshot used by the original replay.
+
 After this knight capture, the king and pawn can each move to e6. The two strategies require different certificates.
 
 | Strategy | Verified Black wins | White choices left |
