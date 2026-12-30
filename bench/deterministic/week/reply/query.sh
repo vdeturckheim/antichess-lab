@@ -14,6 +14,9 @@ sort -u "$input" >keys
 n=${JOBS:-3}
 split -n "r/$n" -d keys batch.
 printf '%s %s %s %s\n' "${CAP:-480000}" "${PROFILE:-16}" "${SCALE:-4}" "${TARGET:-1}" >settings
+# Create an empty WAL before parallel readers on a fresh database.
+# Two concurrent journal mode changes can otherwise fail at startup.
+if [[ ! -s $db ]];then "$w/book" "$db" add </dev/null;fi
 export w db
 printf '%s\n' batch.* |xargs -P"$n" -n1 bash -ec '
     read -r cap profile scale target <settings

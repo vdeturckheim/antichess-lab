@@ -2,6 +2,14 @@
 
 **1.c4 remains unresolved.** The experiment gives one Black defense a hard budget of 167 elapsed hours across four GB10 machines running concurrently. The clock starts with the research request, including setup. It runs from December 30, 2026 at 00:10:28 UTC to January 5, 2027 at 23:10:28 UTC. This is an experimental limit. There is no measured sub-week solution time.
 
+## An independent route through 1...Nc6
+
+[**1...Nc6 covers 15 of 22 White second moves**](alternatives/), 68.2% of one decision. We recovered two strategies that had exceeded the export limit, then completed 2.a3 by preserving partial strategies across three searches. The other seven replies remain open. This route and 1...b5 use different positions. Their percentages cannot be added or converted into elapsed-time forecasts.
+
+For the main 1...b5 defense, the [single-gap experiment](singles/) checks 637 candidate Black moves, the [transfer study](parallel/) replays 21,865 strategies across related lines, and the [king promotion](king/) and [bishop plan](bishop/lab/) give specific refutations and smaller unresolved subproblems. None supplies another complete White third-move closure.
+
+The [1...d5 control](d5/) illustrates why coverage alone can mislead. Black beats 17 of 21 White choices after two forced captures, but the public explorer gives White a win with 3.g4. Our partial reproduction checks 310 White strategies. A [second transfer test](parallel/followup/) also finds five Black moves that fail inside the 3.a3 Na6 line.
+
 ## What would count as a solution?
 
 After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White has 22 legal moves. A Black win against each one would prove that 1.c4 loses. The [assembler](final/) already checks 12, covering 799,519 expanded strategy nodes. In each remaining row, Black needs just one winning reply. Conversely, if every Black reply loses in any row, that White move defeats this defense. Other Black defenses to 1.c4 would still need study.

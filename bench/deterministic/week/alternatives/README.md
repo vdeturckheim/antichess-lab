@@ -1,0 +1,68 @@
+# Comparing Black defenses to 1.c4
+
+**Black has a verified win against 15 of the 22 legal White moves after 1...Nc6.** This covers 68.2% of that decision, with 683,351 expanded proof nodes. The seven remaining choices are **2.b4, 2.c5, 2.d4, 2.g4, 2.Qa4, 2.Qb3 and 2.Qc2**. All seven must lose to establish a Black win by this route. We have no estimate for their combined difficulty.
+
+The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 1...Nc6 as unresolved. We used its seven unqualified unknown replies and the tentative 1...g5 line as a discovery set. The [2.cxb5 index](https://antichess.onrender.com/#pgn=c4_b5_cxb5) guided the four alternatives within 1...b5. This survey makes no claim about historical priority.
+
+## A strategy that took three searches
+
+After 1.c4 Nc6 2.a3, Black offers a knight on b4. White must capture with 3.axb4. The pawn's departure from the a-file makes it possible to offer a rook, so Black answers **3...c5**. White has several captures and the strategy must cover every one. One continuation begins 4.Rxa7 Rxa7 5.bxc5 Qb6.
+
+| Starting point | Search steps | Missing histories at end | Checked win |
+|---|---:|---:|---|
+| Fresh library, base 9M slots | 22 | 42 | Open |
+| Saved graph, base 18M | 22 | 15 | Open |
+| Saved graph, base 36M | 10 | 0 | Black, 277,304 nodes |
+
+The CPU made 361,202,791 expansions in [54 search steps](a3/trace.tsv). Each step kept replayable subtrees even when the root stayed open. The next round restored the graph, looked up its children again, then searched the missing choices. The [final proof](a3/proof.gz) includes the entire strategy. The other experimental jobs could access a GPU. This particular run needed no GPU results.
+
+Two other Black wins give **2.b3 b5 3.cxb5 d5** and **2.h3 b5 3.cxb5 d5**. The first search had actually found both, but the extractor rejected strategies above 130,000 nodes. Raising the extraction ceiling to 2,000,000 and performing the same searches recovered [191,022 and 151,171 nodes](data/B/knight/large.gz) at unchanged expansion counts. We retained the original limit by default for reproducing older measurements. A rejected proof cannot be assigned a winner until it passes both checkers.
+
+## Selection experiment
+
+The direct CPU and CUDA trials started with no shared trial outcomes. Both received the same exact histories and a nominal 12M slots per target. The table reports Black wins from **these trials only**. The broader weekly search had already reached 12/22 after 2...d6. Each row starts at a separate position with White to play. For clarity, the two a6 lines include forced exchanges.
+
+| Continuation after 1.c4 | White choices | CPU | CUDA | Combined |
+|---|---:|---:|---:|---:|
+| Nc6 | 22 | 12 | 9 | 12 |
+| b5 2.cxb5 d6 | 22 | 9 | 7 | 9 |
+| b5 2.cxb5 Ba6 3.bxa6 Nxa6 | 21 | 8 | 7 | 8 |
+| b5 2.cxb5 Na6 3.bxa6 Bxa6 | 21 | 3 | 3 | 3 |
+| b5 2.cxb5 e6 | 22 | 5 | 5 | 5 |
+| c5 | 21 | 7 | 6 | 7 |
+| g6 | 22 | 7 | 6 | 7 |
+| g5 | 22 | 6 | 5 | 6 |
+| a6 | 22 | 5 | 5 | 5 |
+| e6 | 22 | 5 | 5 | 5 |
+| c6 | 22 | 2 | 2 | 2 |
+| Total | 239 | 69 | 60 | 69 |
+
+The 1...Nc6 follow-up raised CPU capacity to 108M slots and CUDA capacity to 76M for the ten unproved replies. With the original extraction limit neither returned a certificate. The two recovered wins above narrowed the set to eight. CPU profiles 14, 13 and 8 at 108M slots returned no additional wins. The restartable search then closed 2.a3. A separate CUDA scan across the ten original gaps considered 178 Black moves and 2,215 White responses at up to 4.2M slots. We assembled 84 complete White refutations of candidate Black moves. Those refutations are compatible with a different winning Black choice in the same row.
+
+## Comparing identical target lists
+
+| Set | Positions | CPU verified | CUDA verified | CPU slowest worker | CUDA slowest worker |
+|---|---:|---:|---:|---:|---:|
+| Opening choices at 12M | 239 | 69 Black | 60 Black | 47.22 s | 2.47 s |
+| [Remaining single-reply targets](../singles/) at 32M | 188 | 0 | 6 White | 161.13 s | 7.69 s |
+
+The 188 deeper tasks were selected before these searches. We found no five-ply book hits for their assigned histories. The CPU used two native workers per machine, an empty library, scale 4 and profiles 16 and 14 respectively. CUDA used a warm resident index with `counter128` for openings and `material128` deeper down. For openings the CPU expanded 2,076,060,238 nodes and CUDA expanded 245,264,076. For the deeper sample the totals were 5,568,129,182 and 738,907,244. Different scheduling and branching policies mean that equal slot budgets do not imply equal work.
+
+The four machines ran both programs alongside production. Times include checking certificates. They exclude bringing up the resident service. [Raw data](data/) include GNU time records in wall, user, system seconds and maximum process RSS in KiB. GPU timing includes waiting for the service. Client RSS excludes its unified memory arena. Different coverage, shared hardware and the absence of a complete opening win preclude a time-to-proof speedup claim.
+
+## Public verification
+
+Run from the repository root on Linux with [the main dependencies](../). The independent checkers reconstruct the full move history for each certificate. No private book or GPU is needed for replay or the three CPU rediscoveries.
+
+```sh
+p=$PWD/bench/deterministic/week
+w=$PWD/build/knight-check
+CERT_NODES=2000000 bash "$p/build.sh" "$w"
+bash "$p/alternatives/replay.sh" "$w"
+bash "$p/alternatives/knight.sh" "$w"
+bash "$p/alternatives/rediscover.sh" "$w"
+```
+
+The optional second argument to `knight.sh` is a new absolute output path for a gzip file containing the 15 strategies. Archives have one row per full history, a tab, and a JSON strategy. The solver interprets `win` and `loss` relative to the side to move.
+
+For new measurements run `paired.sh BIN OWNER RANK opening` and `paired.sh BIN OWNER RANK deep` in separate empty directories for ranks 0 through 3. Configure the same resident service, leaf index and shards as in [the parent campaign](../). `pack.sh NEW_DIRECTORY` collects the paired logs. The eight subsequent CPU repair assignments can be started with `repair.sh BIN NEW_DIRECTORY RANK`. Those assignments can also receive separately verified CUDA cuts, so a clean CPU-only repeat may follow a different path on other roots.

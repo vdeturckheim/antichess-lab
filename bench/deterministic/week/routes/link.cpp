@@ -158,6 +158,7 @@ struct Search {
     }
 };
 }
+#ifndef ANTICHESS_LINK_LIBRARY
 int main(int argc,char** argv)try{
     if(argc<3||argc>6)throw runtime_error("usage: link DEPTH DB [DB...]");
     unsigned depth=stoul(argv[1]);
@@ -173,3 +174,5 @@ int main(int argc,char** argv)try{
     }
     if(!cin.eof()||seen.empty()||!cout.flush()||!cerr.flush())throw runtime_error("I/O");
 }catch(const exception& e){cerr<<e.what()<<'\n';return 1;}
+
+#endif

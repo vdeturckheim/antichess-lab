@@ -25,3 +25,6 @@ bash "$d/shortcut/build.sh" "$out/jobs"
 
 "${cc[@]}" "$d/routes/routes.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/routes"
 "${cc[@]}" "$d/routes/link.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/link"
+"${cc[@]}" "$d/singles/enumerate.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/enumerate"
+"${cc[@]}" "$d/singles/edges.cpp" -o "$out/edges"
+"${cc[@]}" "$d/singles/transplant.cpp" -o "$out/transplant"
