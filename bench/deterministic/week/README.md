@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Testing the same 5...Qd7 tactic](final/a3/transfer/other/) led to White wins on the 3.b3, 3.Qc2 and 3.Na3 lines. In the 3.f4 line Black wins after 5.Nxg5 Qd7, but 5.fxg5 is another legal capture. All four third moves remain open.
+
 * The 3.a3 strategy [breaks down on 3.a4](final/a3/transfer/). After 3...Bh3 4.Nxh3 g5 5.Nxg5 Qd7, White wins with either knight capture. Against 6...Qxb5, only 7.axb5 wins in both lines. Two Black fifth moves remain unresolved.
 
 * In the 3.b6 cxb6 line, [9.b4 loses to 9...h4](bishop/lab/hpawn/advance/). This raises coverage after 7...h5 8.Nxf7 Kxf7 to 16 of 19. Three White choices remain open there. The 9.h3 strategy still has three missing replies at moves 16 and 17.
