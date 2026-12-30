@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the **1...c6, 15...a6** line, White [can avoid losing after 19...Ne4](calibration-comparison/deep/extension/c6/bc8/follow/rise/). After 19.Nh3 we now have **15 wins, two additional non-losses and one unresolved reply**, 19...Ne8. These counts apply only at move 19.
+
 * After **1.c4 b5 2.cxb5 d6 3.g4 Bxg4 4.Qc2 Bxe2 5.Qxc7 Bxb5**, [Black wins after three of six White captures](calibration-comparison/deep/extension/remaining/queen/continuations/). The thirteen remaining test positions resisted three further rounds with position reuse. This leaves 4.Qc2 undecided.
 
 * After **28...Kg6**, [29.Rh7 Kxh7 30.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/) gives a White strategy against all seven replies **conditional on six-piece WDL labels**. Both move generators rejected the 341-path draft. The corrected 881 paths passed under four histories. Expanding the table entries to terminal proofs remains open.

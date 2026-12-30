@@ -1,0 +1,6 @@
+stage	seconds	peak_rss_KiB	stream_bytes
+safe	109.08	687680	5680698
+bulk1	346.76	1022784	32078696
+final	68.83	1849600	32357593
+final.bits	50.63	2167104	-
+final.mail	73.53	2129920	-
