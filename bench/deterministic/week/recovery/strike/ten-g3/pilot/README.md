@@ -100,3 +100,23 @@ cmp "$p/eleven/sign" "$t/eleven/verified/sign"
 ```
 
 The pilot used 7,648,073 expansions and wrote 631 paths in 6.21 s. A single completion pass shared choices across all paths and took 78.25 s. Two independent replays took 3.66 s and 14.16 s. Elapsed time including file operations was 102.31 s. A second generation reproduced the move stream byte for byte. The 3,489,869-state result is one solution to this subproblem. The parent proof archives a smaller variant. The broader table collection is not pinned by the small example list above. Different table availability can change regeneration. The parent replay requires no tables.
+
+## Four-machine reproducibility check
+
+All four Linux GB10 workers independently regenerated the same 72,463-state strategy for the first history above. Both checkers accepted the exact stream and rejected its truncated version on each worker. The full test suite passed, including the one-step completion failure. [Elapsed time through both checks](fleet.tsv) ranged from 0.94 to 1.59 seconds. Each worker ran one CPU trial alongside the continuing opening searches. These timings test reproducibility under load and cannot establish an opening speedup.
+
+Use the sources together at `3ede471`, including `bench/cluster/leaf/guide.rs`. Three workers initially had an older copy missing the Rust `measure` export. Those builds failed at link time. We synchronized the file and rebuilt in fresh directories before recording the four runs.
+
+Set up `p`, `t` and `WDL` as above. The test selects and checks the same 39 files on each machine.
+
+```bash
+PILOT_CACHE=1 nice -n16 bash "$p/build.sh" "$t/fleet"
+nice -n12 bash "$p/test.sh" "$t/fleet" "$t/regenerated" --regenerate
+(
+    cd "$t/regenerated/first"
+    cat pilot.time finish.time verify.time verifybits.time seconds | paste -sd '\t' -
+    sha256sum verified/1.dag
+)
+```
+
+The expected SHA-256 of the uncompressed strategy is `ea9115f0107018f15cd219f6c4d4b923c80cc007b07a3c1d2af54c0757dae0ac`. The cache is enabled only in the pilot build. The test uses five pieces for both table thresholds.
