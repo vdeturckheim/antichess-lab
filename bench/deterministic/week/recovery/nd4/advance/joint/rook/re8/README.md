@@ -1,6 +1,6 @@
 # Changing one rook move repairs a Black strategy
 
-**Black wins after 12...Kxd6 in the line below.** White is to move. Two independent rule implementations accepted the strategy from the first [history](histories). It covers every legal White reply. This is a result inside the [2.d4 study](../../), with no conclusion about 2.d4, 1...Nc6 or 1.c4.
+**Black wins after 9.f4 in both capture orders.** This covers 20 of 23 White ninth moves under the [chosen Black strategy](../../switch/). The remaining choices are 9.Nf3, 9.g3 and 9.h3. The earlier [56 unresolved histories](../) have fallen to [54](remaining), with 24 distinct full FENs. Both rule implementations checked the complete earlier position and the subproof after 12...Kxd6 on each history. This is a result inside the [2.d4 study](../../), with no conclusion about 2.d4, 1...Nc6 or 1.c4.
 
 ```text
 1.c4 Nc6 2.d4 Nxd4 3.Qxd4 g5 4.Bxg5 a6
@@ -50,6 +50,18 @@ bash "$d/replay.sh" "$t/bin" "$t/checked"
 
 The script checks the GPU tree and replacement strategy, decodes the full certificate, checks its digest and runs the two complete replays. It tests the trace's structure separately. The invalid earlier proposal is deliberately excluded. The archive is enough to verify the result independently of that search.
 
-## Earlier positions under test
+## From 12...Kxd6 back to 9.f4
 
-The second line in [histories](histories) interchanges the fifth and sixth moves. It needs a separate replay. The [parent template](parent.zst) is a partial strategy from **9.f4**. The [splice counts](parent.tsv) describe a proposed 86,662,977-state strategy after inserting the checked child. The two [parent histories](parent.keys) also require full replay. Only the first 12...Kxd6 history is credited in this report.
+White may also play **5.Bxe7 Nxe7 6.Qxd7 Kxd7**. The board then matches the one in the first line. Both verifiers independently accepted the same 86,653,375-state strategy from the [second history](alternate.sign). That alone cannot close 9.f4, because the displayed continuation is only one way to reach 12...Kxd6.
+
+The [parent template](parent.zst) provides a partial Black strategy from 9.f4 including the earlier branches. The twenty missing Black decisions occur one ply below the subproof's starting position. We inserted the child decisions, traversed the resulting graph again and obtained a [parent strategy](parent.sign) visiting 86,662,977 distinct positions with maximum length 270 plies. Each verifier checked all White replies on each prefix from move nine. The two parent runs and the alternate child ran on three separate GB10s. [Process timings](measured) give worker index, program, elapsed seconds, peak KiB and exit status. Workers 0 and 3 took the two parent histories in order and 1 took the second child.
+
+To run those checks sequentially, first run the replay above. Use the [pilot build](../../../../../strike/ten-g3/pilot/) containing `splice`. The final audit accepts the earlier [rook replay](../) on the 56-history fork as input. It removes the two exact original histories only after both new parent signatures agree. The positional count keeps the player, en passant and both clocks. Ignoring clocks leaves 22 different boards.
+
+```bash
+p=$week/recovery/strike/ten-g3/pilot
+bash "$p/build.sh" "$t/pilot"
+bash "$d/parents.sh" "$t/bin" "$t/pilot" "$t/checked/full/1.dag" "$t/parents"
+# Set rook_cut to the 56-history result directory from ../replay.sh.
+bash "$d/coverage.sh" "$t/bin" "$rook_cut" "$t/parents" "$t/coverage"
+```

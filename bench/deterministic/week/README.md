@@ -4,7 +4,7 @@
 
 ## What changed at the latest checkpoint
 
-* In the 2.d4 line, [Black wins after 12...Kxd6](recovery/nd4/advance/joint/rook/re8/). One rook move replaces the part of a candidate strategy that failed the clock test. The checked proof covers 86,653,375 distinct positions. The opening remains unresolved.
+* In the 2.d4 line, [Black wins against 9.f4](recovery/nd4/advance/joint/rook/re8/) in both capture orders. A rook move repairs the clock failure in an 86,653,375-state subproof. The complete strategy from 9.f4 covers 86,662,977 states and leaves 9.Nf3, 9.g3 and 9.h3 at that earlier decision. The 2.d4 strategy now has 54 unresolved histories on 24 full FENs.
 
 * After **8...c5**, [9...Qc7 beats three more king moves](alternatives/bc6/pawn/qc7/), raising the verified Black count to **18/21**. Only 9.Na3, 9.Kc3 and 9.Ne2 remain. Two of their four outstanding responses to ...Qc7 transpose. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7.
 
