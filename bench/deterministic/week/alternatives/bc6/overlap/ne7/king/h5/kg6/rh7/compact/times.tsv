@@ -1,0 +1,5 @@
+task	wall_s	user_s	max_rss_kib
+replay	14.93	11.69	773120
+replay_and_optimize	26.10	20.95	2671296
+short	3.18922	-	-
+shared	5.57476	-	-

@@ -1,0 +1,7 @@
+MISSING	KRPvKNP.gtbw
+graph=3025 terminals=1089 fixed=46 candidates=1042 old=158 oldWorks=0 fullWorks=1
+round=0 activation=11700 unique=145
+round=48 activation=11670 unique=145
+round=153 activation=11640 unique=145
+round=232 activation=11610 unique=145
+done 11610 secs 3.18922
