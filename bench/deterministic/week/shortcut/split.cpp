@@ -7,6 +7,28 @@
 #include <cstdint>
 
 namespace {
+#ifdef HARD_SEED
+// Optional read-only hints for a single side. A board hit never bypasses
+// the full prefix, clock and legal-move replay in Split::walk.
+void searchWithLibrary(Compact& c, const Board& root, const std::string& key) {
+    if (const char *file=std::getenv("WITNESS_POOL"))
+        c.pool.open(file,c.target==1);
+#ifdef DFPN_WDL
+    wdl_filter::probes=wdl_filter::hits=wdl_filter::skipped=wdl_filter::known=0;
+#endif
+    c.visit(1,root,infinity,infinity,0);
+    if (const char *log=std::getenv("WITNESS_LOG")) {
+        std::ofstream out(log,std::ios::app);
+        out<<key<<'\t'<<c.expanded<<'\t'<<c.hits<<'\t'<<c.pool.hits;
+#ifdef DFPN_WDL
+        out<<'\t'<<wdl_filter::probes<<'\t'<<wdl_filter::known
+           <<'\t'<<wdl_filter::hits<<'\t'<<wdl_filter::skipped;
+#endif
+        out<<'\n';
+        if (!out.flush()) throw std::runtime_error("cannot log witness hits");
+    }
+}
+#endif
 struct Split {
     Compact &search;
     std::ostream &missing;
@@ -17,6 +39,9 @@ struct Split {
     // ratio of the opponent's proof cost to its disproof cost. Use
     // cross multiplication to break ties consistently on different CPUs.
     U select(const Slot &node) const {
+#ifdef HARD_SEED
+        if (node.pending == graft::marker) return 0;
+#endif
         U best = 0;
         for (U i = node.first; i; i = search.tree[i].next) {
             auto &child = search.tree[i];

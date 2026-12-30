@@ -1,5 +1,6 @@
 // Keep every solved sibling from a bounded DFPN trial. A budget failure
 // supplies candidate routes for the next trial, never a draw or a proof.
+#define HARD_SEED
 #define SPLIT_LIBRARY
 #include "shortcut/split.cpp"
 #include "book.hpp"
@@ -281,7 +282,7 @@ struct Repair {
         auto start=follow(p.path,h);
         Compact c(cap,21,scale,0);
         c.profile=profile;c.target=target;c.cutoff=90;c.filterBishops=true;
-        c.visit(1,Board(start.board),infinity,infinity,0);
+        searchWithLibrary(c,Board(start.board),p.path);
         ostringstream unknown,known;
         Split cut{c,unknown,height};
         auto before=cout.rdbuf(known.rdbuf());

@@ -91,6 +91,7 @@ struct Builder {
     return span;
   }
 };
+#ifndef HARD_IMPORT_LIBRARY
 int main(int argc, char **argv) try {
   if (argc != 3 && !(argc == 4 && std::string_view(argv[3]) == "white"))
     throw std::runtime_error("import bits output.bin [white] < manifest.tsv");
@@ -133,3 +134,4 @@ int main(int argc, char **argv) try {
   std::cerr << e.what() << '\n';
   return 1;
 }
+#endif

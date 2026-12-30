@@ -1,5 +1,6 @@
 // Evaluate all candidates under the same DFPN budget. Return a proof
 // only when Replay certifies it against the complete move history.
+#define HARD_SEED
 #define SPLIT_LIBRARY
 #include "../shortcut/split.cpp"
 #include "../book.hpp"
@@ -34,7 +35,7 @@ int main(int argc,char** argv)try {
         }
         Compact c(cap,cap<=2000000?16:20,scale,0);
         c.profile=profile;c.target=side;c.cutoff=90;c.filterBishops=true;
-        c.visit(1,Board(pos.board),infinity,infinity,0);
+        searchWithLibrary(c,Board(pos.board),k);
         auto &n=c.tree[1];
         if(n.solved() && !n.excluded()){
             ostringstream rejected;

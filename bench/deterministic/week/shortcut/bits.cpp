@@ -105,6 +105,7 @@ struct Audit {
 };
 } // namespace
 
+#ifndef ANTICHESS_BITS_LIBRARY
 int main() try {
     string line;
     set<string> seen;
@@ -124,3 +125,4 @@ int main() try {
     std::cerr << e.what() << '\n';
     return 1;
 }
+#endif

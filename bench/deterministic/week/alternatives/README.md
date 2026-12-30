@@ -4,6 +4,15 @@
 
 The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 1...Nc6 as unresolved. We used its seven unqualified unknown replies and the tentative 1...g5 line as a discovery set. The [2.cxb5 index](https://antichess.onrender.com/#pgn=c4_b5_cxb5) guided the four alternatives within 1...b5. This survey makes no claim about historical priority.
 
+## Work below the seven open moves
+
+- [2.b4](b4/) leaves only one possible Black reply to 3.Qc2.
+- [2.d4](d4/) shares a deeper strategy across three move orders.
+- [2.g4](../bridge/) includes a compact proof covering every response to 8...Kc6 in the tested 8.f3 line.
+- [2.Qa4](qa4/) shows how the destination of a rook changes which promotion wins.
+
+Only a proof spanning a whole second move can change the 15/22 count.
+
 ## A strategy that took three searches
 
 After 1.c4 Nc6 2.a3, Black offers a knight on b4. White must capture with 3.axb4. The pawn's departure from the a-file makes it possible to offer a rook, so Black answers **3...c5**. White has several captures and the strategy must cover every one. One continuation begins 4.Rxa7 Rxa7 5.bxc5 Qb6.

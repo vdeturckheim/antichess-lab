@@ -2,6 +2,9 @@
 // prior and occupy no slots until they actually receive work.
 #include "../../src/fen.hpp"
 #include "../../src/proof.hpp"
+#ifdef DFPN_WDL
+#include "wdl_filter.hpp"
+#endif
 #ifdef HARD_SEED
 #include "seed.hpp"
 #endif
@@ -101,7 +104,11 @@ struct Compact {
       // never as an actual opponent proof. Tag these edges and their
       // dependent results to exclude them from cache and certificates.
       path[depth] = &b;
-      if (depth >= cutoff || (filterBishops && strandedBishop(b)) || repeats(b, depth)) {
+      if (depth >= cutoff || (filterBishops && strandedBishop(b)) || repeats(b, depth)
+#ifdef DFPN_WDL
+          || (!n.first && !n.pending && wdl_filter::skip(b,target))
+#endif
+      ) {
         n.move |= 0x8000;
         n.pn = U(b.turn) == target ? infinity : 0;
         n.dn = U(b.turn) == target ? 0 : infinity;
@@ -129,8 +136,9 @@ struct Compact {
       if (imported) {
         n.first = imported;
         n.pending = graft::marker;
-        n.pn = b.turn ? 0 : infinity;
-        n.dn = b.turn ? infinity : 0;
+        const bool winning = b.turn == (pool.head->magic == graft::tag);
+        n.pn = winning ? 0 : infinity;
+        n.dn = winning ? infinity : 0;
         return;
       }
     }
