@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **1.c4 b5 2.cxb5 d6 3.g4 Bxg4 4.Qc2 Bxe2 5.Qxc7 Bxb5**, [Black wins after three of six White captures](calibration-comparison/deep/extension/remaining/queen/continuations/). The thirteen remaining test positions resisted three further rounds with position reuse. This leaves 4.Qc2 undecided.
+
 * After **28...Kg6**, [29.Rh7 Kxh7 30.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/) gives a White strategy against all seven replies **conditional on six-piece WDL labels**. Both move generators rejected the 341-path draft. The corrected 881 paths passed under four histories. Expanding the table entries to terminal proofs remains open.
 * Six [CPU and CUDA endgame comparisons](gpu/locked/) show where GPU search helps. On e4/e5 with two Black kings, propagation averaged 0.64 seconds on CUDA and 4.00 seconds on four CPU threads. The shared input took 40.95 seconds to create. One of the six classes was still changing at the quiet limit.
 
