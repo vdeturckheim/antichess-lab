@@ -14,6 +14,12 @@ arms=$(awk '$2=="black"{n++}END{if(NR!=22)exit 1;print n+0}' "$snapshot/coverage
 printf 'observed_utc\t%d\nscan_age_s\t%d\nremaining_s\t%d\n' "$at" "$((at-scan))" "$((end>at?end-at:0))"
 printf 'black_arms\t%d\nunknown_arms\t%d\n' "$arms" "$unresolved"
 printf 'replies_white\t%d\nreplies_black\t%d\nreplies_unknown\t%d\n' "$excluded" "$wins" "$pending"
+printf 'unknown_fourth_moves\t%d\n' "$(wc -l <"$snapshot/gates.tsv")"
+if [[ -s routes.rank && -d routes.current ]];then
+    sched=$(realpath routes.current)
+    (cd "$sched";sha256sum --strict --quiet -c SHA256SUMS)
+    awk '{print "strategy\t"$1"\t"$3"\t"$6"\t"$7}' "$sched/routes.tsv"
+fi
 if [[ -f "$snapshot/SOLVED" ]];then
     echo 'Full certificate available for independent replay'
 elif [[ -f "$snapshot/REFUTED" ]];then

@@ -17,12 +17,20 @@ After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White ha
 | Qa4 | C | 27 | 11 | 16 |
 | b4 | C | 27 | 17 | 10 |
 | a3 | D | 27 | 13 | 14 |
-| f4 | D | 27 | 13 | 14 |
-| **Total** | | **219** | **112** | **107** |
+| f4 | D | 27 | 15 | 12 |
+| **Total** | | **219** | **114** | **105** |
+
+**The count of proved White third moves is 12/22, or 54.5%.** This measures coverage of one layer under one defense. It cannot estimate the fraction of computing time remaining. A single verified Black answer suffices in each row. Ruling out Black answers helps reject or redirect the strategy.
+
+The latest [3.f4 result](routes/f4/) rules out **3...a6 and 3...a5**. In both cases 4.bxa6 wins for White. Each history has a 241,795-node certificate. This reduces the 107 previously open Black replies to 105. Two other [transpositions](routes/) prove Black wins after **3.b4 e6 4.f3** and **3.b3 e6 4.a4**. Across the remaining Black replies, 705 White fourth moves still need classification in this snapshot. The [survey](reply/) reconstructs the earlier 709 targets.
 
 Two additional Black replies lose after **3.a3**. The [same continuation](shortcut/) works after **3...a5 4.bxa6 en passant** and **3...a6 4.bxa6**. Replaying each history independently gives 100,928 nodes each. These eliminate two Black choices, leaving 14 in the a3 row. The strategy was found during targeted work with manual decisions. After the first [blind attempt](results/report) stopped at 45 steps, a resumed [automatic search](shortcut/automatic/) found an 84,757-node strategy for each history, a 16.0% reduction. No historical novelty is asserted.
 
 Under **3.b6 axb6**, [105 checked winning subtrees](b6/) cover all off-path Black replies in one proposed White strategy. One board remains open after **16.Ra1 d5**. The Black countersearch already refutes 17 of 34 possible White moves in the initial package. A proof for one surviving choice could remove 3...axb6. The [next screen](b6/duel/) checked all 288 replies across the other 17 candidates. Two of them transpose to a [common board](b6/twin/) with 12 White moves still unresolved. The other legal capture 3...cxb6 is a separate problem.
+
+## A shared schedule for both sides
+
+The [interior strategy compiler](routes/) assigns 21 distinct boards to the same CPU and GPU workers that search the opening. [3.b6 and 4.g4](bishop/) could refute the defense if White wins six missing positions. [3.a4 Bh3](a4/) and the six [promotion plans](reply/) aim for Black wins. A [counterexample](routes/na3/) shows why an almost complete plan can still fail. The [production audit](resume/PRODUCTION.md) separates GPU throughput from verified progress. None of these experiments establishes a sub-week solution.
 
 ## The search loop
 
@@ -65,6 +73,15 @@ bash "$p/replay.sh" "$w"
 bash "$p/test.sh" "$w"
 bash "$p/test-intermediate.sh" "$w"
 bash "$p/test-policy.sh"
+bash "$p/routes/test.sh" "$w"
+bash "$p/routes/test-repeat.sh" "$w"
+bash "$p/routes/test-repair.sh" "$w"
+bash "$p/routes/pilot/replay.sh" "$w"
+bash "$p/reply/audit.sh" "$w"
+bash "$p/resume/test.sh" "$w"
+A4_BIN="$w" bash "$p/a4/verify.sh"
+BISHOP_BIN="$w" bash "$p/bishop/verify.sh"
+A4_BIN="$w" bash "$p/routes/na3/verify.sh" >"$w/na3-check"
 bash "$p/shortcut/verify.sh" "$w"
 bash "$p/gpu/smoke.sh" "$w/scout" "$w/check" "$w/bits"
 bash "$p/gpu/verify.sh" "$w/check" "$w/bits"
@@ -75,7 +92,7 @@ gzip -dc bench/c4root/f3.json.gz | "$w/test-book"
 bash "$p/results/summary.sh"
 ```
 
-[Replay](replay.sh) starts with an empty index. It checks the 112 White wins, 1,272,193 original expanded nodes and 1,239,824 after minimization including repeated continuations, the twelve Black arms and the partial b6 strategy. The [a3](shortcut/) and [b6](b6/) directories contain separate from-scratch regeneration commands for the selected jobs.
+[Replay](replay.sh) starts with an empty index. It first checks the 112 White wins, 1,272,193 original expanded nodes and 1,239,824 after minimization including repeated continuations, the twelve Black arms and the partial b6 strategy. It then adds just the ordinary f4 capture, requires the production transfer to recover its en passant twin and reconstructs the new 114/105 census. The [a3](shortcut/) and [b6](b6/) directories contain separate from-scratch regeneration commands for the selected jobs.
 
 ## Reproduce the live configuration
 
@@ -93,6 +110,20 @@ nohup setsid bash "$p/start.sh" "$w" "$FOCUS" "$CUTOFF" >weekly.log 2>&1 </dev/n
 echo "$!" >weekly.pid
 bash "$p/status.sh"
 ```
+
+The later [interior assignments and mirror scan](routes/#live-setup) are opt-in. To use the [continued search](resume/) variant, run the following commands in the state directory with a new binary directory. These estimates carry no outcome. The production workers were preloaded from their earlier archives. An empty continuation database is sufficient for a fresh run.
+
+```sh
+next=$PWD/continued
+bash "$p/resume/build.sh" "$next"
+for f in "$w"/*; do
+    if [ ! -e "$next/${f##*/}" ]; then ln -s "$f" "$next/"; fi
+done
+printf '%s\n' "$next" >resume.next
+mv -T resume.next resume.path
+```
+
+One in seven GPU waves retains the original search. Interior and opening queries have separate databases. When a deep root is also a descendant of another root, the GPU alternates inner and outer assignments. The checkpoint also merges duplicate history estimates by visit count. This addresses an aborted checkpoint in worker C wave 36. Worker A wave 26 rejected a repeated prefix in a candidate alternative. The CPU now skips that proposal and retains the other jobs. Neither failed wave supplied a root certificate.
 
 The example SCALE_AFTER is the recorded time the previous workload was due to end. Set a suitable future scale-up time on another system. Wait for the first census before using status.sh. The worker will delay dispatch below 36,500,000 KiB available RAM or the disk reserve. A cold GPU start requires another 48,500,000 KiB. A warm start checks the device allocation of the correct service. The new controller leaves unrelated services alone. It checks completed legacy snapshots every 30 minutes and exchanges opening evidence every 20 minutes or following a local gain.
 

@@ -20,3 +20,8 @@ bash "$d/shortcut/build.sh" "$out/jobs"
 "${cc[@]}" -I"$repo/bench/hard-search" -I"$out/jobs" "$d/repair.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/repair"
 "${cc[@]}" "$d/canonical.cpp" -o "$out/canonical"
 "${cc[@]}" "$d/final/assemble.cpp" -o "$out/assemble"
+"${cc[@]}" "$repo/bench/frontier/expand.cpp" -o "$out/expand"
+"${cc[@]}" -I"$repo/bench/hard-search" -I"$out/jobs" "$d/reply/survey.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/survey"
+
+"${cc[@]}" "$d/routes/routes.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/routes"
+"${cc[@]}" "$d/routes/link.cpp" -l:libsqlite3.so.0 -lzstd -o "$out/link"

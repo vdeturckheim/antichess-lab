@@ -23,15 +23,21 @@ if [[ -s policy.tsv && -s timeline ]];then
     if (( $(date +%s)-start>=86400 && missing>=10 && wave%3==1 ));then spread=1;fi
 fi
 awk -v wave="$wave" -v spread="$spread" -f "$p/queue.awk" history.tsv pressure current/gates.tsv focus.tsv |
-    sort -k1,1g -k2,2 -k3,3 >"$dest/rank"
+    sort -k1,1g -k2,2 -k3,3 >"$dest/broad"
+if [[ -s routes.rank && -s routes.current/local.tsv ]] && ((jobs>=2));then
+    awk -f "$p/routes/priorities.awk" history.tsv routes.current/local.tsv |
+        sort -k1,1g -k2,2 |awk -v n="$((jobs/2))" 'NR<=n' >"$dest/rank"
+else : >"$dest/rank";fi
+cat "$dest/broad" >>"$dest/rank"
 if [[ ! -s $dest/rank ]];then rm -rf -- "$dest";echo exhausted;exit 3;fi
 # Reserve each convergent board once. Preserve both colors in the ranking.
 awk '!seen[$2]++{print $2}' "$dest/rank"|"$w/canonical" >"$dest/fens"
 awk -v n="$jobs" 'FILENAME==ARGV[1]{f[$1]=$2" "$3" "$4" "$5;next}
     NF!=5{exit 1}
-    !seen[f[$2]] && !used[substr($2,1,25)] && ++m<=n {
-        seen[f[$2]]=1;used[substr($2,1,25)]=1;print $2,$3,$4,$5}' "$dest/fens" "$dest/rank" >"$dest/list"
+    !seen[f[$2]] && !used[length($2)>29?$2:substr($2,1,25)] && ++m<=n {
+        seen[f[$2]]=1;used[length($2)>29?$2:substr($2,1,25)]=1;print $2,$3,$4,$5}' "$dest/fens" "$dest/rank" >"$dest/list"
 export home db until w wave dest
+export REPAIR_EXPORT=${REPAIR_EXPORT:-1}
 run_repair(){
     local key=$1 side=$2 visit=$3 budget profile d
     d=$dest/$key.$side
@@ -45,7 +51,12 @@ run_repair(){
         3) budget=12500000;profile=13;;
     esac
     if [[ ${PHASE:-} == deep ]];then budget=$((budget*2));fi
-    "$w/repair" "$db" "$key" "$side" "${EFFORT:-20}" "$budget" "$profile" "$until" "$d" 2>"$d.trace"
+    # Bound a slow candidate at a search-step boundary. A time slice
+    # saves its graph and can be selected again, with no assumed result.
+    local stop=$(( $(date +%s)+${REPAIR_SECONDS:-70} ))
+    if [[ ${PHASE:-} == deep ]];then stop=$((stop+35));fi
+    if ((until<stop));then stop=$until;fi
+    "$w/repair" "$db" "$key" "$side" "${EFFORT:-20}" "$budget" "$profile" "$stop" "$d" 2>"$d.trace"
 }
 export -f run_repair
 xargs -r -n4 -P"$jobs" bash -ec 'run_repair "$@"' _ <"$dest/list"
@@ -114,6 +125,10 @@ while read -r key side visit gap;do
         rm -f "$home/plans/$d"
     fi
     printf '%s\t%s\t%s\t%s\n' "$key" "$side" "$(wc -l <"$d/variants")" "$(wc -l <"$d/choose")" >>switches.tsv
+    if [[ -s $file/internal.tsv ]];then
+        validate "$file/internal.tsv"
+        cat "$file/internal.tsv.signs" >>recovered.tsv
+    fi
     cat "$file/win.tsv" >>wins
     awk -v wave="$wave" -v gap="$gap" 'BEGIN{OFS="\t"}
         FILENAME==ARGV[1]{steps=$3;next}{$3=steps;print $0,wave,gap}' "$d/report" <(cat "$file/report") >>reports
@@ -124,13 +139,19 @@ validate wins
 if [[ -n ${GPU_PID:-} ]];then
     while kill -0 "$GPU_PID" 2>/dev/null && (( $(date +%s)<until-30 ));do sleep 1;done
 fi
+if [[ -s $home/routes.rank ]];then
+    if [[ -s $home/sweep.generation ]] && ((wave%9==0 && $(date +%s)<until-80));then
+        (cd "$home";bash "$p/routes/sweep.sh" "$w" "$(<sweep.generation)" "$wave") ||
+            echo "No sweep import confirmed for wave $wave. Inspect the retained journal." >&2
+    fi
+    bash "$p/routes/refresh.sh" "$w" "$home" "$(<"$home/routes.rank")"
+fi
 mkdir score
 (
     cd score
     "$w/settle" "$db" "$home/seed"
     validate evidence.tsv
-    awk 'FILENAME==ARGV[1]{a[$1]=$2;next}
-        $2 && a[$1]==0 {print $0} a[$1] && a[$1]!=$2 {exit 1}' "$home/current/status.tsv" status.tsv >gain
+    bash "$p/routes/transfer.sh" "$w" "$db" "$home/seed" "$home/current/status.tsv"
 )
 # The original immutable snapshots remain available. Do not keep repeated
 # copies of the same multi-megabyte top-level evidence.
@@ -138,6 +159,11 @@ mkdir -p "$home/cpu"
 code=$(printf '%07d' "$wave")
 path=$home/cpu/$code
 mkdir "$path"
+if [[ -s $home/routes.rank ]];then
+    cp "$home"/routes.current/{routes,local}.tsv "$path/"
+fi
+if [[ -s recovered.tsv ]];then cp recovered.tsv "$path/";fi
+if [[ -s score/transfers ]];then cp score/transfers "$path/";fi
 cp reports switches.tsv list score/{gain,roots.tsv,status.tsv,gates.tsv} "$path/"
 if [[ -s score/gain || $wave == 1 ]];then
     zstd -q -T1 -3 -c score/evidence.tsv >"$path/evidence.tsv.zst"

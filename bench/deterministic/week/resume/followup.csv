@@ -1,0 +1,4 @@
+worker,slice,arm,status,mode,width,slots,policy,batches,queries,direct,internal,shallow,peak_nodes,round_us,confirmed,claims,bytes,repeat_path,repeat_board,unique_boards,expanded,service_ms,client_us,scope,first_parent,new_reply,fresh_boards
+C,29,resume,sealed,3,256,64000,counter128,152,38912,7964,121,2,982115,26897647,51,0,6007517,0,0,38912,249109091,6784.72,10775131,opening,51,0,38912
+C,30,resume,sealed,1,256,32000+128000+512000,counter128,152,38912,12317,632,0,223022,58769682,235,43,7058612,56,80,38912,1277716658,34645.6,47177631,interior,235,42,38832
+C,31,resume,sealed,2,256,128000,material128,228,58368,18549,486,0,444761,40664200,237,45,8793969,242,328,58368,609241773,14005.6,22243333,interior,194,2,58040

@@ -35,7 +35,7 @@ awk -v t="$stamp" '{a+=$4;b+=$5;c+=$6;u+=($2==0)}END{
     print t,a,b,c,u
 }' roots.tsv >counts
 zstd -q -3 -T1 --rm evidence.tsv
-sha256sum coverage.tsv status.tsv roots.tsv counts evidence.tsv.zst >SHA256SUMS
+sha256sum coverage.tsv status.tsv roots.tsv gates.tsv counts evidence.tsv.zst >SHA256SUMS
 cd ..
 name="scan.$stamp.$BASHPID"
 mv -T "${d#census/}" "$name"

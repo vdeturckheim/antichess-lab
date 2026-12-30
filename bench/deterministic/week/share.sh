@@ -16,10 +16,27 @@ dest=$(mktemp -d exchange/.incoming.XXXXXXXX)
 trap 'rm -rf -- "$dest"' EXIT
 # Stable symlink target, even if a new round finishes meanwhile.
 current=$(realpath current)
-cut -f1 "$current/status.tsv" |"$w/book" "$db" probe >"$dest/data"
+cut -f1 "$current/status.tsv" >"$dest/keys"
+# Publish the checked White fourth-move siblings too. A peer without them
+# would count the entire row as open and could repeat the assigned work.
+awk 'length($1)==25 && !$2{print $1}' "$current/status.tsv" >"$dest/unresolved"
+if [[ -s $dest/unresolved ]];then
+    "$w/check" --positions <"$dest/unresolved" |"$w/expand" |cut -f1 >>"$dest/keys"
+fi
+if [[ -s routes.rank ]];then
+    schedule=$(realpath routes.current)
+    cat "$schedule/sync.keys" >>"$dest/keys"
+    # Include successful counterplay against the proposed winners too.
+    # A repetition-risk option stays open and is never a lookup request.
+    if [[ -s $schedule/choices.tsv ]];then
+        awk '$4 && $6=="legal"{print $3}' "$schedule/choices.tsv" >>"$dest/keys"
+    fi
+fi
+sort -u "$dest/keys" |"$w/book" "$db" probe >"$dest/data"
 "$w/check" <"$dest/data" >"$dest/verified"
 "$w/bits" <"$dest/data" |cmp - "$dest/verified"
 awk 'FILENAME==ARGV[1]{s[$1]=$2;next}$2 && s[$1]!=$2{exit 1}' "$dest/verified" "$current/status.tsv"
+awk 'length($1)==29{n++;total+=$3}END{print "support",n+0,total+0}' "$dest/verified"
 zstd -q -3 -T1 -c "$dest/data" >"$dest/segment"
 hash=$(sha256sum "$dest/segment"|cut -d' ' -f1)
 mv "$dest/segment" "exchange/$hash.zst"

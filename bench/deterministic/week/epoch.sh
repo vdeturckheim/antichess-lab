@@ -66,7 +66,11 @@ for ((r=1; r<=${STEPS:-160}; ++r));do
         "$(wc -l <"$tmp/gpu/proofs.tsv")" "$(wc -l <"$tmp/aliases.tsv")" \
         "$raised" "$shallow" "$fringe" "$size" "$skips" >>rounds.tsv
     rm -rf "$tmp/gpu"
-    if ! cmp -s initial.tsv replies.tsv && awk 'FILENAME==ARGV[1]{a[$1]=$2;next}!a[$1] && $2{n++}END{exit !n}' initial.tsv replies.tsv;then
+    if [[ ${INTERIOR:-0} == 1 ]];then
+        if awk 'FILENAME==ARGV[1]{a[$1]=$2;next}!a[$1] && $2{n++}END{exit !n}' start.tsv roots.tsv;then
+            echo "interior root requested $r";break
+        fi
+    elif ! cmp -s initial.tsv replies.tsv && awk 'FILENAME==ARGV[1]{a[$1]=$2;next}!a[$1] && $2{n++}END{exit !n}' initial.tsv replies.tsv;then
         echo "witness requested $r";break
     fi
 done

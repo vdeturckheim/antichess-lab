@@ -16,6 +16,7 @@ struct Part {
     unsigned legalCount=0, tried=0, missing=0;
     bool targetTurn=false, unsafe=false;
     int sign=0;
+    unsigned payload=0; // Saturated JSON length, only used on export.
     size_t size=0;
     Part *choice=nullptr;
     string proof;
@@ -169,6 +170,16 @@ struct Repair {
             for(int i=0;i<moves.count;++i) {
                 auto k=p->path+Replay::uci(moves.items[(i+wave)%moves.count]);
                 if(graph.contains(k) || k.size()>209)continue;
+                // A legal move can still repeat a board in the opening
+                // prefix. Leave it unresolved without aborting the batch.
+                Replay prefix{{},{}};
+                try { (void)follow(k,prefix); }
+                catch(const runtime_error &e) {
+                    string msg=e.what();
+                    if(msg=="prefix repetition" || msg=="prefix draw risk" ||
+                       msg=="prefix too deep")continue;
+                    throw;
+                }
                 out<<k<<'\t'<<p->path<<'\n';
                 if(!--left)return;
             }
@@ -201,6 +212,57 @@ struct Repair {
             out<<'}';
         }
         out<<"]}";
+    }
+    // The graph carries no proof status across restarts. Salvage a disjoint
+    // cut of inferred strategies before the graph can be retired. Leaves
+    // already live in the library and a solved root goes to win.tsv.
+    void exportInternal(ostream &out) {
+        constexpr size_t limit=8u<<20;
+        auto &top=graph.at(root);
+        if(top.sign)return;
+        // Count compact bytes once, bottom up. Never build a large product
+        // merely to discard it or repeatedly serialize its full ancestors.
+        for(auto it=graph.rbegin();it!=graph.rend();++it) {
+            auto &p=it->second;
+            if(!p.sign || p.unsafe)continue;
+            size_t n=p.proof.size();
+            if(!n) {
+                n=string_view(R"({"outcome":"win","children":[]})").size()+(p.sign<0);
+                bool sep=false;
+                for(auto *q:p.children) {
+                    if(p.sign>0 && q!=p.choice)continue;
+                    if(!q->payload)throw runtime_error("missing proof child");
+                    n+=sep+string_view(R"({"move":"","proof":})").size()+
+                       (q->path.size()-p.path.size())+q->payload;
+                    sep=true;
+                    if(n>limit)break;
+                }
+            }
+            p.payload=unsigned(min(n,limit+1));
+        }
+        // Breadth first by actual ply (promotions add a byte). Descend
+        // past oversized witnesses, but never below an exported ancestor.
+        size_t left=limit;
+        unsigned count=0;
+        vector<const Part*> todo{&top};
+        for(size_t i=0;i<todo.size() && count<128;++i) {
+            const auto &p=*todo[i];
+            if(p.unsafe || !p.proof.empty())continue;
+            size_t row=p.path.size()+2+p.payload;
+            if(!p.sign || row>left) {
+                todo.insert(todo.end(),p.children.begin(),p.children.end());
+                continue;
+            }
+            ostringstream tree;
+            write(tree,p);
+            if(!tree || tree.view().size()!=p.payload)throw runtime_error("bad internal size");
+            auto checked=ledger::replay(p.path,move(tree).str());
+            if(checked.sign!=p.sign || checked.nodes!=p.size)
+                throw runtime_error("bad internal composition");
+            out<<p.path<<'\t'<<checked.json<<'\n';
+            left-=row;
+            ++count;
+        }
     }
     void ingest(istream &in) {
         string row;
@@ -292,4 +354,9 @@ int main(int argc,char **argv)try {
     }
     proof.close();frontier.close();summary.close();
     if(!proof || !frontier || !summary)throw runtime_error("write error");
+    if(auto mode=getenv("REPAIR_EXPORT");mode && string_view(mode)=="1") {
+        ofstream internal(dest/"internal.tsv");
+        r.exportInternal(internal);
+        internal.close();if(!internal)throw runtime_error("internal write");
+    }
 } catch(const exception &e){cerr<<e.what()<<'\n';return 1;}

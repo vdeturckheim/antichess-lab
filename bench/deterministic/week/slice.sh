@@ -13,11 +13,36 @@ mkdir -p gpu
 name=$(printf '%07d' "$seq")
 mkdir "gpu/$name"
 cd "gpu/$name"
-cp "$home/seed" seed
-ln "$home/index" index
-ln "$home/hints" hints
+prefix=
+# Alternate the opening tree and exact interior obligations. Every task
+# starts with the requested winner on move. Keep their estimates separate.
+if [[ -s $home/routes.rank && -s $home/routes.current/local.tsv ]] && (( seq%5<${ROUTE_SLICES:-3} ));then
+    awk -v inner="$((seq%2))" -f "$p/routes/seeds.awk" "$home/routes.current/local.tsv" >ROUTES
+    cut -f2 ROUTES |sort -u >seed
+    : >index
+    : >hints
+    prefix=routes.
+    export INTERIOR=1 WARM=3 MAX_BYTES=212 CUT_TARGETS=192 CUT_LEAVES=768
+else
+    unset INTERIOR
+    cp "$home/seed" seed
+    ln "$home/index" index
+    ln "$home/hints" hints
+fi
 export LEDGER=$home/pool.db RNG=$((seq+19)) MODE=$((seq%3+1)) WIDTH=${WIDTH:-256}
 export STEPS=${STEPS:-144} TREE_NODES=${TREE_NODES:-1600000}
+# One slice in seven remains a fresh control, including a chance to use
+# the same budget with a different ordering. This file names a private
+# binary directory, and can be removed between waves to disable resumption.
+if [[ -s $home/resume.path ]] && ((seq%7!=0));then
+    next=$(realpath "$(<"$home/resume.path")")
+    [[ -x $next/tree && -x $next/preload && -x $next/scout && -x $next/check && -x $next/bits ]]
+    w=$next
+    export RESUME_DB=$home/${prefix}resume.db TREE_NODES=${CONTINUATION_NODES:-3600000}
+    touch CONTINUATION
+else
+    unset RESUME_DB
+fi
 export SCOUT_PARENTS=0
 case $((seq%4)) in
   0) export BUDGETS=16000,64000,256000 SCOUT_POLICY=bands128;;
@@ -26,7 +51,7 @@ case $((seq%4)) in
   3) export BUDGETS=128000 SCOUT_POLICY=material128;;
 esac
 echo "$RNG $MODE $WIDTH $BUDGETS $SCOUT_POLICY" >settings
-if [[ -s $home/rolling ]];then ln "$home/rolling" rolling;fi
+if [[ -s $home/${prefix}rolling ]];then ln "$home/${prefix}rolling" rolling;fi
 bash "$p/epoch.sh" "$w" "$owner" "$w/check" "$w/bits" "$until"
 sha256sum -c --quiet summary.sha256
 if [[ -s boundary.tsv || -s claims.tsv || -s intermediate.tsv ]];then
@@ -46,11 +71,11 @@ if [[ -d replay ]];then
     rm -rf replay
 fi
 if [[ -s unknown ]];then
-    { if [[ -s rolling ]];then cat rolling;fi;cat unknown; }|tail -n 360000 >"$home/rolling.tmp"
-    mv -Tf "$home/rolling.tmp" "$home/rolling"
+    { if [[ -s rolling ]];then cat rolling;fi;cat unknown; }|tail -n 360000 >"$home/${prefix}rolling.tmp"
+    mv -Tf "$home/${prefix}rolling.tmp" "$home/${prefix}rolling"
 fi
-cp replies.tsv "$home/pressure.next"
-mv -Tf "$home/pressure.next" "$home/pressure"
+cp replies.tsv "$home/${prefix}pressure.next"
+mv -Tf "$home/${prefix}pressure.next" "$home/${prefix}pressure"
 # Pack only the bulky generated work products. Keep the original journal
 # and the database independent. Validate the archive before retiring files.
 tar -cf - runs |zstd -q -1 -T1 >chunks.tmp
@@ -60,6 +85,7 @@ rm -rf runs
 rm -f rolling index hints unknown
 if [[ -e changes.log ]];then zstd -q -1 --rm changes.log;fi
 files=(chunks.tar.zst summary.sha256 settings)
+if [[ -f ROUTES ]];then files+=(ROUTES seed);fi
 if [[ -f VERIFIED ]];then files+=(verified.tsv.zst);fi
 if [[ -e replay.tar.zst ]];then files+=(replay.tar.zst);fi
 sha256sum "${files[@]}" >SHA256SUMS
