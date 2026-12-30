@@ -1,0 +1,6 @@
+cuda	4	40	151695980	59071822	0.564088
+audited	776520240
+device_sweeps	40	0.296231
+fixed_point_observed	1
+checked	250068	quiet_states	182596	quiet_edges	2466668	captures	475805	pushes	0	histories	68	marked	3
+2.15 1.33 533824 0

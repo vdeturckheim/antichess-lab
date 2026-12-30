@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* After **28...Kg6**, [29.Rh7 Kxh7 30.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/) gives a White strategy against all seven replies **conditional on six-piece WDL labels**. Both move generators rejected the 341-path draft. The corrected 881 paths passed under four histories. Expanding the table entries to terminal proofs remains open.
+* Six [CPU and CUDA endgame comparisons](gpu/locked/) show where GPU search helps. On e4/e5 with two Black kings, propagation averaged 0.64 seconds on CUDA and 4.00 seconds on four CPU threads. The shared input took 40.95 seconds to create. One of the six classes was still changing at the quiet limit.
+
 * On the **1...c6, 15...a6** line, White [can avoid defeat against 19...Ng4](calibration-comparison/deep/extension/c6/bc8/follow/pawns/closure/). After 19.Nh3 that gives 15 wins and one further safe reply among 18. Two remain open.
 * On the **1...Nc6** line, Black [wins after 18 of 23 choices](recovery/strike/ten-g3/pilot/partition/e4/offers/) after 28...Kg6. A separate [policy for 32...Kh6](alternatives/bc6/overlap/ne7/king/h5/kg6/locked/) would keep Black safe assuming the six-piece table labels. We do not count that as an independently verified result.
 

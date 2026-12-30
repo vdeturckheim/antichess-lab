@@ -1,0 +1,43 @@
+--- lowerst.cpp
++++ floatst.cpp
+@@ -4 +4 @@
+-#include "lower.cpp"
++#include "floatcut.cpp"
+@@ -9 +9,13 @@
+-unique_ptr<uint8_t[]> U[40],V[40];
++unique_ptr<uint8_t[]> U[40],V[40],whiteUp[40],blackDown[40];
++void getTransitions(){
++    ifstream a("optimistic.rank",ios::binary),b("top",ios::binary),c("lower-pre",ios::binary);
++    for(int p:{14,15,22,23,30,31,38}){
++        auto& top=p==31||p==38?b:a;
++        whiteUp[p]=make_unique<uint8_t[]>(sizeP);blackDown[p]=make_unique<uint8_t[]>(sizeP);
++        top.seekg(sizeP,ios::cur);
++        top.read((char*)whiteUp[p].get(),sizeP);
++        c.read((char*)blackDown[p].get(),sizeP);
++        c.seekg(sizeP,ios::cur);
++        require(bool(top)&&bool(c));
++    }
++}
+@@ -24,0 +37,6 @@
++    if(b.pieces[Pawn]&bit(28)){
++        auto x=b.pieces[Pawn]&~(bit(28)|pawns);
++        require(popcount(x)==1);
++        auto slot=indexP(b);
++        return won((b.turn?whiteUp:blackDown)[low(x)][slot]);
++    }
+@@ -79 +97,3 @@
+-                else if(!((king[k]|attN[n])&~white))u[i]=1;
++                else if(!((white|black)&bit(28))){
++                    if(won(whiteUp[p][i]))u[i]=1;
++                }else if(!((king[k]|attN[n])&~white))u[i]=1;
+@@ -101 +121,3 @@
+-                    v[i]=(!good||(!replies&&!pushable))?255:(replies?128+replies:1);
++                    bool forward=!((white|black)&bit(28));
++                    if(forward&&!won(blackDown[p][i]))good=false;
++                    v[i]=(!good||(!replies&&!pushable&&!forward))?255:(replies?128+replies:1);
+@@ -157 +179 @@
+-            if(popcount(q.side[0]|q.side[1])==7&&q.pieces[Pawn]!=pawns)
++            if(popcount(q.side[0]|q.side[1])==7&&q.pieces[Pawn]!=pawns&&!(q.pieces[Pawn]&bit(28)))
+@@ -166 +188 @@
+-    initialize();
++    initialize();getTransitions();

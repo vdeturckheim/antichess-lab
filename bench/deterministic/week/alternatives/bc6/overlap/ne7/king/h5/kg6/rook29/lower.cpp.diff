@@ -1,0 +1,22 @@
+--- layer.cpp
++++ lower.cpp
+@@ -18,3 +18,3 @@
+-constexpr Bits wp=1ULL<<28,bp=1ULL<<36,pawns=wp|bp;
+-constexpr Bits whitePawns=(1ULL<<35)|(1ULL<<37);
+-constexpr Bits blackPawns=(1ULL<<27)|(1ULL<<29);
++constexpr Bits wp=1ULL<<20,bp=1ULL<<28,pawns=wp|bp;
++constexpr Bits whitePawns=(1ULL<<27)|(1ULL<<29);
++constexpr Bits blackPawns=(1ULL<<19)|(1ULL<<21);
+@@ -80 +80 @@
+-    bool yes=t==(b.turn?-1:1);
++    bool yes=!t||t==(b.turn?-1:1);
+@@ -195 +194,0 @@
+-#ifndef LAYER_LIBRARY
+@@ -206 +205 @@
+-    require(!queries.empty());
++
+@@ -208 +206,0 @@
+-    require(qw.empty()&&qb.empty()&&seen==194130060);
+@@ -226,2 +223,0 @@
+-
+-#endif

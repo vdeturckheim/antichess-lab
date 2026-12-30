@@ -1,0 +1,43 @@
+--- runup.cpp
++++ lowerst.cpp
+@@ -1,4 +1,5 @@
+-// Back up before a king promotion. An optional filter also checks other
+-// promotions with forced captures. This gives no unconditional White win.
+-#define LAYER_LIBRARY
+-#include "layer.cpp"
++// Back up before a king promotion. Other non-capturing promotions are
++// omitted, so a positive White rank in this experiment is not a win.
++#define main retro_builder
++#include "lower.cpp"
++#undef main
+@@ -7 +7,0 @@
+-const bool king_only=getenv("KING_ONLY"), optimistic=getenv("CREDIT_MISS");
+@@ -9 +9 @@
+-unique_ptr<uint8_t[]> U[32],V[32];
++unique_ptr<uint8_t[]> U[40],V[40];
+@@ -16 +16 @@
+-    require(popcount(x)==1&&low(x)<=31);
++    require(popcount(x)==1&&low(x)<=38);
+@@ -22 +22 @@
+-        if(!x){++missing;return optimistic;}
++        if(!x){++missing;return true;}
+@@ -89 +89 @@
+-                            if(good&&!king_only&&p==14){
++                            if(good&&p==14){
+@@ -140 +140 @@
+-    for(int p:{14,15,22,23,30}){
++    for(int p:{14,15,22,23,30,31,38}){
+@@ -147 +147 @@
+-void show(const Board& b,string key){
++void show(const Board& b, int depth,string key){
+@@ -164 +163,0 @@
+-#ifndef RUNUP_LIBRARY
+@@ -174 +173 @@
+-        for(int p:{14,15,22,23,30}){
++        for(int p:{14,15,22,23,30,31,38}){
+@@ -183 +182 @@
+-        cout<<key<<" root "<<favorable(b)<<'\n';show(b,key);
++        cout<<key<<" root "<<favorable(b)<<'\n';show(b,1,key);
+@@ -187,2 +185,0 @@
+-
+-#endif

@@ -1,0 +1,43 @@
+--- lower.cpp
++++ floatcut.cpp
+@@ -10,0 +11 @@
++#include <thread>
+@@ -18 +19 @@
+-constexpr Bits wp=1ULL<<20,bp=1ULL<<28,pawns=wp|bp;
++constexpr Bits wp=1ULL<<20,bp=1ULL<<36,pawns=wp|bp;
+@@ -20 +21 @@
+-constexpr Bits blackPawns=(1ULL<<19)|(1ULL<<21);
++constexpr Bits blackPawns=(1ULL<<27)|(1ULL<<29);
+@@ -100,0 +102,3 @@
++auto up=make_unique<uint8_t[]>(cells);
++auto down=make_unique<uint8_t[]>(cells);
++bool live(uint8_t v){return v>0&&v<=cap;}
+@@ -101,0 +106,4 @@
++    ifstream src("cut",ios::binary);
++    src.seekg(cells);
++    src.read((char*)up.get(),cells);
++    require(bool(src));
+@@ -117 +125 @@
+-                }else if(!((king[k]|attN[n])&~w)){
++                }else if((!((b|w)&bit(28))&&live(up[ix]))||(((b|w)&bit(28))&&!((king[k]|attN[n])&~w))){
+@@ -125 +133,2 @@
+-                    B[ix]=moves?128+moves:255;
++                    if((b|w)&bit(28))B[ix]=moves?128+moves:255;
++                    else B[ix]=160+moves;
+@@ -206 +215,15 @@
+-    seed();climb();
++    seed();
++    while(true){
++        ifstream l("lowcut",ios::binary|ios::ate);
++        if(l&&l.tellg()>=2*cells)break;
++        std::this_thread::sleep_for(std::chrono::seconds(2));
++    }
++    ifstream f("lowcut",ios::binary);
++    f.read((char*)down.get(),cells);require(bool(f));
++    for(unsigned i=0;i<cells;++i)if(B[i]>=160&&B[i]<200){
++        unsigned moves=B[i]-160;
++        if(!live(down[i]))B[i]=255;
++        else if(!moves){B[i]=1;qb.push_back(i);}
++        else B[i]=128+moves;
++    }
++    climb();
