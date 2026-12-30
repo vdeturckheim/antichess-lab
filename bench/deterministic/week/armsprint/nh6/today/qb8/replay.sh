@@ -5,13 +5,14 @@ export LC_ALL=C
 [[ $# == 4 ]] || { echo 'usage: replay.sh WEEK_BIN WHITE_BIN BLACK_BIN NEW_DIR' >&2;exit 2; }
 d=$(cd "$(dirname "$0")" && pwd)
 week=$(realpath "$d/../../../..")
+if [[ ${A5:-0} == 1 ]];then d="$d/a5";fi
 w=$(realpath "$1")
 white=$(realpath "$2")
 black=$(realpath "$3")
 mkdir -- "$4"
 cd "$4"
 g++ -std=c++23 -O3 -I"$week/../../.." "$week/recovery/strike/ten-g3/pilot/ranks.cpp" -o ranks
-base=$(cat "$d/base")
+base=$(cat "$week/armsprint/nh6/today/qb8/base")
 for side in black white;do
     mkdir "$side"
     i=0
@@ -30,10 +31,10 @@ for side in black white;do
     awk 'NF!=6||$2!=1||used[$1]++{exit 1}' "$side.sign"
     cut -f1 "$side.keys"|cmp - <(cut -f1 "$side.sign")
     sort "$side.sign" >"$side.sorted"
-    if [[ $side == white ]];then
+    if [[ $side == white && ${A5:-0} != 1 ]];then
         sort "$d/white.tsv" "$d/d5.sign" |cmp - white.sorted
     else
-        cmp "$d/black.tsv" black.sorted
+        cmp "$d/$side.tsv" "$side.sorted"
     fi
 done
 check(){
@@ -48,9 +49,17 @@ check(){
     cat used >>accounted
     echo "$side wins $(wc -l <used)/$n"
 }
+if [[ ${A5:-0} == 1 ]];then
+    a=${base}f7c7c6c7b1d2g7g5h2h6f8h6f2e3h6f8a4a5
+    check "$a" white 17 d6d5
+    check "${a}d6d5" black 18 c1a3 d2c4 e3f4
+    check "${a}d6d5c1a3f8a3" black 16 a5a6 d2c4 d2e4 e3f2 e3f3 e3f4
+    check "${a}d6d5c1a3f8a3e3f3" white 25 a3d6 a3e7 a3f8 a8c8 g5g4
+else
 check "$base" black 5 f7c7
 check "${base}f7c7" white 3 c6c7
 check "${base}f7c7c6c7" black 2 b1d2
 check "${base}f7c7c6c7b1d2" white 17 g7g5
 check "${base}f7c7c6c7b1d2g7g5" black 27 h2h4 h2h6
+fi
 sort accounted |cmp - <(cut -f1 black.sorted white.sorted|sort)

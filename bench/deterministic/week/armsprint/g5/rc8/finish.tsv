@@ -1,0 +1,6 @@
+operation	depth	deferrals	steps	states	choices	elapsed_s	user_s	peak_kib	status
+d	18	6	17463760	5759353	3517367	144.85	85.31	898432	3
+dfix	40	5	1488826	5759947	3517696	11.38	11.19	307648	3
+d99	99	0	5407657	5781813	3531947	13.76	13.28	324544	0
+verify	-	-	-	-	-	6.24	6.07	1133248	0
+verifybits	-	-	-	-	-	2.17	2.14	506432	0

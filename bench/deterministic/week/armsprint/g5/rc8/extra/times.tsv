@@ -1,0 +1,12 @@
+case	step	wall_s	user_s	peak_kib	exit
+Ke6	pilot	59.53	52.65	2802112	0
+Ke6	guide36	147.01	98.64	1052672	0
+Ke6	array	10.04	9.93	1463680	0
+Ke6	bits	4.28	4.23	684416	0
+a6-Kf8	pilot	23.88	20.94	2046976	0
+a6-Kf8	guide18	121.33	73.38	747456	3
+a6-Kf8	resume99	5.89	5.84	276160	0
+a6-Kf8	array	5.79	5.72	1003392	0
+a6-Kf8	bits	2.97	2.94	455744	0
+Kf8-a6	array	5.22	5.17	1005440	0
+Kf8-a6	bits	1.91	1.86	455808	0

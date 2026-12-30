@@ -6,6 +6,9 @@
 
 ## What changed at the latest checkpoint
 
+* After 16.Nxd2 g5, the two remaining sacrifices lead to [a verified Black non-loss against 18.Kg3](armsprint/nh6/today/h4more/) and [one gap against 19.a5](armsprint/nh6/today/qb8/a5/). Neither sacrifice has a verdict.
+* In a separate line after 9...g5, [two move orders converge](armsprint/g5/rc8/) and [six replies to 19.Rxb1 lose in both histories](armsprint/g5/rxb1/). The [19...Ke6 follow-up](armsprint/g5/rc8/extra/) adds a seventh defense beaten after 14.Ke3.
+
 * Against 9...Bd7, [12.Re3 covers 20 of 21 replies](armsprint/nh6/today/finalreply/). On the remaining 12...Qb8 path, [only 17.Rh4 and 17.Rh6 can still win](armsprint/nh6/today/qb8/) after 16.Nxd2 g5. With 17.Rh6 Bxh6 18.Ke3, [18...Bf8 is still open](armsprint/nh6/today/kb5/). The counts at moves one and three have not changed.
 * In another line, the [17.Be6 proof](armsprint/bh3/king/e4/) survived independent replay. A different plan eliminated 23 unfinished decisions. Reusing prior choices reduced the measured sum of successful stages from 39.77 s to 22.61 s. The same method still exhausted the budget against ...Be7.
 
