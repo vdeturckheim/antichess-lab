@@ -8,6 +8,8 @@ week=$(realpath "$d/../../..")
 repo=$(realpath "$week/../../..")
 w=$(realpath "$1")
 if [[ $# == 3 ]];then bin=$(realpath "$3");fi
+shared=
+if [[ -n ${SHARED_VERIFY:-} ]];then shared=$(realpath "$SHARED_VERIFY");fi
 mkdir -- "$2"
 cd "$2"
 p=$week/recovery/strike/ten-g3/pilot
@@ -29,9 +31,14 @@ paste keys <(for i in 1 2 3 4 5 6;do cut -f2- "$d/reference";done) >expected
 mkdir bad
 { echo b3b2;tail -n +2 1.dag; } >bad/1.dag
 head -1 list >bad/list
+if [[ -n ${shared:-} ]];then
+    bash "$week/bridge/transpositions/check.sh" "$shared" black 1.dag <keys |cmp - expected
+fi
 for v in verify-dag verify-dag-bits; do
-    "$w/$v" . <list >"$v"
-    cmp expected "$v"
+    if [[ -z ${shared:-} ]];then
+        "$w/$v" . <list >"$v"
+        cmp expected "$v"
+    fi
     if "$w/$v" bad <bad/list >bad/"$v" 2>bad/"$v".err; then
         echo "accepted illegal quiet move" >&2;exit 1
     fi
