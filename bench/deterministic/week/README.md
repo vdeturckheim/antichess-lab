@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* Under 1...c6, [29.a4 Rxa4 30.Rh1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/) has verified White wins against 19 of 27 Black moves. All eight unresolved moves use the rook. In particular 30...Rh4 forces 31.Rxh4 and permits 31...Ng5.
+
 * In the 3.b6 line [9.Qc2 loses to 9...Rh7](bishop/lab/hpawn/) after either 7...h5 or 7...h6 and the forced 8.Nxf7 Kxf7. Black beats 15 of 19 White choices after the double push and nine after the single push. Both defenses remain open.
 
 * After 7...h5 both orders of [Kf2 and Rg1 around 9...Nh6](bishop/lab/nh6/rg1/) give White 21 verified wins against 26 replies. Both rule engines replayed the same three graphs and 18 short trees under both histories.
