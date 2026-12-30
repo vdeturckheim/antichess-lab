@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* After 5.f3 and [7.Nxf3](routes/merge/knight/), Black can reach 16.Bxd2 with verified wins against all 73 earlier White alternatives from that seventh move. Twelve of 15 Black choices at the endpoint lose. The other three remain open.
+
 * [10.Na3 loses under 5.Nf3](routes/merge/nf3/) in the 3.Qc2 line. Joining 65 prior wins to two new ones removes two of 16 unresolved positions in that plan.
 
 * In the separate 1...c6 line, [28.Rg4 Rxg4](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/rh2/) is a verified Black win covering 6,588,734 states. White has just 28.Rh2 left to test after 27...Rg8.
