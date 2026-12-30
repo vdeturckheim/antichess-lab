@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **9...Bh3 10.Rxh3 Qc8**, [Black wins against 30 of 32 White moves](armsprint/bh3/). The proposed strategy leaves positions after 13.Nxh3 and 15.Nb5 unresolved. Only 15...Rd8 and 15...Kd7 survive the current White refutations.
+
 * [Six new priority positions](routes/advance/) ran on four workers after 224 supporting trees passed replay. All four GPUs completed checked search batches, including three that had stopped receiving weekly assignments. The first CPU passes closed none of the six positions.
 
 * After **12...Qb8 13.Ng5 Qxb2 14.Bxb2**, [Black can prevent White from winning](armsprint/g5/hold/). A static check excludes White stalemate in 26 opposite-color bishop endings, allowing for promotions. This is a non-loss bound. The other White capture 14.Nxf7 still needs a result.
