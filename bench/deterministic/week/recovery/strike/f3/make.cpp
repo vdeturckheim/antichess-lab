@@ -1,4 +1,4 @@
-// Exact White reachability in a restricted antichess endgame. Black has
+// Exact reachability in a restricted antichess endgame. Black has
 // a lone non-royal king. White has two named pieces and one pawn or its
 // promotion, any subset of which can already have been captured.
 // Each bit names a different square of the black king.
@@ -43,7 +43,11 @@ struct Table {
     int pa,pb;
     vector<Row> rows;
     vector<Edge> moves;
+    // Bits in W and B mark wins for the target player at White and
+    // Black turns respectively. The attractor ignores draw counters.
     vector<Bits> W,B;
+    vector<Bits> valid;
+    bool blackTarget=false;
     Table(int a,int b):pa(a),pb(b),W(countAll),B(countAll){}
     void add(Layout w) {
         Bits occ=mask(w.a)|mask(w.b)|mask(w.c);
@@ -71,32 +75,39 @@ struct Table {
             moves.push_back({w.after(m).id(),via});
         }
         rows.push_back({w,~occ,attacks,stale&~attacks,begin,(int)moves.size()});
-        W[w.id()]=stale&~attacks;
+        if(blackTarget){
+            valid[w.id()]=~occ;
+            W[w.id()]=attacks&~occ;
+        }else W[w.id()]=stale&~attacks;
     }
-    void run() {
+    void run(bool black=false) {
+        blackTarget=black;
+        if(blackTarget)valid.resize(countAll);
         rows.reserve(countAll);moves.reserve(35000000);
         for(int p=Pawn;p<=King;++p)for(int a=0;a<=64;++a)
             for(int b=0;b<=64;++b)for(int c=0;c<=64;++c)add({a,b,c,p});
         cerr<<"layouts "<<rows.size()<<" moves "<<moves.size()<<'\n';
         for(int step=1;step<256;++step) {
             uint64_t added=0;
-            // If a capture is mandatory, every adjacent opposing piece
-            // must be safe to give away. Otherwise every king step must
-            // land on a previously reached White-to-play bit.
+            // Mandatory captures outrank quiet king steps. For the Black
+            // attractor, one target successor is enough for Black. For
+            // White's attractor every legal Black reply must be in it.
             for(auto& row:rows){
                 auto w=row.w;int i=w.id();
                 if(B[i]==row.valid)continue;
-                Bits adjacent=0,bad=0;
+                Bits adjacent=0,selected=0;
                 auto take=[&](int square,int child) {
                     if(square==absent)return;
                     Bits area=king(mask(square));
                     adjacent|=area;
-                    if(!(W[child]&mask(square)))bad|=area;
+                    if(bool(W[child]&mask(square))==blackTarget)selected|=area;
                 };
                 take(w.a,Layout{64,w.b,w.c,w.p}.id());
                 take(w.b,Layout{w.a,64,w.c,w.p}.id());
                 take(w.c,Layout{w.a,w.b,64,Pawn}.id());
-                Bits more=row.valid&~B[i]&~bad&(adjacent|~king(~W[i]));
+                Bits wins=blackTarget ? selected|(~adjacent&king(W[i]))
+                                      : ~selected&(adjacent|~king(~W[i]));
+                Bits more=row.valid&~B[i]&wins;
                 B[i]|=more;added+=popcount(more);
             }
             // A White capture of the lone king is a terminal Black win.
@@ -106,14 +117,19 @@ struct Table {
             for(auto& row:rows){
                 int i=row.w.id();
                 Bits need=row.valid&~row.attacks&~W[i];
+                if(blackTarget)need&=~row.stale;
                 if(!need)continue;
                 Bits win=0;
                 for(int j=row.begin;j<row.end;++j){
                     auto edge=moves[j];
-                    win|=B[edge.dest]&~mask(edge.via);
+                    // For Black's attractor, first find every legal
+                    // escape from it, then complement over live boards.
+                    Bits candidate=blackTarget ? valid[edge.dest]&~B[edge.dest]
+                                               : B[edge.dest];
+                    win|=candidate&~mask(edge.via);
                     if(!(need&~win))break;
                 }
-                Bits more=win&need;
+                Bits more=(blackTarget?~win:win)&need;
                 W[i]|=more;added+=popcount(more);
             }
             if(!added){
@@ -215,19 +231,85 @@ struct Trap {
         cerr<<"states "<<visited.size()<<" edges "<<edges<<" choices "<<choices<<" terminals "<<terminals<<'\n';
     }
 };
+// A BFS policy for White. The output is one move index for each distinct
+// nonterminal White-to-move board in order of first visit. Keep inert en
+// passant markers to match the independent validators' board identities.
+struct WhitePolicy {
+    const Table& t;
+    vector<Position> queue;
+    unordered_set<uint64_t> reached;
+    size_t choices=0,ends=0,replies=0;
+    static uint64_t key(const Position& p){
+        return (packed(p)<<7)|uint64_t(p.ep+1);
+    }
+    void add(const Position& p){
+        if(reached.insert(key(p)).second)queue.push_back(p);
+    }
+    void visit(Position p){
+        bool white=false,black=false;
+        for(auto x:p.squares)if(x)(color(x)?black:white)=true;
+        auto moves=legal(p);
+        if(!black||(!moves.count&&p.side&&white))
+            throw runtime_error("Black win in White policy");
+        if(!white||!moves.count){++ends;return;}
+        sort(moves.items,moves.items+moves.count,[](Move x,Move y){
+            return Replay::uci(x)<Replay::uci(y);
+        });
+        if(p.side){
+            replies+=moves.count;
+            for(int i=0;i<moves.count;++i)add(play(p,moves.items[i]));
+            return;
+        }
+        int best=-100000,index=-1;
+        for(int i=0;i<moves.count;++i){
+            Move m=moves.items[i];
+            auto q=play(p,m);
+            auto [layout,k]=t.decode(q);
+            if(t.B[layout.id()]&mask(k))continue;
+            // Reuse verified safe boards. Forcing a capture and preferring
+            // few replies or central destinations helps reduce the set.
+            auto list=legal(q);
+            if(!list.count)continue;
+            int score=10000;
+            if(!reached.contains(key(q))){
+                int distance=abs(2*(m.to%8)-7)+abs(2*(m.to/8)-7);
+                score=(q.squares[list.items[0].to]?500:0)-12*list.count-2*distance;
+                if(list.count<=4)
+                    for(int j=0;j<list.count;++j)
+                        if(reached.contains(key(play(q,list.items[j]))))score+=100;
+            }
+            if(score>best){best=score;index=i;}
+        }
+        if(index<0||index>=256)throw runtime_error("no safe White move");
+        cout.put(char(index));++choices;
+        add(play(p,moves.items[index]));
+    }
+    void run(const Position& p){
+        add(p);
+        for(size_t i=0;i<queue.size();++i)visit(queue[i]);
+        cerr<<"states "<<queue.size()<<" choices "<<choices<<" black_moves "<<replies
+            <<" terminals "<<ends<<'\n';
+    }
+};
 int main(int argc,char**argv)try {
     static_assert(endian::native==endian::little);
     auto start=chrono::steady_clock::now();
-    if(argc!=2 && !(argc==3 && string_view(argv[2])=="--plain"))
-        throw runtime_error("make PREFIX [--plain]");
+    bool white=argc==3 && string_view(argv[2])=="--white";
+    if(argc!=2 && !(argc==3 && (white||string_view(argv[2])=="--plain")))
+        throw runtime_error("make PREFIX [--plain|--white]");
     Replay h{{},{}};
     auto root=follow(argv[1],h);
     Table t(King,Knight);
     auto [w,b]=t.decode(root.board);
     if(root.board.side || w.c==64 || w.p!=Pawn || w.a==64 || w.b==64)
         throw runtime_error("expected White KNP versus Black king, White to move");
-    t.run();
-    if(t.W[w.id()]&mask(b))throw runtime_error("root is in the White attractor");
+    t.run(white);
+    if(t.W[w.id()]&mask(b))throw runtime_error("root is in the target attractor");
+    if(white){
+        WhitePolicy wp{t};
+        wp.run(root.board);
+        return !cout.flush();
+    }
     Trap tr;
     tr.center=argc==2;
     tr.run(root.board,t);

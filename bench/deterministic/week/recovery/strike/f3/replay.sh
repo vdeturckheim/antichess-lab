@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verify the safety proof without trusting the generating solver.
+# Verify both safety proofs without trusting the generating solver.
 set -euo pipefail
 export LC_ALL=C
 d=$(cd "$(dirname "$0")" && pwd)
@@ -8,7 +8,7 @@ repo=${F3_REPO:-$(realpath "$d/../../../../../..")}
 mkdir -- "$1"
 cd "$1"
 cxx=(c++ -std=c++23 -O3 -I"$repo")
-for name in mail bits;do "${cxx[@]}" "$d/$name.cpp" -o "$name";done
+for name in mail bits white-mail white-bits;do "${cxx[@]}" "$d/$name.cpp" -o "$name";done
 "${cxx[@]}" "$repo/bench/frontier/expand.cpp" -o expand
 bash "$repo/bench/deterministic/week/shortcut/build.sh" bin
 root=$(cat "$d/root")
@@ -16,6 +16,7 @@ base=${root:0:141}
 [[ ${root:129:12} == f2f3b3f3g2f3 && ${root:141:16} == h8h3g1h3e7d6f3f4 && ${root: -5} == g2g1k ]]
 alt=${base}e7d6f3f4h8h3g1h3${root:157}
 zstd -qdc "$d/invariant.zst" >cut
+zstd -qdc "$d/white.zst" >white
 zstd -qdc "$d/proofs.zst" >proofs
 check(){
     bin/check <"$1" >"$1.sign"
@@ -46,15 +47,28 @@ for key in "$root" "$alt";do
     ./mail "$key" <cut >safety
     ./bits "$key" <cut |cmp - safety
     cat safety
+    ./white-mail "$key" <white >other
+    ./white-bits "$key" <white |cmp - other
+    cat other
 done
-# A missing invariant must not be accepted.
-for f in mail bits;do
+# Reject empty safety certificates, truncated policies and extra choices.
+for f in mail bits white-mail white-bits;do
     if "./$f" "$root" </dev/null 2>/dev/null;then exit 1;fi
+done
+head -c -1 white >truncated
+{ cat white;printf '\0'; } >extra
+{ printf '\377';tail -c +2 white; } >illegal
+for f in white-mail white-bits;do
+    for bad in truncated extra illegal;do
+        if "./$f" "$root" <"$bad" 2>/dev/null;then exit 1;fi
+    done
 done
 if [[ ${2:-} == --rerun ]];then
     "${cxx[@]}" -march=native "$d/make.cpp" -o make
     ./make "$root" >generated
     cmp cut generated
+    ./make "$root" --white >opposite
+    cmp white opposite
     mkdir jobs
     while read -r id key side cap profile scale depth expanded slots kept pending elapsed;do
         p=jobs/$id

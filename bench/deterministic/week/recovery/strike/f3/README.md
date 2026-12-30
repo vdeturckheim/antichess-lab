@@ -1,10 +1,10 @@
-# An only move at move 28 and partial coverage of 17.f3
+# Only a king promotion draws at move 28
 
-**17.f3 remains open.** In one sideline Black must promote to a **king**
-to avoid a forced loss. The other four promotions give White a forced win.
-After the king promotion Black can keep White from winning. This is
-a non-loss certificate. It does not decide whether Black wins or draws,
-or whether either side can force the preceding sequence.
+**17.f3 remains open.** In the following sideline, 28...g1=K draws
+with best play. All four other promotions give White a forced win.
+We verified a strategy for each side to avoid losing after the king
+promotion. The result starts at the diagram and leaves open whether
+either player can force the preceding sequence.
 
 ```text
 1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 Nb4 5.Qxd7 Kxd7
@@ -35,7 +35,9 @@ the White king, knight and pawn face one non-royal king. The file
 also checks the order 18...Kd6 19.f4 Rh3 20.Nxh3 Ba6, replaying
 the history from the initial position in each case.
 
-## What the check proves
+## Why the result is an exact draw
+
+### Black can prevent a White win
 
 Both checkers start at the actual history, require the root in the
 supplied set and check every White-to-move board in the set. Each must
@@ -54,14 +56,39 @@ This check needs neither an external tablebase nor a trusted search.
 Cycles are allowed in this safety argument. All forced wins go through
 the usual stricter proof checkers.
 
-## Producing a small certificate
+### White can prevent a Black win
 
-`make.cpp` computes the least set of White wins ignoring draw limits.
+The second certificate, `white.zst`, encodes a White policy. The
+mailbox checker `white-mail.cpp` and independent bitboard checker
+`white-bits.cpp` each traverse the entire reachable graph in breadth-first
+order. Each distinct nonterminal White board consumes one unsigned byte
+selecting a zero-based index into the legal moves sorted lexicographically
+by UCI. The checkers follow every legal Black move in the same order.
+A board identity includes the placement, turn and en passant square.
+Neither verifier needs tablebase access or search.
+
+Both verified 38,148 distinct positions, 26,731 White choices and
+51,219 Black replies, with all 52 terminal positions won by White.
+A repeated board can be revisited because the same policy remains
+available. Any continuation ending by a draw rule is also safe.
+Black can never force a terminal win. Taken together with Black's
+certificate this establishes a draw.
+
+The local KNPvK table also suggested a draw. Its checksum matches
+[the four-piece manifest](../../../../../cluster/leaf/tables.sha256).
+The replay and regeneration below are self-contained. We make no
+claim that this four-piece evaluation is new.
+
+## Producing small certificates
+
+`make.cpp` computes the least sets of wins ignoring draw limits.
 It handles captured subsets and all five White promotions. Every word
 evaluates 64 Black king squares together. There were 1,488,305 labeled
 White layouts and 30,796,160 quiet layout transitions. The computation
-stabilized at pass 75. Only moves outside the computed White winning
-set are candidates when extracting a Black policy. Favoring central
+stabilized at pass 75 for White wins and pass 24 for Black wins.
+For the White policy use `--white` to compute Black wins and choose
+White moves outside this set. For the Black policy, only moves outside
+the computed White winning set are candidates. Favoring central
 king squares lets more of the branches meet. The two policies below
 also favor forcing White to take Black's last piece, revisiting a board,
 and leaving fewer White moves.
@@ -107,8 +134,8 @@ the invariant generation and the checks are separate costs.
 
 From the repository root on a little-endian Linux host with Bash,
 GNU coreutils, zstd and a C++23 compiler, use the first three lines
-for the independent checks. The remaining commands regenerate both
-certificates and compare the two policy sizes.
+for the independent checks. The remaining commands regenerate all
+certificates and compare the two Black policy sizes.
 
 ```bash
 d=bench/deterministic/week/recovery/strike/f3
