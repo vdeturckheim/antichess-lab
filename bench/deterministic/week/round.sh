@@ -65,7 +65,7 @@ cd "$dest"
 # Histories omitted by the batch cap remain in their respective graphs.
 while read -r key side visit gap;do
     # One slot per job per pass, ordered by the cost of finishing the parent.
-    awk -v s="$side" -v g="$gap" 'length($1)<=209{print ++n,g,$1,s}' "$key.$side/gaps"
+    awk -v s="$side" -v g="$gap" '{print ++n,g,$1,s}' "$key.$side/gaps"
     if [[ ${PHASE:-} == switch ]];then stride=1;else stride=3;fi
     awk -v s="$side" -v g="$gap" -v stride="$stride" '{print ++n*stride,g,$1,s}' "$key.$side/variants"
 done <list |sort -k1,1n -k2,2n -k3,3 |

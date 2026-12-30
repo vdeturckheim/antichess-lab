@@ -58,7 +58,7 @@ collect(){
             if [[ -s $r/choice ]];then read -r _ _ plan <"$r/choice";fi
             gap=$r/$plan/gaps
             [[ -s $gap ]] || continue
-            awk 'length($1)<=198{print FNR,$1}' "$gap" >>candidates
+            awk '{print FNR,$1}' "$gap" >>candidates
         done <"$base/tracks"
     done
     # Equal priority for the first gap of every active track.

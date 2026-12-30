@@ -123,7 +123,7 @@ attempt(){
     # Interleave variations with missing replies to allow early changes
     # of plan when an existing continuation becomes very expensive.
     if [[ ! -s $use/win.tsv && ${USE_GPU:-1} == 1 && $(date +%s) -lt $((deadline-30)) ]] && headroom;then
-        awk 'length($1)<=209{print FNR*(FILENAME==ARGV[1]?1:3),$1}' "$use/gaps" "$use/variants" |
+        awk '{print FNR*(FILENAME==ARGV[1]?1:3),$1}' "$use/gaps" "$use/variants" |
             sort -k1,1n -k2,2 |awk '!seen[$2]++&&++n<=300{print $2}' >"$run/keys"
         if [[ -s $run/keys ]];then
             "$w/check" --positions <"$run/keys"|awk -v s="$mode" '{print $0"\t"($3==substr(s,1,1)?1:-1)}' >"$run/tasks"

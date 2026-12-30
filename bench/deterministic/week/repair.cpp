@@ -75,7 +75,10 @@ struct Repair {
     }
     static constexpr double high=1.e20;
     static bool viable(const Part &p) {
-        return !p.sign && !p.unsafe && p.path.size()<205;
+        // This CPU queue stores histories in memory. A GPU request limit
+        // must never hide an unresolved leaf from the repair graph.
+        // touch() already applies depth, repetition and clock checks.
+        return !p.sign && !p.unsafe;
     }
     // Legal move count comes from the independent rules. A missing child
     // or a path with draw risk can never complete a loss certificate.
@@ -115,7 +118,10 @@ struct Repair {
     Part *next(unsigned i) {
         for(auto it=graph.rbegin();it!=graph.rend();++it)update(it->second);
         gaps.clear();parents.clear();
-        inspect(graph.at(root));
+        auto &top=graph.at(root);
+        inspect(top);
+        if(viable(top) && gaps.empty())
+            throw runtime_error("unresolved root without a frontier");
         sort(gaps.begin(),gaps.end(),[](Part *a,Part *b){
             return tuple(a->tried,a->path.size(),a->path)<tuple(b->tried,b->path.size(),b->path);
         });
@@ -170,7 +176,7 @@ struct Repair {
             auto moves=legal(b);
             for(int i=0;i<moves.count;++i) {
                 auto k=p->path+Replay::uci(moves.items[(i+wave)%moves.count]);
-                if(graph.contains(k) || k.size()>209)continue;
+                if(graph.contains(k))continue;
                 // A legal move can still repeat a board in the opening
                 // prefix. Leave it unresolved without aborting the batch.
                 Replay prefix{{},{}};
