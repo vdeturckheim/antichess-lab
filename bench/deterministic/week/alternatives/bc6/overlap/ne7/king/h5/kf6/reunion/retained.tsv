@@ -1,0 +1,4 @@
+stage	slots_or_steps	decisions	rows	elapsed_s	user_s	max_rss_kib
+initial_rh5_guide	42000001	8578718	-	296.38	290.64	5208000
+prefix_recovery	-	11085993	4	22.21	21.50	1198080
+remaining_forest	5400000	-	4	37.07	34.73	749376
