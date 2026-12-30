@@ -56,3 +56,17 @@ bash "$d/negative.sh" "$t/week" "$t/rejection"
 With only the first nine inputs, the [partial traversal](partial.txt) reaches 35,386,581 states after 28.Rxh3. The **28...Kg6** board is absent even from the union of all nine strategies. The partial stream has a literal question mark at this gap and cannot serve as a certificate. Its [timing file](partial.time) records wall seconds, user seconds, maximum resident KiB and exit code. The rejection test substitutes a proof of ...e4 for ...Kg6 and then changes its label. Both attempts must fail.
 
 The helper reuses the [rank codec](../../../../../../../recovery/strike/ten-g3/pilot/ranks.cpp) and retains exact board keys. Each source gets a fresh traversal marker. When two White choices both win on one board, the join favors the lower remaining height, then the lexicographically earlier UCI move. It rejects active-stack revisits, missing moves, unexpected en passant rights after 28.Rxh3, invalid terminals, excessive quiet clocks, count overflow and trailing input. Full-history checks apply separately to the merged strategy.
+
+## Ten defenses still open after promotion
+
+The [remaining replies](../kg6/rh7/remaining) exclude ...Ke6 and ...h5. Each received a fresh 26.3 million slot pilot search for a White win, split round-robin over four GB10s, with one worker per host. **None yielded a usable plan.** The [ten trials](remaining.tsv) expanded 226,778,190 nodes in 101.37 user CPU seconds combined. These are planning costs only. They neither refute the promotion nor establish any draws.
+
+The columns record worker, Black move, root proof and disproof numbers, expansions, used slots, reuses, probes, hits, wall seconds, user seconds, peak KiB and exit status. For a fresh attempt build the [pilot](../../../../../../../recovery/strike/ten-g3/pilot/), provide local table paths and start from the complete history just before ...h5. The sample below tests ...e4. A different table collection can change the result.
+
+```bash
+bash "$w/recovery/strike/ten-g3/pilot/build.sh" "$t/pilot"
+export WDL=/path/to/antichess/tables PILOT_SIGN=1 PILOT_SIDE=white
+export WDL_PIECES=4 PILOT_PRUNE=6 PILOT_RESET_DEPTH=22 PILOT_PATH_LIMIT=511 PILOT_DEFER_MISSING=1
+k=$(cat "$d/../root")
+"$t/pilot/pilot" "${k%h7h5}e5e4" 4 26300000 13 4 >"$t/e4.plan"
+```
