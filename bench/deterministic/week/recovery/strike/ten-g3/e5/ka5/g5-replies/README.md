@@ -1,6 +1,6 @@
 # Testing Black's moves after 19.g5
 
-**White wins against 14 of the 26 Black moves in this archive.** Twelve have no verdict here. This is one decision inside 1.c4 Nc6 2.Qc2. It provides no percentage estimate for the full opening.
+**White wins against 18 of the 26 Black moves in this archive.** Eight have no verdict here. This is one decision inside 1.c4 Nc6 2.Qc2. It provides no percentage estimate for the full opening.
 
 | Evidence | Distinct moves covered |
 |---|---:|
@@ -8,8 +8,12 @@
 | [First CPU worker](rank0/) | 6 |
 | [Second CPU worker](rank1/) | 6 |
 | [CUDA follow-up](gpu3/) on the 13 misses | 1 |
+| [19...Rd3 and 19...Rd4](two-rooks/) | 2 |
+| [19...h5 and 19...h6](h-pawn/) | 2 |
 
-The 12 remaining Black moves in UCI notation are `a7a5 a7a6 c8a8 d8d2 d8d3 d8d4 d8d6 d8d7 e7g8 g7g6 h7h5 h7h6`.
+The remaining Black moves in UCI notation are `a7a5 a7a6 c8a8 d8d2 d8d6 d8d7 e7g8 g7g6`.
+
+The [GPU screen](coverage/) tested all 173 White choices under the 12 moves that remained after the first tally. Four later completions produced the new total. In the [wing pawn study](wing/), 20...Rb8 is the last unclassified defense after 19...a5 20.Kxa5.
 
 ## What the workers did
 
@@ -36,10 +40,10 @@ d=$week/recovery/strike/ten-g3/e5/ka5/g5-replies
 t=$(mktemp -d)
 CERT_NODES=2000000 bash "$week/build.sh" "$t/bin"
 bash "$week/recovery/pawn/nh4/build.sh" "$t/bin" "$t/white"
-bash "$d/tally.sh" "$t/bin" "$t/white" "$t/checked"
+bash "$d/updated.sh" "$t/bin" "$t/white" "$t/checked"
 ```
 
-The program replays the opening, generates every legal Black reply, replays every certificate with both verifiers, deduplicates by full history and writes the remaining keys. The smaller standalone [CPU replay](replay.sh) also exports `trees` for the checked JSON book.
+The [original tally](tally.sh) reproduces the first 14. The updated program replays the opening, generates every legal Black reply, replays every certificate with both verifiers, deduplicates by full history and writes the remaining keys. The smaller standalone [CPU replay](replay.sh) also exports `trees` for the checked JSON book.
 
 ## Repeat discovery
 

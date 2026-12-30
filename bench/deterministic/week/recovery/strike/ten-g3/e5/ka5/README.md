@@ -1,6 +1,6 @@
 # 19...Ng6 loses to 20.e4
 
-After **19.g5**, [14 of the 26 Black moves](g5-replies/) lose in this archive. In particular, [20.e4 beats 19...Ng6](e4/) against every Black reply. The other twelve moves still need classification. The figures below describe earlier experiments.
+After **19.g5**, [18 of the 26 Black moves](g5-replies/) lose in this archive. In particular, [20.e4 beats 19...Ng6](e4/) against every Black reply. The other eight moves still need classification. The figures below describe earlier experiments.
 
 The [21.Bxd2 certificate](bishop/) covers all 18 Black moves after the rook sacrifice on move 20. The other two difficult moves, [20...h5 and 20...h6](h-first/), both lose after adding the [return of the bishop to d2](h-first-rd2/).
 

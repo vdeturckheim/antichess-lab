@@ -2,6 +2,12 @@
 
 **1.c4 remains unresolved.** The experiment gives one Black defense a hard budget of 167 elapsed hours across four GB10 machines running concurrently. The clock starts with the research request, including setup. It runs from December 30, 2026 at 00:10:28 UTC to January 5, 2027 at 23:10:28 UTC. This is an experimental limit. There is no measured sub-week solution time.
 
+## What changed at the latest checkpoint
+
+* In [2.d4](recovery/nd4/advance/d4share/), combining plans from two move orders reduced one queue from 487 distinct positions to 140. Two CPU wins and four GPU wins left 134 after checking transfers.
+* In [2.Qc2](recovery/strike/ten-g3/e5/ka5/g5-replies/), White now has wins against 18 of the 26 replies to 19.g5. The rook and h-pawn certificates add four to the previous tally.
+* [Rotating CUDA candidates](alternatives/rotation/) returned the requested winner 331 times versus 34 in eight paired tests. This compares scheduling on archived inputs. Neither opening branch above has a verified outcome.
+
 ## Ranking CPU retries with the GPU
 
 In the [339-history test](recovery/nd4/), the ranked hybrid recovered all 121 outcomes in the union of the two engines. The slowest worker took 36.99 seconds to get there. Searching the rest of the GPU misses on the CPU brought that to 114.80 seconds without another result. The [next four assignments](recovery/nd4/advance/) cover seven boards in a proposed 2.d4 strategy and a different knight sacrifice after 2.Qc2. Neither second move is proved.
