@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* Under **19...Ne8 20.Ng5 Nf6 21.Nxh7 Nxh7 22.h5**, [six additional White safety strategies](calibration-comparison/deep/extension/c6/bc8/follow/rise8/) passed full replay together. The two Black options 22...Bh6 and 22...e5 remain open on this line.
+
 * [Jointly choosing the two largest continuations after 30.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/compact/) reduces the number of distinct six-piece exits from 158 to 140. A different strategy reduces the full path count from 881 to 628. All three still depend on endgame tables.
 
 * A second look at **5.Kxe2 Nd7** found a [queen sacrifice with five of six replies covered](calibration-comparison/deep/extension/remaining/queen/king/). The checked strategy against 8...axb6 stores 230,951 distinct states. After 8...Qxb2 there is still a chain of obligations through 12.Kxd2.
