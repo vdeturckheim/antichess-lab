@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **25...Bh6** in the 1...c6 line, [four rook recaptures](calibration-comparison/deep/extension/c6/bc8/follow/rh4/) are still candidates. Black has checked wins against 19 of 22 White moves and against 11 of 13 in the continuation 26.Rf4 Bxf4.
+
 * In the **3.g4** queen sacrifice, [13.Nf3 after 12...Kd8](calibration-comparison/deep/extension/remaining/queen/king/next/) wins against 18 replies and loses against 13...g5. The alternative 12...e5 has Black wins against **29 of 38** White moves. All six tested Black replies at move 12 remain unresolved.
 
 * Under **3.a4 Nc6**, [six Black decisions](armsprint/nh6/) force either a known White loss or the position after 9.Rxh2. Both checkers verified the 41 alternatives and 12 White wins among the 19 replies at move nine. A Black win on any one of the remaining seven would rule out 3.a4.
