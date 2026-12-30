@@ -6,6 +6,10 @@
 
 ## What changed at the latest checkpoint
 
+* White [beats 9...Ng4 and 9...Nf5](routes/shallow/h3/knights/) in both capture orders. This rules out eleven of the thirteen replies to 9.Rxa8.
+
+* [Optional en passant move reuse](alternatives/bc6/capture/#reusing-a-move-with-an-inactive-en-passant-field) now finds the third history automatically. Both rule engines rechecked the resulting strategy.
+
 * After 6.h3 in the 3.Qa4 plan, [Black must play 8...Qa8 to have any chance of winning](routes/shallow/h3/). All fifteen alternatives lose after either capture order. Nine of thirteen replies to 9.Rxa8 have checked White wins in this first set.
 
 * With [26.Rf4 in the c6 line](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/rook4/), five alternatives to 28...g2 each left more White replies open at the test budget. Black wins against 30.h6 on one king promotion line.

@@ -266,6 +266,41 @@ struct Join {
         }
         cout<<k<<'\t'<<why<<'\t'<<fen(b,full.clock,full.fullmove)<<'\n';
     }
+    // A move from a different history can be tried only when the EP
+    // fields on both boards are inert. Keep the actual board and clock
+    // throughout traversal, including the cycle and transposition sets.
+    bool epHints=getenv("JOIN_EP_HINTS") && !getenv("JOIN_SELECT");
+    static bool capturable(const Position& p){
+        if(p.ep<0)return false;
+        auto m=legal(p);
+        for(int i=0;i<m.count;++i)
+            if(m.items[i].to==p.ep && kind(p.squares[m.items[i].from])==Pawn)return true;
+        return false;
+    }
+    string epHint(Position p) const {
+        if(capturable(p))return {};
+        auto source=[&]() -> string {
+            auto k=cert::identity(p);
+            if(auto it=trusted.find(k);it!=trusted.end())return it->second.action;
+            if(auto it=edges.find(k);it!=edges.end())return *it->second.begin();
+            return {};
+        };
+        int original=p.ep;
+        if(original>=0){
+            p.ep=-1;
+            if(auto move=source();!move.empty())return move;
+        }
+        int rank=p.side?2:5;
+        for(int file=0;file<8;++file){
+            int target=8*rank+file;
+            if(target==original || p.squares[target])continue;
+            int pawn=target+(p.side?8:-8);
+            if(p.squares[pawn]!=(Pawn|((1-p.side)<<3)))continue;
+            p.ep=target;
+            if(auto move=source();!move.empty() && !capturable(p))return move;
+        }
+        return {};
+    }
     void visit(const Position& b,const string& k,unsigned depth){
         auto id=cert::identity(b);
         if(avoid && avoidBoards.contains(id)){gap(k,b,"counterexample");return;}
@@ -282,7 +317,8 @@ struct Join {
             string choice;
             if(auto it=trusted.find(id);it!=trusted.end())choice=it->second.action;
             else if(auto it=edges.find(id);it!=edges.end())choice=*it->second.begin();
-            else {gap(k,b,"missing");return;}
+            else if(epHints)choice=epHint(b);
+            if(choice.empty()){gap(k,b,"missing");return;}
             int j=0;
             while(j<moves.count && cert::code(moves.items[j])!=choice)++j;
             cert::check(j<moves.count,"bad choice");
@@ -299,6 +335,7 @@ struct Join {
     }
 };
 }
+#ifndef ANTICHESS_JOIN_LIBRARY
 int main(int argc,char** argv)try{
     if(argc==2 && string_view(argv[1])=="--safe"){
         string line;
@@ -367,3 +404,4 @@ int main(int argc,char** argv)try{
 #endif
     else filesystem::rename(dir/"partial",dir/"1.dag");
 }catch(const exception& e){cerr<<e.what()<<'\n';return 1;}
+#endif

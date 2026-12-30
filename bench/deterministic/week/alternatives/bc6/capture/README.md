@@ -56,8 +56,12 @@ d=$w/alternatives/bc6/capture
 t=$(mktemp -d)
 CERT_NODES=2000000 bash "$w/build.sh" "$t/week"
 bash "$w/recovery/pawn/nh4/build.sh" "$t/week" "$t/white"
-bash "$d/replay.sh" "$t/week" "$t/white" "$t/replay"
-bash "$d/forest.sh" "$t/white" "$t/replay" "$t/c5"
+bash "$w/bridge/forward/build.sh" "$t/forward"
+mkdir "$t/fast"
+ln -s "$t/white/join" "$t/white/verify" "$t/forward/verifybits" "$t/fast/"
+unset JOIN_EP_HINTS
+bash "$d/replay.sh" "$t/week" "$t/fast" "$t/replay"
+bash "$d/forest.sh" "$t/fast" "$t/replay" "$t/c5"
 zstd -qdc "$d/other.zst" >"$t/promotions"
 "$t/week/check" <"$t/promotions" | cmp - "$d/other"
 "$t/week/bits" <"$t/promotions" | cmp - "$d/other"
@@ -70,3 +74,24 @@ The [first pass](replay.sh) verifies 148 trees and 21 compressed decision stream
 * [GPU batches](batches.tsv) and the [per-history trace](trace.zst) include sibling searches and capped attempts. Decode with `zstd -qdc`. Each trace row gives stage, full UCI history starting with x, proof and disproof numbers, expansions, signed outcome and cap. A zero outcome means unknown. The sign refers to the player to move. Stage names identify scratch runs. The [21 checked graphs](signatures) have White to move.
 * For graph number N, `N.zst` contains the [rank encoding](../../../recovery/strike/ten-g3/pilot/ranks.cpp). [Component counts](components.tsv) give ID, states, decisions and forced decisions. [Counters](search.tsv) and [times](time.tsv) cover successful components only. Table lookups are search hints. The [pilot](../../../recovery/strike/ten-g3/pilot/) used four-piece exits, six-piece filtering, profile 13, scale 4 and a reset depth of 22 for packed completion. Search results depend on locally available tables. Replaying the decision streams checks the claims without those inputs.
 * The partial join visited 10,310,050 states after merging overlapping strategies. Component sizes, GPU expansions and final proof states measure different work. The timings omit exploratory attempts and do not estimate time to solve the opening.
+
+## Reusing a move with an inactive en passant field
+
+The two move orders give a regression test for [the joiner](../../../bridge/join.cpp). It originally missed the move after 18...Kf7 19.Nbc3 c5. Looking up a move without the c6 field worked because White has no pawn on b5 or d5. The two [replay results](result) agree.
+
+Set `JOIN_EP_HINTS=1` to try this automatically when a move is missing. The lookup considers a suggestion only if neither position allows an en passant capture. Normal lookup still takes priority. It keeps history, board identity and cycle checks unchanged. The option is off by default and inactive with `JOIN_SELECT`. A new root must still pass both checkers.
+
+Using the same paths and temporary directory as above, compare the raw assembly decisions before the script's manual fallback. In [the baseline](strict.tsv) the final column shows one missing move on the last row. In [the second run](hints.tsv) it shows zero. Each run ultimately verified the same three claims. This saves manual intervention on a history change. Both runs still pay for full replay.
+
+```bash
+g++ -O3 -std=c++23 -march=native -I. "$w/bridge/test-ep.cpp" -o "$t/test-ep"
+"$t/test-ep"
+cmp "$t/c5/out" "$d/strict.tsv"
+JOIN_EP_HINTS=1 bash "$d/forest.sh" "$t/fast" "$t/replay" "$t/ep"
+cmp "$t/ep/out" "$d/hints.tsv"
+cmp "$t/ep/verify" "$t/c5/verify"
+```
+
+The [unit tests](../../../bridge/test-ep.cpp) cover both colors and both directions. They include a board where a normal capture is available in either history and only one history also permits en passant.
+
+With the [single-pass bitboard checker](../../../bridge/forward/), automatic assembly and replay took [109.95 s](automatic.time), compared with [93.45 s](forest.time) using a manual transfer for the third history. Automatic assembly traverses the third history itself. The original bitboard checker also accepted all three proofs in a [224.27 s run](original.time) using `"$t/white"` in place of `"$t/fast"`. These are single observations on a shared worker.
