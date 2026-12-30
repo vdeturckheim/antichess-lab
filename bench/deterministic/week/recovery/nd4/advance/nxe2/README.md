@@ -1,5 +1,7 @@
 # Refuting six Black replies after 5...Nxe2
 
+[Continue with 7...Nf6](followup/) for deeper certificates and an audit of the White replies after 7.Qxd8.
+
 After **1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5 4.Qxb5 Nd4 5.Qxd7 Nxe2**, six White choices remain open in this experiment. For each choice the archive eliminates one Black reply. The two earlier Black wins in the [parent study](../) are unaffected.
 
 | White on move 6 | Black reply | First winning White move | Proof nodes |

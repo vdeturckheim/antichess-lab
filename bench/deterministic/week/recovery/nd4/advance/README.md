@@ -1,6 +1,6 @@
 # Testing Black strategies after 2.d4
 
-**2.d4 remains open.** The [combined replay](joint/) connects 2.d4 to both the [new knight capture](bxa6/) and the [4.Bxg5 search](d4share/next/). Expanding the latter into a partial strategy and checking a new win under both orders leaves 73 distinct full positions. The [5...Nxe2 investigation](nxe2/) covers the separate 2.Qc2 line.
+**2.d4 remains open.** The [combined replay](joint/) connects 2.d4 to both the [new knight capture](bxa6/) and the [4.Bxg5 search](d4share/next/). Expanding the latter into a partial strategy and checking a new win under both orders left 73 distinct full positions. [Three alternative continuations](joint/switch/) reduce this to 32. The [5...Nxe2 investigation](nxe2/) covers the separate 2.Qc2 line.
 
 ## Earlier bishop capture
 

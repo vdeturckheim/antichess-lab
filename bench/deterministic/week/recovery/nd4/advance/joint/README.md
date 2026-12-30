@@ -1,5 +1,7 @@
 # One strategy from 2.d4 through both difficult captures
 
+**Update.** [Three alternate decisions](switch/) reduced the 175 unresolved histories below to 65, representing 32 full FENs. [Resume the seven new targets on four ranks](flank/). The direct comparison below uses the original inputs.
+
 **2.d4 is open.** We joined the [knight capture](../bxa6/) and [6...Nf5](../d4share/next/) plans, replayed the supporting witnesses, then compared CPU and CUDA on the outstanding positions. Neither direct pass proved a target. Splitting the search and combining CPU and GPU results proved one, covering two histories.
 
 | Boundary after 1.c4 Nc6 2.d4 | Checked sibling trees | Open histories | Distinct boards | Distinct full FENs |

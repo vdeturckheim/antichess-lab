@@ -1,5 +1,7 @@
 # Avoiding both 10.bxa6 positions in the 2.d4 plan
 
+[A follow-up](next/) excludes 9...f6 as a forced Black win with two White non-loss certificates and measures the remaining alternatives.
+
 **2.d4 is open.** Taking the bishop with a knight on e7 lets Black
 reuse an existing strategy. This bypasses both earlier 10.bxa6 boards.
 It does not give a verdict for either bypassed position.
