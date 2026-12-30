@@ -95,3 +95,17 @@ MIN_RAM_KB=44500000 MIN_FREE_KB=182000000 \
 ```
 
 Ranks A and C started on the last two replies after 7.Qxe8 Qxa2 8.Rxa2. Rank B first replays 8...e5 from the book as a control, then takes the missing bishop capture after 7.Qxc7 Qxd2. Rank D rotates three Black moves after 7.Qxc7 Qxa2 8.Rxa2. The live trial started with the 6,806-history snapshot and subsequently imported 8...e5 and 8...g5 on all four workers. The control hit on B needed zero additional DFPN steps. A STOP file in the work directory pauses the supervisor at an attempt boundary. Preserve that directory and resume with the same rank. Additional campaign verdicts may be appended to the input list for `merge.sh` after the same follow-up files.
+
+## Connecting the strategy after 7...Qxa2
+
+Starting from **7.Qxe8 Qxa2**, replay 8.Rxa2 and the 19 complete answers above. On 8...Bh3 the [additional 38 trees](nonh5.gz) and a [compact proof after 18...Nh4](nh4/) cover the side branches of one proposed White strategy. The latter stores 824 White choices, enough to regenerate 16,667,631 visits. The remaining gap is **18...h5**. This is a statement about a particular choice of White moves. It gives no estimate for the time left to solve the opening.
+
+```sh
+bin=$PWD/build/white-dag
+bash "$p/nh4/build.sh" "$w" "$bin"
+bash "$p/nh4/test.sh" "$bin"
+bash "$p/connect.sh" "$w" "$bin" build/later build/connected
+cat build/connected/status build/connected/open
+```
+
+[connect.sh](connect.sh) checks each source independently, constructs the graph and lists missing histories. The baseline reports a single gap among 143,879 graph states. An open graph produces no final certificate. To supply new evidence append one or more pairs of manifest and DAG directory paths. Each manifest must contain full histories under the gap with a second field of 1. Use `--strict` before the binary paths to require a complete result. The incomplete baseline exits 3 in this mode. Only a final replay with both implementations can produce `WHITE_WIN`. Even that would eliminate just one of three candidate Black replies to 7.Qxe8.
