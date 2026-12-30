@@ -4,9 +4,9 @@
 
 ## What changed at the latest checkpoint
 
-* In [2.d4](recovery/nd4/advance/d4share/), combining plans from two move orders reduced one queue from 487 distinct positions to 140. Two CPU wins and four GPU wins left 134 after checking transfers.
-* In [2.Qc2](recovery/strike/ten-g3/e5/ka5/g5-replies/), White now has wins against 18 of the 26 replies to 19.g5. The rook and h-pawn certificates add four to the previous tally.
-* [Rotating CUDA candidates](alternatives/rotation/) returned the requested winner 331 times versus 34 in eight paired tests. This compares scheduling on archived inputs. Neither opening branch above has a verified outcome.
+* A [combined strategy for 2.d4](recovery/nd4/advance/joint/) has 175 unresolved histories across 73 full FENs. Direct CPU and GPU runs settled none of the initial 74 targets. Splitting two levels deeper and searching the last replies produced a 503,151-node Black win after 14.Bg2. Both original move orders passed verification.
+* In [2.Qc2](recovery/nd4/advance/nxe2/), six Black replies were refuted across the six open White choices after 5...Nxe2. In a separate [19.g5 line](recovery/strike/ten-g3/e5/ka5/g5-replies/), White has wins against 18 of the 26 Black responses. Both opening branches remain unresolved.
+* [Testing all CUDA candidates at a shallow budget](alternatives/sweep/) produced 1,800 verified parent results for the requested color versus 194 from [rotating the first 300](alternatives/rotation/). Counts include repeats across tests. The deeper experiment proved no tracked branch root.
 
 ## Ranking CPU retries with the GPU
 

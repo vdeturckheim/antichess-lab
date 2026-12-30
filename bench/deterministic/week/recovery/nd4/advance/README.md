@@ -1,6 +1,10 @@
-# Seven boards in a proposed Black win after 2.d4
+# Testing Black strategies after 2.d4
 
-**2.d4 remains open.** One Black strategy has seven unsolved boards among thirteen histories. A shorter or stronger strategy may exist. The number of missing boards gives no estimate of the fraction of computation remaining.
+**2.d4 remains open.** The [combined replay](joint/) connects 2.d4 to both the [new knight capture](bxa6/) and the [4.Bxg5 search](d4share/next/). Expanding the latter into a partial strategy and checking a new win under both orders leaves 73 distinct full positions. The [5...Nxe2 investigation](nxe2/) covers the separate 2.Qc2 line.
+
+## Earlier bishop capture
+
+The original Black strategy has seven unsolved boards among thirteen histories. A shorter or stronger strategy may exist. The number of missing boards gives no estimate of the fraction of computation remaining.
 
 After **1.c4 Nc6 2.d4 Nxd4 3.Qxd4 g5**, White has four legal captures. The [paired trial](../) supplies Black wins against **4.Qxd7** by 4...Bxd7 and **4.Qxh8** by 4...Nh6. Both strategies reach terminals and pass the two checkers. One open board is **4.Bxg5**. The other six are inside the following choice of strategy.
 
