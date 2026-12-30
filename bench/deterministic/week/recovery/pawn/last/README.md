@@ -16,6 +16,16 @@ Black already beats 8.Qxe7. White needs one win among **8.Qxc8, 8.Qxf8 and 8.Bxg
 
 The two GPU passes used 940,000 and 3,900,000 slots. The retry used CPU and CUDA concurrently at 80 million slots and two CPU processes per worker. It resolved none of the 16 uncached targets. The [job archives](trials/) contain exact histories and the per-rank measurements in the [same format as the previous trial](../other/). We retain 10,399 checked rows under 8.Qxc8, including the 27-node win against 8...Qxg1. These support a separate White-directed checkpoint. The eighth move remains unresolved.
 
+### Which White capture to pursue?
+
+| White choice | Black replies beaten by White | Unresolved replies |
+|---|---:|---|
+| [8.Bxg2](../bg2/) | 15/20 | a6, Bb7, g5, Nh6, h6 |
+| [8.Qxf8](../xf8/) | 2/5 | Qxf1, Qxf2, Qxh2 |
+| [8.Qxc8](check-c8.sh) | 2/6 | Rxc8, Qxf1, Qxf2, Qxh2 |
+
+Both queen captures beat **8...Qxg1** and **8...Qxh1**. The White-directed search after **8.Qxc8 Qxh1** found **9.Qxc7**. Its [certificate](h1.gz) takes 68,619 visits to replay. The [two attempts](h1.tsv) include an unsuccessful first pass. The three rows are alternative strategies. Their covered replies cannot be added together to prove 7...Qxg2. We need complete coverage within a single row.
+
 ### A proof that transfers
 
 The following two orders reach the same board with the same clock.
@@ -35,6 +45,9 @@ b=$PWD/build/white-dag
 w=$PWD/build/cluster-bin
 bash "$p/nh4/build.sh" "$w" "$b"
 bash "$p/last/assemble.sh" "$b" build/after-qxe8
+bash "$p/last/check-c8.sh" "$w" "$b" build/c8-replies
+bash "$p/bg2/replay.sh" "$w" build/bg2-replies
+bash "$p/xf8/replay.sh" "$w" "$b" build/xf8-replies
 bash "$p/last/transfer.sh" "$w" "$b" build/c6
 bash "$p/last/prepare.sh" "$w" build/xc8
 "$w/book" build/xc8/checked.db add <build/c6/swapped
