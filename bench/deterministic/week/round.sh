@@ -37,6 +37,25 @@ awk -v n="$jobs" 'FILENAME==ARGV[1]{f[$1]=$2" "$3" "$4" "$5;next}
     !seen[f[$2]] && !used[length($2)>29?$2:substr($2,1,25)] && ++m<=n {
         seen[f[$2]]=1;used[length($2)>29?$2:substr($2,1,25)]=1;print $2,$3,$4,$5}' "$dest/fens" "$dest/rank" >"$dest/list"
 export home db until w wave dest
+# Older running coordinators compare /proc/PID/exe with the pathname
+# on disk. A marked worker may re-check the resident before this round.
+# Never launch another server, and preserve all headroom requirements.
+attached=
+if [[ -f recheck.resident && ${USE_GPU:-} == 0 && -z ${GPU_PID:-} &&
+      -n ${MIN_FREE_KB:-} && -n ${MIN_RAM_KB:-} ]];then
+    source "$p/gpu/arena.sh"
+    room=$(df -Pk . |awk 'END{print $4}')
+    mem=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
+    if ((room>MIN_FREE_KB+15000000)) && warm_arena "$owner" "$mem" "$MIN_RAM_KB";then
+        lane=$(realpath "$owner/../d6-48")
+        if [[ -d $lane && ! -e gpu/$(printf '%07d' "$wave") ]];then
+            export USE_GPU=1
+            bash "$p/slice.sh" "$w" "$owner" "$lane" "$until" "$wave" >>gpu.log 2>&1 &
+            attached=$!
+            echo "resident reattached $wave"
+        fi
+    fi
+fi
 export REPAIR_EXPORT=${REPAIR_EXPORT:-1}
 run_repair(){
     local key=$1 side=$2 visit=$3 budget profile d
@@ -136,6 +155,9 @@ done <list
 validate wins
 # Join the concurrent tree before taking the authoritative snapshot. A
 # crashed producer cannot block the next round beyond its own deadline.
+if [[ -n $attached ]];then
+    wait "$attached" || echo "resident slice failed $wave"
+fi
 if [[ -n ${GPU_PID:-} ]];then
     while kill -0 "$GPU_PID" 2>/dev/null && (( $(date +%s)<until-30 ));do sleep 1;done
 fi

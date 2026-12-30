@@ -21,18 +21,7 @@ default_jobs=${WORKERS:-4}
 export WORKERS=$default_jobs
 # CUDA allocations on these machines come from the same RAM as the CPU.
 # Unix socket presence or the server's RSS alone cannot attest to a warm arena.
-arena_safe(){
-    local pid mb line mem
-    mem=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
-    if ((mem>=MIN_RAM_KB+48500000));then return 0;fi
-    [[ -S $owner/.frontier/socket ]] || return 1
-    while read -r pid mb;do
-        [[ $pid =~ ^[0-9]+$ && $mb =~ ^[0-9]+$ ]] || continue
-        [[ $(readlink -f "/proc/$pid/exe") == "$owner/server" ]] || continue
-        if ((mem>=MIN_RAM_KB+4000000 && mb>=41000));then return 0;fi
-    done < <(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits |tr -d ,)
-    return 1
-}
+source "$src/gpu/arena.sh"
 echo "start $(date +%s) deadline $until workers $WORKERS"
 keep_service(){
     (
