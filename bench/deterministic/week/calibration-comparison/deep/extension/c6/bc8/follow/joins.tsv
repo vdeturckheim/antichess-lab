@@ -1,0 +1,7 @@
+case	stage	seconds	peak_KiB
+ng8	join	1.49	74240
+ng8	verify	0.29	56320
+ng8	verifybits	0.54	79360
+bh6	join	7.69	649472
+bh6	verify	1.72	271616
+bh6	verifybits	4.17	377408

@@ -1,0 +1,4 @@
+trial	cut	cap_per_exit	unique	extended	cycles	expansions	decisions	seconds	peak_KiB	completion_budget	completion_seconds	completion_status
+ng8	5	3600	3136	2532	0	2299580	52984	3.52	574080	17500000	65.86	budget
+ng8	5	40000	3136	2939	0	9876819	153996	10.65	574080	14800000	67.60	budget
+bh6	4	19000	184	158	0	333688	4093	0.63	81152	7600000	32.56	verified
