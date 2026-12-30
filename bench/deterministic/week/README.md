@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Black beats 13 of 16 White moves after 13...Kb5](routes/shallow/kb5/), including 14.g4 Ne7. The three remaining moves here are 14.d3, 14.f3 and 14.g3. This line sits under 7...Kd7 8.Na3 Kc6 9.Nb5.
+
 * [8.d4 defeats 7...f6](routes/shallow/f6/) under both capture orders. This brings White to 15 of 18 after 7.axb3, leaving 7...c5, ...Kd7 and ...Kd8. The first-move count is unchanged.
 
 * [8.Nf3 defeats 7...Rc8 and 7...h6](routes/shallow/rc8/complete/) under both capture orders. White now beats 14 of 18 replies after 7.axb3. This does not change the four verified wins at move one.
