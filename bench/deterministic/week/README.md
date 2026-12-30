@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Black wins against 5.e4](routes/merge/) after 3.Qc2 Bb7 4.Qxh7 Rxh7. Reusing checked subtrees in an earlier plan left six positions, and two four-piece searches completed 5.e4. All four GB10s replayed the 1,159,594-state proof. Only 5.f3 and 5.Nf3 remain under 4...Rxh7.
+
 * In the [3.b6 axb6 bishop plan](bishop/lab/shared-nine/), White wins against 11 of 19 Black replies after either 7...Na6 8.Rxa6 g5 9.Nxg5 or 7...g5 8.Nxg5 Na6 9.Rxa6. Both checks passed for all 22 histories on each of the four GB10s.
 
 * In an [order-balanced 3.a3 test](final/a3/race/) a CPU scheduling change brought mean time to verified proof to 52.77 s. One CUDA batch plus CPU repair averaged 53.76 s. Both succeeded in all eight repeats per method. This one solved branch gives no clear hardware winner.
