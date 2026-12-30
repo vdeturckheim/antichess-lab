@@ -1,6 +1,6 @@
 # Seven answers after 28...Kg6 29.e4
 
-The [31.Kc7 follow-up](kc7/) checks eight of nine replies inside 29...g4.
+The [move 30 inventory](rh7/) refutes 23 of the 27 White alternatives after 29...g4. The [31.Kc7 follow-up](kc7/) checks eight of nine replies inside 29...g4.
 
 In the [28.Rxh3 endgame](../../../../../../alternatives/bc6/overlap/ne7/king/h5/), White has a checked strategy against **all seven king moves** after **28...Kg6 29.e4**. The eighth reply, **29...g4**, remains outside these certificates. This is a candidate White strategy for this particular variation.
 

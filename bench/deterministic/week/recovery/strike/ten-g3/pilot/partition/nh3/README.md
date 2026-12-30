@@ -1,6 +1,6 @@
 # The remaining 16.Nh3 line
 
-The [18.Bc8 follow-up](bc8/) raises the total to **11 of 15**.
+The [18.Bc8 follow-up](bc8/) raises the total to **11 of 15**. The [knight study](knights/) covers 21 of 24 continuations after the two remaining knight offers.
 
 After [15...Rh5](../na3/), **16.Nh3 Rxh3 17.gxh3** reaches another Black choice. We tested **17...Kd8**. Black wins against **10 of 15** White replies in this archive. [18.Nc3, 18.Na3, 18.Bc8, 18.Be2 and 18.Bf1](open) remain outside the set. Other Black choices on move 17 have separate obligations.
 

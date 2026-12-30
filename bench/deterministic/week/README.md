@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* After **28...Kg6 29.e4 g4**, Black [refutes 23 of 27 moves](recovery/strike/ten-g3/pilot/partition/e4/rh7/). The 30.Nf3 example ends with a forced king sacrifice and stalemate. The [two knight offers at move 18](recovery/strike/ten-g3/pilot/partition/nh3/knights/) still need three more Black wins between them.
+* In the **1...b5 2.cxb5 d6** defense, the [4.Qc2 test](calibration-comparison/deep/extension/remaining/queen/) found 37 White wins across 69 continuations. All five fifth moves remain unresolved. We also checked [four counterexamples to Black plans below 21.f4](alternatives/bc6/joint/retreat/kb4/f4/) and [measured symmetry reuse](alternatives/bc6/joint/safety/orbits/) up to six pieces.
+
 * The [expanded opening comparison](calibration-comparison/deep/extension/remaining/) tests all 20 second replies after **1.c4 b5 2.cxb5** and a known 1.e3 control. Four White wins passed after 2.cxb5, including 2...Bb7. Among unconfirmed first replies where White has a choice, **1...c6** is still the best candidate for a Black refutation in both profiles. The four fully proved first replies are unchanged.
 * White wins after [28...g4 29.e4](alternatives/bc6/overlap/ne7/king/h5/g4/) in both histories. The 29,226,740-state strategy leaves only **28...Kg6** among the ten moves after 28.Rxh3.
 

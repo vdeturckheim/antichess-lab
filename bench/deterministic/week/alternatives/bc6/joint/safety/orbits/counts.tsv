@@ -1,0 +1,11 @@
+fixture	threshold	source	states	choices	replies	terminals
+pair	4	original	28789	18195	49195	183
+pair	5	recoded	28401	17984	48831	183
+pair	5	fresh	28378	17967	48936	186
+pair	6	recoded	28401	17984	48831	183
+pair	6	fresh	28378	17967	48936	186
+six	4	original	30672	19241	56962	341
+six	5	recoded	30534	19166	56848	339
+six	5	fresh	30473	19148	56950	338
+six	6	recoded	30503	19149	56818	339
+six	6	fresh	30442	19131	56920	338

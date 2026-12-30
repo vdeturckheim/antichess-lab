@@ -1,0 +1,2 @@
+reconstructed 3163226 states with 1996980 prescribed moves
+graft inspected 29 changed 1 unresolved 4 root risk 0 descents 538

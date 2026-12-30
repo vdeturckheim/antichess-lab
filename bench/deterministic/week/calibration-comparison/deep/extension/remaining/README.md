@@ -30,7 +30,7 @@ We increased the budget to 96 million on four branches. Two were existing target
 | g6 | 4.323 | 4.535 | 3.a4 |
 | Ba6 | 2.857 | 3.043 | 3.bxa6 forced |
 
-The **3.g4** preference survives the budget increase. The next forced capture is **3...Bxg4**. At move four the flat search prefers Qc2 and the weighted search prefers b6. This is a concrete alternative to keep alive in the [Black campaign against 1.c4](../../../../#what-would-count-as-a-solution). On **2...g6**, three of the four smaller searches selected 3.b6. All four deeper searches preferred 3.a4. We cannot combine the largest continuation scores to estimate the root. Black chooses the reply and each restart discards work done on the parent.
+The **3.g4** preference survives the budget increase. The [4.Qc2 follow-up](queen/) checks 37 White wins across 69 continuations at the fifth move. The next forced capture is **3...Bxg4**. At move four the flat search prefers Qc2 and the weighted search prefers b6. This is a concrete alternative to keep alive in the [Black campaign against 1.c4](../../../../#what-would-count-as-a-solution). On **2...g6**, three of the four smaller searches selected 3.b6. All four deeper searches preferred 3.a4. We cannot combine the largest continuation scores to estimate the root. Black chooses the reply and each restart discards work done on the parent.
 
 ## Reproduce
 
