@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* White can [avoid defeat by promoting to a bishop](routes/merge/promote/) at 14.fxg8=B in the 3.Qa4 line. This rules out 13...Rg8 for a Black proof in that strategy. All eight replies are checked, six as White wins and two with White safety certificates.
+
 * [Black wins against 5.e4](routes/merge/) after 3.Qc2 Bb7 4.Qxh7 Rxh7. Reusing checked subtrees in an earlier plan left six positions, and two four-piece searches completed 5.e4. All four GB10s replayed the 1,159,594-state proof. Only 5.f3 and 5.Nf3 remain under 4...Rxh7.
 
 * In the [3.b6 axb6 bishop plan](bishop/lab/shared-nine/), White wins against 11 of 19 Black replies after either 7...Na6 8.Rxa6 g5 9.Nxg5 or 7...g5 8.Nxg5 Na6 9.Rxa6. Both checks passed for all 22 histories on each of the four GB10s.
