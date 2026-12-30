@@ -22,6 +22,15 @@ claim of historical priority.
 
 ## Search any opening
 
+Use the [cluster command](bench/deterministic/week/bridge/CLUSTER.md) to distribute an opening across Linux CPU and CUDA workers. The controller caches verified strategies, resumes completed batches and attempts to assemble a root proof. After setting up a private worker list, for example, run
+
+```sh
+./proof --engine parallel --run knight black c2c4 b8c6
+./proof --status knight
+```
+
+The [compact endgame study](bench/deterministic/week/bridge/) verifies a complete 8.f3 strategy under 1.c4 Nc6 2.g4. The opening remains unresolved.
+
 The [deterministic solver](bench/deterministic/) accepts complete legal move histories, reuses checked strategies and can ask Fairy-Stockfish for move ordering. [Measured runs](bench/deterministic/RESULTS.md) compare all 20 first moves and 219 positions under 1.c4. See also the [four-worker scheduling experiments](bench/cluster/critical/OPTIMIZATION.md).
 
 ## Replay a proof on CPU

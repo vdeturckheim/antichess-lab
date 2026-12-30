@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# All computation and verification run on the configured Linux workers.
+set -euo pipefail
+p=$(cd "$(dirname "$0")" && pwd)
+config=$p/build/private-fleet/nodes
+engine=parallel
+slots=4100000
+name="run-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+tasks=
+usage(){
+    cat <<'HELP'
+Usage
+  ./proof [options] black|white c2c4 b8c6 ...
+  ./proof [options] black|white x...
+  ./proof [--hosts FILE] --status NAME
+Options
+  --hosts FILE     Private worker configuration
+  --engine MODE    cpu, cuda, both (sequential) or parallel (default)
+  --slots N        Search slots per job (default 4100000)
+  --threads N      CPU processes per worker (default 8)
+  --run NAME       Choose a checkpoint name or resume an identical run
+  --targets FILE   Search the listed full histories under this root
+
+Use coordinate moves from the initial board, including promotion suffixes.
+With no target file the workers search each immediate legal continuation.
+The color sets the search objective. A checked proof can favor either side.
+See bench/deterministic/week/bridge/CLUSTER.md for setup and interpretation.
+HELP
+}
+while (($#));do
+    case $1 in
+        -h|--help) usage;exit 0 ;;
+        --hosts) config=$2 ;;
+        --status) exec bash "$p/bench/deterministic/week/bridge/cluster.sh" "$config" --status "$2" ;;
+        --engine) engine=$2 ;;
+        --slots) slots=$2 ;;
+        --threads) export CPU_THREADS=$2 ;;
+        --run) name=$2 ;;
+        --targets) tasks=$2 ;;
+        *) break ;;
+    esac
+    shift 2
+done
+if (($#<2)) || [[ $1 != black && $1 != white ]];then usage >&2;exit 2;fi
+target=$1
+shift
+key=x
+if [[ $# == 1 && $1 == x* ]];then key=$1
+else
+    for move in "$@";do
+        [[ $move =~ ^[a-h][1-8][a-h][1-8][nbrqk]?$ ]] || { echo "Invalid coordinate move $move" >&2;exit 2; }
+        key=$key$move
+    done
+fi
+if [[ ! -s $config ]];then echo 'Missing private worker configuration. See bench/deterministic/week/bridge/CLUSTER.md' >&2;exit 2;fi
+args=("$config" "$name" "$target" "$engine" "$slots" "$key")
+if [[ -n $tasks ]];then args+=("$tasks");fi
+echo "Run $name, $target objective, $key"
+exec bash "$p/bench/deterministic/week/bridge/cluster.sh" "${args[@]}"
