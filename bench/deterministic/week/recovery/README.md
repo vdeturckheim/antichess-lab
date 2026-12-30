@@ -20,6 +20,8 @@ The exporter refuses oversized outputs, checks the ordinary and extended root re
 
 These are CUDA event times. They exclude startup, transfers, CPU verification and collection. Whole-process times through export were 46.56, 15.39 and 7.07 seconds. The deeper 178-job trial also rejected 24 candidates. No run overflowed its export buffer. The two 178-job trials changed both depth and slots. The launch uses one block per history, at most 128 blocks and at most 90 million search slots in total. At 32 million slots per job that permits only **two blocks per launch**. This is a limitation of this implementation and gives no upper bound on achievable GPU performance.
 
+[Splitting the frontier](split/) raised the measured rate from 3.42 to 5.22 checked parents per second on 114 mixed histories. Direct search covered 32 distinct histories, wide search 25. None of the split approaches contributed a parent that direct search missed.
+
 ### Which results advanced a parent?
 
 * On the 450 exits, a four-worker CPU and resident GPU follow-up supplied 282 checked results. We replayed the assembler twice, withholding and restoring the 23 recovered subtrees. The extra 26 ancestors include a 2,609-node Black strategy after 1.c4 Nc6 2.Qa4 b5 3.cxb5. This measures contribution given identical other proofs. It gives no wall-time speedup estimate.

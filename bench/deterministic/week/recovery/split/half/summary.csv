@@ -1,0 +1,9 @@
+strategy,corpus,trials,verified,eligible,wall_us,verified_per_sec
+direct,all,14,58,228,18136035,3.19805
+direct,covered11,2,16,22,2849799,5.61443
+direct,deep27,2,0,54,1441661,0
+direct,full21,2,8,42,1911427,4.18535
+direct,missing13,2,2,26,3071942,0.651054
+direct,scoop9,2,0,18,3500305,0
+direct,stalls14,2,0,28,3692455,0
+direct,witness19,2,32,38,1668446,19.1795
