@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* A fresh run [reproduced 3.a3 in 80.43 seconds](final/a3/siblings/) with both checks. Starting the same way on each of the nine remaining moves used 13.32 billion expansions without resolving another third move. A short time on the solved example gives no reliable forecast for the rest.
+
 * [Testing the same 5...Qd7 tactic](final/a3/transfer/other/) led to White wins on the 3.b3, 3.Qc2 and 3.Na3 lines. In the 3.f4 line Black wins after 5.Nxg5 Qd7, but 5.fxg5 is another legal capture. All four third moves remain open.
 
 * The 3.a3 strategy [breaks down on 3.a4](final/a3/transfer/). After 3...Bh3 4.Nxh3 g5 5.Nxg5 Qd7, White wins with either knight capture. Against 6...Qxb5, only 7.axb5 wins in both lines. Two Black fifth moves remain unresolved.

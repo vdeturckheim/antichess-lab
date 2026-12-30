@@ -46,7 +46,7 @@ From the repository root on Linux with the [week prerequisites](../../#reproduce
 ```bash
 p=bench/deterministic/week
 t=$(mktemp -d)
-bash "$p/build.sh" "$t/tools"
+CERT_NODES=2000000 bash "$p/build.sh" "$t/tools"
 bash "$p/final/a3/replay.sh" "$t/tools" "$t/checked"
 ```
 
