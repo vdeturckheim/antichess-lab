@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [White wins in two rook move orders](routes/merge/rook/) invalidate a line proposed for Black after 5.f3 and 7.exf3. Five of seven replies are now checked across two different White moves. One reply remains for each.
+
 * After 5.f3 and [7.Nxf3](routes/merge/knight/), Black can reach 16.Bxd2 with verified wins against all 73 earlier White alternatives from that seventh move. Twelve of 15 Black choices at the endpoint lose. The other three remain open.
 
 * [10.Na3 loses under 5.Nf3](routes/merge/nf3/) in the 3.Qc2 line. Joining 65 prior wins to two new ones removes two of 16 unresolved positions in that plan.
