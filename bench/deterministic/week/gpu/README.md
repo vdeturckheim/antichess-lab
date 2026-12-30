@@ -85,3 +85,18 @@ Consume a run only after successful exit and a completed `COMPLETE` marker. A ba
 - `trace.tsv` contains the first six fields per attempt, with raw estimates before neutralization. Aliases can share expansions. Sum the deduplicated `rounds.tsv` totals for resource accounting.
 - `proofs.tsv` contains history and compact JSON. `signs.tsv` contains history, mover sign and replay node count. When enabled, `parents.tsv` and `parent-signs.tsv` contain separately checked compositions for the supplied immediate parents.
 - `rounds.tsv` reports per-stage work and timing. `COMPLETE` includes final verification time and total elapsed microseconds. Neither score trends nor missing witnesses imply draws.
+
+## Recovering a failed GPU request
+
+Two live queues exited when the resident server disappeared during a large proof. The scout now retries client exits 3, 4 and 5 (connection, send or missing positive acknowledgment). A fresh directory isolates the retry from any partial score or proof files. Even a server-side rejection can appear as code 5, so the number of retries is bounded. The default ten delays total 303 seconds, excluding time spent inside the client. Set `SCOUT_RETRIES=0` to fail immediately. A malformed success response or either verifier failing still stops the job. Server startup is separate. No failed request establishes an outcome.
+
+The [injected interruption](reconnect.sh) wrote a stale score, then issued one real request on each of four live workers. Both checkers accepted the same 19-node Black win after 15...Ka5 16.Kd3 on the 13...e5 line. [Measurements](reconnect.tsv) include the one-second delay in request and round times. Service time measures the acknowledged attempt alone. The reported request count includes failures. This tests recovery, without estimating a search speedup.
+
+Run the first command offline after building the [week tools](../build.sh). The second requires a running resident server. Its output directory must be new.
+
+```sh
+p=bench/deterministic/week/gpu
+w=$PWD/build/cluster-bin
+bash "$p/smoke.sh" "$w/scout" "$w/check" "$w/bits"
+bash "$p/reconnect.sh" "$w" "$OWNER" build/reconnect-test
+```

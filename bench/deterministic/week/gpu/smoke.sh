@@ -15,6 +15,19 @@ set -euo pipefail
 [[ $# == 4 && $2 == 0 && $3 == counter128 && $(wc -l <"$4/tasks") == 1 ]]
 read -r id rest <"$4/tasks"
 case $MODE in
+    reconnect)
+        if [[ ! -e failed-dir ]];then
+            echo "$4" >failed-dir
+            echo stale >"$4/out"
+            echo stale >"$SCORES"
+            echo stale >"$PROOFS/$id.json"
+            exit 5
+        fi
+        [[ "$4" != "$(cat failed-dir)" && ! -e $4/out && ! -e $SCORES && ! -e $PROOFS/$id.json ]]
+        MODE=win;;
+    offline) exit 3;;
+esac
+case $MODE in
     win|broken)
         cp cert "$PROOFS/$id.json"
         [[ $MODE != broken ]] || echo '{}' >"$PROOFS/$id.json"
@@ -44,6 +57,13 @@ cat key alias |"$check" --positions >two
 MODE=win "$scout" "${args[@]}" transposed 64000 <two
 [[ $(wc -l <transposed/signs.tsv) == 2 ]]
 awk 'NR==2&&($1!=2 || $2!=1 || $3!=2){exit 1}' transposed/COMPLETE
+MODE=reconnect SCOUT_RETRIES=1 "$scout" "${args[@]}" recovered 64000 <two
+cmp transposed/proofs.tsv recovered/proofs.tsv
+awk -F'\t' 'NR==2{if($9!=2)exit 1} END{if(NR!=2)exit 1}' recovered/rounds.tsv
+if MODE=offline SCOUT_RETRIES=0 "$scout" "${args[@]}" offline 64000 <key 2>offline.log; then exit 1;fi
+test ! -e offline/proofs.tsv
+test ! -e offline/COMPLETE
+grep -q 'status 3' offline.log
 MODE=unknown "$scout" "${args[@]}" unresolved 64000 <key
 [[ ! -s unresolved/proofs.tsv && -f unresolved/COMPLETE ]]
 awk -F'\t' 'NF!=11 || $2!=3 || $3!=20 || $5 || $6!=64000 || $7!=1{exit 1}' unresolved/scores.tsv

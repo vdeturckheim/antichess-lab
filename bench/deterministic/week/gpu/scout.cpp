@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <numeric>
+#include <thread>
 #include <unordered_map>
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -41,16 +42,17 @@ static int number(const string& s) {
     require(parsed == s.size(), "invalid integer");
     return n;
 }
-static void waitFor(pid_t child, const string& name) {
+static int childStatus(pid_t child, const string& name) {
     require(child >= 0, "fork failed");
     int status;
     pid_t n;
     do n = waitpid(child, &status, 0); while (n < 0 && errno == EINTR);
-    if (n < 0 || !WIFEXITED(status) || WEXITSTATUS(status)) {
+    if (n < 0 || !WIFEXITED(status)) {
         throw runtime_error("request or verification failed: " + name);
     }
+    return WEXITSTATUS(status);
 }
-static void request(const string& owner, const string& dir, const string& cap,
+static int request(const string& owner, const string& dir, const string& cap,
                     const string& policy) {
     auto child = fork();
     if (!child) {
@@ -60,7 +62,7 @@ static void request(const string& owner, const string& dir, const string& cap,
         execl("./request", "./request", cap.c_str(), "0", policy.c_str(), dir.c_str(), nullptr);
         _exit(127);
     }
-    waitFor(child, owner + "/request");
+    return childStatus(child, owner + "/request");
 }
 static void verify(const string& tool, const fs::path& book,
                    const fs::path& result, const fs::path& signs) {
@@ -72,7 +74,7 @@ static void verify(const string& tool, const fs::path& book,
         execl(tool.c_str(), tool.c_str(), nullptr);
         _exit(127);
     }
-    waitFor(child, tool);
+    require(childStatus(child, tool) == 0, "verification failed: " + tool);
     ifstream a(result), b(signs);
     string left, right;
     while (getline(a, left)) {
@@ -190,21 +192,37 @@ struct Stats {
     int paths = 0, verified = 0, desired = 0, rejected = 0, requests = 0;
 };
 
-static void chunk(const string& owner, const fs::path& dir, const string& policy,
+static void chunk(const string& owner, const fs::path& base, const string& policy,
                   Job& job, Files& logs, Stats& stats, int cap,
                   const vector<size_t>& queue, size_t start, size_t end) {
-    require(fs::create_directory(dir), "scratch directory exists");
-    ofstream tasks(dir/"tasks");
-    for (size_t i = start; i < end; ++i) {
-        const auto& w = job.groups.at(queue[i]);
-        tasks << label(i-start) << '\t' << job.tasks[w.members.front()].position << '\n';
-    }
-    tasks.close();
-    require(bool(tasks), "writing request failed");
+    // The socket client reports connect/send/ack failures as 3/4/5. A
+    // disconnected server might have written only part of a reply. Give
+    // every retry a fresh path, even when a later chunk uses the same cap.
+    static const int retries = number(setting("SCOUT_RETRIES", "10"));
+    require(retries >= 0 && retries <= 10, "invalid SCOUT_RETRIES");
     auto t0 = Clock::now();
-    request(owner, dir, to_string(cap), policy);
+    fs::path dir;
+    for (int attempt = 0;; ++attempt) {
+        dir = base.string()+"."+to_string(cap)+"."+to_string(start)+"."+to_string(attempt);
+        require(fs::create_directory(dir), "scratch directory exists");
+        ofstream tasks(dir/"tasks");
+        for (size_t i = start; i < end; ++i) {
+            const auto& w = job.groups.at(queue[i]);
+            tasks << label(i-start) << '\t' << job.tasks[w.members.front()].position << '\n';
+        }
+        tasks.close();
+        require(bool(tasks), "writing request failed");
+        ++stats.requests;
+        int code = request(owner, dir, to_string(cap), policy);
+        if (!code) break;
+        require(code >= 3 && code <= 5 && attempt < retries,
+                "resident request failed (status " + to_string(code) + ")");
+        int seconds = min(60, 1 << attempt);
+        cerr << "resident request status " << code << ", retry " << attempt+1
+             << " in " << seconds << "s\n";
+        this_thread::sleep_for(chrono::seconds(seconds));
+    }
     stats.requestUs += elapsed(t0);
-    stats.requests++;
     string row, json;
     ifstream out(dir/"out"), scores(dir/"scores");
     require(getline(out, row) && getline(out, row), "missing service response");
