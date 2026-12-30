@@ -11,7 +11,7 @@ namespace {
 // Recreate only hints using the previous legal traversal. A newly filled
 // hole may contain a transposition into a later sibling, so a cursor into
 // the old stream cannot be used while writing the new stream.
-int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=0) {
+int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=0, bool replace=false) {
     if (prefix && in.peek()==EOF) return 0;
     require(depth<=512);
     auto key=identify(b);
@@ -24,7 +24,7 @@ int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=
     bool fixed=false;
     auto followMove=[&](Move m){
         // Always consume the child, even after another reply found a hole.
-        int child=recover(s,b.after(m),in,prefix,depth+1);
+        int child=recover(s,b.after(m),in,prefix,depth+1,replace);
         risk |= (child&256)!=0;
         child &= 255;
         bool reset=(b.pieces[Pawn]&bit(m.from)) || (b.side[b.turn^1]&bit(m.to));
@@ -42,12 +42,13 @@ int recover(Search &s, const Board &b, istream &in, bool prefix, unsigned depth=
             auto m=find_if(list.moves,end,[&](Move choice){return uci(choice)==text;});
             require(m!=end);
             auto [entry,inserted]=s.prescribed.emplace(key,*m);
-            require(inserted || uci(entry->second)==text);
+            if(replace)entry->second=*m;
+            else require(inserted || uci(entry->second)==text);
             followMove(*m);
             // Do not rewrite the initial pilot. Only reconsider choices
             // contributed by the previous completion pass.
             fixed=!inserted;
-        }else {quiet=254;fixed=s.prescribed.find(key)!=s.prescribed.end();}
+        }else {require(!replace);quiet=254;fixed=s.prescribed.find(key)!=s.prescribed.end();}
     } else {
         sort(list.moves,list.moves+list.count,[](Move a,Move b){return uci(a)<uci(b);});
         for(int i=0;i<list.count;++i)followMove(list.moves[i]);
@@ -109,6 +110,7 @@ void prescribe(Search &s, const string &key, State start, const char *file) {
 }
 }
 
+#ifndef PILOT_FINISH_LIBRARY
 int main(int argc, char **argv) try {
     if (argc != 5)
         throw runtime_error("usage: WDL=... finish KEY PLAN BUDGET NEW_DIRECTORY");
@@ -190,3 +192,4 @@ int main(int argc, char **argv) try {
     cerr << e.what() << '\n';
     return 1;
 }
+#endif

@@ -47,6 +47,9 @@ lib=("$out/cargo/release/libleaf_guide.a" -ldl -pthread)
 "${cc[@]}" -DDFPN_WDL -DPILOT_POLICY "$p/pilot.cpp" "${lib[@]}" -o "$out/policy-seed"
 "${cc[@]}" "$p/finish.cpp" "${lib[@]}" -o "$out/finish"
 "${cc[@]}" -DPILOT_PACKED "$p/finish.cpp" "${lib[@]}" -o "$out/finish-small"
+for tool in risk splice; do
+    "${cc[@]}" -DPILOT_PACKED "$p/$tool.cpp" "${lib[@]}" -o "$out/$tool"
+done
 
 mkdir -p "$out/black"
 "${cc[@]}" "$week/bridge/verify.cpp" -o "$out/black/verify"

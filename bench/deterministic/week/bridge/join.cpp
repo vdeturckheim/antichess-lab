@@ -249,6 +249,12 @@ struct Join {
         }
     }
     void gap(const string& k,const Position& b,string_view why){
+#ifdef JOIN_TEMPLATE
+        // Preserve only missing Black decisions. Other failures, such as a
+        // cycle or an opponent win, cannot be represented by a move slot.
+        cert::check(!quiet && b.side && why=="missing","non-repairable gap");
+        out<<"?\n";
+#endif
         ++holes;
         if(quiet)return;
         Replay prefix{{},{}};
@@ -354,6 +360,10 @@ int main(int argc,char** argv)try{
     out.close();
     cert::check(bool(out)&&bool(cout.flush()),"output");
     cerr<<"states "<<j.seen.size()<<" gaps "<<j.holes<<'\n';
+#ifdef JOIN_TEMPLATE
+    if(j.holes)filesystem::rename(dir/"partial",dir/"unfinished");
+#else
     if(j.holes)filesystem::remove(dir/"partial");
+#endif
     else filesystem::rename(dir/"partial",dir/"1.dag");
 }catch(const exception& e){cerr<<e.what()<<'\n';return 1;}
