@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* [White beats 14...Ke7](alternatives/bc6/overlap/king/) in both remaining move orders on the 7.e3 route. That leaves only **14...d6** after 11...e5 12.Na3 Qg5 13.g3 Qxe3 14.fxe3. Inside that defense [18...Ke6](alternatives/bc6/overlap/ne7/ke6/) brings one deeper position to 10/18.
+
 * The [full route after 1...Nc6](alternatives/bc6/bridge/) has exactly **two gaps** on the 2.b4, 3.Qa4 and 7.e3 plan. White beats **14 of 16** Black replies to 8.Kxd2 after adding [8...Nh6](alternatives/bc6/joint/nh6/). Both 8...b5 and 8...c5 must still be answered. The assembled partial strategy visits 10,407,111 distinct states.
 * After [8...c5](alternatives/bc6/pawn/) Black refutes 15 of 21 ninth moves, including 9.Kc1 and 9.Ke2. White can also change course earlier with [7.d3](alternatives/bc6/d3/). [Compact indexing](recovery/strike/ten-g3/pilot/memory/) reduces peak memory by 56% on a 2.37-million-state proof without a clear timing change.
 
