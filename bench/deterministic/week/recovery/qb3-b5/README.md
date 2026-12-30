@@ -11,6 +11,10 @@ The new results below supplement the original 13 verified fifth moves. The sizes
 | 5.d4 | Qxd4 | 3,637 | 46 |
 | 5.a4 | Qxd2 | 457 | 28 |
 
+## Which alternatives survive?
+
+[Seven other third moves](third/) allow a verified White win. The remaining alternatives to 3...Nb4 are unresolved. In the 4...Qxd7 plan, a [survey of 1,549 ninth moves](ninth/) contains 754 Black and 27 White wins. Only two of 617 checked trees from [a similar 2.Qc2 line](qc2/) survived the changed pawn structure. An exact match in another move order leaves three open histories under 9.c5.
+
 ## What the two open branches have in common
 
 ```text
