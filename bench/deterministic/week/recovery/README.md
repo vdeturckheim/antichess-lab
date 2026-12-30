@@ -2,6 +2,8 @@
 
 After 7.Qxe8, [7...Qxa2](pawn/qxa2/) and [7...Qxd2](pawn/kd2/) both lose for Black. The [remaining 7...Qxg2 investigation](pawn/last/) assembles these proofs at their common parent. [Pooling outstanding histories](pool/) describes the asynchronous GPU worker, its two pilots and independent replay.
 
+[Counting quiet moves](forcing/) gives separate partial strategies after [2.g4](forcing/g4/) and [2.Qb3](forcing/qb3/). The [three-piece retrograde experiment](pawn/xf8/) supplies 13 winning strategies that the bounded DFPN runs missed.
+
 **1.c4 remains open.** We recovered 23 independently checked subtrees from seven unfinished CUDA searches. Adding those subtrees to a fixed set of follow-up proofs allowed the assembler to verify 283 ancestors, up from 257. The gain includes a new copy of a known line after 2.Qa4. No new White second move was settled. The [opening count](../alternatives/) remains 15 of 22 after 1...Nc6.
 
 The [2.Qc2 collector](FINISH.md) spells out which gaps matter. After 1.c4 Nc6 2.Qc2 f5 3.Qxf5 b5, Black beats four of five White captures. After the remaining 4.Qxb5, White can beat 4...a5, ...a6, ...Rb8, ...Nb8, ...e5, ...e6 and ...h5. This leaves 14 of 21 Black moves unclassified in that test. **A single Black win would suffice** at this decision. We prioritize two routes with a single missing certificate, alongside three alternative routes. A missing certificate can represent a large search.
