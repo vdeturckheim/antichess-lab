@@ -1,6 +1,6 @@
-# One missing reply in a line after 17.g4
+# 20...Rd2 loses to 21.Bxd2
 
-**[Both h-pawn moves lose](next/)** under all three move orders. Together with [21...Nh8](nh8/), this brings the count after 21.Bxd2 to 16/18. The remaining replies are [21...Ne7](knight-ends/) and 21...Nf4. In one White strategy against the former, 24...Nd5 is the only remaining reply to 24.c5. The measurements below describe the earlier archive.
+[The combined proof](bishop/) covers **all 18 Black moves** after 21.Bxd2. It brings the number of verified White wins after 20.e4 to 22 of 24 in this line. The immediate pawn moves 20...h5 and 20...h6 require separate evidence. The earlier measurements below show how this choice became a target.
 
 After [15.e3](../), the line **15...Ka5 16.Kc3 Ne7** still has seven White moves without a Black certificate. One is 17.g4. A search that first chose 19...Ra8 left three king moves. Trying the other legal replies to 19.g5 found a smaller set of obligations.
 
@@ -11,15 +11,15 @@ After [15.e3](../), the line **15...Ka5 16.Kc3 Ne7** still has seven White moves
 | 19.g5 Ng6 | 22/23 | 20.e4 |
 | 20.e4 Rd2 | 1/2 | 21.Bxd2 |
 
-After 20...Rd2 antichess requires White to capture the rook. The rook on a2 and the bishop on c1 can both do so. **21.Rxd2 loses.** The [manifest](manifest) holds all 47 sibling wins along this route. A Black proof after 21.Bxd2 would complete this strategy for 17.g4. The six other open choices on move 17 would still require work.
+After 20...Rd2 antichess requires White to capture the rook. The rook on a2 and the bishop on c1 can both do so. **21.Rxd2 loses.** The [manifest](manifest) holds all 47 sibling wins along this route. The bishop capture defeats this particular Black strategy for 17.g4. Other defenses remain possible.
 
-The remaining challenge begins here.
+Black faces this position after 21.Bxd2.
 
 ```text
 2r5/p1p3pp/6n1/4p1P1/1KP1P3/P7/R2B1P1P/6NR b - - 0 21
 ```
 
-The exact opening history in [root](root) followed by `g3g4a5b4c3b4h8d8g4g5e7g6e3e4d8d2c1d2` reaches it. **21...Nf4** forces **22.Bxf4 exf4**, which leaves White 21 legal moves. **21...Ne7** changes the problem by keeping the knight. Neither move has a verified parent outcome here.
+The exact opening history in [root](root) followed by `g3g4a5b4c3b4h8d8g4g5e7g6e3e4d8d2c1d2` reaches it. **21...Nf4** forces **22.Bxf4 exf4**, which leaves White 21 legal moves. White wins with [23.Kc5](nf4-study/). Against **21...Ne7** the solution is [22.g6](knight-ends/). The [earlier h-pawn](next/) and [21...Nh8](nh8/) proofs cover three more moves.
 
 ## Other choices on move 17
 
