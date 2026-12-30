@@ -1,0 +1,17 @@
+run	round	engine	method	seconds	peak_KiB
+1	1	mail	base	17.63	710016
+1	1	mail	packed	15.04	220160
+1	1	bits	base	15.54	552000
+1	1	bits	packed	7.12	220160
+1	2	mail	packed	14.99	217600
+1	2	mail	base	20.71	708992
+1	2	bits	packed	7.41	217600
+1	2	bits	base	15.49	552256
+2	1	mail	base	17.88	705984
+2	1	mail	packed	15.22	217600
+2	1	bits	base	14.91	551104
+2	1	bits	packed	7.41	220160
+2	2	mail	packed	14.04	220160
+2	2	mail	base	20.35	709056
+2	2	bits	packed	7.17	217600
+2	2	bits	base	15.34	552192
