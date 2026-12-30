@@ -6,7 +6,7 @@ p=$(cd "$(dirname "$0")" && pwd)
 status=0
 if [[ $# == 3 && $2 == --status ]];then status=1;set -- "$1" "$3" black cpu 256 x;fi
 if (($#<6 || $#>7));then
-    echo "usage: cluster.sh HOSTS NEW_NAME white|black cpu|cuda|both|parallel SLOTS xUCI... [TARGETS]" >&2
+    echo "usage: cluster.sh HOSTS NEW_NAME white|black cpu|cuda|both|parallel|recover SLOTS xUCI... [TARGETS]" >&2
     exit 2
 fi
 name=$2
@@ -15,9 +15,10 @@ mode=$4
 budget=$5
 key=$6
 threads=${CPU_THREADS:-8}
-[[ $name =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$ && $target =~ ^(white|black)$ && $mode =~ ^(cpu|cuda|both|parallel)$ ]]
+[[ $name =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$ && $target =~ ^(white|black)$ && $mode =~ ^(cpu|cuda|both|parallel|recover)$ ]]
 [[ $budget =~ ^[1-9][0-9]{2,8}$ && $threads =~ ^([1-9]|10)$ && $key =~ ^x[a-h1-8kqnr]*$ ]]
 ((budget>=256 && budget<=110000000))
+if [[ $mode == recover ]];then ((budget<=64000000));fi
 n=0
 while read -r host bin state owner extra || [[ -n $host ]];do
     [[ -n $host && $host != \#* ]] || continue
@@ -55,12 +56,22 @@ copy(){
     [[ $digest =~ ^[a-f0-9]{64}$ ]]
     conn "$1" "cat $src" |save "$3" "$4" "$digest"
 }
+if [[ ${7:-} == @* ]];then
+    source_name=${7#@}
+    [[ $source_name =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$ && $source_name != "$name" ]]
+    old=${states[0]}/$source_name
+    conn 0 "cd $old && test -s COMPLETE && test -s frontier && grep -q '  frontier$' COMPLETE && sha256sum --quiet -c COMPLETE"
+    previous=$(conn 0 "sha256sum $old/frontier"|cut -d' ' -f1)
+    [[ $previous =~ ^[a-f0-9]{64}$ ]]
+    conn 0 "cat $old/frontier" |save 0 supplied "$previous"
+else
 input=/dev/null
 if (($#==7));then [[ -s $7 ]];input=$7;fi
 if command -v sha256sum >/dev/null;then hash=(sha256sum);else hash=(shasum -a 256);fi
 digest=$("${hash[@]}" <"$input"|cut -d' ' -f1)
 [[ $digest =~ ^[a-f0-9]{64}$ ]]
 save 0 supplied "$digest" <"$input"
+fi
 run 0 plan
 worker(){
     local i=$1
@@ -68,6 +79,7 @@ worker(){
     run "$i" work
     copy "$i" bundle.zst 0 "in.$i"
     copy "$i" metrics 0 "m.$i"
+    if [[ $mode == recover ]];then copy "$i" cuts.zst 0 "parts.$i";fi
 }
 ids=()
 for ((i=0;i<n;i++));do

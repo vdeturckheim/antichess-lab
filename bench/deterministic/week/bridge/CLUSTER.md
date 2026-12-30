@@ -12,7 +12,7 @@ This asks for a Black strategy after 1.c4 Nc6. White chooses the next move. All 
 
 ## Setup
 
-Build once on each Linux worker in a fresh output directory. See the [weekly build](../README.md) for dependencies. The CPU path requires Bash, GNU coreutils, util-linux, a C++23 compiler, SQLite and zstd development files, gzip, zstd and SSH. CUDA modes require the [resident service](../../experiments/device/README.md) with its request binary in the owner directory and a 1.8-billion-slot arena. The command connects to existing services and does not start or stop them.
+Build once on each Linux worker in a fresh output directory. See the [weekly build](../README.md) for dependencies. The CPU path requires Bash, GNU coreutils, util-linux, a C++23 compiler, SQLite and zstd development files, gzip, zstd and SSH. The cuda, both and parallel modes require the [resident service](../../experiments/device/README.md) with its request binary in the owner directory and a 1.8-billion-slot arena. The command connects to existing services and does not start or stop them.
 
 ```sh
 p=bench/deterministic/week
@@ -28,6 +28,20 @@ worker-b project/build/cluster-bin project/build/runs project/build/server
 ```
 
 Worker zero keeps a SQLite library and assembles the result. All runs keep their inputs, signed proofs and timing records. Protect this private state. A single SSH alias per server and noninteractive SSH authentication are sufficient. No worker needs to SSH into another worker. The controller can be a Mac.
+
+## Continue incomplete CUDA searches
+
+The [recovery experiment](../recovery/) adds a standalone CUDA executable. Build it on every worker with `bash bench/deterministic/week/recovery/build.sh "$PWD/build/cluster-bin"`. It can run without the resident service. Use a new run name for each new set of targets. In recover mode, give disjoint histories with no ancestor and descendant in the same set. The limit is 64 million slots per job and 8,192 jobs per worker. For example, with four workers and a running service for the second command, run
+
+```sh
+p=bench/deterministic/week/recovery
+q=xc2c4b8c6d1c2f7f5c2f5b7b5f5b5
+gzip -dc "$p/data/scoop9/keys.gz" >targets
+./proof --run first --engine recover --slots 5600000 --targets targets black "$q"
+./proof --run second --from first --threads 5 --slots 1260000 black "$q"
+```
+
+The first command saves complete root certificates and independently checked descendant strategies. Worker zero builds a frontier of full histories. It includes solved exits to support later composition, with search skipped on replayable cache hits. Rejected or oversized exports return the original job, which takes priority over any descendants. `--from` verifies the previous run’s checksums before using the frontier. The two commands can also use different budgets or a CPU-only continuation.
 
 ## What the tool does
 
@@ -94,7 +108,7 @@ bash "$p/utilization.sh" "$p/repeat" repeat | cmp - "$p/repeat/summary.csv"
 
 ## What would improve this experiment
 
-Search quality still limits the opening result. The [CUDA proof exporter](../../../../src/gpu.cu#L848-L855) emits no strategy for an unfinished batch root. One experiment worth measuring is how many fully solved descendants could be recovered from those requests and replayed on the original history. The [GPU retry study](../../experiments/device/README.md) found no checked roots in 663 attempts across four policies. The next trial should count how many critical parents those descendants close.
+Search quality still limits the opening result. [Recovering strategies from incomplete CUDA trees](../recovery/) supplied 26 extra verified ancestors on one workload and left every opening target open. The standalone kernel runs one block per position. Broader scheduling and the cost of rechecking recovered results both need measurement.
 
 The controller moves task lists and compressed proof streams over SSH. It does not maintain a transposition table across GPUs or issue RDMA reads during search. Each machine has its own memory. The peak AI figure on [NVIDIA’s DGX Spark specification](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) describes FP4 calculations. It does not predict the rate of irregular tree traversal, move generation, or independent replay.
 

@@ -10,6 +10,7 @@ The [Antichess Solution Explorer](https://antichess.onrender.com/#pgn=c4) lists 
 - [2.d4](d4/) shares a deeper strategy across three move orders. The [d5 benchmark](d5/) tests reusing unfinished search work after irreversible moves.
 - [2.g4](../bridge/) includes a compact proof covering every response to 8...Kc6 in the tested 8.f3 line.
 - [2.Qa4](qa4/) shows how the destination of a rook changes which promotion wins. The [Rc8 follow-up](rc8/) proves a bishop promotion works against all twelve replies.
+- [2.Qc2](../recovery/FINISH.md) has five candidate routes. A single Black win after 4...d6 5.Qxc6 or after 4...Nb4 5.Qxd7 Nxa2 6.Rxa2 would finish that second move.
 
 Only a proof spanning a whole second move can change the 15/22 count.
 

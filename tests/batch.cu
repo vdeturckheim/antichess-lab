@@ -165,6 +165,7 @@ __global__ void consume(const Board *input, State *states, Node *tree,
   }
 }
 } // namespace anti
+#ifndef ANTICHESS_BATCH_LIBRARY
 #ifdef FRONTIER_SERVICE
 int runFrontier(unsigned nodes, const std::string &policy, std::istream &batchInput,
                 std::ostream &batchOutput) {
@@ -608,3 +609,5 @@ int main(int argc, char **argv) {
 #ifdef FRONTIER_SERVICE
 #include "service.hpp"
 #endif
+
+#endif // ANTICHESS_BATCH_LIBRARY

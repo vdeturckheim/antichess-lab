@@ -15,10 +15,11 @@ Usage
   ./proof [--hosts FILE] --status NAME
 Options
   --hosts FILE     Private worker configuration
-  --engine MODE    cpu, cuda, both (sequential) or parallel (default)
+  --engine MODE    cpu, cuda, both (sequential) parallel (default) or recover
   --slots N        Search slots per job (default 4100000)
   --threads N      CPU processes per worker (default 8)
   --run NAME       Choose a checkpoint name or resume an identical run
+  --from NAME      Continue the saved frontier from a recover run
   --targets FILE   Search the listed full histories under this root
 
 Use coordinate moves from the initial board, including promotion suffixes.
@@ -36,7 +37,8 @@ while (($#));do
         --slots) slots=$2 ;;
         --threads) export CPU_THREADS=$2 ;;
         --run) name=$2 ;;
-        --targets) tasks=$2 ;;
+        --targets) [[ -z $tasks ]]; tasks=$2 ;;
+        --from) [[ -z $tasks ]]; tasks=@$2 ;;
         *) break ;;
     esac
     shift 2

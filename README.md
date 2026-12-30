@@ -29,6 +29,8 @@ Use the [cluster command](bench/deterministic/week/bridge/CLUSTER.md) to distrib
 ./proof --status knight
 ```
 
+[Recover and resume unfinished CUDA searches](bench/deterministic/week/recovery/) with `--engine recover` and `--from`. The [2.Qc2 report](bench/deterministic/week/recovery/FINISH.md) shows exactly which continuations are missing.
+
 The [compact endgame study](bench/deterministic/week/bridge/) verifies a complete 8.f3 strategy under 1.c4 Nc6 2.g4. The opening remains unresolved.
 
 The [deterministic solver](bench/deterministic/) accepts complete legal move histories, reuses checked strategies and can ask Fairy-Stockfish for move ordering. [Measured runs](bench/deterministic/RESULTS.md) compare all 20 first moves and 219 positions under 1.c4. See also the [four-worker scheduling experiments](bench/cluster/critical/OPTIMIZATION.md).

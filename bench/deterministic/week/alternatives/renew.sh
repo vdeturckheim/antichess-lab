@@ -20,6 +20,11 @@ case $rank in
     2) moves=(d1a4 b2b4);;
     3) moves=(d1c2 d2d4);;
 esac
+if [[ -n ${TRACK_FILE:-} ]];then
+    mapfile -t moves <"$TRACK_FILE"
+    ((${#moves[@]}))
+    printf 'xc2c4b8c6%s\n' "${moves[@]}" |"$w/check" --positions >/dev/null
+fi
 headroom(){
     local ram disk
     ram=$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)
@@ -40,11 +45,49 @@ publish(){
     mv -T "$key.tmp" verdict.gz
     cat "$1.signs"
 }
+# Retain all checked trees but only change the active strategy when a
+# refinement fits the current outstanding work budget.
+refine(){
+    local original=$use option prior best count
+    prior=$(wc -l <"$original/gaps")
+    best=$prior
+    # Try the complete proposal first. Fall back to short, supported
+    # cuts and then pure book reuse if the full proposal increases work.
+    local -a options
+    case ${RECOVERY_POLICY:-bounded} in
+        raw) options=(full);;
+        short) options=(rebuilt reused);;
+        bounded) options=(full rebuilt reused);;
+        *) echo 'Invalid recovery policy' >&2;return 2;;
+    esac
+    for option in "${options[@]}";do
+        cp "$original/graph" "$run/next-graph"
+        if [[ $option != reused ]];then
+            awk -v full="$option" 'FILENAME==ARGV[1]{
+                    if(FNR>1&&!$8&&(full=="full"||($6>0&&$7<=4))) ok[$1]=1;next
+                }
+                {for(k in ok)if(index($1,k)==1){print $1;break}}' \
+                "$run/cut"/{run.tsv,proved,gaps} |"$w/join" --safe |
+                awk 'length($1)<=204&&++n<=16000{print $1,0}' >>"$run/next-graph"
+            if cmp -s "$original/graph" "$run/next-graph";then continue;fi
+        fi
+        PRIOR_GRAPH=$run/next-graph "$w/repair" "$db" "$key" "$mode" 0 1 16 "$deadline" "$run/$option"
+        ingest "$run/$option/internal.tsv"
+        count=$(wc -l <"$run/$option/gaps")
+        if [[ -s $run/$option/win.tsv || ${RECOVERY_POLICY:-bounded} == raw ]] || (( count<=best && $(wc -l <"$run/$option/graph")<=260000 ));then
+            use=$run/$option
+            best=$count
+            if [[ -s $use/win.tsv ]] || ((best<prior));then break;fi
+        fi
+    done
+    printf '%s\t%s\t%s\n' "$prior" "$(wc -l <"$use/gaps")" "${use##*/}" >"$run/choice"
+}
 attempt(){
     local key=xc2c4b8c6$1
     mkdir -p "$base/$key"
     cd "$base/$key"
     local db=$PWD/cache.db
+    if [[ ${SHARED_BOOK:-0} == 1 ]];then db=$base/checked.db;fi
     local wave mode cap profile cpu_limit run use s last
     local -a budgets=(8200000 18000000 33000000 58000000)
     local -a profiles=(16 14 13 16)
@@ -93,6 +136,23 @@ attempt(){
             fi
         fi
     fi
+    # Opt-in bounded CUDA pass on disjoint missing subtrees. Results
+    # re-enter the ordinary checked book. The graph is only a proposal.
+    if [[ ${RECOVER:-0} == 1 && ${USE_GPU:-1} == 1 && -s $use/gaps && ! -s $use/win.tsv ]] &&
+       ((wave%3==1 && $(date +%s)<deadline-30)) && headroom;then
+        "$w/join" --safe <"$use/gaps" |awk 'length($1)<=181&&++n<=64' >"$run/probe"
+        if [[ -s $run/probe ]];then
+            if "$w/cut" 512000 4 "$mode" 32768 "$run/cut" <"$run/probe" >"$run/recovered";then
+                ingest "$run/cut/roots"
+                ingest "$run/cut/proved"
+                if [[ -s $run/cut/proved || -s $run/cut/roots ]];then
+                    refine
+                fi
+            else
+                touch "$run/CUT_FAILED"
+            fi
+        fi
+    fi
     if [[ -s $use/win.tsv ]];then
         publish "$use/win.tsv"
     elif [[ $(wc -l <"$use/graph") -le 260000 ]] && awk '$3==0{exit 1}' "$run/cpu/report";then
@@ -105,7 +165,7 @@ attempt(){
     awk -v n="$wave" -v when="$(date +%s)" 'BEGIN{OFS="\t"}
         FILENAME==ARGV[1]{steps=$3;next}{$3=steps;print when,n,$0}' "$run/cpu/report" <(cat "$use/report") >>timeline
     tail -1 timeline
-    for s in "$run"/{cpu,after}/{graph,internal.tsv} "$run"/gpu/proofs.tsv "$run/retired";do
+    for s in "$run"/{cpu,after}/{graph,internal.tsv} "$run"/gpu/proofs.tsv "$run/retired" "$run"/cut/{gaps,proved,roots} "$run"/{full,rebuilt,reused}/{graph,internal.tsv} "$run/next-graph";do
         if [[ -s $s ]];then zstd -q -T1 -2 --rm "$s";fi
     done
     last=${run##*.}
