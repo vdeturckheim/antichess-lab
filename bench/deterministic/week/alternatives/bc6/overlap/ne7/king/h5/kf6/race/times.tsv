@@ -1,0 +1,9 @@
+trial	budget	guide_steps	choices	wall_s	user_s	max_rss_kib	status
+Kf6-resume	34500000	34500001	14078389	157.76	145.04	4985088	budget
+extract-five	-	-	7298198	22.49	21.89	2137600	candidates
+array-five	-	-	7298198	16.83	16.45	1271168	accepted
+bits-five	-	-	7298198	49.32	48.55	1759488	accepted
+move41-fresh	19800000	12329487	2365909	77.09	74.45	1606272	accepted
+move41-stop	8200000	8200001	1493355	50.32	49.46	978240	budget
+move41-resume	13000000	6691268	2365919	23.27	21.74	990272	accepted
+public-replay	-	-	7298996	101.00	99.71	1760192	accepted
