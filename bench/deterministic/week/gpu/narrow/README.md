@@ -1,6 +1,6 @@
 # Black beats 9.Na3 by changing the ninth move
 
-After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, Black now has independently checked wins against **19 of 21** White moves. Only **9.Kc3** and **9.Ne2** remain open at this position. A Black win here would eliminate this particular White strategy. There are alternatives on earlier moves.
+After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, this stage established independently checked Black wins against **19 of 21** White moves. The [follow-up proof against 9.Ne2](exchange/be6/) brings that to **20 of 21**, leaving only **9.Kc3**. A Black win here would eliminate this particular White strategy. There are alternatives on earlier moves.
 
 The [earlier attempt](../../alternatives/bc6/pawn/qc7/) had covered 21 of 22 responses to 9.Na3 Qc7. Instead, **9.Na3 e5** wins. The first batch settled 21 of 22 replies to ...e5. In the second batch **10.Kc3 Qh4** [completed the strategy](rank0/child.sign). This does not establish the outcome after 9.Na3 Qc7 10.Kc3, a position also reachable after 9.Kc3 Qc7 10.Na3.
 

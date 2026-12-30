@@ -12,7 +12,7 @@ and **9.Ke2** lose to **9...b5 10.cxb5 Ba6 11.bxa6 c4**. The first line
 continues 12.Bxc4 Qa8 13.Bxf7 Qxg2. Its full strategy has 127,827
 distinct states and a longest branch of 172 plies.
 
-**Follow-up.** [9...Qc7](qc7/) refutes 9.Kd1, 9.Kd3 and 9.Ke1. That leaves 9.Na3, 9.Kc3 and 9.Ne2 open after 8...c5. The counts below describe the first study.
+**Follow-up.** [9...Qc7](qc7/) refutes 9.Kd1, 9.Kd3 and 9.Ke1. [9...e5 beats 9.Na3](../../../gpu/narrow/) and [9...Qc7 beats 9.Ne2](../../../gpu/narrow/exchange/be6/). Only 9.Kc3 remains after 8...c5. The counts below describe the first study.
 
 ## A tempting pawn push loses
 

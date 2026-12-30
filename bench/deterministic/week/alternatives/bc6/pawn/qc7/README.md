@@ -1,6 +1,6 @@
 # One queen move beats three king moves
 
-After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, this experiment established Black wins against **18 of 21** White moves. The [subsequent 9...e5 proof](../../../../gpu/narrow/) raises that total to 19. This extends the [previous 15 wins](../). The common reply **9...Qc7** refutes three more choices. In particular, [the earlier 9.Kd3 b5 investigation](../kd3/) left deep unresolved promotions. Black can avoid that problem entirely.
+After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, this experiment established Black wins against **18 of 21** White moves. The [subsequent 9...e5 proof](../../../../gpu/narrow/) raises that total to 19. The [completed 9.Ne2 Qc7 proof](../../../../gpu/narrow/exchange/be6/) brings the count to 20 and resolves 10.f4 below. This extends the [previous 15 wins](../). The common reply **9...Qc7** refutes three more choices. In particular, [the earlier 9.Kd3 b5 investigation](../kd3/) left deep unresolved promotions. Black can avoid that problem entirely.
 
 | White choice | Black's verified wins against the legal tenth moves after 9...Qc7 | Outstanding responses |
 |---|---:|---|

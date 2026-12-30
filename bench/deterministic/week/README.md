@@ -6,11 +6,9 @@
 
 * [Individual cold searches at every White second move](calibration-comparison/deep/extension/responses/) still favor **2.b4** after 1...Nc6 and **2.Nc3** after 1...c6. The control scores overlap. In the 1...c6 line White [wins against 11...fxe6](calibration-comparison/deep/extension/c6/fxe6/). The [11...dxe6 alternative](calibration-comparison/deep/extension/c6/dxe6/) remains open.
 
-* In one [9.Ne2 Qc7 10.f4 continuation](gpu/narrow/exchange/), 15.Nd4 is the only unresolved White move and 16.Ke2 is the only unresolved answer to the forced capture. In the 8...b5 variation, [29...Kf7](alternatives/bc6/overlap/ne7/king/h5/kf6/hold/) brings the 29.Ne2 plan to six verified wins in eight replies.
+* [9.Ne2 loses to 9...Qc7](gpu/narrow/exchange/be6/). A second worker rebuilt all **20/21** Black wins in 9.86 seconds after **8...c5**. Only **9.Kc3** remains. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7. In the 8...b5 variation, [29...Kf7](alternatives/bc6/overlap/ne7/king/h5/kf6/hold/) brings the 29.Ne2 plan to six verified wins in eight replies.
 
 * In the 2.d4 line, [Black wins against 9.f4](recovery/nd4/advance/joint/rook/re8/) in both capture orders. A rook move repairs the clock failure in an 86,653,375-state subproof. The complete strategy from 9.f4 covers 86,662,977 states and leaves 9.Nf3, 9.g3 and 9.h3 at that earlier decision. The 2.d4 strategy now has 54 unresolved histories on 24 full FENs.
-
-* After **8...c5**, [9...e5 refutes 9.Na3](gpu/narrow/), raising the verified Black count to **19/21**. Only **9.Kc3** and **9.Ne2** remain. The [earlier ...Qc7 experiment](alternatives/bc6/pawn/qc7/) still matters in both. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7.
 
 * The [96 million slot comparison](calibration-comparison/deep/extension/) again ranks **1...c6** as the toughest of four defenses and favors investigating **2.b4** after 1...Nc6. In the 14...d6 branch, [White beats 14 of 15 moves after 16.Bxc4](alternatives/bc6/overlap/nh6/). Only 16...Ne7 remains at that position. Both earlier gaps at move eight remain open.
 

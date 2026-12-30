@@ -1,5 +1,7 @@
 # A rook move leaves White one candidate on move 15
 
+**Later result.** [17...Be6 completes the entire 9.Ne2 strategy](be6/). This report describes the earlier incomplete stage.
+
 This is a candidate Black route after [9.Ne2 Qc7 10.f4](../../../alternatives/bc6/pawn/qc7/). Black wins against 11.Nxf4. The question here is whether Black can also beat **11.exf4**. We investigated
 
 > 1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2
