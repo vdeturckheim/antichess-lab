@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the **1...c6** branch, [two rook offers after 27...Rg8](calibration-comparison/deep/extension/c6/bc8/follow/rooks/) remain possible. One shared continuation shrank by 61%. For a fixed position the three-piece pilot strategy and its two checks took 15.36 s, versus 114.50 s with a four-piece stop. These are individual trials with different search limits.
+
 * After **9...Bh3 10.Rxh3 Qc8**, [Black wins against 30 of 32 White moves](armsprint/bh3/). The proposed strategy leaves positions after 13.Nxh3 and 15.Nb5 unresolved. Only 15...Rd8 and 15...Kd7 survive the current White refutations.
 
 * [Six new priority positions](routes/advance/) ran on four workers after 224 supporting trees passed replay. All four GPUs completed checked search batches, including three that had stopped receiving weekly assignments. The first CPU passes closed none of the six positions.
