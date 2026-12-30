@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [Two routes against 3.f4](armsprint/f4/) reach the same position after 5...e6. Black wins against 18 of 21 replies. In a later branch, [16.Ng5 is the sole White win in two positions](armsprint/f4/qd5/ng5/). Both Black moves lose despite beating all 19 other replies. The count at move three is still 13 of 22.
+
 * [Two fourth moves now have Black wins](armsprint/revisit/), 3.Na3 e6 4.f4 and 3.b4 e6 4.f4. A new scheduling rule sent one previously untried wide-group child to Black repair on each machine. All four live assignments matched the test predictions.
 
 * [The shared 13.g4 line](routes/shallow/h3/gpawn/f3/rook/) reaches 17 of 18 White replies after ...e5 with d4 still open. Two other studies test [knight promotions under 3.g4](armsprint/g4-today/) and [three replies to 9.Rxh2 under 3.a4](armsprint/nh6/today/). The opening counts have not changed.
