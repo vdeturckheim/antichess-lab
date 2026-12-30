@@ -1,0 +1,13 @@
+trial	order	stage	seconds	peak_kib	exit
+0	B	array	3.16	621184	0
+0	B	bits	1.12	317952	0
+0	B	paired	4.287821	621184	0
+1	A	array	3.33	620928	0
+1	A	bits	32.69	852992	0
+1	A	paired	36.040165	852992	0
+2	A	array	3.30	622464	0
+2	A	bits	30.66	852480	0
+2	A	paired	33.976462	852480	0
+3	B	array	3.11	623104	0
+3	B	bits	1.02	319104	0
+3	B	paired	4.142403	623104	0

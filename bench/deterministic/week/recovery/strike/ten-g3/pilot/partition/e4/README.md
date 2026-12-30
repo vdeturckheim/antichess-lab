@@ -1,5 +1,7 @@
 # Seven answers after 28...Kg6 29.e4
 
+The [31.Kc7 follow-up](kc7/) checks eight of nine replies inside 29...g4.
+
 In the [28.Rxh3 endgame](../../../../../../alternatives/bc6/overlap/ne7/king/h5/), White has a checked strategy against **all seven king moves** after **28...Kg6 29.e4**. The eighth reply, **29...g4**, remains outside these certificates. This is a candidate White strategy for this particular variation.
 
 The [full histories](result.tsv) include White's promotion to a king. In antichess a rook may capture a king. Moving the black king onto the h-file leaves White a compulsory capture here.

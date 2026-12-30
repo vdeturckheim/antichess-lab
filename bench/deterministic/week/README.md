@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* White wins against [28...Kg7 with 29.Kc7](alternatives/bc6/overlap/ne7/king/h5/kg7/). After **28...Kg6 29.e4 g4 30.Ne2 gxh3 31.Kc7** White beats [eight of nine moves](recovery/strike/ten-g3/pilot/partition/e4/kc7/). Only **31...h2** remains at that position. Black's [answer to 18.Bc8](recovery/strike/ten-g3/pilot/partition/nh3/bc8/) brings **17...Kd8 to 11/15** in the other branch.
+* [Faster verification](bridge/forward/) cuts the time for two independent CPU checks by a factor of 2.09 to 8.31 on four assembled proofs. The new [shared safety checker](alternatives/bc6/joint/safety/bundle/) tests several histories with one policy. In the **1...c6** line, [32.h5 is uniquely non-losing](calibration-comparison/deep/extension/c6/bc8/follow/king/forest/) for nine king locations reached in 65 ways. This safety result leaves the outcome open.
+
 * [16.Nh3 Rxh3 17.gxh3 Kd8](recovery/strike/ten-g3/pilot/partition/nh3/) gives Black **10 wins against 15 White moves**. In the separate [28...Kg6 29.e4 line](recovery/strike/ten-g3/pilot/partition/e4/) White has verified answers to all seven king moves. **29...g4** remains open.
 
 * In the **9.Kc3 Qc7 10.Kb4** line, [16.Na3 loses](recovery/strike/ten-g3/pilot/partition/na3/). **16.Nh3 is the last of 19** White moves outside the verified Black strategies after 15...Rh5. In a different branch White's win against [28...Kg8](alternatives/bc6/overlap/ne7/king/h5/kg8/) raises coverage to **7 of 10** replies to 28.Rxh3. White also beats [two replies after 28...Kg7 29.Kc7](recovery/strike/ten-g3/pilot/partition/kc7/). Neither count settles the earlier decision.

@@ -1,5 +1,7 @@
 # The remaining 16.Nh3 line
 
+The [18.Bc8 follow-up](bc8/) raises the total to **11 of 15**.
+
 After [15...Rh5](../na3/), **16.Nh3 Rxh3 17.gxh3** reaches another Black choice. We tested **17...Kd8**. Black wins against **10 of 15** White replies in this archive. [18.Nc3, 18.Na3, 18.Bc8, 18.Be2 and 18.Bf1](open) remain outside the set. Other Black choices on move 17 have separate obligations.
 
 Eight [small trees](trees) came from a CUDA scout using the counter128 policy and budgets 127000, 766000 and 2560000. A direct CPU search with three-piece exits proved [18.Bb5](bb5.sign) in 103,861 states using profile 13, scale 6, 11.8 million slots, 10.5 million completion steps and five-piece pruning.
