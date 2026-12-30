@@ -5,6 +5,8 @@
 ## What changed at the latest checkpoint
 
 * **The count remains 15 of 22 after 1...Nc6.** In a [matched test against 1.e3](alternatives/control/) Black won against a larger share of White second moves in a known White win. The count measures completed work and does not predict the outcome.
+* White beats **18 of 22 Black replies** after [2.g4](recovery/g4-revisit/). The four still open are ...b5, ...d5, ...f5 and ...Nb8. After [2.b4 Nxb4](recovery/b4-revisit/), Black beats 10 of 22 White third moves. Neither test settles a White second move.
+* [Interrupted strategy completion](recovery/strike/ten-g3/pilot/RESUME.md) now saves legal moves and can resume around missing endgames. Only full replay can promote a proposal to a result.
 * After 3.Qxb5 Nb4 4.Qxd7, [4...Kxd7](recovery/qb3-b5/king/) gives a second plan with **17 of 19** fifth moves verified. A 382,616-state strategy covers 5.Na3 under both move orders. [5.a4](recovery/qb3-b5/promotions/) and [5.Nc3](recovery/qb3-b5/sixth/) are still open on this plan. Both plans must be assessed separately.
 * In a different branch after 2.Qa4 d5, [15.Nb5 rules out 14...Ng4](recovery/qa4-pawns/other/be8/). The check combines ten White wins with a 55,128,904-state strategy for avoiding defeat after 19.Be8.
 * The [shared 3.Qxb5 position](recovery/next16/) connects 2.Qb3 and 2.Qa4. In the [4...Qxd7 strategy](recovery/qb3-b5/), 17 of 19 White fifth moves are covered. Only 5.Na3 and 5.Nc3 remain open. [Native CPU screening](recovery/qb3-b5/race/) verified four newly closed parents in a median 6.36 s versus 53.62 s for the baseline, but neither CPU nor CUDA completed any of four deeper targets.
