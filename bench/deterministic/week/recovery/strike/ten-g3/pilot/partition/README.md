@@ -2,6 +2,8 @@
 
 **Black wins against 9.Ne2** on the [8...c5 line](../../../../../gpu/narrow/exchange/be6/). We reproduced the result three ways. The smallest proof here uses **122,988 states**, down **63.4%** from 336,367. The split strategy is larger. Its advantage is that we can retry a hard branch without starting over. This was useful in [a new refutation of 16.Nc3 after 9.Kc3](nc3/) and in [three White wins after 1...c6](white/). None of these results settles 1.c4.
 
+Two further tests use the same split. The [16.Bb5 audit](bb5/) now accounts for 17 of 19 White choices after 15...Rh5. The [31...h2 replay](h2/) checks every promotion, including promotion to king. Both use complete opening histories.
+
 ## From a proposal to a proof
 
 The [pilot](../) found a plan for Black after **9.Ne2 Qc7 10.f4 Qxf4 11.exf4 e5 12.fxe5 Bd6 13.exd6 Ne7 14.dxe7 Kxe7 15.Nd4 cxd4 16.Ke2 d5 17.cxd5**. The 6,255 paths in [the plan](seed.zst) include proposed five-piece exits. Attempts to finish the entire strategy had already used 58.3 million steps and another 87.7 million on resumption without closing it.
