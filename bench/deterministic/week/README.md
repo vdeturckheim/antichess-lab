@@ -6,7 +6,7 @@
 
 * In the 2.d4 line, [Black wins against 9.f4](recovery/nd4/advance/joint/rook/re8/) in both capture orders. A rook move repairs the clock failure in an 86,653,375-state subproof. The complete strategy from 9.f4 covers 86,662,977 states and leaves 9.Nf3, 9.g3 and 9.h3 at that earlier decision. The 2.d4 strategy now has 54 unresolved histories on 24 full FENs.
 
-* After **8...c5**, [9...Qc7 beats three more king moves](alternatives/bc6/pawn/qc7/), raising the verified Black count to **18/21**. Only 9.Na3, 9.Kc3 and 9.Ne2 remain. Two of their four outstanding responses to ...Qc7 transpose. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7.
+* After **8...c5**, [9...e5 refutes 9.Na3](gpu/narrow/), raising the verified Black count to **19/21**. Only **9.Kc3** and **9.Ne2** remain. The [earlier ...Qc7 experiment](alternatives/bc6/pawn/qc7/) still matters in both. [White beats 15/17 after 9.Kc3](alternatives/bc6/pawn/kc3/), leaving 9...b5 and 9...Qc7.
 
 * The [96 million slot comparison](calibration-comparison/deep/extension/) again ranks **1...c6** as the toughest of four defenses and favors investigating **2.b4** after 1...Nc6. In the 14...d6 branch, [White beats 14 of 15 moves after 16.Bxc4](alternatives/bc6/overlap/nh6/). Only 16...Ne7 remains at that position. Both earlier gaps at move eight remain open.
 

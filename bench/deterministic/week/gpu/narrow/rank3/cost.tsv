@@ -1,0 +1,5 @@
+trial	key	elapsed_s	peak_KiB	exit	verified	frontier_rows	direct_s	direct_peak_KiB	direct_exit	direct_sign
+testRoll	xc2c4b8c6b2b4c6b4d1a4b4a2a4a7a8a7a1a2a7a2c1b2a2b2e2e3b2d2e1d2c7c5d2e2	27.52	17920	0	1	0	10.75	2560	0	0
+roll1	xc2c4b8c6d2d4c6d4d1d4g7g5c1g5a7a6d4d7e8d7g5e7g8e7e1d2e7d5c4d5f8d6g1f3d6h2f3h2d8h4d5d6h4f2d6c7	-	-	-	0	1	0.96	2560	0	0
+roll2	xc2c4b8c6b2b4c6b4d1a4b4a2a4a7a8a7a1a2a7a2c1b2a2b2e2e3b2d2e1d2c7c5d2c3d8c7c3b4c7h2h1h2c5b4h2h7h8h7c4c5b7b6c5b6c8a6f1a6h7h5a6b5	166.16	12800	0	0	25	1.62	2560	0	0
+roll3	xc2c4b8c6b2b4c6b4d1a4b4a2a4a7a8a7a1a2a7a2c1b2a2b2e2e3b2d2e1d2c7c5d2c3d8c7c3b4	187.96	10240	0	0	4	0.30	2560	0	0

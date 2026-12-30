@@ -1,6 +1,6 @@
 # One queen move beats three king moves
 
-After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, Black wins against **18 of 21** White moves. This extends the [previous 15 wins](../). The common reply **9...Qc7** refutes three more choices. In particular, [the earlier 9.Kd3 b5 investigation](../kd3/) left deep unresolved promotions. Black can avoid that problem entirely.
+After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rxd2 8.Kxd2 c5**, this experiment established Black wins against **18 of 21** White moves. The [subsequent 9...e5 proof](../../../../gpu/narrow/) raises that total to 19. This extends the [previous 15 wins](../). The common reply **9...Qc7** refutes three more choices. In particular, [the earlier 9.Kd3 b5 investigation](../kd3/) left deep unresolved promotions. Black can avoid that problem entirely.
 
 | White choice | Black's verified wins against the legal tenth moves after 9...Qc7 | Outstanding responses |
 |---|---:|---|
@@ -11,7 +11,7 @@ After **1.c4 Nc6 2.b4 Nxb4 3.Qa4 Nxa2 4.Qxa7 Rxa7 5.Rxa2 Rxa2 6.Bb2 Rxb2 7.e3 Rx
 | 9.Kc3 | 19/21 | 10.Na3, 10.Kb4 |
 | 9.Ne2 | 21/22 | 10.f4 |
 
-The [three complete strategies](wins) have 2,894, 3,662 and 2,666 distinct states respectively in the first three rows above. Each has a maximum length of 32 plies. A verified win covers every White answer, including any legal king sacrifice. All three remaining ninth moves are open.
+The [three complete strategies](wins) have 2,894, 3,662 and 2,666 distinct states respectively in the first three rows above. Each has a maximum length of 32 plies. A verified win covers every White answer, including any legal king sacrifice. The final three rows refer specifically to 9...Qc7.
 
 ## Which positions still matter?
 
