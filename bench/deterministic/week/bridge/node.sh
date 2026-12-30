@@ -217,7 +217,7 @@ collect)
     if [[ $target == black ]];then
         path=$(mktemp -d "$PWD/assembly.XXXXXXXX")
         echo "${path##*/}" >assembled
-        JOIN_SELECT=1 JOIN_MATERIAL=1 "$w/join" "$key" keys "$proofs" "$path/dag" >"$path/gaps"
+        JOIN_SELECT=1 JOIN_COUNTER=1 JOIN_MATERIAL=1 "$w/join" "$key" keys "$proofs" "$path/dag" >"$path/gaps"
         if [[ -f $path/dag/1.dag ]];then
             printf '%s\t1\n' "$key" >"$path/manifest"
             if ! "$w/verify-dag" "$path/dag" <"$path/manifest" >"$path/pending" ||

@@ -25,6 +25,10 @@ struct Join {
     string base;
     ostream &out;
     unsigned holes=0;
+    // Scheduling only. A counterexample may block a proposal, but it can
+    // never supply a move or a terminal value for the proof being written.
+    bool avoid=getenv("JOIN_COUNTER") && getenv("JOIN_SELECT");
+    unordered_set<string> avoidBoards;
     void add(const string& board,string action,int height){
         auto [it,fresh]=trusted.try_emplace(board,Hint{action,height});
         auto& prev=it->second;
@@ -72,7 +76,10 @@ struct Join {
             if(proofs){
                 cert::check(t!=string::npos,"missing proof");
                 auto p=verify(k,line.substr(t+1));
-                if(p.win!=bool(b.side))continue;
+                if(p.win!=bool(b.side)){
+                    if(avoid)avoidBoards.insert(cert::identity(b));
+                    continue;
+                }
                 absorb(Sketch(p),0,b);
             }
             path(k,r);
@@ -137,6 +144,7 @@ struct Join {
                 if(other==bool(b.side))queue.push({{0,1},i});
                 continue;
             }
+            if(avoid && avoidBoards.contains(key))continue;
             if(b.side && trusted.contains(key)){queue.push({{0,1},i});continue;}
             auto choices=edges.find(key);
             if(b.side && choices==edges.end()){
@@ -174,6 +182,14 @@ struct Join {
                 if(!parent.pending)queue.push({parent.total,j});
             }
         }
+        // An explored move leading to a counterexample has no finite
+        // continuation. If all proposed moves fail, reopen this decision
+        // instead of silently taking the first move in lexical order.
+        if(avoid)for(unsigned i=0;i<nodes.size();++i){
+            if(nodes[i].done)continue;
+            auto b=boards[i];
+            if(b.side)edges.erase(cert::identity(b));
+        }
     }
     void gap(const string& k,const Position& b,string_view why){
         ++holes;
@@ -188,6 +204,7 @@ struct Join {
     }
     void visit(const Position& b,const string& k,unsigned depth){
         auto id=cert::identity(b);
+        if(avoid && avoidBoards.contains(id)){gap(k,b,"counterexample");return;}
         if(depth>=512 || active.contains(id)){gap(k,b,"cycle-or-depth");return;}
         if(!seen.insert(id).second)return;
         auto moves=legal(b);

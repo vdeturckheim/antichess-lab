@@ -10,6 +10,8 @@ The [command](../../../../proof) splits legal continuations across one or more w
 
 This asks for a Black strategy after 1.c4 Nc6. White chooses the next move. All 22 must lose for Black to win by this route. A verified win for White after any one of the 22 excludes this Black defense. A result covering every reply would establish the outcome at 1...Nc6. To establish 1.c4 itself, take the additional step of composing and verifying the parent, as in the [opening collector](../alternatives/tally.sh).
 
+For Black strategy assembly the coordinator enables JOIN_COUNTER with JOIN_SELECT. An independently replayed White win can exclude a proposal during selection. If every proposed move fails, the selector reopens the decision. Even a gap-free assembly requires two complete replays before acceptance. The [two rook counterexamples](../recovery/king6/) reproduce the effect.
+
 ## Setup
 
 Build once on each Linux worker in a fresh output directory. See the [weekly build](../README.md) for dependencies. The CPU path requires Bash, GNU coreutils, util-linux, a C++23 compiler, SQLite and zstd development files, gzip, zstd and SSH. The cuda, both and parallel modes require the [resident service](../../experiments/device/README.md) with its request binary in the owner directory and a 1.8-billion-slot arena. The command connects to existing services and does not start or stop them.

@@ -1,5 +1,7 @@
 # What survives an incomplete CUDA proof search?
 
+[Two knight defenses](knight6/) remain on the 5...Kxd7 route to 2.Qc2. A [comparison of plans after 7.Nxa2](king6/) shows how to discard refuted continuations. The [2.Qb3 follow-up](forcing/qb3/deeper/) reduces seven open boards to five. Other tests cover [six capture orders in 2.Qa4](queenside/) and [en passant in 2.c5](cfive/).
+
 After 7.Qxe8, [7...Qxa2](pawn/qxa2/) and [7...Qxd2](pawn/kd2/) both lose for Black. The [remaining 7...Qxg2 investigation](pawn/last/) assembles these proofs at their common parent. [Pooling outstanding histories](pool/) describes the asynchronous GPU worker, its two pilots and independent replay.
 
 [Counting quiet moves](forcing/) gives separate partial strategies after [2.g4](forcing/g4/) and [2.Qb3](forcing/qb3/). The [three-piece retrograde experiment](pawn/xf8/) supplies 13 winning strategies that the bounded DFPN runs missed.
