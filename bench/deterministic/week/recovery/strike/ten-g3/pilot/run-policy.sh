@@ -10,6 +10,8 @@ usage(){
 (( $#>=5 && $#<=10 )) || usage
 : "${WDL:?set WDL to local antichess tables}"
 engine=$(realpath "$1")
+saved=${POLICY_SEED:-}
+[[ -z $saved || ( -f $saved && -r $saved ) ]] || usage
 bin=$(realpath "$2")
 k=$3
 pieces=$5
@@ -36,8 +38,15 @@ stage(){
 start=$EPOCHREALTIME
 printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$k" "$side" "$sign" "$pieces" \
     "$slots" "$cap" "$weight" "$profile" "$scale" >"$out/request.tsv"
-stage seed "$engine/policy-seed" "$k" "$pieces" "$slots" "$profile" "$scale" \
-    >"$out/seed" 2>"$out/seed.log" || exit 2
+if [[ -n $saved ]];then
+    # Reuse only move proposals. The generator checks their history prefix
+    # and move legality. The verifiers have no access to these hints.
+    stage seed cat "$saved" >"$out/seed" 2>"$out/seed.log" || exit 2
+    touch "$out/seed.reused"
+else
+    stage seed "$engine/policy-seed" "$k" "$pieces" "$slots" "$profile" "$scale" \
+        >"$out/seed" 2>"$out/seed.log" || exit 2
+fi
 stage propose "$bin/propose" "$k" "$out/seed" "$cap" "$weight" "$prefix" "${opts[@]}" \
     >"$out/partial" 2>"$out/propose.log" || exit 3
 # Replay in separate processes. An error, a truncated stream or a stats

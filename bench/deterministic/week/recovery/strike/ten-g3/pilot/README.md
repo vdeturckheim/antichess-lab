@@ -151,4 +151,12 @@ PILOT_PRUNE=6 bash "$p/run-policy.sh" "$t/cached" "$t/policy" "$k" "$t/defense" 
 
 The example defense needs more tables than the pinned smoke test. After the output directory, the arguments are piece threshold, DFPN slots, policy state budget, center weight, profile and scale. The last five have defaults. A failed proposal returns 2, an incomplete policy 3, and a replay error returns a nonzero status. Set `POLICY_PREFIX` to a previous run's `partial` file when increasing the state budget. Use a new output directory. The generator rebuilds the reachable graph from the beginning and checks each saved index against legal moves. The complete policy still needs both replays.
 
-The smoke test covers an exhausted budget, a two-byte restart, an invalid byte, Black on either turn and a White safety strategy. The proposal generator and bitboard checker sort by a [numeric encoding of UCI order](../../nxh3/kd8/order.hpp). The array implementation still sorts move strings independently. See the [paired timing trial](../../b7c7/g5/follow/hold/#timing-the-move-order-change).
+To skip a repeated DFPN search, also set `POLICY_SEED` to the original run's `seed` file. A restart copies these proposed moves to the new output and creates `seed.reused`. The slot, profile, scale and table threshold arguments have no effect on a reused seed. Only the policy generator sees these moves. It checks the history and move legality. The checkers still start at the initial position.
+
+```bash
+POLICY_SEED="$t/defense/seed" POLICY_PREFIX="$t/defense/verified/policy" \
+    bash "$p/run-policy.sh" "$t/cached" "$t/policy" "$k" "$t/repeat" 4 5000000 20000 12
+cmp "$t/defense/verified/policy" "$t/repeat/verified/policy"
+```
+
+For a run that exceeded the budget, use `partial` in place of `verified/policy` and omit the comparison. The smoke test covers an exhausted budget, a two-byte restart with and without a saved seed, a seed from another history, an invalid byte, Black on either turn and a White safety strategy. The proposal generator and bitboard checker sort by a [numeric encoding of UCI order](../../nxh3/kd8/order.hpp). The array implementation still sorts move strings independently. See the [paired timing trial](../../b7c7/g5/follow/hold/#timing-the-move-order-change).
