@@ -16,6 +16,14 @@ FILENAME==ARGV[1] {
     # Also try the missing Black-to-play child. At a single remaining
     # reply either outcome closes the parent. Others can disprove a plan.
     if($1<=4 || spread)key[$4]=$1
+    # Wide groups ordinarily offer only their parent. Keep one slot
+    # available for an individual Black repair that has never been tried.
+    # The quota disappears once every pending child has had a turn.
+    if(!spread && ENVIRON["WORKERS"]+0>=4 && $1>4 && !count[$4 ".black"] &&
+       (probe=="" || $1+0<width || ($1+0==width && $4<probe))){
+        probe=$4
+        width=$1+0
+    }
 }
 function offer(k,c,   id,n,age,score,gate) {
     id=k "." c
@@ -51,5 +59,6 @@ function offer(k,c,   id,n,age,score,gate) {
     print score,k,c,n,gate
 }
 END{
+    if(probe!="")print -50,probe,"black",0,width
     for(k in key){offer(k,"black");offer(k,"white")}
 }
