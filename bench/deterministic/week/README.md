@@ -1,0 +1,105 @@
+# A four-worker test of 1.c4
+
+**1.c4 remains unresolved.** The experiment gives one Black defense a hard budget of 167 elapsed hours across four GB10 machines running concurrently. The clock starts with the research request, including setup. It runs from December 30, 2026 at 00:10:28 UTC to January 5, 2027 at 23:10:28 UTC. This is an experimental limit. There is no measured sub-week solution time.
+
+## What would count as a solution?
+
+After **1.c4 b5** White must capture with **2.cxb5**. After **2...d6**, White has 22 legal moves. A Black win against each one would prove that 1.c4 loses. The [assembler](final/) already checks 12, covering 799,519 expanded strategy nodes. In each remaining row, Black needs just one winning reply. Conversely, if every Black reply loses in any row, that White move defeats this defense. Other Black defenses to 1.c4 would still need study.
+
+| White to play on move 3 | Worker | Black replies | White wins after a specific reply | Unknown replies |
+|---|---|---:|---:|---:|
+| Na3 | A | 27 | 11 | 16 |
+| a4 | A | 27 | 22 | 5 |
+| g4 | A | 1 | 0 | 1 |
+| Qc2 | B | 27 | 13 | 14 |
+| b3 | B | 27 | 12 | 15 |
+| b6 | B | 2 | 0 | 2 |
+| Qa4 | C | 27 | 11 | 16 |
+| b4 | C | 27 | 17 | 10 |
+| a3 | D | 27 | 13 | 14 |
+| f4 | D | 27 | 13 | 14 |
+| **Total** | | **219** | **112** | **107** |
+
+Two additional Black replies lose after **3.a3**. The [same continuation](shortcut/) works after **3...a5 4.bxa6 en passant** and **3...a6 4.bxa6**. Replaying each history independently gives 100,928 nodes each. These eliminate two Black choices, leaving 14 in the a3 row. The strategy was found during targeted work with manual decisions. After the first [blind attempt](results/report) stopped at 45 steps, a resumed [automatic search](shortcut/automatic/) found an 84,757-node strategy for each history, a 16.0% reduction. No historical novelty is asserted.
+
+Under **3.b6 axb6**, [105 checked winning subtrees](b6/) cover all off-path Black replies in one proposed White strategy. One board remains open after **16.Ra1 d5**. The Black countersearch already refutes 17 of 34 possible White moves in the initial package. A proof for one surviving choice could remove 3...axb6. The [next screen](b6/duel/) checked all 288 replies across the other 17 candidates. Two of them transpose to a [common board](b6/twin/) with 12 White moves still unresolved. The other legal capture 3...cxb6 is a separate problem.
+
+## The search loop
+
+```mermaid
+flowchart TD
+  L[Existing proof files and completed checkpoints] --> V[Replay at the exact move history]
+  V --> B[(Local strategy library)]
+  B --> S[Regenerate legal moves and count missing replies]
+  S --> Q[Select a parent and the side to prove]
+  Q --> C[CPU weighted depth-first proof-number search]
+  Q --> G[Batched proof-number tree with resident CUDA searches]
+  C --> X[Missing replies and alternative moves at earlier decisions]
+  X --> G
+  G --> H[Effort and proof-number estimates]
+  H --> Q
+  G --> V
+  C --> V
+  B --> E[Exchange compressed opening proofs]
+  E --> V
+  S --> A[Audit all 22 moves and assemble a complete certificate]
+```
+
+1. **Work backward from the opening.** [Settlement](settle.cpp) regenerates legal replies and checks the proof at every destination. [Scheduling](queue.awk) favors positions whose siblings are nearly covered. It ages old attempts, periodically switches sides and revisits wide alternatives. A forced continuation can identify equivalent jobs before dispatch. The legal histories stay separate.
+2. **Keep solved siblings when a search runs out of budget.** [CPU repair](repair.cpp) loads a graph of legal prefixes, replays cached witnesses, and tries bounded DFPN with different costs. It can spend a fresh budget at the blocking position or try an earlier decision. After seven visits with saturated budgets the solver can redirect a repeat to new continuations. A partial graph only records structure and visit counts. [Attaching](attach.sh) the b6 package recovers its exact missing position from a fresh database.
+3. **Use CUDA for a wide choice.** The [host tree](tree.cpp) selects independent searches for the [resident device service](../experiments/device/). The [scout](gpu/) escalates batches using sibling information. It also gets gaps from CPU searches interleaved across jobs. Each CPU job can offer up to 48 alternative moves. Checked alternatives and up to three additional candidates nominated by scores can re-enter that job. A nomination carries no game value.
+4. **Rebuild before crediting a result.** GPU slices export mandatory opening cuts and up to 64 intermediate claims with 256 supporting leaves in total. [Validation](validate.sh) checks required leaves, reconstructs the exact target, and compares the sign against two replay programs. An incomplete optional cut is deferred. The worker waits for both streams before recounting its assignment.
+5. **Share evidence.** The [SQLite library](book.hpp) uses WAL, compressed witnesses and exact board encodings. An unsafe short strategy can fall back to another history. Each retrieval is replayed against the destination prefix. Opposite outcomes abort insertion. [Exchange](share.sh) sends content-addressed opening proof bundles over existing trusted worker links. [Census](census.sh) rechecks all ten rows and the original twelve. Only an independently replayed full bundle creates a SOLVED marker.
+
+The history checker rejects repetitions and conservatively rejects nonterminal quiet-clock risk. The second parser uses bitboards. Forced captures, en passant, non-royal kings, king promotion and stalemate all follow antichess. A cutoff, missing move, score, draw risk or failed worker remains unresolved. Table and engine hints never bypass replay. The [monitor](monitor/) reads existing completed snapshots without rewriting the older search.
+
+## Reproduce from the public archive
+
+On Linux use a C++23 compiler, Bash, GNU coreutils, tar, gzip, awk, zstd, SQLite 3 and development headers for SQLite and zstd. Start in a fresh build directory under the repository root. No GPU or private data is required to verify the published results.
+
+```sh
+p=$PWD/bench/deterministic/week
+w=$PWD/build/week-check
+bash "$p/build.sh" "$w"
+bash "$p/replay.sh" "$w"
+bash "$p/test.sh" "$w"
+bash "$p/test-intermediate.sh" "$w"
+bash "$p/test-policy.sh"
+bash "$p/shortcut/verify.sh" "$w"
+bash "$p/gpu/smoke.sh" "$w/scout" "$w/check" "$w/bits"
+bash "$p/gpu/verify.sh" "$w/check" "$w/bits"
+bash "$p/monitor/test.sh"
+bash "$p/final/test.sh"
+g++ -I. -O3 -std=c++23 "$p/test-book.cpp" -l:libsqlite3.so.0 -lzstd -o "$w/test-book"
+gzip -dc bench/c4root/f3.json.gz | "$w/test-book"
+bash "$p/results/summary.sh"
+```
+
+[Replay](replay.sh) starts with an empty index. It checks the 112 White wins, 1,272,193 original expanded nodes and 1,239,824 after minimization including repeated continuations, the twelve Black arms and the partial b6 strategy. The [a3](shortcut/) and [b6](b6/) directories contain separate from-scratch regeneration commands for the selected jobs.
+
+## Reproduce the live configuration
+
+The [live run](results/) is a warm-start experiment. It also uses previous private search checkpoints, the existing endgame index and a full-size CUDA service. The public replay does not need these. Exact work order will vary with the concurrent load. Each Linux worker needs its own disjoint d6-48 lane, a lane directory with the compatible server and request binaries, db.bin, and the existing sibling cache27/vault directory with its rank, four trusted peers and leaf shards. Configure SSH host verification in advance. Use the same remote state path on all workers. SHARE_PATH can override the exchange directory relative to the remote login directory.
+
+```sh
+# Set FOCUS to this worker's existing engine directory.
+# Set STATE to a fresh private path. CUTOFF is one shared Unix timestamp.
+bash "$p/bootstrap.sh" "$w" "$FOCUS" "$STATE"
+cd "$STATE"
+if grep -qx xc2c4b7b5c4b5d7d6b5b6 seed; then bash "$p/attach.sh" "$w"; fi
+export MIN_FREE_KB=142000000 WORKERS=4 MAX_WORKERS=8 SCALE_AFTER=1798603200
+export EFFORT=18 STEPS=152
+nohup setsid bash "$p/start.sh" "$w" "$FOCUS" "$CUTOFF" >weekly.log 2>&1 </dev/null &
+echo "$!" >weekly.pid
+bash "$p/status.sh"
+```
+
+The example SCALE_AFTER is the recorded time the previous workload was due to end. Set a suitable future scale-up time on another system. Wait for the first census before using status.sh. The worker will delay dispatch below 36,500,000 KiB available RAM or the disk reserve. A cold GPU start requires another 48,500,000 KiB. A warm start checks the device allocation of the correct service. The new controller leaves unrelated services alone. It checks completed legacy snapshots every 30 minutes and exchanges opening evidence every 20 minutes or following a local gain.
+
+To drain a worker, create STOP in its state directory and allow the current round to finish. Restart from the same directory and original deadline after clearing that marker. The per-worker lock prevents duplicate controllers. Never bootstrap over a running state directory. Keep proof archives and checkpoints. Use the SQLite backup API or a consistent offline snapshot to copy a live index, including its WAL state.
+
+## Decision rule
+
+With ten unresolved arms and 167 hours, the required average is **one additional Black arm every 16.7 elapsed hours across the cluster**. This is a required pace, with no assumption that arms have equal cost. A successful White defense can invalidate the whole route. An opening-level result occurs only after replay and composition. The [measured rounds](results/) have yet to produce an additional Black arm.
+
+After 15 minutes without a local reply or arm closure, the scheduler rotates Black-directed work, deeper repair of narrow cuts and extra alternative screening. After six hours it increases Black priority again. If the global census still has ten unresolved arms after 24 hours of sustained operation, one wave in three directly tests Black answers to individual White continuations in wider sibling groups. This changes the decomposition even if new local wins keep resetting the short timer. A refuted d6 defense stops this campaign for review. A different defense would need its own complete coverage audit. No elapsed time, certificate rate or shrinking local queue establishes that the sub-week target is feasible.

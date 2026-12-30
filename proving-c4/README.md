@@ -5,7 +5,7 @@
 | Question | Evidence | What remains |
 |---|---|---|
 | Can White win after 1.c4? | [Four winning strategies](../bench/c4root/plus/) against b6, d6, e5 and f5. [Smaller f5 proof](../bench/c4root/later/). | Win against each of 16 remaining first replies. |
-| Can Black win by 1...b5 2.cxb5 d6? | The capture is forced. [12 of 22 White moves lose](../bench/c4root/check-d6.sh), including [3.f3 Bg4](../bench/c4root/f3.json.gz). | Na3, Qc2, Qa4, a3, a4, b3, b4, f4, g4 and b6. [110 Black replies ruled out](d6/). A White win against every reply to any one of those White moves would rule out this defense. |
+| Can Black win by 1...b5 2.cxb5 d6? | The capture is forced. [12 of 22 White moves lose](../bench/c4root/check-d6.sh), including [3.f3 Bg4](../bench/c4root/f3.json.gz). | Na3, Qc2, Qa4, a3, a4, b3, b4, f4, g4 and b6. [112 Black replies ruled out](../bench/deterministic/week/). A White win against every reply to any one of those White moves would rule out this defense. |
 | Does 3.Qc2 Bb7 work for Black? | In the 7.exf3 line, [10.g4 loses](../bench/deterministic/experiments/planner/bridge/). After 8...Qc8, Black has answers to 26 of 28 White moves. | 9.Ba6 and 9.Rh6 can reach a shared [11.b3 obstacle](../bench/deterministic/experiments/planner/rd8/). Other lines under 3.Qc2 also remain open. |
 | Is 3.Qa4 Nf6 a way through? | [White wins with 4.Qxa7 Rxa7 5.b6](../bench/c4root/later/). | Black can choose another third move. |
 | What about 2...e6? | [5.Qc2](../bench/swiss/) is a key test of 3.Nc3 d5 4.Nxd5 Qxd5. | The [5...Qxa2 proof](qxa2/) closes one more of the four captures. Investigate 5...Qxb5 and 5...Qxd2. |
@@ -60,7 +60,7 @@ The [10...Ba6 investigation](../bench/knight/BA6.md) covers a different branch a
 
 [Minimum stalemate material](geometry/) extends the opposite-bishop bound through 16 White units in the unrestricted placement model.
 
-The [two-sided 2...d6 experiment](priority/) rules out 110 individual Black replies. The closest White counterexample is 3.a4 with five gaps.
+The [two-sided 2...d6 experiment](priority/) ruled out 110 individual Black replies. The [a3 transposition](../bench/deterministic/week/shortcut/) adds two more. A [partial strategy against 3...axb6](../bench/deterministic/week/b6/) has one deep gap. The closest White counterexample is 3.a4 with five gaps.
 
 [26.Ke4 is uniquely winning](../bench/knight/ke4/) on the 11...g5 branch. The proof joins a verified king sacrifice to ordinary counterproofs and two geometric exclusions.
 

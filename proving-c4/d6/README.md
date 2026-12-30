@@ -1,5 +1,9 @@
 # Testing a Black win after 1.c4 b5 2.cxb5 d6
 
+The [current census](../../bench/deterministic/week/) rules out **112 of 219 Black replies** under the ten unresolved moves. The additional wins are [3.a3 a5 and 3.a3 a6](../../bench/deterministic/week/shortcut/). Both continue with 4.bxa6. The table below records the earlier archive that can still be checked separately.
+
+## Earlier 110-reply archive
+
 White has 22 choices. The [previous audit](../../bench/c4root/check-d6.sh) gives Black a win against 12. We partitioned the ten remaining choices across four GB10 machines and tested Black's continuations. These [110 certificates](check.sh) demonstrate **White wins after particular Black replies**. They remove those replies from a Black winning strategy. None resolves the value of a third move, and none is asserted to be historically new.
 
 | White choice | Legal Black replies | Verified White wins | Unknown in this snapshot |
