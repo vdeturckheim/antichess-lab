@@ -2,6 +2,8 @@
 
 **A White win after 1...Nc6 looks plausible. The whole opening remains uncertain.** If we try to refute White's first move, start with **1...c6**. It is still the toughest of these four defenses in both search profiles. One winning Black reply would suffice. To prove White wins we would need a strategy against every reply.
 
+One concrete difference emerged [after 7...Nxa6](c6/). The immediate 8.b4 loses. Waiting until 8.Ra1 Nc7 9.b4 removes that refutation and gives White 17 checked wins among 22 Black replies. The five remaining replies include both 9...Rd8 and 9...Ne6 from our search. Even proving all five for White would still leave Black alternatives before 9.b4.
+
 ## Increase the budget without changing the positions
 
 We kept the same [12 positions](../roots) as in the [38.4 million slot comparison](../). All four Linux GB10s ran two low-priority CPU processes each. Each trial started empty, without endgame files or cached strategies. The 48 searches expanded **4,604,107,976** nodes and used **1,449.70 user CPU seconds** in total. The slowest process took 227.50 seconds. Peak RSS per process stayed at or below 2,055,680 KiB. **No root was solved.**
