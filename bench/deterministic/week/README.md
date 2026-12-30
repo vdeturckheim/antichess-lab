@@ -6,6 +6,10 @@
 
 ## What changed at the latest checkpoint
 
+* [Black wins after 29.Kc2 and 29.Ra1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/kc2/) in the 1...c6 line. Both wins use bishop promotion. After 28.Rh2 gxh2, 18 of 19 White replies lose. Only 29.Rg1 remains to check.
+
+* [Replaying other opening proofs](alternatives/import/) covers 12 of 21 replies to 1.c4 g6 2.g4 and 11 of 20 replies to 1.c4 Nh6 2.g3. Three of the 23 wins escaped the direct search at the test budget.
+
 * In the 1...Nc6 2.b4 line, White [wins against 25...h5](alternatives/bc6/overlap/ne7/king/h5/assemble/) after promoting to a king. Both verifiers accepted the 38,317,136-state strategy. The [last reply to 28.Rxh3](alternatives/bc6/overlap/ne7/king/h5/kg6/rh7/finite/) needed 66 components. After 25.axb8=K, two of twelve replies are now covered.
 
 * In the [17.Kc2 Na7 follow-up](b6/mixed/king/last/), Black defeats 19.Bb5 and avoids defeat against 19.f4. Ten of the 25 White moves after 18.Kb3 axb3 could still win.
