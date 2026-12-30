@@ -5,6 +5,8 @@ The [opening plan](../../bridge/) and [overlap search](../) lead to
 7.e3 Rxd2 8.Kxd2 b5 9.cxb5 Ba6 10.bxa6 c5 11.Kc3 e5 12.Na3 Qg5
 13.g3 Qxe3 14.fxe3 d6 15.Nh3 c4 16.Bxc4 Ne7**.
 
+**Follow-up.** The [checked win after 18...Ke6](ke6/) brings the total to 10/18. The measurements below describe the original run.
+
 Both **17.Bxf7 Kxf7** are compulsory. White now has 26 moves. Black
 has a verified winning reply to **25 of them**, represented by 666
 tree nodes. **18.Ng1 remains open.** White beats nine of Black's
