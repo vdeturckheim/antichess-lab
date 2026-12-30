@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* [9...Ng8 loses to 10.Rxe8](routes/shallow/h3/ng8/) in both capture orders after 6.h3. Splitting the search across all four machines gave a 7,864,786-state strategy. Only 9...Kd7 remains among 13 replies to 9.Rxa8. The 3.Qa4 plan remains open.
+
 * White [beats 9...Ng4 and 9...Nf5](routes/shallow/h3/knights/) in both capture orders. This rules out eleven of the thirteen replies to 9.Rxa8.
 
 * [Optional en passant move reuse](alternatives/bc6/capture/#reusing-a-move-with-an-inactive-en-passant-field) now finds the third history automatically. Both rule engines rechecked the resulting strategy.
