@@ -1,0 +1,3 @@
+bh=xc2c4b8c6d1c2f7f5c2f5b7b5f5b5d7d6b5c6d6d5c4d5d8d5c6e8d5a2a1a2c8h3
+root=${bh}e8a8h3g2a2a7g2f1a7c7f1e2c7e7g8e7a8f8h8f8g1e2f8f2e1f2g7g6e2f4h7h6
+nc=${root}f4g6e7g6b1c3
