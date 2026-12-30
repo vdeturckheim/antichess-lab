@@ -6,6 +6,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the [3.b6 axb6 bishop plan](bishop/lab/shared-nine/), White wins against 11 of 19 Black replies after either 7...Na6 8.Rxa6 g5 9.Nxg5 or 7...g5 8.Nxg5 Na6 9.Rxa6. Both checks passed for all 22 histories on each of the four GB10s.
+
 * In an [order-balanced 3.a3 test](final/a3/race/) a CPU scheduling change brought mean time to verified proof to 52.77 s. One CUDA batch plus CPU repair averaged 53.76 s. Both succeeded in all eight repeats per method. This one solved branch gives no clear hardware winner.
 
 * A fresh run [reproduced 3.a3 in 80.43 seconds](final/a3/siblings/) with both checks. Starting the same way on each of the nine remaining moves used 13.32 billion expansions without resolving another third move. A short time on the solved example gives no reliable forecast for the rest.
