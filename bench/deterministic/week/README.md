@@ -4,6 +4,9 @@
 
 ## What changed at the latest checkpoint
 
+* [Paired searches across 58 positions](calibration-comparison/) favor trying **2.b4 for White after 1...Nc6**. Black should also try **1...c6 and 1...g6**. The four comparable Black controls are too few for win probabilities. Some controls rely on external labels.
+* After 2.Qc2, [White beats 21...a5](recovery/qc2-revisit/) in one 10.e4 line and [19...a6](recovery/qc2-revisit/bxa6/) in the other. The first result includes a proof against promotion to king that carries over to 140 histories.
+* Under 2.d4, [12...Bd7](alternatives/d5/bd7/) gained twelve checked White continuations per move order. All four targeted positions remain open.
 * **The count remains 15 of 22 after 1...Nc6.** In a [matched test against 1.e3](alternatives/control/) Black won against a larger share of White second moves in a known White win. The count measures completed work and does not predict the outcome.
 * White beats **18 of 22 Black replies** after [2.g4](recovery/g4-revisit/). The four still open are ...b5, ...d5, ...f5 and ...Nb8. After [2.b4 Nxb4](recovery/b4-revisit/), Black beats 10 of 22 White third moves. Neither test settles a White second move.
 * [Interrupted strategy completion](recovery/strike/ten-g3/pilot/RESUME.md) now saves legal moves and can resume around missing endgames. Only full replay can promote a proposal to a result.

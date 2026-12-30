@@ -1,0 +1,1 @@
+reconstructed 405211 states with 244405 prescribed moves

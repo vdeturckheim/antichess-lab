@@ -1,0 +1,7 @@
+column	W_count	B_count	W_beats_B	comparisons	target	target_beats_B	target_beats_W	W_min	B_max
+flat_160k	9	4	33	36	3.218	4	4	2.043	2.5005
+flat_1280k	9	4	34	36	3.258	4	4	2.153	2.3095
+flat_6400k	9	4	36	36	3.323	4	4	2.19	2.0125
+weighted_160k	9	4	33	36	3.709	4	4	2.173	2.8315
+weighted_1280k	9	4	34	36	3.873	4	4	2.369	2.6885
+weighted_6400k	9	4	35	36	3.786	4	4	2.358	2.4425
