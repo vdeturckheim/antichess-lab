@@ -1,5 +1,7 @@
 # Black refutes 17.d4 and 21 sibling moves
 
+**Update.** [All seven remaining moves lose](next/). Joining these results to the proof below gives a Black win back to 12.Qxc7. Only 12.Qxf8 remains outside the Black wins after 11.Qxe7 Rxf2.
+
 The [earlier GPU proof](../overflow/) covered one line from 19.Qa5. We went back to this position.
 
 ```text
