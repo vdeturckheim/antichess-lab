@@ -1,0 +1,88 @@
+// Independent bitboard verification of every move in White's safety policy.
+#define ANTICHESS_BITS_LIBRARY
+#include "bench/deterministic/week/shortcut/bits.cpp"
+#include <deque>
+#include <unordered_set>
+namespace {
+struct Key {
+    Bits locations=0,types=0;
+    bool operator==(const Key&)const=default;
+};
+struct Hash {size_t operator()(Key x)const{
+    return (x.locations*0x9e3779b97f4a7c15ULL)^(x.types*0x517cc1b727220a95ULL);
+}};
+// Occupancy and ordered type/color nibbles identify all boards of at most
+// 13 men exactly. The starting histories in this experiment have ten.
+Key full(const Board& b){
+    Key key{b.side[0]|b.side[1],Bits(2*(b.ep+1)+b.turn)};
+    require(popcount(key.locations)<=13);
+    for(Bits s=key.locations;s;s&=s-1){
+        Bits sq=bit(low(s));int kind=1;
+        while(kind<=6&&!(b.pieces[kind]&sq))++kind;
+        require(kind<=6);
+        key.types=key.types*16+kind+(b.side[1]&sq?8:0);
+    }
+    return key;
+}
+// Generate an orbit by optional file reflection and quarter-turns.
+// With a pawn present, rotations would change its direction.
+Key id(const Board& b){
+    Key key=full(b);
+    if(popcount(key.locations)>4||b.ep>=0)return key;
+    for(int rotate=0;rotate<(b.pieces[Pawn]?1:4);rotate++)
+        for(int flip=0;flip<=1;++flip){
+            if(!rotate&&!flip)continue;
+            Board q(Position{});q.turn=b.turn;
+            for(Bits s=b.side[0]|b.side[1];s;s&=s-1){
+                // Iterate the original occupancy, as the minimum may change.
+                int i=low(s);
+                int d=flip?i^7:i;
+                for(int k=0;k<rotate;++k)d=8*(d%8)+7-d/8;
+                q.side[bool(b.side[1]&bit(i))]|=bit(d);
+                for(int t=1;t<=6;++t)if(b.pieces[t]&bit(i))q.pieces[t]|=bit(d);
+            }
+            auto other=full(q);
+            if(other.locations<key.locations||(other.locations==key.locations&&other.types<key.types))
+                key=other;
+        }
+    return key;
+}
+}
+int main(int argc,char** argv)try{
+    require(argc==2);
+    Audit a{{},{}};
+    auto start=a.start(argv[1]);
+    deque<Board> order{start.board};
+    unordered_set<Key,Hash> visited{id(start.board)};
+    size_t choices=0,terminals=0,edges=0;
+    while(!order.empty()){
+        Board board=order.front();order.pop_front();
+        if(!board.side[0]){
+            require(board.side[1]);
+            ++terminals;continue;
+        }
+        require(board.side[1]);
+        MoveBuffer<MaxMoves> out;
+        expand(board,tables,out);
+        require(out.count>=0&&out.count<=MaxMoves);
+        if(!out.count){
+            require(!board.turn);
+            ++terminals;continue;
+        }
+        vector<pair<string,Move>> list;
+        for(int j=0;j<out.count;++j)list.emplace_back(uci(out.moves[j]),out.moves[j]);
+        sort(list.begin(),list.end(),[](const auto& x,const auto& y){return x.first<y.first;});
+        if(!board.turn){
+            unsigned char n=0;
+            cin.read(reinterpret_cast<char*>(&n),1);
+            require(cin.good()&&n<list.size());
+            list={list[n]};++choices;
+        }else edges+=list.size();
+        for(auto [code,m]:list){
+            Board next=board.after(m);
+            if(visited.insert(id(next)).second)order.push_back(next);
+        }
+    }
+    require(cin.peek()==EOF&&!cin.bad());
+    cout<<"states "<<visited.size()<<" choices "<<choices<<" black_moves "<<edges<<" terminals "<<terminals<<'\n';
+}catch(const exception& e){cerr<<e.what()<<'\n';return 1;}

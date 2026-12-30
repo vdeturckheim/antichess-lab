@@ -8,6 +8,9 @@ using namespace anti;
 using namespace std;
 struct Id{uint64_t occ=0,men=0;bool operator==(const Id&)const=default;};
 struct Hash{size_t operator()(Id a)const{return (a.occ*0x9e3779b97f4a7c15ULL)^a.men;}};
+#if defined(SMALL_ORBITS)
+#include "kd8/orbit.inc"
+#else
 Id id(const Board& b){
     Id x{b.side[0]|b.side[1],uint64_t(b.turn+2*(b.ep+1))};
     require(popcount(x.occ)<=13);
@@ -16,6 +19,7 @@ Id id(const Board& b){
         x.men=(x.men<<4)|(t+(b.side[1]&q?8:0));
     }return x;
 }
+#endif
 struct Node {int8_t status=0;int prior=-1;};
 struct Search{
     unordered_map<Id,Node,Hash> graph;
