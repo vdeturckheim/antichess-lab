@@ -1,0 +1,4 @@
+round	budget	positions	histories	expanded	verified	desired	rejected	requests	service_ms	request_us	wall_us
+1	136000	44	44	445151	20	20	0	1	29.9454	58199	59984
+2	820000	20	20	1251805	12	12	0	1	131.66	160697	164767
+3	4300000	5	5	972669	4	4	0	1	495.966	581981	584697

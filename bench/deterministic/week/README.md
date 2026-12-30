@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* After **9.Rxh2**, [White wins against 9...a6 and 9...e6](armsprint/extra/), bringing local coverage to 14 of 19. Against **9...g5**, [Black beats 26 of 28 White moves](armsprint/g5/). Two positions at move 11 decide that attempt. Neither has a verified verdict.
+
 * After **25...Bh6** in the 1...c6 line, [four rook recaptures](calibration-comparison/deep/extension/c6/bc8/follow/rh4/) are still candidates. Black has checked wins against 19 of 22 White moves and against 11 of 13 in the continuation 26.Rf4 Bxf4.
 
 * In the **3.g4** queen sacrifice, [13.Nf3 after 12...Kd8](calibration-comparison/deep/extension/remaining/queen/king/next/) wins against 18 replies and loses against 13...g5. The alternative 12...e5 has Black wins against **29 of 38** White moves. All six tested Black replies at move 12 remain unresolved.
