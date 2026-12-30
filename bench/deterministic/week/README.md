@@ -4,6 +4,8 @@
 
 ## What changed at the latest checkpoint
 
+* In the 1...c6 rook sacrifice, [32.Kd3 Kd7 now covers 18 of 19 replies](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1b/). Six of nine White moves are proved losing after the last reply 33.Rh2 and 33...gxh2.
+
 * After 30.Rh1 Rh4 31.Rxh4 Ng5, [four of 19 White moves remain](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/knight/). Both verifiers accepted 54 trees including descendants. A fresh CPU run reproduced every tree and expansion count.
 
 * Under 1...c6, [29.a4 Rxa4 30.Rh1](calibration-comparison/deep/extension/c6/bc8/follow/rooks/rh1/) has verified White wins against 19 of 27 Black moves. All eight unresolved moves use the rook. In particular 30...Rh4 forces 31.Rxh4 and permits 31...Ng5.
